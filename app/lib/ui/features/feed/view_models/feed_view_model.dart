@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../data/models/app_settings.dart';
 import '../../../../data/models/skill_item.dart';
 import '../../../../data/repositories/skills_repository.dart';
 
@@ -7,8 +8,11 @@ class FeedViewModel extends ChangeNotifier {
 
   List<SkillItem> _items = [];
   Set<String> _bookmarkedIds = {};
+  AppSettings _settings = const AppSettings();
   String _searchQuery = '';
   String _selectedPlatform = 'All';
+  String _sourceLabel = 'Loading...';
+  bool _isSampleData = false;
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -17,9 +21,13 @@ class FeedViewModel extends ChangeNotifier {
   }
 
   List<SkillItem> get items => _filterItems();
-  List<SkillItem> get bookmarkedItems => _items.where((it) => _bookmarkedIds.contains(it.id)).toList();
+  List<SkillItem> get bookmarkedItems =>
+      _items.where((it) => _bookmarkedIds.contains(it.id)).toList();
   Set<String> get bookmarkedIds => _bookmarkedIds;
+  AppSettings get settings => _settings;
   bool get isLoading => _isLoading;
+  bool get isSampleData => _isSampleData;
+  String get sourceLabel => _sourceLabel;
   String? get errorMessage => _errorMessage;
   String get selectedPlatform => _selectedPlatform;
 
@@ -31,9 +39,13 @@ class FeedViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final results = await _repository.getSkillsFeed();
+      _settings = await _repository.getSettings();
+      final result = await _repository.getSkillsFeed(_settings);
       final bookmarks = await _repository.getBookmarks();
-      _items = results;
+      _items = result.items;
+      _sourceLabel = result.sourceLabel;
+      _isSampleData = result.isSampleData;
+      _errorMessage = result.errorMessage;
       _bookmarkedIds = bookmarks;
     } catch (e) {
       _errorMessage = 'Failed to load skills: $e';
@@ -41,6 +53,12 @@ class FeedViewModel extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<void> saveSettings(AppSettings newSettings) async {
+    await _repository.saveSettings(newSettings);
+    _settings = newSettings;
+    await loadData();
   }
 
   void setSearchQuery(String query) {
@@ -65,10 +83,11 @@ class FeedViewModel extends ChangeNotifier {
 
   List<SkillItem> _filterItems() {
     return _items.where((item) {
-      final matchesSearch = _searchQuery.isEmpty ||
-          item.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          item.summary.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          item.tags.any((t) => t.toLowerCase().contains(_searchQuery.toLowerCase()));
+      final q = _searchQuery.toLowerCase();
+      final matchesSearch = q.isEmpty ||
+          item.title.toLowerCase().contains(q) ||
+          item.summary.toLowerCase().contains(q) ||
+          item.tags.any((t) => t.toLowerCase().contains(q));
 
       final matchesPlatform = _selectedPlatform == 'All' ||
           item.platform.toLowerCase().contains(_selectedPlatform.toLowerCase());

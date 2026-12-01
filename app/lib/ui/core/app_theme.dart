@@ -14,7 +14,6 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
         seedColor: accent,
-        background: background,
         surface: cardBg,
       ),
       scaffoldBackgroundColor: background,

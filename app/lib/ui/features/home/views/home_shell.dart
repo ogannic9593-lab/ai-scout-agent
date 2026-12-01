@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../feed/view_models/feed_view_model.dart';
 import '../../feed/views/feed_screen.dart';
 import '../../bookmarks/views/bookmarks_screen.dart';
+import '../../settings/widgets/settings_dialog.dart';
 import '../../../core/app_theme.dart';
 
 class HomeShell extends StatefulWidget {
@@ -16,6 +17,16 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _currentIndex = 0;
 
+  void _openSettings() {
+    showDialog(
+      context: context,
+      builder: (_) => SettingsDialog(
+        initialSettings: widget.viewModel.settings,
+        onSave: widget.viewModel.saveSettings,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     // Implement LayoutBuilder based on constraints.maxWidth (flutter-build-responsive-layout)
@@ -24,12 +35,11 @@ class _HomeShellState extends State<HomeShell> {
         final isLargeScreen = constraints.maxWidth >= 720;
 
         final screens = [
-          FeedScreen(viewModel: widget.viewModel),
+          FeedScreen(viewModel: widget.viewModel, onOpenSettings: _openSettings),
           BookmarksScreen(viewModel: widget.viewModel),
         ];
 
         if (isLargeScreen) {
-          // Desktop / Tablet layout: NavigationRail on left + Constrained content width
           return Scaffold(
             body: Row(
               children: [
@@ -65,10 +75,20 @@ class _HomeShellState extends State<HomeShell> {
                       alignment: Alignment.bottomCenter,
                       child: Padding(
                         padding: const EdgeInsets.only(bottom: 16),
-                        child: IconButton(
-                          icon: const Icon(Icons.refresh_rounded),
-                          tooltip: 'รีเฟรชข้อมูล',
-                          onPressed: widget.viewModel.loadData,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.tune_rounded),
+                              tooltip: 'ตั้งค่าแหล่งข้อมูล',
+                              onPressed: _openSettings,
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.refresh_rounded),
+                              tooltip: 'รีเฟรชข้อมูล',
+                              onPressed: widget.viewModel.loadData,
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -85,7 +105,13 @@ class _HomeShellState extends State<HomeShell> {
                             title: Text(_currentIndex == 0 ? 'AI Scout: ฟีดความรู้ 24 ชม.' : 'รายการที่บันทึกไว้'),
                             actions: [
                               IconButton(
+                                icon: const Icon(Icons.tune_rounded),
+                                tooltip: 'ตั้งค่าแหล่งข้อมูล',
+                                onPressed: _openSettings,
+                              ),
+                              IconButton(
                                 icon: const Icon(Icons.refresh_rounded),
+                                tooltip: 'รีเฟรชข้อมูล',
                                 onPressed: widget.viewModel.loadData,
                               ),
                             ],
@@ -106,6 +132,11 @@ class _HomeShellState extends State<HomeShell> {
           appBar: AppBar(
             title: Text(_currentIndex == 0 ? 'AI Scout: ฟีดความรู้' : 'บันทึกไว้'),
             actions: [
+              IconButton(
+                icon: const Icon(Icons.tune_rounded),
+                onPressed: _openSettings,
+                tooltip: 'ตั้งค่าแหล่งข้อมูล',
+              ),
               IconButton(
                 icon: const Icon(Icons.refresh_rounded),
                 onPressed: widget.viewModel.loadData,
