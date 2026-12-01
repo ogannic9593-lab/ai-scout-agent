@@ -4,6 +4,7 @@ import json
 import html
 import hashlib
 import time
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from urllib.parse import urlparse, parse_qs, unquote
 import requests
@@ -11,32 +12,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 FIREBASE_CREDS = os.environ.get("FIREBASE_CREDENTIALS_JSON") or os.environ.get("FIREBASE_CREDENTIALS_PATH")
-FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID")
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 os.makedirs(DATA_DIR, exist_ok=True)
 CACHE_FILE = os.path.join(DATA_DIR, "seen_urls.json")
 LOCAL_FEED_FILE = os.path.join(DATA_DIR, "skills_feed.json")
-
-CANDIDATE_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
-]
-
-genai = None
-if GEMINI_API_KEY:
-    try:
-        import google.generativeai as _genai
-        _genai.configure(api_key=GEMINI_API_KEY)
-        genai = _genai
-        print("[AI] Gemini SDK configured.")
-    except Exception as e:
-        print(f"[Warning] Failed to configure Gemini SDK: {e}")
-else:
-    print("[Warning] GEMINI_API_KEY not set. Running in fallback summary mode.")
 
 # Initialize Firebase Firestore if credentials available
 db = None
@@ -45,7 +29,6 @@ if FIREBASE_CREDS or os.path.exists("serviceAccountKey.json"):
         import firebase_admin
         from firebase_admin import credentials, firestore
 
-        # Support raw JSON string in env var (common in GitHub Secrets) or file path
         if FIREBASE_CREDS and FIREBASE_CREDS.strip().startswith("{"):
             cred = credentials.Certificate(json.loads(FIREBASE_CREDS))
             firebase_admin.initialize_app(cred)
@@ -92,6 +75,8 @@ def fetch_github_skills():
     for q in queries:
         url = f"https://api.github.com/search/repositories?q={requests.utils.quote(q)}&sort=updated&order=desc&per_page=5"
         headers = {"User-Agent": "AI-Knowledge-Scout/1.0"}
+        if GITHUB_TOKEN:
+            headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
         try:
             r = requests.get(url, headers=headers, timeout=10)
             if r.status_code == 200:
@@ -113,32 +98,40 @@ def fetch_github_skills():
 
 
 def fetch_reddit_posts():
-    """Fetch latest AI community discussions and shared prompts from Reddit."""
+    """Fetch latest AI community discussions from Reddit (RSS fallback if JSON blocked)."""
     print("[Scout] Searching Reddit for new AI skills & workflows...")
     results = []
     subreddits = ["ClaudeAI", "ChatGPTCoding", "LocalLLaMA"]
-    headers = {"User-Agent": "ai-scout-agent/1.0 (by /u/ai_scout_bot)"}
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; AIScoutBot/1.0; +https://github.com)"}
 
     for sub in subreddits:
-        url = f"https://www.reddit.com/r/{sub}/new.json?limit=6"
+        rss_url = f"https://www.reddit.com/r/{sub}/new/.rss?limit=6"
         try:
-            r = requests.get(url, headers=headers, timeout=10)
+            r = requests.get(rss_url, headers=headers, timeout=10)
             if r.status_code == 200:
-                data = r.json()
-                for child in data.get("data", {}).get("children", []):
-                    post = child.get("data", {})
-                    title = post.get("title", "")
-                    body = post.get("selftext", "")[:400]
-                    link = f"https://reddit.com{post.get('permalink')}"
-                    results.append({
-                        "platform": f"Reddit (r/{sub})",
-                        "title": title,
-                        "raw_content": body or title,
-                        "url": link,
-                        "author": post.get("author", "unknown"),
-                    })
+                root = ET.fromstring(r.text)
+                ns = {"atom": "http://www.w3.org/2005/Atom"}
+                for entry in root.findall("atom:entry", ns)[:6]:
+                    title_el = entry.find("atom:title", ns)
+                    link_el = entry.find("atom:link", ns)
+                    content_el = entry.find("atom:content", ns)
+                    author_el = entry.find("atom:author/atom:name", ns)
+
+                    title = title_el.text.strip() if title_el is not None and title_el.text else ""
+                    link = link_el.attrib.get("href", "") if link_el is not None else ""
+                    raw_html = content_el.text if content_el is not None and content_el.text else ""
+                    clean_body = re.sub(r"<[^>]+>", " ", html.unescape(raw_html)).strip()[:400]
+                    author = author_el.text.strip() if author_el is not None and author_el.text else "redditor"
+                    if title and link:
+                        results.append({
+                            "platform": f"Reddit (r/{sub})",
+                            "title": title,
+                            "raw_content": clean_body or title,
+                            "url": link,
+                            "author": author,
+                        })
             else:
-                print(f"[Reddit] HTTP {r.status_code} for r/{sub}")
+                print(f"[Reddit RSS] HTTP {r.status_code} for r/{sub} (skipping)")
             time.sleep(1)
         except Exception as e:
             print(f"Error fetching Reddit r/{sub}: {e}")
@@ -150,7 +143,6 @@ def fetch_devto_and_hn():
     print("[Scout] Searching Dev.to and Hacker News for AI skills...")
     results = []
 
-    # Dev.to public API
     try:
         r = requests.get("https://dev.to/api/articles?tag=ai&per_page=8", timeout=10)
         if r.status_code == 200:
@@ -165,7 +157,6 @@ def fetch_devto_and_hn():
     except Exception as e:
         print(f"Error fetching Dev.to: {e}")
 
-    # Hacker News Algolia API
     try:
         hn_url = "https://hn.algolia.com/api/v1/search_by_date?query=claude%20skill%20OR%20agent%20skills&tags=story&hitsPerPage=6"
         r = requests.get(hn_url, timeout=10)
@@ -256,20 +247,8 @@ def _parse_json_object(text):
     return json.loads(cleaned)
 
 
-def evaluate_with_ai(item):
-    """
-    Evaluate an item with Gemini.
-    Returns (status, payload) where status is 'OK', 'SKIP', or 'ERROR'.
-    """
-    if not genai:
-        return "OK", {
-            "score": 7.5,
-            "summary": f"สรุปเบื้องต้น ({item['platform']}): {item['raw_content'][:140]}",
-            "tags": ["AI", item["platform"].split(" ")[0]],
-        }
-
-    prompt = f"""
-คุณเป็น AI ผู้เชี่ยวชาญด้าน AI Agents, Claude Skills และ Prompt Engineering
+def _build_eval_prompt(item):
+    return f"""คุณเป็น AI ผู้เชี่ยวชาญด้าน AI Agents, Claude Skills และ Prompt Engineering
 ช่วยประเมินโพสต์/คลังโค้ดต่อไปนี้:
 - หัวข้อ: {item['title']}
 - แหล่งที่มา: {item['platform']}
@@ -279,38 +258,135 @@ def evaluate_with_ai(item):
 {{
   "decision": "KEEP" หรือ "SKIP",
   "score": <ตัวเลข 1.0 ถึง 10.0>,
-  "summary": "<สรุปเป็นภาษาไทย 2-3 บรรทัด ว่าได้เทคนิคหรือเครื่องมืออะไร และนำไปใช้ทำอะไรได้บ้าง>",
+  "summary": "<สรุปเป็นภาษาไทย 2-3 บรรทัด ว่าได้เทคนิค เครื่องมือ หรือสกิลอะไร และนำไปใช้ทำอะไรได้บ้าง>",
   "tags": ["<แท็กสั้นๆ 2-3 คำ>"]
 }}
 
 กติกา:
-- เลือก "SKIP" เฉพาะกรณีที่เป็นสแปม ขายคอร์สตรงๆ หรือไม่เกี่ยวกับ AI/เทคโนโลยี/การพัฒนาโปรเจกต์เลย
-- เลือก "KEEP" หากมีประโยชน์ในการเรียนรู้ AI, Skill, Workflow, Prompt หรือเครื่องมือพัฒนาซอฟต์แวร์
-"""
+- เลือก "SKIP" เฉพาะกรณีที่เป็นสแปม ขายคอร์สตรงๆ หรือไม่เกี่ยวกับ AI/Agent/เทคโนโลยี/การพัฒนาโปรเจกต์
+- เลือก "KEEP" หากมีประโยชน์ในการเรียนรู้ AI, Skill, Workflow, Prompt หรือเครื่องมือพัฒนาซอฟต์แวร์"""
 
-    last_error = None
-    for model_name in CANDIDATE_MODELS:
+
+def _eval_via_github_models(prompt):
+    """Free AI inference inside GitHub Actions using GITHUB_TOKEN (models: read)."""
+    if not GITHUB_TOKEN:
+        return None
+    for model_id in ["openai/gpt-4o-mini", "meta/llama-3.3-70b-instruct"]:
         try:
-            m = genai.GenerativeModel(model_name)
-            resp = m.generate_content(
-                prompt,
-                generation_config={"response_mime_type": "application/json"},
+            r = requests.post(
+                "https://models.github.ai/inference/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {GITHUB_TOKEN}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "model": model_id,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.2,
+                    "max_tokens": 350,
+                },
+                timeout=20,
             )
-            parsed = _parse_json_object(resp.text)
+            if r.status_code == 200:
+                content = r.json()["choices"][0]["message"]["content"]
+                return _parse_json_object(content), f"GitHub Models ({model_id})"
+            print(f"[GitHub Models] {model_id} HTTP {r.status_code}: {r.text[:160]}")
+        except Exception as e:
+            print(f"[GitHub Models] {model_id} error: {e}")
+    return None
+
+
+def _eval_via_groq(prompt):
+    """Optional free Groq inference if GROQ_API_KEY is provided."""
+    if not GROQ_API_KEY:
+        return None
+    try:
+        r = requests.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {GROQ_API_KEY}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": "llama-3.3-70b-versatile",
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.2,
+                "max_tokens": 350,
+            },
+            timeout=20,
+        )
+        if r.status_code == 200:
+            content = r.json()["choices"][0]["message"]["content"]
+            return _parse_json_object(content), "Groq (llama-3.3-70b)"
+    except Exception as e:
+        print(f"[Groq] error: {e}")
+    return None
+
+
+def _eval_via_gemini_rest(prompt):
+    """Call Gemini REST API directly without deprecated SDK."""
+    if not GEMINI_API_KEY:
+        return None
+    for model_id in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={GEMINI_API_KEY}"
+            r = requests.post(
+                url,
+                headers={"Content-Type": "application/json"},
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json"},
+                },
+                timeout=20,
+            )
+            if r.status_code == 200:
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                return _parse_json_object(text), f"Gemini ({model_id})"
+        except Exception:
+            continue
+    return None
+
+
+def _eval_keyword_fallback(item):
+    """Smart heuristic fallback if all external AI APIs are restricted or out of quota."""
+    combined = f"{item['title']} {item['raw_content']}".lower()
+    keywords = ["skill", "agent", "claude", "mcp", "prompt", "workflow", "ai", "llm", "cursor", "codex", "antigravity"]
+    hits = [kw for kw in keywords if kw in combined]
+    if not hits:
+        return None
+    score = min(9.2, 6.5 + len(hits) * 0.5)
+    snippet = item["raw_content"].strip()[:180] or item["title"]
+    return {
+        "score": score,
+        "summary": f"[{item['platform']}] {snippet}",
+        "tags": [h.capitalize() for h in hits[:3]],
+    }
+
+
+def evaluate_with_ai(item):
+    """Evaluate item via GitHub Models -> Groq -> Gemini -> Keyword Fallback."""
+    prompt = _build_eval_prompt(item)
+
+    for provider_fn in [_eval_via_github_models, _eval_via_groq, _eval_via_gemini_rest]:
+        res = provider_fn(prompt)
+        if res:
+            parsed, provider_name = res
             decision = str(parsed.get("decision", "KEEP")).upper()
             if decision == "SKIP":
                 return "SKIP", None
+            print(f"  [Evaluated via {provider_name}] {item['title'][:50]}")
             return "OK", {
                 "score": float(parsed.get("score", 7.0)),
                 "summary": str(parsed.get("summary", "")).strip(),
                 "tags": [str(t) for t in parsed.get("tags", [])][:5],
             }
-        except Exception as e:
-            last_error = e
-            continue
 
-    print(f"[AI Error] All models failed for '{item['title']}': {last_error}")
-    return "ERROR", None
+    # Heuristic fallback so feed still updates even if free API quota runs out
+    fallback = _eval_keyword_fallback(item)
+    if fallback:
+        print(f"  [Evaluated via Keyword Filter] {item['title'][:50]}")
+        return "OK", fallback
+    return "SKIP", None
 
 
 def save_to_database(record):
@@ -330,7 +406,6 @@ def save_to_database(record):
         except Exception:
             feed = []
 
-    # Deduplicate by id and keep newest items at top
     feed = [item for item in feed if item.get("id") != record["id"]]
     feed.insert(0, record)
     feed = feed[:200]
@@ -364,11 +439,6 @@ def run_scout_cycle():
 
     for url_hash, item in new_items:
         status, eval_result = evaluate_with_ai(item)
-
-        if status == "ERROR":
-            # Do NOT mark as seen so it can be retried on next run
-            continue
-
         seen.add(url_hash)
 
         if status == "OK" and eval_result and eval_result.get("score", 0) >= 6.0:
@@ -388,7 +458,7 @@ def run_scout_cycle():
         else:
             print(f"[Scout] Skipped low-value/spam item: {item['title']}")
 
-        time.sleep(0.5)
+        time.sleep(0.3)
 
     save_seen_cache(seen)
     print(f"[Scout] Cycle completed. Added {added_count} high-quality skills to feed.")
