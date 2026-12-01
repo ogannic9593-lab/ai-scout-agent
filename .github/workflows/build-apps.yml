@@ -30,7 +30,7 @@ jobs:
       - name: "Generate Android platform files"
         working-directory: app
         run: |
-          flutter create --platforms=android --org com.aiscout .
+          flutter create --project-name ai_scout_agent --platforms=android --org com.aiscout .
           if ! grep -q "android.permission.INTERNET" android/app/src/main/AndroidManifest.xml; then
             sed -i '/<manifest/a \    <uses-permission android:name="android.permission.INTERNET"/>' android/app/src/main/AndroidManifest.xml
           fi
@@ -42,6 +42,10 @@ jobs:
       - name: "Analyze Dart code"
         working-directory: app
         run: flutter analyze --no-fatal-infos
+
+      - name: "Run widget tests"
+        working-directory: app
+        run: flutter test
 
       - name: "Build Android APK"
         working-directory: app
@@ -71,7 +75,7 @@ jobs:
         working-directory: app
         run: |
           flutter config --enable-windows-desktop
-          flutter create --platforms=windows --org com.aiscout .
+          flutter create --project-name ai_scout_agent --platforms=windows --org com.aiscout .
 
       - name: "Install Flutter dependencies"
         working-directory: app
@@ -80,6 +84,10 @@ jobs:
       - name: "Analyze Dart code"
         working-directory: app
         run: flutter analyze --no-fatal-infos
+
+      - name: "Run widget tests"
+        working-directory: app
+        run: flutter test
 
       - name: "Build Windows Release"
         working-directory: app
