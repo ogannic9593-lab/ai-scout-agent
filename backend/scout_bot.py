@@ -147,13 +147,17 @@ def fetch_devto_and_hn():
         r = requests.get("https://dev.to/api/articles?tag=ai&per_page=8", timeout=10)
         if r.status_code == 200:
             for art in r.json():
-                results.append({
-                    "platform": "Web / Dev.to",
-                    "title": art.get("title", "Untitled"),
-                    "raw_content": art.get("description", "")[:350],
-                    "url": art.get("url"),
-                    "author": art.get("user", {}).get("username", "devto"),
-                })
+                desc = (art.get("description") or "")[:350]
+                title = art.get("title") or "Untitled"
+                url = art.get("url")
+                if url:
+                    results.append({
+                        "platform": "Web / Dev.to",
+                        "title": title,
+                        "raw_content": desc or title,
+                        "url": url,
+                        "author": (art.get("user") or {}).get("username") or "devto",
+                    })
     except Exception as e:
         print(f"Error fetching Dev.to: {e}")
 
@@ -162,13 +166,14 @@ def fetch_devto_and_hn():
         r = requests.get(hn_url, timeout=10)
         if r.status_code == 200:
             for hit in r.json().get("hits", []):
+                title = hit.get("title") or "Untitled"
                 story_url = hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID')}"
                 results.append({
                     "platform": "Web / HN",
-                    "title": hit.get("title", "Untitled"),
-                    "raw_content": hit.get("story_text") or hit.get("title", ""),
+                    "title": title,
+                    "raw_content": (hit.get("story_text") or title)[:400],
                     "url": story_url,
-                    "author": hit.get("author", "hn"),
+                    "author": hit.get("author") or "hn",
                 })
     except Exception as e:
         print(f"Error fetching Hacker News: {e}")
@@ -368,23 +373,37 @@ def evaluate_with_ai(item):
     prompt = _build_eval_prompt(item)
 
     for provider_fn in [_eval_via_github_models, _eval_via_groq, _eval_via_gemini_rest]:
-        res = provider_fn(prompt)
-        if res:
+        try:
+            res = provider_fn(prompt)
+            if not res:
+                continue
             parsed, provider_name = res
-            decision = str(parsed.get("decision", "KEEP")).upper()
+            if not isinstance(parsed, dict):
+                continue
+            decision = str(parsed.get("decision") or "KEEP").upper()
             if decision == "SKIP":
                 return "SKIP", None
-            print(f"  [Evaluated via {provider_name}] {item['title'][:50]}")
+            try:
+                score = float(parsed.get("score") or 7.0)
+            except (TypeError, ValueError):
+                score = 7.0
+            raw_tags = parsed.get("tags")
+            tags = [str(t) for t in raw_tags][:5] if isinstance(raw_tags, list) else ["AI"]
+            summary = str(parsed.get("summary") or item.get("raw_content") or item.get("title") or "").strip()
+            print(f"  [Evaluated via {provider_name}] {str(item.get('title') or '')[:50]}")
             return "OK", {
-                "score": float(parsed.get("score", 7.0)),
-                "summary": str(parsed.get("summary", "")).strip(),
-                "tags": [str(t) for t in parsed.get("tags", [])][:5],
+                "score": score,
+                "summary": summary,
+                "tags": tags,
             }
+        except Exception as e:
+            print(f"[Parse Warning] {e}")
+            continue
 
     # Heuristic fallback so feed still updates even if free API quota runs out
     fallback = _eval_keyword_fallback(item)
     if fallback:
-        print(f"  [Evaluated via Keyword Filter] {item['title'][:50]}")
+        print(f"  [Evaluated via Keyword Filter] {str(item.get('title') or '')[:50]}")
         return "OK", fallback
     return "SKIP", None
 
