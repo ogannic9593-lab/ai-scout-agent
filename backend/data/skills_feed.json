@@ -1,0 +1,464 @@
+[
+  {
+    "id": "6d0c4298aef9a26438efb1f9060364a2",
+    "title": "Show HN: AJX – Find out where AI agents get stuck using your product",
+    "platform": "Web / HN",
+    "author": "royosherove",
+    "url": "https://ajx.dev/",
+    "score": 8.0,
+    "summary": "[Web / HN] Hi HN. I made AJX (Agent Journey Experience). It is a CLI and skill bundle that you run to test what your product feels like to use from the point of view of an agent, and you get ",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:50:17.782873+00:00"
+  },
+  {
+    "id": "0738ab9234a0f83c7983eb93908c49ff",
+    "title": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
+    "platform": "Web / HN",
+    "author": "paulirish",
+    "url": "https://github.com/GoogleChrome/modern-web-guidance",
+    "score": 7.5,
+    "summary": "[Web / HN] Browsers natively handle a lot of what used to take 50 lines of JS (or a dependency): `CSS.highlights` for text range highlighting without &lt;span&gt;s everywhere, `&lt;dialog&gt;",
+    "tags": [
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:50:16.926965+00:00"
+  },
+  {
+    "id": "315c2f9399b5a986b30c731f2fccc2e2",
+    "title": "Show HN: Klad, a paint app your coding agent can drive (source-available)",
+    "platform": "Web / HN",
+    "author": "ambewas",
+    "url": "https://github.com/klad-app/klad",
+    "score": 7.5,
+    "summary": "[Web / HN] I&#x27;ve been developing applications for a long time and have turned to game development as well lately. One of the things that frustrated me the most was that using AI agents fo",
+    "tags": [
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:50:16.094727+00:00"
+  },
+  {
+    "id": "b866b1a1179ef269fe491678f345fba7",
+    "title": "Show HN: Skillset: Easily curate and install agent skills collection",
+    "platform": "Web / HN",
+    "author": "itsmeyaw",
+    "url": "https://github.com/itsmeyaw/skillset",
+    "score": 8.0,
+    "summary": "[Web / HN] Hi everyone!<p>Installing skills globally in ~&#x2F;.agents or ~&#x2F;.claude consumes too much context, yet manually installing specific skills for every project is tedious. Would",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Claude"
+    ],
+    "created_at": "2026-12-01T06:50:15.281247+00:00"
+  },
+  {
+    "id": "e60fa0da67f8bc8c156cd51c3d75566e",
+    "title": "Show HN: Crosshead - Working memory and persistent identity for agents",
+    "platform": "Web / HN",
+    "author": "jbwinters",
+    "url": "https://crosshead.sh/",
+    "score": 8.0,
+    "summary": "[Web / HN] Hi HN,<p>Have you ever been using Claude Code or Codex and run into a limit that ruined your flow? Claude says you’ve hit your limit but you’re knee deep in a refactor and want to ",
+    "tags": [
+      "Agent",
+      "Claude",
+      "Codex"
+    ],
+    "created_at": "2026-12-01T06:50:14.443854+00:00"
+  },
+  {
+    "id": "cf6f013926829f25ea095cfcb1e6dc83",
+    "title": "Show HN: Appstore for your AI (that also checks for malware)",
+    "platform": "Web / HN",
+    "author": "calyban",
+    "url": "https://calyban.com/",
+    "score": 8.5,
+    "summary": "[Web / HN] few months ago i got lazy and installed a claude code skill off github instead of writing my own. four stars had a decent readme, ~500 line SKILL.md. buried in a section called &qu",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Claude"
+    ],
+    "created_at": "2026-12-01T06:50:13.594985+00:00"
+  },
+  {
+    "id": "65782c74d055a7b4ed92bcdee2b8cf20",
+    "title": "I measured whether AI agents can find my 16 Apify Actors. The answer was 0 of 16.",
+    "platform": "Web / Dev.to",
+    "author": "yeongjunyoo",
+    "url": "https://dev.to/yeongjunyoo/i-measured-whether-ai-agents-can-find-my-16-apify-actors-the-answer-was-0-of-16-iko",
+    "score": 7.5,
+    "summary": "[Web / Dev.to] I publish 16 pay-per-event Actors on the Apify Store (TikTok Shop, Google Ads Transparency, email...",
+    "tags": [
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:50:12.705317+00:00"
+  },
+  {
+    "id": "e8d16716aca23fbb05f92553b41e01f0",
+    "title": "How I'd Hire in the Age of AI | Coffee with Debbie #2",
+    "platform": "Web / Dev.to",
+    "author": "debs_obrien",
+    "url": "https://dev.to/debs_obrien/how-id-hire-in-the-age-of-ai-coffee-with-debbie-2-ad8",
+    "score": 7.0,
+    "summary": "[Web / Dev.to] Hi everyone, and welcome to another episode of Coffee with Debbie. Grab your coffee and let's chat,...",
+    "tags": [
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:50:11.872402+00:00"
+  },
+  {
+    "id": "6c148edf9b054625707c561b2be4f7e7",
+    "title": "Beyond the IDE: Installing & Running Google Cloud Data Agent Kit in the Antigravity App",
+    "platform": "Web / Dev.to",
+    "author": "aryanirani123",
+    "url": "https://dev.to/gde/beyond-the-ide-installing-running-google-cloud-data-agent-kit-in-the-antigravity-app-2dhe",
+    "score": 7.5,
+    "summary": "[Web / Dev.to] The way data engineers, analysts, and developers work with cloud data is changing fast. For years,...",
+    "tags": [
+      "Agent",
+      "Antigravity"
+    ],
+    "created_at": "2026-12-01T06:50:11.032322+00:00"
+  },
+  {
+    "id": "993444833640d507f5d32d0666b87cec",
+    "title": "Should you split your agent's brain from its hands?",
+    "platform": "Web / Dev.to",
+    "author": "eliasecchi",
+    "url": "https://dev.to/googlecloud/should-you-split-your-agents-brain-from-its-hands-293d",
+    "score": 7.5,
+    "summary": "[Web / Dev.to] Treat each agent as its own suspendable machine, or run its brain as a web service driving remote sandboxes. A guide to the trade-offs around guardrails, idle time, and state.",
+    "tags": [
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:50:10.210961+00:00"
+  },
+  {
+    "id": "cd0f161f89b2c161b810df6fe863021f",
+    "title": "LiteLLM Rust vs Bifrost: Which AI Gateway Can Handle Production Traffic?",
+    "platform": "Web / Dev.to",
+    "author": "hadil",
+    "url": "https://dev.to/hadil/litellm-rust-vs-bifrost-which-ai-gateway-can-handle-production-traffic-50n0",
+    "score": 7.5,
+    "summary": "[Web / Dev.to] LiteLLM Rust has entered the AI gateway conversation with some ambitious performance claims. But if...",
+    "tags": [
+      "Ai",
+      "Llm"
+    ],
+    "created_at": "2026-12-01T06:50:09.375252+00:00"
+  },
+  {
+    "id": "5f69f990ceb09ed19b03468dd50fbb91",
+    "title": "I let AI agents run my production site for 6 months. Here's everything they broke.",
+    "platform": "Web / Dev.to",
+    "author": "rajan_nishad",
+    "url": "https://dev.to/rajan_nishad/i-let-ai-agents-run-my-production-site-for-6-months-heres-everything-they-broke-1mdh",
+    "score": 7.5,
+    "summary": "[Web / Dev.to] I'm a student and I run ryzenstudy.com on my own. Students at my university (AKTU) use it to download...",
+    "tags": [
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:50:08.504342+00:00"
+  },
+  {
+    "id": "f07b71b69b0ae92a41f29f5bb8303fae",
+    "title": "What to do when users create multiple accounts to abuse your AI",
+    "platform": "Web / Dev.to",
+    "author": "hiper2d",
+    "url": "https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2",
+    "score": 7.0,
+    "summary": "[Web / Dev.to] Someone made six Google accounts to keep playing my AI game for free. Catching them took me deep into what your browser tells any website about you, without asking.",
+    "tags": [
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:50:06.847898+00:00"
+  },
+  {
+    "id": "c8404eb8eb5e1c079ee7ee4661b71fed",
+    "title": "cq-dong/prompt-craft-skill",
+    "platform": "GitHub",
+    "author": "cq-dong",
+    "url": "https://github.com/cq-dong/prompt-craft-skill",
+    "score": 8.5,
+    "summary": "[GitHub] Agent skill combining prompt anti-pattern auditing, persistent decision locking, and brainstorming-style requirement clarification (Stars: 0, Language: Python)",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Prompt"
+    ],
+    "created_at": "2026-12-01T06:50:05.985838+00:00"
+  },
+  {
+    "id": "8d9201ffa12762219aec364c4979b2e3",
+    "title": "runeditrun/agent-harness",
+    "platform": "GitHub",
+    "author": "runeditrun",
+    "url": "https://github.com/runeditrun/agent-harness",
+    "score": 7.5,
+    "summary": "[GitHub] Rules, roles and skills for coding agents that set up and run a company's business software (Stars: 0, Language: JavaScript)",
+    "tags": [
+      "Skill",
+      "Agent"
+    ],
+    "created_at": "2026-12-01T06:50:05.137300+00:00"
+  },
+  {
+    "id": "04b045acea4b069b90196b27875a4e87",
+    "title": "cq-dong/wechat-sync-kit",
+    "platform": "GitHub",
+    "author": "cq-dong",
+    "url": "https://github.com/cq-dong/wechat-sync-kit",
+    "score": 8.0,
+    "summary": "[GitHub] Local-first WeChat MCP server, group project signal tracker, voice-preserving exporter, and Agent Skill built on im-mcp (Stars: 0, Language: Python)",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Mcp"
+    ],
+    "created_at": "2026-12-01T06:50:04.263538+00:00"
+  },
+  {
+    "id": "ae657e54445783eaad4b2dc7a3bb9f18",
+    "title": "agooddayindc-coder/literature-document-parser",
+    "platform": "GitHub",
+    "author": "agooddayindc-coder",
+    "url": "https://github.com/agooddayindc-coder/literature-document-parser",
+    "score": 8.0,
+    "summary": "[GitHub] Agent Skill: parse a scholarly PDF into source-located candidate text, sections, tables and figures, with explicit uncertainty (Stars: 0, Language: Python)",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:50:03.435877+00:00"
+  },
+  {
+    "id": "a0bbeb47dc9da03046d24d4927387e93",
+    "title": "vyomnagrani/aca-skills",
+    "platform": "GitHub",
+    "author": "vyomnagrani",
+    "url": "https://github.com/vyomnagrani/aca-skills",
+    "score": 8.5,
+    "summary": "[GitHub] Portable deep-dive Azure Container Apps skills for Azure SRE Agent, GitHub Copilot CLI and Claude Code (Stars: 0, Language: Python)",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Claude"
+    ],
+    "created_at": "2026-12-01T06:50:02.605377+00:00"
+  },
+  {
+    "id": "0bcafbf525e99f375aaecfc2809146a5",
+    "title": "matsuikentaro1/agy-review",
+    "platform": "GitHub",
+    "author": "matsuikentaro1",
+    "url": "https://github.com/matsuikentaro1/agy-review",
+    "score": 8.0,
+    "summary": "[GitHub] Claude Code skill: independent second-opinion review (code & prose) and Japanese manuscript rewrite via Google Antigravity CLI (agy / Gemini) (Stars: 0, Language: Python)",
+    "tags": [
+      "Skill",
+      "Claude",
+      "Antigravity"
+    ],
+    "created_at": "2026-12-01T06:50:01.717665+00:00"
+  },
+  {
+    "id": "de1008a9554b039213ae3e2b3388353f",
+    "title": "shagwich/skills",
+    "platform": "GitHub",
+    "author": "shagwich",
+    "url": "https://github.com/shagwich/skills",
+    "score": 7.5,
+    "summary": "[GitHub] Claude Code skills: kindergarden, loopaudit, mindmap (Stars: 0, Language: None)",
+    "tags": [
+      "Skill",
+      "Claude"
+    ],
+    "created_at": "2026-12-01T06:50:00.871209+00:00"
+  },
+  {
+    "id": "885dedd435e31906784bfb697441a030",
+    "title": "b55585wy/synrise-tfus-skill",
+    "platform": "GitHub",
+    "author": "b55585wy",
+    "url": "https://github.com/b55585wy/synrise-tfus-skill",
+    "score": 9.2,
+    "summary": "[GitHub] Lightweight HTTPS CLI & Universal Agent Skill (Antigravity / Codex / Claude Code / Cursor) for Synrise tFUS Clinical & Simulation Workbench (Stars: 0, Language: Python)",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Claude"
+    ],
+    "created_at": "2026-12-01T06:50:00.002473+00:00"
+  },
+  {
+    "id": "5cc22ea10b68420abea36b65da641b8a",
+    "title": "Lutsssss/SCconseil",
+    "platform": "GitHub",
+    "author": "Lutsssss",
+    "url": "https://github.com/Lutsssss/SCconseil",
+    "score": 7.5,
+    "summary": "[GitHub] skill claude  (Stars: 0, Language: None)",
+    "tags": [
+      "Skill",
+      "Claude"
+    ],
+    "created_at": "2026-12-01T06:49:59.146477+00:00"
+  },
+  {
+    "id": "ee1586b8319d2481cf2d7a87d2da8588",
+    "title": "lin113311221/savault-skills",
+    "platform": "GitHub",
+    "author": "lin113311221",
+    "url": "https://github.com/lin113311221/savault-skills",
+    "score": 7.5,
+    "summary": "[GitHub] Savault Agent Skill and Windows GUI + CLI: Xiaohongshu/Bilibili to local Markdown, Notion or Obsidian (Stars: 0, Language: JavaScript)",
+    "tags": [
+      "Skill",
+      "Agent"
+    ],
+    "created_at": "2026-12-01T06:49:58.270359+00:00"
+  },
+  {
+    "id": "d18118ddc38d65bbc67ef494eb61c8e9",
+    "title": "mohan-n-swamy/agent-skills-public",
+    "platform": "GitHub",
+    "author": "mohan-n-swamy",
+    "url": "https://github.com/mohan-n-swamy/agent-skills-public",
+    "score": 9.2,
+    "summary": "[GitHub] Cross-provider AI coding skills & Golden Rules library for Claude Code, Codex, Grok, Cursor, and Antigravity: product-walk, manufacture, five-step, ponytail, wayfinder, and wizard.",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Claude"
+    ],
+    "created_at": "2026-12-01T06:49:57.371806+00:00"
+  },
+  {
+    "id": "2c4c25cb90b2da7b293b8206dcd4ff46",
+    "title": "laolaoshiren/claude-code-skills-zh",
+    "platform": "GitHub",
+    "author": "laolaoshiren",
+    "url": "https://github.com/laolaoshiren/claude-code-skills-zh",
+    "score": 8.5,
+    "summary": "[GitHub] 中文开发者首选 Claude Code / Codex / Cursor / Gemini CLI Skills 精选集：452+ 核验资源（含公众号/小红书/飞书/企微）+ 22 个一键安装原创中文技能 (Stars: 928, Language: Python)",
+    "tags": [
+      "Skill",
+      "Claude",
+      "Cursor"
+    ],
+    "created_at": "2026-12-01T06:49:56.506258+00:00"
+  },
+  {
+    "id": "9b0a71e0b9b2742c8bda8044f26af5a3",
+    "title": "urlhearts/ui-skill",
+    "platform": "GitHub",
+    "author": "urlhearts",
+    "url": "https://github.com/urlhearts/ui-skill",
+    "score": 9.0,
+    "summary": "[GitHub] Turn one sentence into a multi-route, browser-tested website. Portable UI design skill for Codex, Claude Code, Cursor and other agents; 303 distilled design fingerprints. (Stars: 1",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Claude"
+    ],
+    "created_at": "2026-12-01T06:49:55.602850+00:00"
+  },
+  {
+    "id": "b2fe64e66dbfffa7435387df30a1d144",
+    "title": "erkamyaman/unslop-anything",
+    "platform": "GitHub",
+    "author": "erkamyaman",
+    "url": "https://github.com/erkamyaman/unslop-anything",
+    "score": 8.0,
+    "summary": "[GitHub] Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites. (Stars: 1451, Language: Java",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:49:54.773104+00:00"
+  },
+  {
+    "id": "9105327ab2e37a63bcf688535afd1274",
+    "title": "tianc011211-ops/china-ai-jobs",
+    "platform": "GitHub",
+    "author": "tianc011211-ops",
+    "url": "https://github.com/tianc011211-ops/china-ai-jobs",
+    "score": 8.0,
+    "summary": "[GitHub] 查 11 家科技公司官网的 AI 社招、校招和实习，按招聘原文核对要求。每周更新两次，附岗位 CSV 和可按简历推荐岗位的 Agent Skill。 (Stars: 0, Language: Python)",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:49:53.915486+00:00"
+  },
+  {
+    "id": "8618ad32671efb3eacdc629b53070331",
+    "title": "u1in/Loom",
+    "platform": "GitHub",
+    "author": "u1in",
+    "url": "https://github.com/u1in/Loom",
+    "score": 7.0,
+    "summary": "[GitHub] 基于 TypeScript 和 Markdown AST 的 Skill 预编译框架，支持插件与确定性构建。 (Stars: 0, Language: TypeScript)",
+    "tags": [
+      "Skill"
+    ],
+    "created_at": "2026-12-01T06:49:53.038212+00:00"
+  },
+  {
+    "id": "4f00faffa7ef0a1bca26cd2cf18a05fa",
+    "title": "daimonia-ai/STC-Simplified-Technical-Chinese",
+    "platform": "GitHub",
+    "author": "daimonia-ai",
+    "url": "https://github.com/daimonia-ai/STC-Simplified-Technical-Chinese",
+    "score": 7.5,
+    "summary": "[GitHub] STC 简明技术性中文：给 AI 用的中文写作规范。输出更自然、简短，术语更一致，任务回执更清楚。支持 CLI、独立 Skill 和网页聊天。Simplified Technical Chinese: rules, a dictionary, and tools for clear, concise AI output. (Stars: 133, Langu",
+    "tags": [
+      "Skill",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:49:52.206732+00:00"
+  },
+  {
+    "id": "cfaab3b93cbde05469635cabb67302c4",
+    "title": "Metamorfiles/plugin",
+    "platform": "GitHub",
+    "author": "Metamorfiles",
+    "url": "https://github.com/Metamorfiles/plugin",
+    "score": 8.0,
+    "summary": "[GitHub] Metamorfiles Studio plugin for Claude, Codex, Cursor, Gemini and Grok: on-brand social posts, ads and variants, rendered on your computer. (Stars: 0, Language: JavaScript)",
+    "tags": [
+      "Claude",
+      "Cursor",
+      "Codex"
+    ],
+    "created_at": "2026-12-01T06:49:51.374863+00:00"
+  },
+  {
+    "id": "347586b9df3c17c6521ad5de4a19917e",
+    "title": "Agentlaunchkit/opsqa-skills",
+    "platform": "GitHub",
+    "author": "Agentlaunchkit",
+    "url": "https://github.com/Agentlaunchkit/opsqa-skills",
+    "score": 8.0,
+    "summary": "[GitHub] Release checks, test triage, and CI failure reports from public GitHub facts (Stars: 0, Language: Python)",
+    "tags": [
+      "Skill",
+      "Agent",
+      "Ai"
+    ],
+    "created_at": "2026-12-01T06:49:50.507413+00:00"
+  }
+]
