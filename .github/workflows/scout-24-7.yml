@@ -43,16 +43,19 @@ jobs:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
           GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}"
+          NTFY_TOPIC_PREFIX: "${{ secrets.NTFY_TOPIC_PREFIX }}"
+          DISCORD_WEBHOOK_URL: "${{ secrets.DISCORD_WEBHOOK_URL }}"
+          CLOUDFLARE_WEBHOOK_URL: "${{ secrets.CLOUDFLARE_WEBHOOK_URL }}"
           FIREBASE_PROJECT_ID: "${{ secrets.FIREBASE_PROJECT_ID }}"
           FIREBASE_CREDENTIALS_JSON: "${{ secrets.FIREBASE_CREDENTIALS_JSON }}"
         run: |
           python backend/scout_bot.py
 
-      - name: "Commit and sync local feed data"
+      - name: "Commit and sync feed data"
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add backend/data/
+          git add backend/data/ web/data/
           if ! git diff --staged --quiet; then
             git commit -m "Auto-update AI scout feed [skip ci]"
             git pull --rebase origin main || true

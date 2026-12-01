@@ -1,0 +1,11 @@
+name = "ai-scout-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Add KV namespace ID after creating with: npx wrangler kv namespace create SCOUT_KV
+# [[kv_namespaces]]
+# binding = "SCOUT_KV"
+# id = "YOUR_KV_ID"

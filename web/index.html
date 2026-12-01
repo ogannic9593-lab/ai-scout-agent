@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Scout Club — คลังสกิล &amp; ผู้ช่วย 24 ชม.</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <div>
+          <div class="brand-title">AI Scout Club</div>
+          <div class="brand-sub">ชมรมโสตทัศนศึกษา • อัปเดต 24 ชม.</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="เมนูหลัก">
+        <button class="nav-tab active" data-tab="feed">📺 คลังสกิล &amp; ฟีด</button>
+        <button class="nav-tab" data-tab="chat">💬 แชท AI &amp; แจ้งเตือน <span id="alertBadge" class="cat-count"></span></button>
+        <button class="nav-tab" data-tab="bookmarks">📌 บันทึกไว้ <span id="bookmarkCount" class="cat-count"></span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="bridgeStatusBtn" class="status-pill" title="สถานะตัวช่วยติดตั้ง Skill ลงเครื่อง PC">
+          <span id="bridgeDot">⚪</span> <span id="bridgeText">PC Bridge</span>
+        </button>
+        <button id="feedStatusPill" class="status-pill live" title="รีเฟรชข้อมูลล่าสุด">
+          ● Live
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" title="สลับโหมดมืด/สว่าง">🌙</button>
+        <button id="openSettingsBtn" class="icon-btn" title="ตั้งค่าแจ้งเตือน &amp; AI">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: FEED -->
+    <section id="tab-feed">
+      <div class="controls-panel">
+        <div class="search-sort-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input id="searchInput" type="search" placeholder="ค้นหาชื่อสกิล, คำสั่ง, วิดีโอ, 3D, ทำเว็บ..." />
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="เรียงลำดับสกิล">
+            <option value="installs_desc">👥 ผู้ติดตั้งเยอะสุด ➔ น้อยสุด</option>
+            <option value="stars_desc">⭐ ดาว/ไลค์เยอะสุด ➔ น้อยสุด</option>
+            <option value="stars_asc">⭐ ดาว/ไลค์น้อยสุด ➔ มากสุด</option>
+            <option value="score_desc">🎯 คะแนน AI สูงสุด</option>
+            <option value="newest">🕒 มาใหม่ล่าสุด</option>
+          </select>
+
+          <button id="installableToggle" class="toggle-chip" type="button">
+            ⚡ เฉพาะสกิลที่ติดตั้งได้
+          </button>
+        </div>
+
+        <div id="categoryRail" class="category-rail" role="tablist" aria-label="หมวดหมู่สกิล"></div>
+      </div>
+
+      <div id="skillsGrid" class="skills-grid"></div>
+    </section>
+
+    <!-- TAB 2: CHAT AI & ALERTS -->
+    <section id="tab-chat" class="hidden">
+      <div class="chat-layout">
+        <div class="chat-panel">
+          <div class="chat-header">
+            <div>
+              <strong style="font-size: 15px;">💬 ผู้ช่วย AI ประจำคลังสกิล &amp; นัดแจ้งเตือน 24 ชม.</strong>
+              <div id="chatBrainLabel" style="font-size: 12px; color: var(--text-muted);">
+                สั่งตั้งเตือนวันส่งงาน เฝ้าหมวดสกิลที่สนใจ หรือสั่งติดตั้งสกิลได้ทันที
+              </div>
+            </div>
+            <button id="enableNotifBtn" class="btn" type="button">🔔 เปิดรับแจ้งเตือน</button>
+          </div>
+
+          <div id="chatMessages" class="chat-messages"></div>
+
+          <div class="chat-quick-prompts">
+            <button class="quick-pill" data-prompt="วันที่ 2 ธันวา เตือนส่งงานภาษาไทย">📅 เตือนวันที่ 2 ธันวา ส่งงานภาษาไทย</button>
+            <button class="quick-pill" data-prompt="เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย">🌐 เฝ้าสกิลทำเว็บ 9.0+</button>
+            <button class="quick-pill" data-prompt="แนะนำสกิลตัดต่อ / โสตฯ ที่คนใช้เยอะสุดหน่อย">🎬 แนะนำสกิลตัดต่อ/โสตฯ</button>
+            <button class="quick-pill" data-prompt="แนะนำสกิล 3D & Blender หน่อย">🧊 แนะนำสกิล 3D</button>
+          </div>
+
+          <form id="chatForm" class="chat-input-bar">
+            <input id="chatInput" type="text" placeholder="พิมพ์สั่ง AI เช่น 'วันที่ 2 ธันวา เตือนส่งงานภาษาไทย' หรือ 'เจอสกิลทำเว็บ 9.0+ แจ้งเตือน'..." required />
+            <button class="btn btn-primary" type="submit">ส่งคำสั่ง</button>
+          </form>
+        </div>
+
+        <aside class="side-rules-panel">
+          <div class="panel-card">
+            <h3>📡 กฎเฝ้าแจ้งเตือน Skill อัตโนมัติ</h3>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 10px 0;">
+              เมื่อเจอสกิลใหม่ตรงเงื่อนไข จะเด้งเข้าแชทพร้อมคำอธิบาย วิธีใช้ ประโยชน์ และปุ่มติดตั้งทันที
+            </p>
+            <div id="watchRulesList"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>⏰ นัดแจ้งเตือนส่วนตัว (Reminders)</h3>
+            <div id="remindersList"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>📲 แจ้งเตือนมือถือตอนปิดเว็บ (ntfy.sh)</h3>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 8px 0;">
+              โหลดแอป <strong>ntfy</strong> ฟรีบนมือถือ แล้วกด Subscribe ช่องลับของคุณ:
+            </p>
+            <div class="cmd-preview" id="ntfyTopicPreview">aiscout-club-general</div>
+            <div style="margin-top: 8px; display: flex; gap: 6px;">
+              <button id="testNtfyBtn" class="btn" type="button" style="flex: 1;">🔔 ทดสอบยิงเข้ามือถือ</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: BOOKMARKS -->
+    <section id="tab-bookmarks" class="hidden">
+      <div id="bookmarksGrid" class="skills-grid"></div>
+    </section>
+  </main>
+
+  <!-- SETTINGS & BRIDGE MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h2 style="margin: 0; font-size: 18px;">⚙️ ตั้งค่าระบบแจ้งเตือน &amp; AI</h2>
+        <button id="closeSettingsBtn" class="icon-btn" type="button">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label for="cfgNtfyTopic">ช่องรับแจ้งเตือนมือถือ (ntfy.sh Topic — ตั้งชื่อเฉพาะของตัวเอง)</label>
+        <input id="cfgNtfyTopic" type="text" placeholder="เช่น aiscout-noter-club" />
+      </div>
+
+      <div class="field-group">
+        <label for="cfgWorkerUrl">Cloudflare Worker URL (ไม่บังคับ — สำหรับเตือนข้ามเดือน &amp; แชทฟรีกลาง)</label>
+        <input id="cfgWorkerUrl" type="url" placeholder="https://ai-scout-worker.yourname.workers.dev" />
+      </div>
+
+      <div class="field-group">
+        <label for="cfgGroqKey">Groq API Key ฟรีส่วนตัว (ไม่บังคับ — เก็บเฉพาะในเบราว์เซอร์เครื่องนี้)</label>
+        <input id="cfgGroqKey" type="password" placeholder="gsk_... (ปล่อยว่างไว้ได้ ระบบพื้นฐานทำงานได้ทันที)" />
+      </div>
+
+      <div style="background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 12px; margin-bottom: 16px; font-size: 12.5px;">
+        <strong>⚡ วิธีเปิดใช้ปุ่ม "ติดตั้งสกิลลงเครื่องอัตโนมัติ" บนคอม (PC Bridge)</strong>
+        <p style="margin: 6px 0 0 0; color: var(--text-muted);">
+          เปิดไฟล์ <code>local-helper/Start-AI-Scout-Bridge.bat</code> ในโฟลเดอร์โปรเจกต์ไว้บนโน้ตบุ๊ก ปุ่มติดตั้งบนเว็บจะส่งไฟล์เข้า Global (<code>~/.gemini/config/skills</code>) ให้อัตโนมัติทันที!
+        </p>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button id="saveSettingsBtn" class="btn btn-primary" type="button">บันทึกการตั้งค่า</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILL DETAIL MODAL -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal-box" id="detailModalContent"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

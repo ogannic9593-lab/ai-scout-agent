@@ -1,0 +1,82 @@
+export default {
+  async fetch(request, env) {
+    const cors = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+    };
+    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
+
+    const url = new URL(request.url);
+
+    // 1. Save Reminder for 24/7 Cron (supports cross-month / unlimited future dates)
+    if (request.method === 'POST' && url.pathname === '/reminders') {
+      const body = await request.json();
+      const id = body.id || String(Date.now());
+      await env.SCOUT_KV.put(`rem:${id}`, JSON.stringify({
+        id,
+        message: body.message,
+        dueAt: body.dueAt,
+        ntfyTopic: body.ntfyTopic || env.DEFAULT_NTFY_TOPIC || 'aiscout-club-general',
+        fired: false,
+      }));
+      return new Response(JSON.stringify({ ok: true, id }), {
+        headers: { ...cors, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // 2. Hidden AI Chat Brain Proxy (keeps GROQ_API_KEY safe on server)
+    if (request.method === 'POST' && url.pathname === '/chat') {
+      const body = await request.json();
+      if (!env.GROQ_API_KEY) {
+        return new Response(JSON.stringify({ error: 'GROQ_API_KEY not configured on worker' }), {
+          status: 500,
+          headers: { ...cors, 'Content-Type': 'application/json' },
+        });
+      }
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${env.GROQ_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'llama-3.3-70b-versatile',
+          messages: [
+            { role: 'system', content: 'คุณคือ AI Scout Assistant ผู้ช่วยชมรมโสตทัศนศึกษา ตอบภาษาไทยสุภาพ กระชับ' },
+            { role: 'user', content: body.message || '' },
+          ],
+        }),
+      });
+      const data = await res.json();
+      const reply = data.choices?.[0]?.message?.content || 'ขออภัย ไม่สามารถตอบกลับได้ในขณะนี้';
+      return new Response(JSON.stringify({ reply }), {
+        headers: { ...cors, 'Content-Type': 'application/json' },
+      });
+    }
+
+    return new Response(JSON.stringify({ ok: true, service: 'ai-scout-worker' }), {
+      headers: { ...cors, 'Content-Type': 'application/json' },
+    });
+  },
+
+  // Runs every 15 minutes 24/7 via Cron Trigger to check due reminders
+  async scheduled(_event, env) {
+    const list = await env.SCOUT_KV.list({ prefix: 'rem:' });
+    const now = Date.now();
+    for (const key of list.keys) {
+      const raw = await env.SCOUT_KV.get(key.name);
+      if (!raw) continue;
+      const rem = JSON.parse(raw);
+      if (!rem.fired && new Date(rem.dueAt).getTime() <= now) {
+        await fetch(`https://ntfy.sh/${encodeURIComponent(rem.ntfyTopic)}`, {
+          method: 'POST',
+          headers: { 'Title': 'AI Scout Reminder', 'Tags': 'alarm_clock' },
+          body: rem.message,
+        });
+        rem.fired = true;
+        await env.SCOUT_KV.put(key.name, JSON.stringify(rem), { expirationTtl: 86400 * 7 });
+      }
+    }
+  },
+};

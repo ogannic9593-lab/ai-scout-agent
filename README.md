@@ -1,45 +1,33 @@
-# 🚀 AI Scout Agent (24/7 Knowledge Watcher)
+# 🚀 AI Scout Club V2 (24/7 Skill Radar & Club Assistant)
 
-ระบบ AI Agent เฝ้าติดตามและสอดแนมการแจก AI Skill, Prompt, และเทคนิคใหม่ๆ ตลอด 24 ชม. แม้คุณจะปิดคอมพิวเตอร์ไปแล้ว พร้อมแอปพลิเคชันสำหรับมือถือ Android และโน้ตบุ๊ก Windows (งบ 0 บาทตลอดชีพ ไม่ต้องผูกบัตรเครดิต)
+ระบบค้นหา สอดแนม จัดอันดับ และติดตั้ง AI Agent Skills ตลอด 24 ชม. สำหรับใช้งานส่วนตัวและน้องๆ **ชมรมโสตทัศนศึกษา** (งบประมาณ 0 บาทตลอดชีพ)
 
 ---
 
-## 📁 โครงสร้างโปรเจกต์ (Clean Layered Architecture)
+## ✨ ฟีเจอร์หลักในเวอร์ชัน V2
+
+1. **📺 Web App / PWA อัปเดตทันทีแค่กด Refresh (`web/`):**
+   - น้องๆ ในชมรมเปิดใช้งานผ่านลิงก์ GitHub Pages ได้ทั้งมือถือและคอมพิวเตอร์ เมื่อคุณอัปเดตฟีเจอร์ใหม่ แค่กด F5 ก็ได้ใช้งานทันที
+   - **ฟิลเตอร์แบบ YouTube / TikTok:** เรียงตามยอดติดตั้ง (มาก ➔ น้อย), ยอดดาว/ไลค์ (มาก ➔ น้อย / น้อย ➔ มาก), คะแนน AI, มาใหม่ล่าสุด
+   - **6 หมวดหมู่เฉพาะทาง:** ทำเว็บ & แอป, ทำเกม, 3D & Blender, ตัดต่อ/โสตฯ/สื่อ, แนวคิด/วางแผน, AI & Automation
+   - **ข้อมูลครบทุกการ์ด:** ยอดผู้ติดตั้งจริงจาก `skills.sh`, ยอดดาว/ไลค์จริงจาก GitHub/Dev.to/HN, คำอธิบาย วิธีใช้ ประโยชน์ และปุ่ม **คัดลอกคำสั่ง / Prompt ติดตั้ง**
+2. **⚡ Local Skill Bridge (`local-helper/`):**
+   - เปิดไฟล์ `Start-AI-Scout-Bridge.bat` บนโน้ตบุ๊ก 1 ครั้ง สามารถกดปุ่ม **"⚡ ติดตั้งลงเครื่อง (Global)"** จากหน้า Web App เพื่อให้ระบบติดตั้ง Skill ลงโฟลเดอร์ Global (`~/.gemini/config/skills` และ `~/.agents/skills`) ให้อัตโนมัติทันที
+3. **💬 ห้อง Chat AI & แจ้งเตือน 24 ชม.:**
+   - พิมพ์สั่งตั้งเตือนชีวิตประจำวัน (เช่น *"วันที่ 2 ธันวา เตือนส่งงานภาษาไทย"*)
+   - พิมพ์สั่งเฝ้า Skill ตามหมวดหมู่และคะแนน (เช่น *"เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0+ ให้แจ้งเตือนด้วย"*)
+   - เชื่อมต่อ **`ntfy.sh`** เพื่อยิงแจ้งเตือนเข้ามือถือและคอมพิวเตอร์ฟรีแม้ปิดเว็บไปแล้ว
+
+---
+
+## 📁 โครงสร้างโปรเจกต์
 
 ```text
 ai-scout-agent/
-├── .github/workflows/
-│   ├── scout-24-7.yml         # ระบบตั้งเวลาทำงานอัตโนมัติทุก 2 ชม. บน GitHub Actions
-│   └── build-apps.yml         # ระบบคอมไพล์ .apk และ .exe อัตโนมัติบน Cloud
-├── backend/                   # สมอง AI หลังบ้าน
-│   ├── scout_bot.py           # สคริปต์สอดแนม (GitHub + Reddit + Web/FB/IG) + กรองด้วย Gemini
-│   ├── requirements.txt       # ไลบรารี Python
-│   └── data/                  # ไฟล์บันทึกข้อมูลและประวัติการสอดแนม
-└── app/                       # แอปพลิเคชัน Flutter (Android + Windows)
-    ├── pubspec.yaml
-    └── lib/
-        ├── data/              # Data Layer (Models, Services, Repositories)
-        └── ui/                # UI Layer (Responsive Shell, Feed, Bookmarks, Theme)
+├── web/                        # Web App / PWA (โฮสต์ฟรีบน GitHub Pages)
+├── local-helper/               # ตัวช่วยติดตั้ง Skill ลงเครื่อง PC Global อัตโนมัติ
+├── backend/                    # สคริปต์บอทสอดแนม 24 ชม. (skills.sh + GitHub + Dev.to + HN)
+├── cloudflare-worker/          # (ตัวเลือกเสริม) หลังบ้านฟรีสำหรับเตือนข้ามเดือน & Chat AI กลาง
+├── app/                        # แอป Flutter เดิม (Android APK + Windows EXE)
+└── .github/workflows/          # ระบบ Automation 24 ชม. และ Deploy Web
 ```
-
----
-
-## ⚡ เริ่มต้นใช้งานใน 3 สเต็ป
-
-### สเต็ปที่ 1: เตรียมคีย์ฟรี (ไม่ต้องผูกบัตร)
-1. **Google Gemini API Key:** ไปที่ [Google AI Studio](https://aistudio.google.com/) กดสร้าง API Key ฟรี
-2. **Firebase Project (ตัวเลือก):** ไปที่ [Firebase Console](https://console.firebase.google.com/) สร้างโปรเจกต์ฟรี และเปิดใช้งาน Cloud Firestore
-
-### สเต็ปที่ 2: อัปโหลดขึ้น GitHub Repository
-1. นำโฟลเดอร์นี้ไป Push ขึ้น GitHub (แนะนำตั้งเป็น **Private**)
-2. ไปที่แท็บ **Settings** ➔ **Secrets and variables** ➔ **Actions**
-3. เพิ่ม Secret ดังนี้:
-   - `GEMINI_API_KEY`: คีย์จาก Google AI Studio
-   - `FIREBASE_PROJECT_ID`: ID โปรเจกต์ Firebase ของคุณ
-
-### สเต็ปที่ 3: รับไฟล์แอปพลิเคชัน (.apk และ .exe)
-1. ไปที่แท็บ **Actions** บน GitHub
-2. เลือกเวิร์กโฟลว์ **"Build Android APK & Windows App"** แล้วกด **"Run workflow"**
-3. ระบบ Cloud ของ GitHub จะคอมไพล์และสร้างไฟล์ติดตั้งให้คุณดาวน์โหลดทันที:
-   - 📱 **`ai-scout-agent-android-apk`**: ติดตั้งลงมือถือ Android ได้ทันที
-   - 💻 **`ai-scout-agent-windows-zip`**: แตกไฟล์รันบนโน้ตบุ๊ก Windows ได้ทันที
