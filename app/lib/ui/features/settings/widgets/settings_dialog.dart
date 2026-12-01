@@ -19,8 +19,10 @@ class SettingsDialog extends StatefulWidget {
 class _SettingsDialogState extends State<SettingsDialog> {
   late final TextEditingController _repoCtrl;
   late final TextEditingController _tokenCtrl;
+  late final TextEditingController _ntfyCtrl;
+  late final TextEditingController _workerCtrl;
+  late final TextEditingController _groqCtrl;
   late final TextEditingController _firebaseCtrl;
-  late final TextEditingController _customUrlCtrl;
   bool _obscureToken = true;
   bool _saving = false;
 
@@ -29,31 +31,35 @@ class _SettingsDialogState extends State<SettingsDialog> {
     super.initState();
     _repoCtrl = TextEditingController(text: widget.initialSettings.githubRepo);
     _tokenCtrl = TextEditingController(text: widget.initialSettings.githubToken);
+    _ntfyCtrl = TextEditingController(text: widget.initialSettings.ntfyTopic);
+    _workerCtrl = TextEditingController(text: widget.initialSettings.workerUrl);
+    _groqCtrl = TextEditingController(text: widget.initialSettings.groqApiKey);
     _firebaseCtrl = TextEditingController(text: widget.initialSettings.firebaseProjectId);
-    _customUrlCtrl = TextEditingController(text: widget.initialSettings.customFeedUrl);
   }
 
   @override
   void dispose() {
     _repoCtrl.dispose();
     _tokenCtrl.dispose();
+    _ntfyCtrl.dispose();
+    _workerCtrl.dispose();
+    _groqCtrl.dispose();
     _firebaseCtrl.dispose();
-    _customUrlCtrl.dispose();
     super.dispose();
   }
 
   Future<void> _handleSave() async {
     setState(() => _saving = true);
-    final updated = AppSettings(
+    final updated = widget.initialSettings.copyWith(
       githubRepo: _repoCtrl.text.trim(),
       githubToken: _tokenCtrl.text.trim(),
+      ntfyTopic: _ntfyCtrl.text.trim().isEmpty ? 'aiscout-club-general' : _ntfyCtrl.text.trim(),
+      workerUrl: _workerCtrl.text.trim(),
+      groqApiKey: _groqCtrl.text.trim(),
       firebaseProjectId: _firebaseCtrl.text.trim(),
-      customFeedUrl: _customUrlCtrl.text.trim(),
     );
     await widget.onSave(updated);
-    if (mounted) {
-      Navigator.of(context).pop();
-    }
+    if (mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -63,26 +69,30 @@ class _SettingsDialogState extends State<SettingsDialog> {
         children: [
           Icon(Icons.tune_rounded, color: AppTheme.accent),
           SizedBox(width: 8),
-          Text('ตั้งค่าแหล่งข้อมูล 24 ชม.', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          Text('ตั้งค่าระบบ AI Scout Club', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
         ],
       ),
       content: SizedBox(
-        width: 440,
+        width: 460,
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'เชื่อมต่อแอปกับข้อมูลที่ Scout Bot เก็บมาได้ (เลือกอย่างใดอย่างหนึ่ง)',
-                style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
-              ),
-              const SizedBox(height: 16),
               TextField(
                 controller: _repoCtrl,
                 decoration: const InputDecoration(
                   labelText: 'GitHub Repository (owner/repo)',
-                  hintText: 'ogannic9593-lab/ai-scout-agent',
+                  border: OutlineInputBorder(),
+                  isDense: true,
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _ntfyCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'ช่องรับแจ้งเตือนมือถือ (ntfy.sh Topic)',
+                  hintText: 'เช่น aiscout-noter-club',
                   border: OutlineInputBorder(),
                   isDense: true,
                 ),
@@ -92,8 +102,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
                 controller: _tokenCtrl,
                 obscureText: _obscureToken,
                 decoration: InputDecoration(
-                  labelText: 'GitHub Token (จำเป็นถ้า Repo เป็น Private)',
-                  hintText: 'ghp_... หรือ github_pat_...',
+                  labelText: 'GitHub Token (ปล่อยว่างได้ถ้าเปิด Repo เป็น Public)',
                   border: const OutlineInputBorder(),
                   isDense: true,
                   suffixIcon: IconButton(
@@ -104,22 +113,32 @@ class _SettingsDialogState extends State<SettingsDialog> {
               ),
               const SizedBox(height: 16),
               const Divider(),
-              const SizedBox(height: 12),
+              const Text('ตัวเลือกเสริมสำหรับ Chat AI (ไม่บังคับ)', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 10),
               TextField(
-                controller: _firebaseCtrl,
+                controller: _groqCtrl,
+                obscureText: true,
                 decoration: const InputDecoration(
-                  labelText: 'Firebase Project ID (ทางเลือก)',
-                  hintText: 'my-ai-scout-project',
+                  labelText: 'Groq Free API Key (ใช้โมเดล Llama 3.3 70B)',
+                  hintText: 'gsk_...',
                   border: OutlineInputBorder(),
                   isDense: true,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
               TextField(
-                controller: _customUrlCtrl,
+                controller: _workerCtrl,
                 decoration: const InputDecoration(
-                  labelText: 'Custom Feed JSON URL (ทางเลือก)',
-                  hintText: 'https://.../skills_feed.json',
+                  labelText: 'Cloudflare Worker URL (เตือนข้ามเดือน/แชทกลาง)',
+                  border: OutlineInputBorder(),
+                  isDense: true,
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _firebaseCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Firebase Project ID (ไม่บังคับ)',
                   border: OutlineInputBorder(),
                   isDense: true,
                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../data/services/thai_nlu_service.dart';
 import '../view_models/feed_view_model.dart';
 import '../widgets/skill_card.dart';
 import '../../../core/app_theme.dart';
@@ -23,10 +24,11 @@ class FeedScreen extends StatelessWidget {
         }
 
         final items = viewModel.items;
+        final counts = viewModel.categoryCounts;
 
         return Column(
           children: [
-            _buildFilterHeader(context),
+            _buildFilterHeader(context, counts),
             if (viewModel.isSampleData || viewModel.errorMessage != null)
               _buildStatusBanner(context),
             Expanded(
@@ -36,15 +38,24 @@ class FeedScreen extends StatelessWidget {
                     ? _buildEmptyState()
                     : ListView.builder(
                         physics: const AlwaysScrollableScrollPhysics(),
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         itemCount: items.length,
                         itemBuilder: (context, index) {
                           final item = items[index];
-                          final isBookmarked = viewModel.bookmarkedIds.contains(item.id);
                           return SkillCard(
                             item: item,
-                            isBookmarked: isBookmarked,
+                            isBookmarked: viewModel.bookmarkedIds.contains(item.id),
+                            isInstalled: viewModel.isInstalledLocally(item),
+                            canDirectInstall: viewModel.canAutoInstallOnDevice,
                             onBookmarkToggle: () => viewModel.toggleBookmark(item.id),
+                            onDirectInstall: () async {
+                              final res = await viewModel.installSkillLocally(item);
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text(res.message)),
+                                );
+                              }
+                            },
                           );
                         },
                       ),
@@ -58,7 +69,7 @@ class FeedScreen extends StatelessWidget {
 
   Widget _buildStatusBanner(BuildContext context) {
     final msg = viewModel.errorMessage ??
-        'กำลังแสดงข้อมูลตัวอย่าง — ตั้งค่าเชื่อมต่อ GitHub/Firebase เพื่อดูข้อมูลจริง';
+        'กำลังแสดงข้อมูลตัวอย่าง — เปิด Repo เป็น Public เพื่อรับฟีดจริง 24 ชม.';
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -67,93 +78,97 @@ class FeedScreen extends StatelessWidget {
         children: [
           const Icon(Icons.info_outline_rounded, size: 18, color: Color(0xFF92400E)),
           const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              msg,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF92400E)),
-            ),
-          ),
+          Expanded(child: Text(msg, style: const TextStyle(fontSize: 12, color: Color(0xFF92400E)))),
           if (onOpenSettings != null)
-            TextButton(
-              onPressed: onOpenSettings,
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              child: const Text('ตั้งค่า', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
-            ),
+            TextButton(onPressed: onOpenSettings, child: const Text('ตั้งค่า', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700))),
         ],
       ),
     );
   }
 
-  Widget _buildFilterHeader(BuildContext context) {
+  Widget _buildFilterHeader(BuildContext context, Map<String, int> counts) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final headerBg = isDark ? AppTheme.darkCard : Colors.white;
+    final inputBg = isDark ? const Color(0xFF111317) : const Color(0xFFF4F4F0);
+
     return Container(
-      color: Colors.white,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      color: headerBg,
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          // Search + Sort + Live badge
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Expanded(
+              SizedBox(
+                width: 280,
                 child: TextField(
                   onChanged: viewModel.setSearchQuery,
                   decoration: InputDecoration(
-                    hintText: 'ค้นหาเทคนิค, สกิล AI, Prompt...',
-                    hintStyle: const TextStyle(fontSize: 14, color: AppTheme.textMuted),
-                    prefixIcon: const Icon(Icons.search_rounded, size: 20, color: AppTheme.textMuted),
+                    hintText: 'ค้นหาชื่อสกิล, วิธีใช้, คำสั่ง...',
+                    prefixIcon: const Icon(Icons.search_rounded, size: 20),
                     filled: true,
-                    fillColor: const Color(0xFFF1F5F9),
+                    fillColor: inputBg,
                     contentPadding: const EdgeInsets.symmetric(vertical: 0),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide.none,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              DropdownButton<SortMode>(
+                value: viewModel.sortMode,
+                underline: const SizedBox(),
+                borderRadius: BorderRadius.circular(10),
+                onChanged: (val) {
+                  if (val != null) viewModel.setSortMode(val);
+                },
+                items: const [
+                  DropdownMenuItem(value: SortMode.installsDesc, child: Text('👥 ติดตั้งเยอะสุด → น้อยสุด', style: TextStyle(fontSize: 13))),
+                  DropdownMenuItem(value: SortMode.starsDesc, child: Text('⭐ ดาวเยอะสุด → น้อยสุด', style: TextStyle(fontSize: 13))),
+                  DropdownMenuItem(value: SortMode.starsAsc, child: Text('⭐ ดาวน้อยสุด → มากสุด', style: TextStyle(fontSize: 13))),
+                  DropdownMenuItem(value: SortMode.scoreDesc, child: Text('🎯 คะแนนแนะนำสูงสุด', style: TextStyle(fontSize: 13))),
+                  DropdownMenuItem(value: SortMode.newest, child: Text('🕒 มาใหม่ล่าสุด', style: TextStyle(fontSize: 13))),
+                ],
+              ),
+              FilterChip(
+                label: const Text('⚡ เฉพาะที่ติดตั้งได้', style: TextStyle(fontSize: 12)),
+                selected: viewModel.installableOnly,
+                onSelected: (_) => viewModel.toggleInstallableOnly(),
+              ),
               Chip(
                 label: Text(
-                  viewModel.isSampleData ? 'Preview' : 'Live',
+                  viewModel.isSampleData ? 'Preview' : 'Live (${viewModel.allItems.length})',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: viewModel.isSampleData ? Colors.orange.shade900 : Colors.green.shade900,
+                    color: viewModel.isSampleData ? Colors.orange.shade900 : AppTheme.liveGreen,
                   ),
                 ),
-                backgroundColor: viewModel.isSampleData ? Colors.orange.shade50 : Colors.green.shade50,
+                backgroundColor: viewModel.isSampleData ? Colors.orange.shade50 : const Color(0xFFE6F4ED),
                 side: BorderSide.none,
                 visualDensity: VisualDensity.compact,
               ),
             ],
           ),
           const SizedBox(height: 10),
+          // 7 Categories Rail (+ All)
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children: viewModel.platforms.map((plat) {
-                final isSelected = viewModel.selectedPlatform == plat;
+              children: kAppCategories.map((cat) {
+                final selected = viewModel.selectedCategory == cat.id;
+                final c = counts[cat.id] ?? 0;
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),
-                  child: FilterChip(
-                    label: Text(plat),
-                    selected: isSelected,
-                    onSelected: (_) => viewModel.selectPlatform(plat),
-                    labelStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                      color: isSelected ? Colors.white : AppTheme.textMain,
-                    ),
-                    backgroundColor: const Color(0xFFF8FAFC),
-                    selectedColor: AppTheme.primary,
-                    checkmarkColor: Colors.white,
-                    side: BorderSide(
-                      color: isSelected ? AppTheme.primary : const Color(0xFFE2E8F0),
-                    ),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                  child: ChoiceChip(
+                    label: Text('${cat.icon} ${cat.label} ($c)', style: const TextStyle(fontSize: 12.5)),
+                    selected: selected,
+                    onSelected: (_) => viewModel.selectCategory(cat.id),
                   ),
                 );
               }).toList(),
@@ -167,24 +182,16 @@ class FeedScreen extends StatelessWidget {
   Widget _buildEmptyState() {
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      children: [
+      children: const [
         Padding(
-          padding: const EdgeInsets.all(48),
+          padding: EdgeInsets.all(48),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.radar_rounded, size: 56, color: Colors.grey.shade400),
-              const SizedBox(height: 16),
-              const Text(
-                'ยังไม่พบรายการที่ตรงกับเงื่อนไข',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppTheme.textMain),
-              ),
-              const SizedBox(height: 6),
-              const Text(
-                'ระบบกำลังสอดแนมข้อมูลอัตโนมัติทุก 2 ชม. ลองรีเฟรชหรือเปลี่ยนตัวกรองดูครับ',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
-              ),
+              Icon(Icons.radar_rounded, size: 56, color: Colors.grey),
+              SizedBox(height: 12),
+              Text('ยังไม่พบสกิลที่ตรงกับเงื่อนไขนี้', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+              SizedBox(height: 6),
+              Text('ลองเปลี่ยนหมวดหมู่ หรือล้างคำค้นหาดูนะครับ', textAlign: TextAlign.center),
             ],
           ),
         ),

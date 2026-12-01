@@ -1,0 +1,95 @@
+import 'skill_item.dart';
+
+class ChatMessage {
+  final String id;
+  final bool isUser;
+  final String text;
+  final bool isAlert;
+  final List<SkillItem> attachedSkills;
+  final DateTime timestamp;
+
+  ChatMessage({
+    required this.id,
+    required this.isUser,
+    required this.text,
+    this.isAlert = false,
+    this.attachedSkills = const [],
+    required this.timestamp,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'isUser': isUser,
+        'text': text,
+        'isAlert': isAlert,
+        'timestamp': timestamp.toIso8601String(),
+      };
+
+  factory ChatMessage.fromJson(Map<String, dynamic> json) => ChatMessage(
+        id: json['id']?.toString() ?? '',
+        isUser: json['isUser'] == true,
+        text: json['text']?.toString() ?? '',
+        isAlert: json['isAlert'] == true,
+        timestamp: DateTime.tryParse(json['timestamp']?.toString() ?? '') ?? DateTime.now(),
+      );
+}
+
+class ReminderRule {
+  final String id;
+  final String message;
+  final DateTime dueAt;
+  bool fired;
+
+  ReminderRule({
+    required this.id,
+    required this.message,
+    required this.dueAt,
+    this.fired = false,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'message': message,
+        'dueAt': dueAt.toIso8601String(),
+        'fired': fired,
+      };
+
+  factory ReminderRule.fromJson(Map<String, dynamic> json) => ReminderRule(
+        id: json['id']?.toString() ?? '',
+        message: json['message']?.toString() ?? '',
+        dueAt: DateTime.tryParse(json['dueAt']?.toString() ?? '') ?? DateTime.now(),
+        fired: json['fired'] == true,
+      );
+}
+
+class WatchRule {
+  final String id;
+  final String category;
+  final String categoryLabel;
+  final double minScore;
+  final int minStars;
+
+  WatchRule({
+    required this.id,
+    required this.category,
+    required this.categoryLabel,
+    required this.minScore,
+    this.minStars = 0,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'category': category,
+        'categoryLabel': categoryLabel,
+        'minScore': minScore,
+        'minStars': minStars,
+      };
+
+  factory WatchRule.fromJson(Map<String, dynamic> json) => WatchRule(
+        id: json['id']?.toString() ?? '',
+        category: json['category']?.toString() ?? 'all',
+        categoryLabel: json['categoryLabel']?.toString() ?? 'ทั้งหมด',
+        minScore: (json['minScore'] as num?)?.toDouble() ?? 8.0,
+        minStars: (json['minStars'] as num?)?.toInt() ?? 0,
+      );
+}

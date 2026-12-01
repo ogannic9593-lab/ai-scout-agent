@@ -55,7 +55,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add backend/data/ web/data/
+          git add backend/data/
           if ! git diff --staged --quiet; then
             git commit -m "Auto-update AI scout feed [skip ci]"
             git pull --rebase origin main || true

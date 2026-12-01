@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/app_settings.dart';
+import '../models/chat_models.dart';
 import '../models/feed_result.dart';
 import '../services/skills_service.dart';
 
@@ -10,6 +12,16 @@ class SkillsRepository {
   static const String _githubTokenKey = 'cfg_github_token';
   static const String _firebaseProjectKey = 'cfg_firebase_project_id';
   static const String _customUrlKey = 'cfg_custom_feed_url';
+  static const String _ntfyKey = 'cfg_ntfy_topic';
+  static const String _workerKey = 'cfg_worker_url';
+  static const String _groqKey = 'cfg_groq_key';
+  static const String _darkModeKey = 'cfg_dark_mode';
+
+  static const String _remindersKey = 'v2_reminders';
+  static const String _watchRulesKey = 'v2_watch_rules';
+  static const String _chatKey = 'v2_chat_history';
+  static const String _notifiedKey = 'v2_notified_ids';
+  static const String _lastSeenVerKey = 'v2_last_seen_version';
 
   SkillsRepository(this._service);
 
@@ -20,6 +32,10 @@ class SkillsRepository {
       githubToken: prefs.getString(_githubTokenKey) ?? '',
       firebaseProjectId: prefs.getString(_firebaseProjectKey) ?? '',
       customFeedUrl: prefs.getString(_customUrlKey) ?? '',
+      ntfyTopic: prefs.getString(_ntfyKey) ?? 'aiscout-club-general',
+      workerUrl: prefs.getString(_workerKey) ?? '',
+      groqApiKey: prefs.getString(_groqKey) ?? '',
+      isDarkMode: prefs.getBool(_darkModeKey) ?? false,
     );
   }
 
@@ -29,16 +45,17 @@ class SkillsRepository {
     await prefs.setString(_githubTokenKey, settings.githubToken.trim());
     await prefs.setString(_firebaseProjectKey, settings.firebaseProjectId.trim());
     await prefs.setString(_customUrlKey, settings.customFeedUrl.trim());
+    await prefs.setString(_ntfyKey, settings.ntfyTopic.trim());
+    await prefs.setString(_workerKey, settings.workerUrl.trim());
+    await prefs.setString(_groqKey, settings.groqApiKey.trim());
+    await prefs.setBool(_darkModeKey, settings.isDarkMode);
   }
 
-  Future<FeedResult> getSkillsFeed(AppSettings settings) async {
-    return await _service.fetchFeedItems(settings);
-  }
+  Future<FeedResult> getSkillsFeed(AppSettings settings) => _service.fetchFeedItems(settings);
 
   Future<Set<String>> getBookmarks() async {
     final prefs = await SharedPreferences.getInstance();
-    final list = prefs.getStringList(_bookmarksKey) ?? [];
-    return list.toSet();
+    return (prefs.getStringList(_bookmarksKey) ?? []).toSet();
   }
 
   Future<void> toggleBookmark(String id) async {
@@ -50,5 +67,65 @@ class SkillsRepository {
       list.add(id);
     }
     await prefs.setStringList(_bookmarksKey, list);
+  }
+
+  Future<List<ReminderRule>> getReminders() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_remindersKey);
+    if (raw == null) return [];
+    final list = json.decode(raw) as List<dynamic>;
+    return list.map((e) => ReminderRule.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<void> saveReminders(List<ReminderRule> items) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_remindersKey, json.encode(items.map((e) => e.toJson()).toList()));
+  }
+
+  Future<List<WatchRule>> getWatchRules() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_watchRulesKey);
+    if (raw == null) return [];
+    final list = json.decode(raw) as List<dynamic>;
+    return list.map((e) => WatchRule.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<void> saveWatchRules(List<WatchRule> items) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_watchRulesKey, json.encode(items.map((e) => e.toJson()).toList()));
+  }
+
+  Future<List<ChatMessage>> getChatHistory() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_chatKey);
+    if (raw == null) return [];
+    final list = json.decode(raw) as List<dynamic>;
+    return list.map((e) => ChatMessage.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<void> saveChatHistory(List<ChatMessage> items) async {
+    final prefs = await SharedPreferences.getInstance();
+    final trimmed = items.length > 50 ? items.sublist(items.length - 50) : items;
+    await prefs.setString(_chatKey, json.encode(trimmed.map((e) => e.toJson()).toList()));
+  }
+
+  Future<Set<String>> getNotifiedIds() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_notifiedKey) ?? []).toSet();
+  }
+
+  Future<void> saveNotifiedIds(Set<String> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_notifiedKey, ids.toList());
+  }
+
+  Future<String?> getLastSeenVersion() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_lastSeenVerKey);
+  }
+
+  Future<void> setLastSeenVersion(String version) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_lastSeenVerKey, version);
   }
 }

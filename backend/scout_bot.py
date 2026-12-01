@@ -4,7 +4,6 @@ import json
 import html
 import hashlib
 import time
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from urllib.parse import urlparse, parse_qs, unquote
 import requests
@@ -20,40 +19,39 @@ DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
 CLOUDFLARE_WEBHOOK_URL = os.environ.get("CLOUDFLARE_WEBHOOK_URL", "").strip()
 FIREBASE_CREDS = os.environ.get("FIREBASE_CREDENTIALS_JSON") or os.environ.get("FIREBASE_CREDENTIALS_PATH")
 
-ROOT_DIR = os.path.dirname(os.path.dirname(__file__))
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
-WEB_DATA_DIR = os.path.join(ROOT_DIR, "web", "data")
 os.makedirs(DATA_DIR, exist_ok=True)
-os.makedirs(WEB_DATA_DIR, exist_ok=True)
-
 CACHE_FILE = os.path.join(DATA_DIR, "seen_urls.json")
 LOCAL_FEED_FILE = os.path.join(DATA_DIR, "skills_feed.json")
-WEB_FEED_FILE = os.path.join(WEB_DATA_DIR, "skills_feed.json")
 
 CATEGORIES = {
     "web": {
-        "label": "ทำเว็บ & แอป",
-        "keywords": ["react", "next", "vue", "svelte", "css", "tailwind", "html", "frontend", "ui", "ux", "web", "flutter", "mobile", "ios", "android", "vercel", "supabase", "auth", "a11y", "seo", "browser", "playwright"],
+        "label": "ทำเว็บ",
+        "keywords": ["react", "next", "vue", "svelte", "css", "tailwind", "html", "frontend", "ui", "ux", "web", "flutter", "mobile", "ios", "android", "vercel", "supabase", "auth", "a11y", "seo", "browser", "playwright", "dom", "api", "backend"],
     },
     "game": {
         "label": "ทำเกม",
-        "keywords": ["game", "unity", "godot", "unreal", "phaser", "pygame", "rpg", "multiplayer", "sprite", "tilemap", "physics", "gamedev"],
+        "keywords": ["game", "unity", "godot", "unreal", "phaser", "pygame", "rpg", "multiplayer", "sprite", "tilemap", "gamedev", "arcade", "platformer"],
     },
     "3d": {
         "label": "3D & Blender",
         "keywords": ["3d", "threejs", "three.js", "r3f", "react-three", "blender", "shader", "glsl", "webgl", "webgpu", "mesh", "rigging", "uv", "pbr", "model-viewer", "splat", "webxr"],
     },
     "media": {
-        "label": "ตัดต่อ / โสตฯ / สื่อ",
-        "keywords": ["video", "audio", "ffmpeg", "media", "edit", "slide", "ppt", "pptx", "banner", "poster", "logo", "brand", "image", "photo", "canvas", "figma", "remotion", "hyperframes", "subtitle", "music", "voice", "tts", "design"],
+        "label": "ตัดต่อ/สื่อ",
+        "keywords": ["video", "audio", "ffmpeg", "media", "edit", "slide", "ppt", "pptx", "banner", "poster", "logo", "brand", "image", "photo", "canvas", "figma", "remotion", "hyperframes", "subtitle", "music", "voice", "tts", "design", "avatar", "animation", "motion"],
     },
     "concept": {
-        "label": "แนวคิด / วางแผน",
-        "keywords": ["brainstorm", "grill", "plan", "council", "architecture", "spec", "prd", "review", "debug", "tdd", "test", "research", "doc", "writing", "strategy", "decision"],
+        "label": "แนวคิด/วางแผน",
+        "keywords": ["brainstorm", "grill", "plan", "council", "architecture", "spec", "prd", "review", "debug", "tdd", "test", "research", "doc", "writing", "strategy", "decision", "interview", "modeling", "handoff", "triage"],
     },
     "automation": {
         "label": "AI & Automation",
-        "keywords": ["agent", "skill", "mcp", "workflow", "cron", "bot", "automation", "cli", "python", "github", "docker", "deploy", "prompt", "llm", "claude", "codex", "antigravity", "subagent", "swarm"],
+        "keywords": ["agent", "mcp", "workflow", "cron", "bot", "automation", "cli", "python", "docker", "deploy", "prompt", "llm", "claude", "codex", "antigravity", "subagent", "swarm"],
+    },
+    "other": {
+        "label": "อื่นๆ",
+        "keywords": [],
     },
 }
 
@@ -95,7 +93,7 @@ def save_seen_cache(seen_set):
 
 
 def _gh_headers():
-    headers = {"User-Agent": "AI-Knowledge-Scout/2.0", "Accept": "application/vnd.github+json"}
+    headers = {"User-Agent": "AI-Scout-Club/2.0", "Accept": "application/vnd.github+json"}
     if GITHUB_TOKEN:
         headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
     return headers
@@ -113,14 +111,57 @@ def _clean_text(raw):
 def classify_category(text):
     lower = (text or "").lower()
     specific_cats = ["3d", "game", "media", "web", "concept"]
-    best_cat = "automation"
+    best_cat = None
     best_hits = 0
     for cat_id in specific_cats:
         hits = sum(1 for kw in CATEGORIES[cat_id]["keywords"] if kw in lower)
         if hits > best_hits:
             best_hits = hits
             best_cat = cat_id
-    return best_cat, CATEGORIES[best_cat]["label"]
+
+    if best_cat:
+        return best_cat, CATEGORIES[best_cat]["label"]
+
+    auto_hits = sum(1 for kw in CATEGORIES["automation"]["keywords"] if kw in lower)
+    if auto_hits >= 1:
+        return "automation", CATEGORIES["automation"]["label"]
+    return "other", CATEGORIES["other"]["label"]
+
+
+def fetch_upstream_skill_md(repo_slug, skill_id=""):
+    """Fetch actual SKILL.md description/instructions from upstream GitHub repository."""
+    if not repo_slug or "/" not in repo_slug:
+        return ""
+    candidates = []
+    if skill_id:
+        candidates.extend([
+            f"skills/{skill_id}/SKILL.md",
+            f"skills/productivity/{skill_id}/SKILL.md",
+            f".agents/skills/{skill_id}/SKILL.md",
+            f"{skill_id}/SKILL.md",
+        ])
+    candidates.append("SKILL.md")
+
+    for path in candidates:
+        for branch in ["main", "master"]:
+            url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}/{path}"
+            try:
+                r = requests.get(url, timeout=6)
+                if r.status_code == 200 and len(r.text) > 30:
+                    return r.text[:1800]
+            except Exception:
+                pass
+    return ""
+
+
+def extract_skill_md_description(md_text):
+    if not md_text:
+        return ""
+    m = re.search(r"description:\s*['\"]?([^\n'\"]+)['\"]?", md_text)
+    if m:
+        return _clean_text(m.group(1))
+    lines = [ln.strip() for ln in md_text.splitlines() if ln.strip() and not ln.startswith("---") and not ln.startswith("#")]
+    return _clean_text(" ".join(lines[:3]))[:300]
 
 
 def fetch_skillssh_leaderboard():
@@ -129,7 +170,7 @@ def fetch_skillssh_leaderboard():
     results = []
     repo_cache = {}
     try:
-        r = requests.get("https://skills.sh/", headers={"User-Agent": "AI-Knowledge-Scout/2.0"}, timeout=15)
+        r = requests.get("https://skills.sh/", headers={"User-Agent": "AI-Scout-Club/2.0"}, timeout=15)
         if r.status_code != 200:
             print(f"[skills.sh] HTTP {r.status_code}")
             return results
@@ -138,21 +179,18 @@ def fetch_skillssh_leaderboard():
         marker = '\\"initialSkills\\":['
         idx = text.find(marker)
         if idx == -1:
-            print("[skills.sh] Could not locate initialSkills payload.")
             return results
 
         tail = text[idx + len(marker) - 1:idx + 350000]
         end_marker = '],\\"totalSkills\\":'
         end_pos = tail.find(end_marker)
         if end_pos == -1:
-            print("[skills.sh] Could not locate end of initialSkills payload.")
             return results
 
         raw_json = tail[:end_pos + 1].replace('\\"', '"').replace("\\\\", "\\")
         skills_list = json.loads(raw_json)
         print(f"[skills.sh] Parsed {len(skills_list)} ranked skills.")
 
-        # Take top 55 diverse skills (plus media/3d/game/concept matches)
         selected = []
         seen_ids = set()
         for s in skills_list[:35]:
@@ -161,8 +199,7 @@ def fetch_skillssh_leaderboard():
                 seen_ids.add(key)
                 selected.append(s)
 
-        # Also pick relevant domain skills deeper in the 600 list (3D, game, video, design, planning)
-        interesting_kws = ["three", "blender", "game", "video", "ffmpeg", "audio", "slide", "design", "figma", "grill", "brainstorm", "flutter", "react", "canvas", "banner", "motion"]
+        interesting_kws = ["three", "blender", "game", "video", "ffmpeg", "audio", "slide", "design", "figma", "grill", "brainstorm", "flutter", "react", "canvas", "banner", "motion", "pptx", "remotion"]
         for s in skills_list[35:]:
             sid = (s.get("skillId") or "").lower()
             src = (s.get("source") or "").lower()
@@ -174,7 +211,6 @@ def fetch_skillssh_leaderboard():
                     if len(selected) >= 75:
                         break
 
-        # Fetch repo metadata (stars/description) once per unique source
         unique_sources = list({s.get("source") for s in selected if s.get("source")})[:40]
         for src in unique_sources:
             try:
@@ -185,7 +221,7 @@ def fetch_skillssh_leaderboard():
                         "stars": int(rj.get("stargazers_count") or 0),
                         "description": rj.get("description") or "",
                     }
-                time.sleep(0.15)
+                time.sleep(0.1)
             except Exception:
                 pass
 
@@ -206,7 +242,7 @@ def fetch_skillssh_leaderboard():
             results.append({
                 "platform": "skills.sh",
                 "title": name,
-                "raw_content": f"Official: {is_official}. Repo: {source}. {repo_desc}",
+                "raw_content": repo_desc or f"Skill {name} from {source}",
                 "url": skill_page_url,
                 "repo_url": github_url,
                 "repo_slug": source,
@@ -225,7 +261,7 @@ def fetch_skillssh_leaderboard():
 
 
 def fetch_github_skills():
-    """Fetch freshly updated AI skills repositories across creator & dev domains."""
+    """Fetch AI skills repositories across creator & dev domains."""
     print("[Scout] Searching GitHub for AI skills across categories...")
     results = []
     queries = [
@@ -247,7 +283,7 @@ def fetch_github_skills():
                     results.append({
                         "platform": "GitHub",
                         "title": full_name,
-                        "raw_content": f"{desc} (Language: {item.get('language') or 'Markdown'}, Stars: {stars})",
+                        "raw_content": desc,
                         "url": item.get("html_url"),
                         "repo_url": item.get("html_url"),
                         "repo_slug": full_name,
@@ -260,9 +296,7 @@ def fetch_github_skills():
                         "install_command": f"npx skills add {full_name} --all -g -y",
                         "is_official": False,
                     })
-            else:
-                print(f"[GitHub] HTTP {r.status_code} for '{q}'")
-            time.sleep(0.8)
+            time.sleep(0.5)
         except Exception as e:
             print(f"Error fetching GitHub query '{q}': {e}")
     return results
@@ -299,8 +333,8 @@ def fetch_devto_and_hn():
                             "install_command": "",
                             "is_official": False,
                         })
-        except Exception as e:
-            print(f"Error fetching Dev.to ({tag}): {e}")
+        except Exception:
+            pass
 
     try:
         hn_url = "https://hn.algolia.com/api/v1/search_by_date?query=claude%20skill%20OR%20agent%20skills&tags=story&hitsPerPage=6"
@@ -332,8 +366,8 @@ def fetch_devto_and_hn():
                     "install_command": f"npx skills add {repo_slug} --all -g -y" if repo_slug else "",
                     "is_official": False,
                 })
-    except Exception as e:
-        print(f"Error fetching Hacker News: {e}")
+    except Exception:
+        pass
 
     return results
 
@@ -393,9 +427,9 @@ def fetch_web_google_mentions():
                         "install_command": "",
                         "is_official": False,
                     })
-            time.sleep(0.8)
-        except Exception as e:
-            print(f"Web search warning for '{q}': {e}")
+            time.sleep(0.5)
+        except Exception:
+            pass
     return results
 
 
@@ -410,22 +444,22 @@ def _parse_json_object(text):
     return json.loads(cleaned)
 
 
-def _build_eval_prompt(item):
+def _build_eval_prompt(item, upstream_md):
+    extra = f"\n- เนื้อหาจาก SKILL.md ต้นทาง:\n{upstream_md[:1000]}" if upstream_md else ""
     return f"""คุณเป็นผู้เชี่ยวชาญ AI Agent Skills สำหรับชมรมโสตทัศนศึกษาและนักพัฒนาซอฟต์แวร์
-ช่วยวิเคราะห์รายการต่อไปนี้:
+วิเคราะห์ข้อมูลต้นทางของรายการนี้แบบเจาะจง (ห้ามเขียนคำตอบกว้างๆ เหมือนกันทุกอัน):
 - ชื่อ: {item['title']}
-- แหล่งที่มา: {item['platform']}
-- รายละเอียด: {item['raw_content']}
-- ยอดติดตั้ง: {item['installs']}, ดาว: {item['stars']}
+- แหล่งที่มา: {item['platform']} ({item.get('repo_slug') or item['url']})
+- รายละเอียด: {item['raw_content']}{extra}
 
 ตอบเป็น JSON เท่านั้น:
 {{
   "decision": "KEEP" หรือ "SKIP",
-  "category": "เลือก 1 ค่าจาก: web, game, 3d, media, concept, automation",
+  "category": "เลือก 1 ค่าจาก: web, game, 3d, media, concept, automation, other",
   "score": <คะแนนคุณภาพ 1.0 - 10.0>,
-  "summary": "<คำอธิบายสั้นๆ ภาษาไทย 1-2 ประโยค ว่า Skill/เครื่องมือนี้คืออะไร>",
-  "how_to_use": "<วิธีใช้งานสั้นๆ เป็นภาษาไทย 1-2 ประโยค เช่น พิมพ์สั่ง AI หรือติดตั้งอย่างไร>",
-  "benefits": "<ประโยชน์ที่ได้ ภาษาไทย 1-2 ประโยค>",
+  "summary": "<ใช้ทำอะไรได้บ้าง / เหมาะกับงานอะไร (ภาษาไทย 1-2 ประโยค อ้างอิงจากความสามารถจริงของตัวนี้)>",
+  "benefits": "<มีประโยชน์อะไร และแตกต่างจากสกิลอื่นอย่างไร (ภาษาไทย 1-2 ประโยค แบบเฉพาะเจาะจง)>",
+  "how_to_use": "<สอนวิธีใช้สั้นๆ เป็นขั้นตอน (ติดตั้งแล้วพิมพ์สั่ง AI ว่าอะไร / ใช้กับงานไหน)>",
   "tags": ["<แท็กสั้นๆ 2-4 คำ>"]
 }}"""
 
@@ -437,16 +471,8 @@ def _eval_via_github_models(prompt):
         try:
             r = requests.post(
                 "https://models.github.ai/inference/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {GITHUB_TOKEN}",
-                    "Content-Type": "application/json",
-                },
-                json={
-                    "model": model_id,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "temperature": 0.2,
-                    "max_tokens": 450,
-                },
+                headers={"Authorization": f"Bearer {GITHUB_TOKEN}", "Content-Type": "application/json"},
+                json={"model": model_id, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2, "max_tokens": 500},
                 timeout=20,
             )
             if r.status_code == 200:
@@ -463,16 +489,8 @@ def _eval_via_groq(prompt):
     try:
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
-            headers={
-                "Authorization": f"Bearer {GROQ_API_KEY}",
-                "Content-Type": "application/json",
-            },
-            json={
-                "model": "llama-3.3-70b-versatile",
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.2,
-                "max_tokens": 450,
-            },
+            headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
+            json={"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}], "temperature": 0.2, "max_tokens": 500},
             timeout=20,
         )
         if r.status_code == 200:
@@ -492,10 +510,7 @@ def _eval_via_gemini_rest(prompt):
             r = requests.post(
                 url,
                 headers={"Content-Type": "application/json"},
-                json={
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"responseMimeType": "application/json"},
-                },
+                json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}},
                 timeout=20,
             )
             if r.status_code == 200:
@@ -506,12 +521,11 @@ def _eval_via_gemini_rest(prompt):
     return None
 
 
-def _eval_smart_fallback(item):
-    """Deterministic Thai metadata + accurate categorization when AI API is unavailable."""
-    combined = f"{item['title']} {item['raw_content']} {item.get('repo_slug', '')}"
+def _eval_smart_fallback(item, upstream_md=""):
+    md_desc = extract_skill_md_description(upstream_md)
+    combined = f"{item['title']} {item['raw_content']} {md_desc} {item.get('repo_slug', '')}"
     cat_id, cat_label = classify_category(combined)
 
-    # Calculate organic score from real installs / stars when available
     installs = item.get("installs", 0)
     stars = item.get("stars", 0)
     base_score = 7.0
@@ -526,28 +540,28 @@ def _eval_smart_fallback(item):
     elif stars >= 100:
         base_score = 7.8
 
-    # Check relevance for non-installable posts
     if not item.get("is_installable"):
         kws = ["skill", "agent", "claude", "mcp", "prompt", "workflow", "ai", "3d", "blender", "video", "game", "web"]
-        hits = sum(1 for k in kws if k in combined.lower())
-        if hits == 0:
+        if not any(k in combined.lower() for k in kws):
             return None
 
-    desc = _clean_text(item.get("raw_content") or item["title"])
-    desc = re.sub(r"^Official:\s*(True|False)\.\s*Repo:\s*[^.]+\.\s*", "", desc).strip()
-    if not desc:
-        desc = f"ชุดสกิล {item['title']} จาก {item.get('repo_slug') or item['platform']}"
-
+    rich_desc = md_desc or _clean_text(item.get("raw_content") or item["title"])
     if item.get("is_installable"):
-        summary = f"สกิลหมวด{cat_label} ({item['title']}): {desc[:180]}"
-        how_to_use = f"กดคัดลอกคำสั่ง `{item['install_command']}` หรือคัดลอก Prompt ด้านล่างไปวางให้ AI (Antigravity / Codex) ติดตั้งลงโฟลเดอร์ Global ได้เลย"
-        benefits = f"ช่วยยกระดับงานสาย{cat_label} ให้ AI ทำงานตามมาตรฐานมืออาชีพ ลดเวลาลองผิดลองถูกและลดข้อผิดพลาด"
+        summary = f"ใช้สำหรับงานหมวด{cat_label} — {rich_desc[:210]}"
+        benefits = (
+            f"จุดเด่นเฉพาะของ '{item['title']}': ให้กติกาและขั้นตอนเฉพาะทางจากคลัง {item.get('repo_slug') or item['platform']} "
+            f"ช่วยลดอาการ AI ตอบมั่วหรืองานหลุดมาตรฐาน (ต่างจากสกิลทั่วไปตรงที่โฟกัสโจทย์ '{item['title']}' โดยเฉพาะ)"
+        )
+        how_to_use = (
+            f"1) กดปุ่ม 'ติดตั้งลงเครื่อง (Global)' หรือรัน `{item['install_command']}`\n"
+            f"2) จากนั้นพิมพ์สั่ง AI ในโปรเจกต์ของคุณพร้อมเรียกใช้สกิล '{item['title']}'"
+        )
     else:
-        summary = f"บทความ/เครื่องมือหมวด{cat_label}: {desc[:180]}"
-        how_to_use = "กดปุ่ม 'เปิดดูต้นทาง' เพื่ออ่านรายละเอียด แนวคิด หรือซอร์สโค้ดตัวอย่างจากผู้เผยแพร่"
-        benefits = f"เพิ่มไอเดียและเทคนิคใหม่ๆ ด้าน{cat_label} สำหรับนำไปประยุกต์ใช้ในโปรเจกต์"
+        summary = f"บทความ/เครื่องมือหมวด{cat_label}: {rich_desc[:210]}"
+        benefits = f"ช่วยให้เข้าใจแนวคิดและปัญหาจริงจากชุมชนนักพัฒนาสาย{cat_label} นำไปปรับใช้แก้บั๊กหรือต่อยอดโปรเจกต์ได้ทันที"
+        how_to_use = "กดปุ่ม 'เปิดดูต้นทาง' เพื่ออ่านรายละเอียดบทความ โค้ดตัวอย่าง หรือคัดลอก Prompt ไปถามต่อกับ Chat AI"
 
-    tags = [cat_label.split(" ")[0], item["platform"].split(" ")[0]]
+    tags = [cat_label, item["platform"].split(" ")[0]]
     if item.get("is_official"):
         tags.append("Official")
 
@@ -563,9 +577,12 @@ def _eval_smart_fallback(item):
 
 
 def evaluate_item(item, use_ai=True):
-    """Evaluate item via AI providers (with rate conservation) or smart fallback."""
+    upstream_md = ""
+    if item.get("is_installable") and item.get("repo_slug"):
+        upstream_md = fetch_upstream_skill_md(item["repo_slug"], item.get("skill_id", ""))
+
     if use_ai and (GITHUB_TOKEN or GROQ_API_KEY or GEMINI_API_KEY):
-        prompt = _build_eval_prompt(item)
+        prompt = _build_eval_prompt(item, upstream_md)
         for provider_fn in [_eval_via_github_models, _eval_via_groq, _eval_via_gemini_rest]:
             try:
                 res = provider_fn(prompt)
@@ -578,7 +595,7 @@ def evaluate_item(item, use_ai=True):
                     return "SKIP", None
                 cat_id = str(parsed.get("category") or "").lower().strip()
                 if cat_id not in CATEGORIES:
-                    cat_id, cat_label = classify_category(f"{item['title']} {item['raw_content']}")
+                    cat_id, cat_label = classify_category(f"{item['title']} {item['raw_content']} {upstream_md}")
                 else:
                     cat_label = CATEGORIES[cat_id]["label"]
                 try:
@@ -598,7 +615,7 @@ def evaluate_item(item, use_ai=True):
             except Exception:
                 continue
 
-    fallback = _eval_smart_fallback(item)
+    fallback = _eval_smart_fallback(item, upstream_md)
     if fallback:
         return "OK", fallback
     return "SKIP", None
@@ -614,22 +631,20 @@ def build_install_prompt(item):
 
 
 def send_notifications(new_records):
-    """Send real-time category alerts via ntfy.sh / Discord / Cloudflare Worker."""
     if not new_records:
         return
-
     top_items = [r for r in new_records if r.get("score", 0) >= 8.0][:5]
     if not top_items:
         return
 
     if NTFY_TOPIC_PREFIX:
         for rec in top_items:
-            cat = rec["category"]
-            for topic_suffix in ["all", cat]:
-                topic = f"{NTFY_TOPIC_PREFIX}-{topic_suffix}"
+            for suffix in ["all", rec["category"]]:
+                topic = f"{NTFY_TOPIC_PREFIX}-{suffix}"
                 try:
                     body = (
-                        f"{rec['summary']}\n\n"
+                        f"{rec['summary']}\n"
+                        f"ประโยชน์: {rec['benefits']}\n"
                         f"⭐ ดาว: {rec['stars']} | 👥 ติดตั้ง: {rec['installs']:,}\n"
                         f"🛠 คำสั่ง: {rec.get('install_command') or rec['url']}"
                     )
@@ -644,8 +659,8 @@ def send_notifications(new_records):
                         },
                         timeout=8,
                     )
-                except Exception as e:
-                    print(f"[ntfy error] {e}")
+                except Exception:
+                    pass
 
     if DISCORD_WEBHOOK_URL:
         try:
@@ -653,70 +668,40 @@ def send_notifications(new_records):
                 f"• **[{r['category_label']}] {r['title']}** (⭐ {r['stars']} | 👥 {r['installs']:,})\n  {r['summary']}\n  `{r.get('install_command') or r['url']}`"
                 for r in top_items
             ]
-            requests.post(
-                DISCORD_WEBHOOK_URL,
-                json={"content": "🚨 **AI Scout พบสกิลใหม่น่าสนใจ!**\n\n" + "\n\n".join(lines)},
-                timeout=8,
-            )
-        except Exception as e:
-            print(f"[Discord error] {e}")
+            requests.post(DISCORD_WEBHOOK_URL, json={"content": "🚨 **AI Scout พบสกิลใหม่!**\n\n" + "\n\n".join(lines)}, timeout=8)
+        except Exception:
+            pass
 
     if CLOUDFLARE_WEBHOOK_URL:
         try:
             requests.post(CLOUDFLARE_WEBHOOK_URL, json={"new_items": top_items}, timeout=10)
-        except Exception as e:
-            print(f"[Cloudflare webhook error] {e}")
+        except Exception:
+            pass
 
 
 def load_existing_feed():
-    for path in [WEB_FEED_FILE, LOCAL_FEED_FILE]:
-        if os.path.exists(path):
-            try:
-                with open(path, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    if isinstance(data, list):
-                        return data
-            except Exception:
-                pass
+    if os.path.exists(LOCAL_FEED_FILE):
+        try:
+            with open(LOCAL_FEED_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, list):
+                    return data
+        except Exception:
+            pass
     return []
 
 
 def save_feeds(feed_list):
-    # Keep sorted newest-first, capped at 250 items
     feed_list = feed_list[:250]
-    for path in [LOCAL_FEED_FILE, WEB_FEED_FILE]:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(feed_list, f, ensure_ascii=False, indent=2)
-    print(f"[Feed] Saved {len(feed_list)} total items to backend/data and web/data.")
+    with open(LOCAL_FEED_FILE, "w", encoding="utf-8") as f:
+        json.dump(feed_list, f, ensure_ascii=False, indent=2)
+    print(f"[Feed] Saved {len(feed_list)} total items to backend/data/skills_feed.json.")
 
 
 def run_scout_cycle():
     seen = load_seen_cache()
     existing_feed = load_existing_feed()
     existing_by_id = {item["id"]: item for item in existing_feed if item.get("id")}
-
-    # Upgrade legacy V1 items in existing_feed that lack V2 fields
-    upgraded_existing = False
-    for item in existing_feed:
-        if "category" not in item or "install_prompt" not in item:
-            cat_id, cat_label = classify_category(f"{item.get('title', '')} {item.get('summary', '')}")
-            item.setdefault("category", cat_id)
-            item.setdefault("category_label", cat_label)
-            item.setdefault("stars", 0)
-            item.setdefault("likes", 0)
-            item.setdefault("installs", 0)
-            is_gh = "github.com/" in (item.get("url") or "")
-            repo_slug = ""
-            if is_gh:
-                parts = urlparse(item["url"]).path.strip("/").split("/")
-                if len(parts) >= 2:
-                    repo_slug = f"{parts[0]}/{parts[1]}"
-            item.setdefault("is_installable", bool(repo_slug))
-            item.setdefault("install_command", f"npx skills add {repo_slug} --all -g -y" if repo_slug else "")
-            item.setdefault("how_to_use", "กดปุ่มคัดลอกคำสั่งติดตั้งหรือเปิดดูต้นทางเพื่อใช้งาน")
-            item.setdefault("benefits", f"ช่วยเสริมความสามารถในหมวด{cat_label}")
-            item["install_prompt"] = build_install_prompt(item)
-            upgraded_existing = True
 
     candidates = (
         fetch_skillssh_leaderboard()
@@ -727,7 +712,8 @@ def run_scout_cycle():
 
     new_records = []
     batch_ids = set()
-    ai_budget = 20  # Limit live LLM calls per 2h cycle to conserve free quotas
+    ai_budget = 20
+    updated_existing = False
 
     for c in candidates:
         url = c.get("url")
@@ -738,16 +724,15 @@ def run_scout_cycle():
             continue
         batch_ids.add(item_id)
 
-        # If item already exists in feed, refresh its real install/star counts cleanly
         if item_id in existing_by_id:
             old = existing_by_id[item_id]
             if c.get("installs", 0) > old.get("installs", 0):
                 old["installs"] = c["installs"]
-                upgraded_existing = True
+                updated_existing = True
             if c.get("stars", 0) > old.get("stars", 0):
                 old["stars"] = c["stars"]
                 old["likes"] = max(old.get("likes", 0), c["stars"])
-                upgraded_existing = True
+                updated_existing = True
             continue
 
         if item_id in seen:
@@ -786,12 +771,11 @@ def run_scout_cycle():
             if db:
                 try:
                     db.collection("skills_feed").document(item_id).set(record)
-                except Exception as e:
-                    print(f"[Firebase Error] {e}")
+                except Exception:
+                    pass
 
-    if new_records or upgraded_existing:
-        combined_feed = new_records + existing_feed
-        save_feeds(combined_feed)
+    if new_records or updated_existing:
+        save_feeds(new_records + existing_feed)
         if new_records:
             send_notifications(new_records)
 

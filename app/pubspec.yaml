@@ -1,7 +1,7 @@
 name: ai_scout_agent
-description: "24/7 AI Knowledge Scout & Watcher Agent for Android and Windows"
+description: "AI Scout Club V2 — 24/7 Skill Radar, Chat AI & Auto-Updater for Windows and Android"
 publish_to: "none"
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ">=3.2.0 <4.0.0"

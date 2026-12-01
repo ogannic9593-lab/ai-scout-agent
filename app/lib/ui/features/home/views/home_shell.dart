@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../bookmarks/views/bookmarks_screen.dart';
+import '../../chat/views/chat_screen.dart';
 import '../../feed/view_models/feed_view_model.dart';
 import '../../feed/views/feed_screen.dart';
-import '../../bookmarks/views/bookmarks_screen.dart';
 import '../../settings/widgets/settings_dialog.dart';
+import '../../updates/widgets/update_dialog.dart';
 import '../../../core/app_theme.dart';
 
 class HomeShell extends StatefulWidget {
@@ -17,6 +19,30 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _currentIndex = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    widget.viewModel.addListener(_onVmUpdate);
+  }
+
+  @override
+  void dispose() {
+    widget.viewModel.removeListener(_onVmUpdate);
+    super.dispose();
+  }
+
+  Future<void> _onVmUpdate() async {
+    if (!mounted) return;
+    if (widget.viewModel.latestRelease != null) {
+      final show = await widget.viewModel.shouldAutoOpenWhatsNew();
+      if (show && mounted) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _openUpdateDialog();
+        });
+      }
+    }
+  }
+
   void _openSettings() {
     showDialog(
       context: context,
@@ -27,142 +53,186 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
+  Future<void> _openUpdateDialog() async {
+    if (widget.viewModel.latestRelease == null) {
+      await widget.viewModel.checkUpdates();
+    }
+    if (!mounted || widget.viewModel.latestRelease == null) return;
+    showDialog(
+      context: context,
+      builder: (_) => UpdateDialog(
+        info: widget.viewModel.latestRelease!,
+        onUpdate: widget.viewModel.applyUpdate,
+      ),
+    );
+  }
+
+  void _selectTab(int idx) {
+    setState(() => _currentIndex = idx);
+    if (idx == 1) widget.viewModel.markAlertsRead();
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Implement LayoutBuilder based on constraints.maxWidth (flutter-build-responsive-layout)
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isLargeScreen = constraints.maxWidth >= 720;
+    return ListenableBuilder(
+      listenable: widget.viewModel,
+      builder: (context, _) {
+        final vm = widget.viewModel;
+        final isDark = vm.settings.isDarkMode;
 
-        final screens = [
-          FeedScreen(viewModel: widget.viewModel, onOpenSettings: _openSettings),
-          BookmarksScreen(viewModel: widget.viewModel),
-        ];
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            final isLargeScreen = constraints.maxWidth >= 720;
 
-        if (isLargeScreen) {
-          return Scaffold(
-            body: Row(
-              children: [
-                NavigationRail(
-                  selectedIndex: _currentIndex,
-                  onDestinationSelected: (idx) => setState(() => _currentIndex = idx),
-                  labelType: NavigationRailLabelType.all,
-                  leading: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: AppTheme.primary,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(Icons.radar_rounded, color: Colors.white, size: 24),
-                    ),
-                  ),
-                  destinations: const [
-                    NavigationRailDestination(
-                      icon: Icon(Icons.feed_outlined),
-                      selectedIcon: Icon(Icons.feed_rounded),
-                      label: Text('ฟีดความรู้'),
-                    ),
-                    NavigationRailDestination(
-                      icon: Icon(Icons.bookmark_outline_rounded),
-                      selectedIcon: Icon(Icons.bookmark_rounded),
-                      label: Text('บันทึกไว้'),
-                    ),
-                  ],
-                  trailing: Expanded(
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              icon: const Icon(Icons.tune_rounded),
-                              tooltip: 'ตั้งค่าแหล่งข้อมูล',
-                              onPressed: _openSettings,
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.refresh_rounded),
-                              tooltip: 'รีเฟรชข้อมูล',
-                              onPressed: widget.viewModel.loadData,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const VerticalDivider(width: 1, thickness: 1, color: Color(0xFFE2E8F0)),
-                Expanded(
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 960),
-                      child: Column(
-                        children: [
-                          AppBar(
-                            title: Text(_currentIndex == 0 ? 'AI Scout: ฟีดความรู้ 24 ชม.' : 'รายการที่บันทึกไว้'),
-                            actions: [
-                              IconButton(
-                                icon: const Icon(Icons.tune_rounded),
-                                tooltip: 'ตั้งค่าแหล่งข้อมูล',
-                                onPressed: _openSettings,
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.refresh_rounded),
-                                tooltip: 'รีเฟรชข้อมูล',
-                                onPressed: widget.viewModel.loadData,
-                              ),
-                            ],
-                          ),
-                          Expanded(child: screens[_currentIndex]),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        }
+            final screens = [
+              FeedScreen(viewModel: vm, onOpenSettings: _openSettings),
+              ChatScreen(viewModel: vm),
+              BookmarksScreen(viewModel: vm),
+            ];
 
-        // Mobile layout: Standard AppBar + Bottom NavigationBar
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(_currentIndex == 0 ? 'AI Scout: ฟีดความรู้' : 'บันทึกไว้'),
-            actions: [
+            final titles = [
+              'AI Scout Club: คลังสกิล 24 ชม.',
+              'Chat AI & แจ้งเตือน',
+              'รายการที่บันทึกไว้',
+            ];
+
+            final actionButtons = [
+              Stack(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.campaign_rounded),
+                    tooltip: 'ประกาศอัปเดต / ตรวจเวอร์ชันใหม่',
+                    onPressed: _openUpdateDialog,
+                  ),
+                  if (vm.hasUpdate)
+                    const Positioned(
+                      right: 8,
+                      top: 8,
+                      child: CircleAvatar(radius: 5, backgroundColor: AppTheme.liveGreen),
+                    ),
+                ],
+              ),
+              IconButton(
+                icon: Icon(isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
+                tooltip: isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด',
+                onPressed: vm.toggleDarkMode,
+              ),
               IconButton(
                 icon: const Icon(Icons.tune_rounded),
+                tooltip: 'ตั้งค่าระบบ',
                 onPressed: _openSettings,
-                tooltip: 'ตั้งค่าแหล่งข้อมูล',
               ),
               IconButton(
                 icon: const Icon(Icons.refresh_rounded),
-                onPressed: widget.viewModel.loadData,
-                tooltip: 'รีเฟรช',
+                tooltip: 'รีเฟรชข้อมูล',
+                onPressed: vm.loadData,
               ),
-            ],
-          ),
-          body: screens[_currentIndex],
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: _currentIndex,
-            onDestinationSelected: (idx) => setState(() => _currentIndex = idx),
-            backgroundColor: Colors.white,
-            elevation: 2,
-            destinations: const [
-              NavigationDestination(
-                icon: Icon(Icons.feed_outlined),
-                selectedIcon: Icon(Icons.feed_rounded),
-                label: 'ฟีดความรู้',
+            ];
+
+            if (isLargeScreen) {
+              return Scaffold(
+                body: Row(
+                  children: [
+                    NavigationRail(
+                      selectedIndex: _currentIndex,
+                      onDestinationSelected: _selectTab,
+                      labelType: NavigationRailLabelType.all,
+                      leading: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        child: Container(
+                          padding: const EdgeInsets.all(9),
+                          decoration: BoxDecoration(
+                            color: AppTheme.primary,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(Icons.radar_rounded, color: Colors.white, size: 24),
+                        ),
+                      ),
+                      destinations: [
+                        const NavigationRailDestination(
+                          icon: Icon(Icons.explore_outlined),
+                          selectedIcon: Icon(Icons.explore_rounded),
+                          label: Text('คลังสกิล'),
+                        ),
+                        NavigationRailDestination(
+                          icon: Badge(
+                            isLabelVisible: vm.unseenAlerts > 0,
+                            label: Text('${vm.unseenAlerts}'),
+                            child: const Icon(Icons.chat_bubble_outline_rounded),
+                          ),
+                          selectedIcon: const Icon(Icons.chat_bubble_rounded),
+                          label: const Text('Chat AI'),
+                        ),
+                        NavigationRailDestination(
+                          icon: Badge(
+                            isLabelVisible: vm.bookmarkedIds.isNotEmpty,
+                            label: Text('${vm.bookmarkedIds.length}'),
+                            child: const Icon(Icons.bookmark_outline_rounded),
+                          ),
+                          selectedIcon: const Icon(Icons.bookmark_rounded),
+                          label: const Text('บันทึกไว้'),
+                        ),
+                      ],
+                    ),
+                    const VerticalDivider(width: 1),
+                    Expanded(
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 1120),
+                          child: Column(
+                            children: [
+                              AppBar(
+                                title: Text(titles[_currentIndex]),
+                                actions: actionButtons,
+                              ),
+                              Expanded(child: screens[_currentIndex]),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
+
+            return Scaffold(
+              appBar: AppBar(
+                title: Text(titles[_currentIndex], style: const TextStyle(fontSize: 16)),
+                actions: actionButtons,
               ),
-              NavigationDestination(
-                icon: Icon(Icons.bookmark_outline_rounded),
-                selectedIcon: Icon(Icons.bookmark_rounded),
-                label: 'บันทึกไว้',
+              body: screens[_currentIndex],
+              bottomNavigationBar: NavigationBar(
+                selectedIndex: _currentIndex,
+                onDestinationSelected: _selectTab,
+                destinations: [
+                  const NavigationDestination(
+                    icon: Icon(Icons.explore_outlined),
+                    selectedIcon: Icon(Icons.explore_rounded),
+                    label: 'คลังสกิล',
+                  ),
+                  NavigationDestination(
+                    icon: Badge(
+                      isLabelVisible: vm.unseenAlerts > 0,
+                      label: Text('${vm.unseenAlerts}'),
+                      child: const Icon(Icons.chat_bubble_outline_rounded),
+                    ),
+                    selectedIcon: const Icon(Icons.chat_bubble_rounded),
+                    label: 'Chat AI',
+                  ),
+                  NavigationDestination(
+                    icon: Badge(
+                      isLabelVisible: vm.bookmarkedIds.isNotEmpty,
+                      label: Text('${vm.bookmarkedIds.length}'),
+                      child: const Icon(Icons.bookmark_outline_rounded),
+                    ),
+                    selectedIcon: const Icon(Icons.bookmark_rounded),
+                    label: 'บันทึกไว้',
+                  ),
+                ],
               ),
-            ],
-          ),
+            );
+          },
         );
       },
     );

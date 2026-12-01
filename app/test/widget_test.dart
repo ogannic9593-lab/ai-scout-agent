@@ -3,9 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ai_scout_agent/data/models/app_settings.dart';
 import 'package:ai_scout_agent/data/models/feed_result.dart';
+import 'package:ai_scout_agent/data/models/release_info.dart';
 import 'package:ai_scout_agent/data/models/skill_item.dart';
 import 'package:ai_scout_agent/data/repositories/skills_repository.dart';
 import 'package:ai_scout_agent/data/services/skills_service.dart';
+import 'package:ai_scout_agent/data/services/thai_nlu_service.dart';
+import 'package:ai_scout_agent/data/services/update_service.dart';
 import 'package:ai_scout_agent/main.dart';
 import 'package:ai_scout_agent/ui/features/feed/view_models/feed_view_model.dart';
 
@@ -17,13 +20,21 @@ class _FakeSkillsService extends SkillsService {
         SkillItem(
           id: 'test-1',
           title: 'Sample AI Skill',
-          platform: 'GitHub',
+          platform: 'skills.sh',
           author: 'tester',
-          url: 'https://github.com',
-          score: 9.0,
-          summary: 'Test summary',
-          tags: ['AI'],
-          createdAt: DateTime(2026, 1, 1),
+          url: 'https://skills.sh',
+          category: 'web',
+          categoryLabel: 'ทำเว็บ',
+          score: 9.2,
+          stars: 1500,
+          installs: 25000,
+          isInstallable: true,
+          installCommand: 'npx skills add vercel-labs/skills --skill find-skills -g -y',
+          summary: 'สกิลทดสอบสำหรับหมวดทำเว็บ',
+          howToUse: 'กดติดตั้งแล้วใช้งาน',
+          benefits: 'ลดข้อผิดพลาดในการเขียนโค้ด',
+          tags: ['ทำเว็บ'],
+          createdAt: DateTime(2026, 12, 1),
         ),
       ],
       sourceLabel: 'Test',
@@ -32,17 +43,50 @@ class _FakeSkillsService extends SkillsService {
   }
 }
 
+class _FakeUpdateService extends UpdateService {
+  @override
+  Future<ReleaseInfo?> checkLatestRelease(AppSettings settings) async {
+    return const ReleaseInfo(
+      version: kCurrentAppVersion,
+      tagName: 'v$kCurrentAppVersion',
+      notes: 'Test release notes',
+      htmlUrl: 'https://github.com/ogannic9593-lab/ai-scout-agent/releases',
+      hasUpdate: false,
+    );
+  }
+}
+
 void main() {
-  testWidgets('AIScoutApp renders feed item', (WidgetTester tester) async {
-    SharedPreferences.setMockInitialValues({});
+  testWidgets('AIScoutApp V2 renders feed item and tabs', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
     final repository = SkillsRepository(_FakeSkillsService());
-    final viewModel = FeedViewModel(repository);
+    final viewModel = FeedViewModel(
+      repository,
+      updateService: _FakeUpdateService(),
+    );
 
     await tester.pumpWidget(AIScoutApp(viewModel: viewModel));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 150));
 
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Sample AI Skill'), findsOneWidget);
+    viewModel.dispose();
+  });
+
+  test('ThaiNluService parses reminders, watch rules, and categories', () {
+    final nlu = ThaiNluService();
+    final ref = DateTime(2026, 12, 1, 14, 0);
+
+    final rem = nlu.parseIntent('วันที่ 2 ธันวา เตือนส่งงานภาษาไทย', now: ref);
+    expect(rem.type, 'reminder');
+    expect(rem.dueAt?.day, 2);
+    expect(rem.dueAt?.month, 12);
+    expect(rem.message.contains('ส่งงานภาษาไทย'), true);
+
+    final watch = nlu.parseIntent('เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย', now: ref);
+    expect(watch.type, 'watch_rule');
+    expect(watch.category, 'web');
+    expect(watch.minScore, 9.0);
   });
 }

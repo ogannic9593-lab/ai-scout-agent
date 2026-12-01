@@ -27,8 +27,17 @@ class SkillsService {
               platform: fields['platform']?['stringValue'] ?? 'Web',
               author: fields['author']?['stringValue'] ?? 'Unknown',
               url: fields['url']?['stringValue'] ?? '',
-              score: (fields['score']?['doubleValue'] ?? fields['score']?['integerValue'] as num?)?.toDouble() ?? 7.0,
+              category: fields['category']?['stringValue'] ?? 'other',
+              categoryLabel: fields['category_label']?['stringValue'] ?? 'อื่นๆ',
+              score: (fields['score']?['doubleValue'] as num? ??
+                          fields['score']?['integerValue'] as num?)
+                      ?.toDouble() ??
+                  7.5,
+              stars: (fields['stars']?['integerValue'] as num?)?.toInt() ?? 0,
+              installs: (fields['installs']?['integerValue'] as num?)?.toInt() ?? 0,
               summary: fields['summary']?['stringValue'] ?? '',
+              howToUse: fields['how_to_use']?['stringValue'] ?? '',
+              benefits: fields['benefits']?['stringValue'] ?? '',
               tags: (fields['tags']?['arrayValue']?['values'] as List<dynamic>?)
                       ?.map((v) => v['stringValue']?.toString() ?? '')
                       .toList() ??
@@ -50,29 +59,27 @@ class SkillsService {
       }
     }
 
-    // 2. Try GitHub Repository JSON feed (supports Private repos with PAT)
+    // 2. Try GitHub Repository (Public Raw first if no token, or GitHub API if token provided)
     final repo = settings.githubRepo.trim();
     final token = settings.githubToken.trim();
     if (repo.isNotEmpty) {
       try {
-        final url = Uri.parse(
-          'https://api.github.com/repos/$repo/contents/backend/data/skills_feed.json',
-        );
-        final headers = <String, String>{
-          'Accept': 'application/vnd.github.raw+json',
-          'User-Agent': 'AI-Scout-App/1.0',
-        };
+        final Uri url;
+        final headers = <String, String>{'User-Agent': 'AI-Scout-Club/2.0'};
         if (token.isNotEmpty) {
+          url = Uri.parse('https://api.github.com/repos/$repo/contents/backend/data/skills_feed.json');
+          headers['Accept'] = 'application/vnd.github.raw+json';
           headers['Authorization'] = 'Bearer $token';
+        } else {
+          url = Uri.parse(
+            'https://raw.githubusercontent.com/$repo/main/backend/data/skills_feed.json?t=${DateTime.now().millisecondsSinceEpoch}',
+          );
         }
-        final res = await http.get(url, headers: headers).timeout(const Duration(seconds: 12));
-        if (res.statusCode == 200) {
-          final List<dynamic> list = json.decode(res.body) as List<dynamic>;
-          final items = list
-              .map((e) => SkillItem.fromJson(e as Map<String, dynamic>))
-              .toList()
-            ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
+        final res = await http.get(url, headers: headers).timeout(const Duration(seconds: 15));
+        if (res.statusCode == 200) {
+          final List<dynamic> list = json.decode(utf8.decode(res.bodyBytes)) as List<dynamic>;
+          final items = list.map((e) => SkillItem.fromJson(e as Map<String, dynamic>)).toList();
           return FeedResult(
             items: items,
             sourceLabel: 'Live: GitHub ($repo)',
@@ -80,13 +87,13 @@ class SkillsService {
           );
         } else if (res.statusCode == 404) {
           lastError = token.isEmpty
-              ? 'Repo เป็น Private หรือยังไม่มีไฟล์ skills_feed.json (ลองใส่ GitHub Token ในตั้งค่า)'
-              : 'ยังไม่พบไฟล์ skills_feed.json ใน Repo (รอ Scout Bot รันรอบแรกหลังอัปเดต)';
+              ? 'หาก Repo ยังเป็น Private กรุณาเปิด Repo เป็น Public ใน GitHub หรือใส่ Token ในตั้งค่า'
+              : 'ยังไม่พบไฟล์ backend/data/skills_feed.json ใน Repo';
         } else {
           lastError = 'GitHub HTTP ${res.statusCode}';
         }
       } catch (e) {
-        lastError = 'GitHub error: $e';
+        lastError = 'เชื่อมต่อ GitHub ไม่สำเร็จ: $e';
       }
     }
 
@@ -96,12 +103,8 @@ class SkillsService {
       try {
         final res = await http.get(Uri.parse(customUrl)).timeout(const Duration(seconds: 12));
         if (res.statusCode == 200) {
-          final List<dynamic> list = json.decode(res.body) as List<dynamic>;
-          final items = list
-              .map((e) => SkillItem.fromJson(e as Map<String, dynamic>))
-              .toList()
-            ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-
+          final List<dynamic> list = json.decode(utf8.decode(res.bodyBytes)) as List<dynamic>;
+          final items = list.map((e) => SkillItem.fromJson(e as Map<String, dynamic>)).toList();
           return FeedResult(
             items: items,
             sourceLabel: 'Live: Custom URL',
@@ -114,41 +117,53 @@ class SkillsService {
       }
     }
 
-    // 4. Fallback Sample Data
+    // 4. Fallback Sample Preview
     return FeedResult(
       items: [
         SkillItem(
           id: 'mock-1',
-          title: 'Claude 3.7 Sonnet Coding Workflows & Skills',
-          platform: 'GitHub',
+          title: 'frontend-design',
+          platform: 'skills.sh',
           author: 'anthropics',
-          url: 'https://github.com/anthropics/skills',
-          score: 9.8,
-          summary: 'ชุด Agent Skills ทางการสำหรับ Frontend Design และ E2E Testing ช่วยให้ AI วางโครงสร้างโค้ดแบบ Production Grade',
-          tags: ['Claude', 'Skills', 'Frontend'],
+          url: 'https://skills.sh/anthropics/skills/frontend-design',
+          repoUrl: 'https://github.com/anthropics/skills',
+          category: 'web',
+          categoryLabel: 'ทำเว็บ',
+          score: 9.6,
+          stars: 18500,
+          likes: 18500,
+          installs: 1194386,
+          isOfficial: true,
+          isInstallable: true,
+          installCommand: 'npx skills add anthropics/skills --skill frontend-design -g -y',
+          installPrompt: 'ช่วยติดตั้งสกิล frontend-design ลงโฟลเดอร์ Global ให้หน่อย',
+          summary: '[ทำเว็บ] ช่วยออกแบบหน้าเว็บที่สวยงามมีเอกลักษณ์ หลีกเลี่ยงหน้าตาเทมเพลต AI ซ้ำซาก',
+          howToUse: '1) กดติดตั้งลงเครื่อง\n2) สั่ง AI ให้ออกแบบหน้าเว็บโดยอ้างอิงสกิล frontend-design',
+          benefits: 'จุดเด่นเฉพาะ: วางระบบสี ตัวอักษร และสัดส่วน Layout แบบดีไซเนอร์มืออาชีพ',
+          tags: ['ทำเว็บ', 'Official'],
           createdAt: DateTime.now().subtract(const Duration(hours: 1)),
         ),
         SkillItem(
           id: 'mock-2',
-          title: 'Three.js & React Three Fiber Optimization Rules',
-          platform: 'Reddit (r/ClaudeAI)',
-          author: '3d_dev_guru',
-          url: 'https://reddit.com',
-          score: 8.9,
-          summary: 'รวมเทคนิคจัดการ Memory Leak บน Web 3D และ Disposal Pattern ป้องกันเบราว์เซอร์หน่วงเวลาโหลดโมเดลหนักๆ',
-          tags: ['ThreeJS', '3D', 'Performance'],
+          title: 'threejs-skills',
+          platform: 'GitHub',
+          author: 'emiliodominguez',
+          url: 'https://github.com/emiliodominguez/threejs-skills',
+          repoUrl: 'https://github.com/emiliodominguez/threejs-skills',
+          category: '3d',
+          categoryLabel: '3D & Blender',
+          score: 9.1,
+          stars: 420,
+          likes: 420,
+          installs: 0,
+          isInstallable: true,
+          installCommand: 'npx skills add emiliodominguez/threejs-skills --all -g -y',
+          installPrompt: 'ช่วยติดตั้งสกิล threejs-skills ลงโฟลเดอร์ Global ให้หน่อย',
+          summary: '[3D & Blender] ชุดสกิลสร้างซีน 3D, Shaders, Physics และปรับจูนความลื่นไหลบนเว็บ',
+          howToUse: '1) กดติดตั้งลงเครื่อง\n2) สั่งสร้างโมเดลหรือซีน Three.js',
+          benefits: 'ป้องกันปัญหา Memory Leak และ GPU ทำงานหนักเกินไปในซีน 3D',
+          tags: ['3D & Blender', 'GitHub'],
           createdAt: DateTime.now().subtract(const Duration(hours: 3)),
-        ),
-        SkillItem(
-          id: 'mock-3',
-          title: 'Flutter Architecture Best Practices for Multi-platform',
-          platform: 'Web / Blog',
-          author: 'flutter_expert',
-          url: 'https://flutter.dev',
-          score: 9.2,
-          summary: 'แนวทางการแยก Layer MVVM สำหรับ Flutter เพื่อคอมไพล์ลงทั้ง Android และ Windows ได้ลื่นไหล 60 FPS',
-          tags: ['Flutter', 'Android', 'Windows'],
-          createdAt: DateTime.now().subtract(const Duration(hours: 5)),
         ),
       ],
       sourceLabel: 'Sample Preview',
