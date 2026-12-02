@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,6 +13,7 @@ import 'package:ai_scout_agent/data/services/thai_nlu_service.dart';
 import 'package:ai_scout_agent/data/services/update_service.dart';
 import 'package:ai_scout_agent/main.dart';
 import 'package:ai_scout_agent/ui/features/feed/view_models/feed_view_model.dart';
+import 'package:ai_scout_agent/ui/features/updates/widgets/update_dialog.dart';
 
 class _FakeSkillsService extends SkillsService {
   @override
@@ -123,5 +125,38 @@ void main() {
     expect(ThaiNluService.cleanApiKey('  "gsk_abc 123\n"  '), 'gsk_abc123');
     final greetingReply = nlu.answerBuiltInFallback('สวัสดี', []);
     expect(greetingReply.contains('สวัสดีครับ'), true);
+  });
+
+  testWidgets('UpdateDialog shows 0%-100% progress bar during update', (WidgetTester tester) async {
+    final completer = Completer<String?>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: UpdateDialog(
+            info: const ReleaseInfo(
+              version: '9.9.9',
+              tagName: 'v9.9.9',
+              notes: 'New update notes',
+              htmlUrl: 'https://example.com',
+              hasUpdate: true,
+            ),
+            onUpdate: ({onProgress}) {
+              onProgress?.call(0.45, 'กำลังดาวน์โหลด... 5.2 / 11.5 MB');
+              return completer.future;
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('อัปเดตเดี๋ยวนี้'));
+    await tester.pump();
+
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.text('45%'), findsOneWidget);
+    expect(find.text('กำลังดาวน์โหลด... 5.2 / 11.5 MB'), findsOneWidget);
+
+    completer.complete(null);
+    await tester.pump();
   });
 }

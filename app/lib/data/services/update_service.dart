@@ -5,7 +5,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/app_settings.dart';
 import '../models/release_info.dart';
 
-const String kCurrentAppVersion = '2.1.4';
+const String kCurrentAppVersion = '2.1.5';
+
+typedef UpdateProgressCallback = void Function(double? progress, String statusText);
 
 class UpdateService {
   bool isNewerVersion(String latestTag, String currentVersion) {
@@ -186,12 +188,17 @@ $sc.Save()
     }
   }
 
-  Future<String?> applyUpdate(ReleaseInfo info) async {
+  Future<String?> applyUpdate(
+    ReleaseInfo info, {
+    UpdateProgressCallback? onProgress,
+  }) async {
     if (Platform.isAndroid) {
+      onProgress?.call(0.5, 'กำลังเปิดลิงก์ดาวน์โหลด APK...');
       final target = info.androidApkUrl.isNotEmpty ? info.androidApkUrl : info.htmlUrl;
       final uri = Uri.parse(target);
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
+        onProgress?.call(1.0, 'เปิดหน้าดาวน์โหลด APK เรียบร้อยแล้ว');
         return null;
       }
       return 'ไม่สามารถเปิดลิงก์ดาวน์โหลด APK ได้';
@@ -208,6 +215,7 @@ $sc.Save()
       final appDir = exeFile.parent.path;
       final exeName = exeFile.uri.pathSegments.isNotEmpty ? exeFile.uri.pathSegments.last : 'ai_scout_agent.exe';
 
+      onProgress?.call(0.01, 'กำลังตรวจสอบสิทธิ์โฟลเดอร์โปรแกรม...');
       // Verify folder write permission before downloading or closing the app
       try {
         final probe = File('$appDir\\.ai_scout_write_probe');
@@ -217,17 +225,47 @@ $sc.Save()
         return 'ไม่สามารถเขียนไฟล์ทับในโฟลเดอร์โปรแกรมได้ ($e) แนะนำให้ย้ายโฟลเดอร์โปรแกรมออกจาก Program Files ไปไว้ใน Desktop หรือ Downloads';
       }
 
+      final client = http.Client();
       try {
-        final res = await http
-            .get(Uri.parse(info.windowsZipUrl), headers: {'User-Agent': 'AI-Scout-Club/$kCurrentAppVersion'})
-            .timeout(const Duration(minutes: 3));
+        onProgress?.call(0.03, 'กำลังเชื่อมต่อเซิร์ฟเวอร์ดาวน์โหลด v${info.version}...');
+        final req = http.Request('GET', Uri.parse(info.windowsZipUrl))
+          ..headers['User-Agent'] = 'AI-Scout-Club/$kCurrentAppVersion';
+        final streamedRes = await client.send(req).timeout(const Duration(minutes: 3));
 
-        if (res.statusCode != 200 || res.bodyBytes.length < 500000) {
-          return 'ดาวน์โหลดไฟล์อัปเดตไม่สำเร็จ (HTTP ${res.statusCode}, ขนาด ${res.bodyBytes.length} bytes)';
+        if (streamedRes.statusCode != 200) {
+          return 'ดาวน์โหลดไฟล์อัปเดตไม่สำเร็จ (HTTP ${streamedRes.statusCode})';
         }
-        if (res.bodyBytes.length < 2 || res.bodyBytes[0] != 0x50 || res.bodyBytes[1] != 0x4B) {
+
+        final total = streamedRes.contentLength ?? 0;
+        final List<int> bodyBytes = <int>[];
+        int received = 0;
+        int lastReportBytes = 0;
+
+        await for (final chunk in streamedRes.stream.timeout(const Duration(minutes: 3))) {
+          bodyBytes.addAll(chunk);
+          received += chunk.length;
+          if (received - lastReportBytes >= 65536 || (total > 0 && received >= total)) {
+            lastReportBytes = received;
+            final recvMb = (received / (1024 * 1024)).toStringAsFixed(1);
+            if (total > 0) {
+              final totalMb = (total / (1024 * 1024)).toStringAsFixed(1);
+              final frac = (received / total).clamp(0.0, 1.0);
+              final overall = 0.03 + frac * 0.77; // 3% -> 80%
+              onProgress?.call(overall, 'กำลังดาวน์โหลดไฟล์อัปเดต... $recvMb / $totalMb MB');
+            } else {
+              onProgress?.call(null, 'กำลังดาวน์โหลดไฟล์อัปเดต... $recvMb MB');
+            }
+          }
+        }
+
+        if (bodyBytes.length < 500000) {
+          return 'ดาวน์โหลดไฟล์อัปเดตไม่สำเร็จ (ขนาด ${bodyBytes.length} bytes เล็กผิดปกติ)';
+        }
+        if (bodyBytes[0] != 0x50 || bodyBytes[1] != 0x4B) {
           return 'ไฟล์อัปเดตที่โหลดมาไม่ใช่ ZIP ที่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
         }
+
+        onProgress?.call(0.83, 'ดาวน์โหลดเสร็จแล้ว กำลังบันทึกและแตกไฟล์...');
 
         final tempDir = Directory.systemTemp.path;
         final zipFile = File('$tempDir\\ai_scout_update.zip');
@@ -235,7 +273,7 @@ $sc.Save()
         final extractScript = File('$tempDir\\ai_scout_extract.ps1');
         final swapScript = File('$tempDir\\ai_scout_swap.ps1');
 
-        await zipFile.writeAsBytes(res.bodyBytes, flush: true);
+        await zipFile.writeAsBytes(bodyBytes, flush: true);
 
         final extractDirObj = Directory(extractDir);
         if (extractDirObj.existsSync()) {
@@ -276,6 +314,7 @@ Expand-Archive -LiteralPath $env:AI_SCOUT_ZIP -DestinationPath $env:AI_SCOUT_EXT
           return 'แตกไฟล์อัปเดตไม่สำเร็จ: ${extractRes.stderr.toString().trim()}';
         }
 
+        onProgress?.call(0.92, 'กำลังตรวจสอบไฟล์และเตรียมติดตั้งเวอร์ชันใหม่...');
         final sourceDir = _findExeDirectory(extractDir, exeName);
         if (sourceDir == null) {
           return 'ไม่พบไฟล์โปรแกรม ($exeName) หลังแตกไฟล์อัปเดต จึงยังไม่ปิดโปรแกรมครับ';
@@ -397,10 +436,13 @@ try {
           return 'ตัวติดตั้งอัปเดตไม่ตอบสนองภายใน 6 วินาที จึงยังไม่ปิดโปรแกรมครับ';
         }
 
-        await Future<void>.delayed(const Duration(milliseconds: 150));
+        onProgress?.call(1.0, 'เตรียมติดตั้งครบ 100%! กำลังรีสตาร์ทเป็นเวอร์ชันใหม่...');
+        await Future<void>.delayed(const Duration(milliseconds: 450));
         exit(0);
       } catch (e) {
         return 'อัปเดตอัตโนมัติไม่สำเร็จ: $e (สามารถเปิดหน้าเว็บ GitHub Releases เพื่อโหลดไฟล์ ZIP ใหม่ได้)';
+      } finally {
+        client.close();
       }
     }
 

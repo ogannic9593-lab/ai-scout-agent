@@ -252,9 +252,9 @@ class FeedViewModel extends ChangeNotifier {
     return false;
   }
 
-  Future<String?> applyUpdate() async {
+  Future<String?> applyUpdate({UpdateProgressCallback? onProgress}) async {
     if (_latestRelease == null) return 'ยังไม่มีข้อมูลเวอร์ชันล่าสุด';
-    return await _updateService.applyUpdate(_latestRelease!);
+    return await _updateService.applyUpdate(_latestRelease!, onProgress: onProgress);
   }
 
   Future<void> saveSettings(AppSettings newSettings) async {
