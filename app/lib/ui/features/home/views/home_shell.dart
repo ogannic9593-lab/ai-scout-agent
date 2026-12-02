@@ -50,6 +50,7 @@ class _HomeShellState extends State<HomeShell> {
         initialSettings: widget.viewModel.settings,
         onSave: widget.viewModel.saveSettings,
         onCreateShortcut: widget.viewModel.isWindowsPlatform ? widget.viewModel.createDesktopShortcut : null,
+        onTestGroq: widget.viewModel.testGroqConnection,
       ),
     );
   }
@@ -216,20 +217,30 @@ class _HomeShellState extends State<HomeShell> {
                   ),
                   const VerticalDivider(width: 1),
                   Expanded(
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1120),
-                        child: Column(
-                          children: [
-                            AppBar(
-                              title: Text(titles[_currentIndex]),
-                              actions: actionButtons,
+                    child: _currentIndex == 1
+                        ? Column(
+                            children: [
+                              AppBar(
+                                title: Text(titles[_currentIndex]),
+                                actions: actionButtons,
+                              ),
+                              Expanded(child: screens[_currentIndex]),
+                            ],
+                          )
+                        : Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 1280),
+                              child: Column(
+                                children: [
+                                  AppBar(
+                                    title: Text(titles[_currentIndex]),
+                                    actions: actionButtons,
+                                  ),
+                                  Expanded(child: screens[_currentIndex]),
+                                ],
+                              ),
                             ),
-                            Expanded(child: screens[_currentIndex]),
-                          ],
-                        ),
-                      ),
-                    ),
+                          ),
                   ),
                 ],
               ),

@@ -119,5 +119,9 @@ void main() {
     expect(sysQ.type, 'chat');
     final fallback = nlu.answerBuiltInFallback(sysQ.query, []);
     expect(fallback.contains('2 ชั่วโมง'), true);
+
+    expect(ThaiNluService.cleanApiKey('  "gsk_abc 123\n"  '), 'gsk_abc123');
+    final greetingReply = nlu.answerBuiltInFallback('สวัสดี', []);
+    expect(greetingReply.contains('สวัสดีครับ'), true);
   });
 }

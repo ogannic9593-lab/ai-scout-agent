@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 import '../../../../data/models/app_settings.dart';
+import '../../../../data/services/thai_nlu_service.dart';
 import '../../../core/app_theme.dart';
 
 class SettingsDialog extends StatefulWidget {
   final AppSettings initialSettings;
   final Future<void> Function(AppSettings) onSave;
   final Future<String?> Function()? onCreateShortcut;
+  final Future<String> Function(String)? onTestGroq;
 
   const SettingsDialog({
     super.key,
     required this.initialSettings,
     required this.onSave,
     this.onCreateShortcut,
+    this.onTestGroq,
   });
 
   @override
@@ -26,7 +29,11 @@ class _SettingsDialogState extends State<SettingsDialog> {
   late final TextEditingController _groqCtrl;
   late final TextEditingController _firebaseCtrl;
   bool _obscureToken = true;
+  bool _obscureGroq = true;
   bool _saving = false;
+  bool _testingGroq = false;
+  String? _groqTestStatus;
+  bool _groqTestOk = false;
   bool _creatingShortcut = false;
   String? _shortcutStatus;
   bool _shortcutSuccess = false;
@@ -60,11 +67,26 @@ class _SettingsDialogState extends State<SettingsDialog> {
       githubToken: _tokenCtrl.text.trim(),
       ntfyTopic: _ntfyCtrl.text.trim().isEmpty ? 'aiscout-club-general' : _ntfyCtrl.text.trim(),
       workerUrl: _workerCtrl.text.trim(),
-      groqApiKey: _groqCtrl.text.trim(),
+      groqApiKey: ThaiNluService.cleanApiKey(_groqCtrl.text),
       firebaseProjectId: _firebaseCtrl.text.trim(),
     );
     await widget.onSave(updated);
     if (mounted) Navigator.of(context).pop();
+  }
+
+  Future<void> _handleTestGroq() async {
+    if (widget.onTestGroq == null) return;
+    setState(() {
+      _testingGroq = true;
+      _groqTestStatus = null;
+    });
+    final res = await widget.onTestGroq!(_groqCtrl.text);
+    if (!mounted) return;
+    setState(() {
+      _testingGroq = false;
+      _groqTestOk = res == 'ok';
+      _groqTestStatus = res == 'ok' ? '✅ เชื่อมต่อ Groq AI (Llama 3.3 70B) สำเร็จ! กด "บันทึกและรีเฟรช" ได้เลย' : '❌ $res';
+    });
   }
 
   Future<void> _handleCreateShortcut() async {
@@ -137,14 +159,47 @@ class _SettingsDialogState extends State<SettingsDialog> {
               const SizedBox(height: 10),
               TextField(
                 controller: _groqCtrl,
-                obscureText: true,
-                decoration: const InputDecoration(
+                obscureText: _obscureGroq,
+                decoration: InputDecoration(
                   labelText: 'Groq Free API Key (ใช้โมเดล Llama 3.3 70B)',
                   hintText: 'gsk_...',
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                   isDense: true,
+                  suffixIcon: IconButton(
+                    icon: Icon(_obscureGroq ? Icons.visibility_off : Icons.visibility),
+                    onPressed: () => setState(() => _obscureGroq = !_obscureGroq),
+                  ),
                 ),
               ),
+              if (widget.onTestGroq != null) ...[
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: _testingGroq ? null : _handleTestGroq,
+                      icon: _testingGroq
+                          ? const SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Icon(Icons.bolt_rounded, size: 16),
+                      label: Text(_testingGroq ? 'กำลังทดสอบ...' : 'ทดสอบ Groq Key', style: const TextStyle(fontSize: 12)),
+                    ),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text('กดทดสอบเพื่อให้แน่ใจว่า Key ใช้งานได้จริง', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                    ),
+                  ],
+                ),
+                if (_groqTestStatus != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    _groqTestStatus!,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: _groqTestOk ? AppTheme.liveGreen : Colors.red,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ],
               const SizedBox(height: 10),
               TextField(
                 controller: _workerCtrl,

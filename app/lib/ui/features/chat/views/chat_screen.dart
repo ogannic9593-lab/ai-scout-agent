@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../data/models/skill_item.dart';
@@ -21,26 +23,103 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController _inputCtrl = TextEditingController();
   final ScrollController _scrollCtrl = ScrollController();
+  Timer? _scrollSettleTimer;
+
+  bool _showHistoryPanel = true;
+  bool _showRulesPanel = true;
+  String _lastSessionId = '';
+  int _lastMsgCount = 0;
+  bool _lastReplying = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncSnapshot();
+    widget.viewModel.addListener(_onVmChanged);
+    _scrollToBottom(jump: true);
+  }
+
+  @override
+  void didUpdateWidget(covariant ChatScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.viewModel != widget.viewModel) {
+      oldWidget.viewModel.removeListener(_onVmChanged);
+      widget.viewModel.addListener(_onVmChanged);
+      _syncSnapshot();
+      _scrollToBottom(jump: true);
+    }
+  }
 
   @override
   void dispose() {
+    _scrollSettleTimer?.cancel();
+    widget.viewModel.removeListener(_onVmChanged);
     _inputCtrl.dispose();
     _scrollCtrl.dispose();
     super.dispose();
+  }
+
+  void _syncSnapshot() {
+    final vm = widget.viewModel;
+    _lastSessionId = vm.activeSession.id;
+    _lastMsgCount = vm.chatMessages.length;
+    _lastReplying = vm.isChatReplying;
+  }
+
+  void _onVmChanged() {
+    if (!mounted) return;
+    final vm = widget.viewModel;
+    final sessionChanged = vm.activeSession.id != _lastSessionId;
+    final msgChanged = vm.chatMessages.length != _lastMsgCount;
+    final replyingChanged = vm.isChatReplying != _lastReplying;
+    if (sessionChanged || msgChanged || replyingChanged) {
+      _syncSnapshot();
+      _scrollToBottom(jump: sessionChanged);
+    }
+  }
+
+  void _scrollToBottom({bool jump = false}) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scrollCtrl.hasClients) return;
+      final max = _scrollCtrl.position.maxScrollExtent;
+      if (jump) {
+        _scrollCtrl.jumpTo(max);
+      } else {
+        _scrollCtrl.animateTo(
+          max,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+        );
+      }
+      _scrollSettleTimer?.cancel();
+      _scrollSettleTimer = Timer(const Duration(milliseconds: 90), () {
+        if (!mounted || !_scrollCtrl.hasClients) return;
+        final newMax = _scrollCtrl.position.maxScrollExtent;
+        if (newMax > _scrollCtrl.offset + 4) {
+          _scrollCtrl.jumpTo(newMax);
+        }
+      });
+    });
   }
 
   Future<void> _send([String? preset]) async {
     final text = (preset ?? _inputCtrl.text).trim();
     if (text.isEmpty || widget.viewModel.isChatReplying) return;
     if (preset == null) _inputCtrl.clear();
+    _scrollToBottom();
     await widget.viewModel.sendChatMessage(text);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollCtrl.hasClients) {
-        _scrollCtrl.animateTo(
-          _scrollCtrl.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOut,
-        );
+    _scrollToBottom();
+  }
+
+  void _toggleExpandChat(bool isDesktopWide) {
+    setState(() {
+      final currentlyExpanded = isDesktopWide ? (!_showHistoryPanel && !_showRulesPanel) : !_showHistoryPanel;
+      if (currentlyExpanded) {
+        _showHistoryPanel = true;
+        _showRulesPanel = true;
+      } else {
+        _showHistoryPanel = false;
+        _showRulesPanel = false;
       }
     });
   }
@@ -68,11 +147,22 @@ class _ChatScreenState extends State<ChatScreen> {
         if (isDesktopWide) {
           return Row(
             children: [
-              SizedBox(width: 240, child: _buildHistoryColumn(vm)),
-              const VerticalDivider(width: 1),
-              Expanded(flex: 3, child: _buildChatColumn(vm, showHistoryBtn: false)),
-              const VerticalDivider(width: 1),
-              SizedBox(width: 310, child: _buildRulesSidePanel(vm)),
+              if (_showHistoryPanel) ...[
+                SizedBox(width: 200, child: _buildHistoryColumn(vm)),
+                const VerticalDivider(width: 1),
+              ],
+              Expanded(
+                child: _buildChatColumn(
+                  vm,
+                  showHistorySheetBtn: false,
+                  isDesktopWide: true,
+                  isMediumWide: true,
+                ),
+              ),
+              if (_showRulesPanel) ...[
+                const VerticalDivider(width: 1),
+                SizedBox(width: 265, child: _buildRulesSidePanel(vm)),
+              ],
             ],
           );
         }
@@ -80,9 +170,18 @@ class _ChatScreenState extends State<ChatScreen> {
         if (isMediumWide) {
           return Row(
             children: [
-              SizedBox(width: 220, child: _buildHistoryColumn(vm)),
-              const VerticalDivider(width: 1),
-              Expanded(child: _buildChatColumn(vm, showHistoryBtn: false)),
+              if (_showHistoryPanel) ...[
+                SizedBox(width: 195, child: _buildHistoryColumn(vm)),
+                const VerticalDivider(width: 1),
+              ],
+              Expanded(
+                child: _buildChatColumn(
+                  vm,
+                  showHistorySheetBtn: false,
+                  isDesktopWide: false,
+                  isMediumWide: true,
+                ),
+              ),
             ],
           );
         }
@@ -90,7 +189,14 @@ class _ChatScreenState extends State<ChatScreen> {
         return Column(
           children: [
             _buildCompactRulesExpander(vm),
-            Expanded(child: _buildChatColumn(vm, showHistoryBtn: true)),
+            Expanded(
+              child: _buildChatColumn(
+                vm,
+                showHistorySheetBtn: true,
+                isDesktopWide: false,
+                isMediumWide: false,
+              ),
+            ),
           ],
         );
       },
@@ -163,8 +269,14 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  Widget _buildChatColumn(FeedViewModel vm, {required bool showHistoryBtn}) {
+  Widget _buildChatColumn(
+    FeedViewModel vm, {
+    required bool showHistorySheetBtn,
+    required bool isDesktopWide,
+    required bool isMediumWide,
+  }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isExpanded = isDesktopWide ? (!_showHistoryPanel && !_showRulesPanel) : !_showHistoryPanel;
     return Column(
       children: [
         // Active AI Model & History Controls Bar
@@ -174,11 +286,20 @@ class _ChatScreenState extends State<ChatScreen> {
           color: isDark ? const Color(0xFF161A22) : const Color(0xFFEBF2FF),
           child: Row(
             children: [
-              if (showHistoryBtn) ...[
+              if (showHistorySheetBtn) ...[
                 IconButton(
                   icon: const Icon(Icons.history_rounded, size: 20),
                   tooltip: 'ประวัติแชท & แชทใหม่',
                   onPressed: () => _openHistorySheet(vm),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                ),
+                const SizedBox(width: 8),
+              ] else ...[
+                IconButton(
+                  icon: Icon(_showHistoryPanel ? Icons.menu_open_rounded : Icons.view_sidebar_outlined, size: 19),
+                  tooltip: _showHistoryPanel ? 'ซ่อนแถบประวัติแชทซ้าย' : 'แสดงแถบประวัติแชทซ้าย',
+                  onPressed: () => setState(() => _showHistoryPanel = !_showHistoryPanel),
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                 ),
@@ -189,6 +310,8 @@ class _ChatScreenState extends State<ChatScreen> {
               Expanded(
                 child: Text(
                   'โมเดลที่ใช้งาน: ${vm.activeAiEngine}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -202,6 +325,30 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                   child: const Text('ใส่ Groq Key ฟรี', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
                 ),
+              if (isMediumWide || isDesktopWide) ...[
+                const SizedBox(width: 6),
+                TextButton.icon(
+                  onPressed: () => _toggleExpandChat(isDesktopWide),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  icon: Icon(isExpanded ? Icons.close_fullscreen_rounded : Icons.open_in_full_rounded, size: 15),
+                  label: Text(isExpanded ? 'แสดงแถบข้าง' : 'ขยายแชท', style: const TextStyle(fontSize: 11.5)),
+                ),
+              ],
+              if (isDesktopWide) ...[
+                const SizedBox(width: 4),
+                IconButton(
+                  icon: Icon(_showRulesPanel ? Icons.notifications_active_rounded : Icons.notifications_none_rounded, size: 18),
+                  tooltip: _showRulesPanel ? 'ซ่อนแถบกฎแจ้งเตือนขวา' : 'แสดงแถบกฎแจ้งเตือนขวา',
+                  onPressed: () => setState(() => _showRulesPanel = !_showRulesPanel),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                ),
+              ],
+              const SizedBox(width: 6),
               IconButton(
                 icon: const Icon(Icons.help_outline_rounded, size: 18),
                 tooltip: 'ข้อมูลการใช้งานหลายคน & Token',
@@ -214,69 +361,74 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
         // Chat Messages
         Expanded(
-          child: ListView.builder(
-            controller: _scrollCtrl,
-            padding: const EdgeInsets.all(14),
-            itemCount: vm.chatMessages.length + (vm.isChatReplying ? 1 : 0),
-            itemBuilder: (context, idx) {
-              if (idx >= vm.chatMessages.length) {
-                return Align(
-                  alignment: Alignment.centerLeft,
-                  child: Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: isDark ? AppTheme.darkCard : Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
-                        SizedBox(width: 8),
-                        Text('กำลังคิดคำตอบ...', style: TextStyle(fontSize: 13)),
-                      ],
-                    ),
-                  ),
-                );
-              }
-              final msg = vm.chatMessages[idx];
-              return Align(
-                alignment: msg.isUser ? Alignment.centerRight : Alignment.centerLeft,
-                child: Container(
-                  constraints: const BoxConstraints(maxWidth: 620),
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: msg.isUser
-                        ? AppTheme.accent
-                        : (isDark ? AppTheme.darkCard : Colors.white),
-                    borderRadius: BorderRadius.circular(14),
-                    border: msg.isUser
-                        ? null
-                        : Border.all(
-                            color: msg.isAlert
-                                ? AppTheme.liveGreen
-                                : (isDark ? AppTheme.darkBorder : const Color(0xFFDCDCD4)),
-                            width: msg.isAlert ? 1.8 : 1,
-                          ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SelectableText(
-                        msg.text,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          height: 1.48,
-                          color: msg.isUser ? Colors.white : null,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final bubbleMaxW = math.max(260.0, math.min(880.0, constraints.maxWidth * 0.84));
+              return ListView.builder(
+                controller: _scrollCtrl,
+                padding: const EdgeInsets.all(14),
+                itemCount: vm.chatMessages.length + (vm.isChatReplying ? 1 : 0),
+                itemBuilder: (context, idx) {
+                  if (idx >= vm.chatMessages.length) {
+                    return Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: isDark ? AppTheme.darkCard : Colors.white,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+                            SizedBox(width: 8),
+                            Text('กำลังคิดคำตอบ...', style: TextStyle(fontSize: 13)),
+                          ],
                         ),
                       ),
-                      for (final skill in msg.attachedSkills)
-                        _buildAttachedSkillTile(vm, skill, isDark),
-                    ],
-                  ),
-                ),
+                    );
+                  }
+                  final msg = vm.chatMessages[idx];
+                  return Align(
+                    alignment: msg.isUser ? Alignment.centerRight : Alignment.centerLeft,
+                    child: Container(
+                      constraints: BoxConstraints(maxWidth: bubbleMaxW),
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: msg.isUser
+                            ? AppTheme.accent
+                            : (isDark ? AppTheme.darkCard : Colors.white),
+                        borderRadius: BorderRadius.circular(14),
+                        border: msg.isUser
+                            ? null
+                            : Border.all(
+                                color: msg.isAlert
+                                    ? AppTheme.liveGreen
+                                    : (isDark ? AppTheme.darkBorder : const Color(0xFFDCDCD4)),
+                                width: msg.isAlert ? 1.8 : 1,
+                              ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SelectableText(
+                            msg.text,
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              height: 1.48,
+                              color: msg.isUser ? Colors.white : null,
+                            ),
+                          ),
+                          for (final skill in msg.attachedSkills)
+                            _buildAttachedSkillTile(vm, skill, isDark),
+                        ],
+                      ),
+                    ),
+                  );
+                },
               );
             },
           ),

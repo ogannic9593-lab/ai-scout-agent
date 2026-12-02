@@ -439,9 +439,13 @@ class FeedViewModel extends ChangeNotifier {
       }
 
       // Open-ended / ChatGPT-style conversation with full history + AI Scout Club knowledge
-      final llmReply = await _nluService.askRemoteLlm(clean, session.messages, _settings, _items);
-      if (llmReply != null && llmReply.trim().isNotEmpty) {
-        _appendBotMessage(llmReply.trim());
+      if (_nluService.hasLiveLlmConfigured(_settings)) {
+        final llmReply = await _nluService.askRemoteLlm(clean, session.messages, _settings, _items);
+        if (llmReply != null && llmReply.trim().isNotEmpty) {
+          _appendBotMessage(llmReply.trim());
+        } else {
+          _appendBotMessage('⚠️ ไม่ได้รับคำตอบจาก AI ภายนอก กรุณาตรวจสอบ Groq API Key หรือการเชื่อมต่ออินเทอร์เน็ตในหน้า ⚙️ ตั้งค่า');
+        }
         return;
       }
 
@@ -463,6 +467,8 @@ class FeedViewModel extends ChangeNotifier {
     await _repository.saveReminders(_reminders);
     notifyListeners();
   }
+
+  Future<String> testGroqConnection(String rawKey) => _nluService.testGroqKey(rawKey);
 
   Future<String> sendTestNtfy() async {
     return await _nluService.sendNtfyPush(

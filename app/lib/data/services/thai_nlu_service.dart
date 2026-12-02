@@ -60,14 +60,17 @@ class ThaiNluService {
     'ธันวาคม': 12, 'ธ.ค.': 12, 'ธค': 12, 'ธันวา': 12,
   };
 
+  static String cleanApiKey(String raw) =>
+      raw.trim().replaceAll('"', '').replaceAll("'", '').replaceAll(RegExp(r'\s+'), '');
+
   bool hasLiveLlmConfigured(AppSettings settings) =>
-      settings.workerUrl.trim().isNotEmpty || settings.groqApiKey.trim().isNotEmpty;
+      settings.workerUrl.trim().isNotEmpty || cleanApiKey(settings.groqApiKey).isNotEmpty;
 
   String activeEngineLabel(AppSettings settings) {
     if (settings.workerUrl.trim().isNotEmpty) {
       return 'Llama 3.3 70B (Cloudflare Club AI • ตอบได้ทุกเรื่อง)';
     }
-    if (settings.groqApiKey.trim().isNotEmpty) {
+    if (cleanApiKey(settings.groqApiKey).isNotEmpty) {
       return 'Llama 3.3 70B Versatile (Groq Free AI • ตอบได้ทุกเรื่อง)';
     }
     return 'Built-in Assistant (โหมดออฟไลน์ • ใส่ Groq Key ฟรีเพื่อคุยได้เหมือน GPT)';
@@ -270,16 +273,78 @@ $topSkills
 สไตล์การตอบ: ตอบภาษาไทยสุภาพ ชัดเจน ตรงประเด็น ไม่ตอบมั่ว และถ้าไม่แน่ใจให้บอกตามตรง''';
   }
 
+  String _extractApiError(http.Response res) {
+    try {
+      final decoded = json.decode(utf8.decode(res.bodyBytes));
+      if (decoded is Map<String, dynamic>) {
+        final err = decoded['error'];
+        if (err is Map<String, dynamic> && err['message'] != null) {
+          return err['message'].toString();
+        }
+        if (err != null) return err.toString();
+        if (decoded['message'] != null) return decoded['message'].toString();
+      }
+    } catch (_) {}
+    final raw = utf8.decode(res.bodyBytes, allowMalformed: true).trim();
+    return raw.length > 160 ? '${raw.substring(0, 160)}...' : raw;
+  }
+
+  Future<http.Response> _postGroq(String apiKey, String model, List<Map<String, String>> messages, {int maxTokens = 800}) {
+    return http
+        .post(
+          Uri.parse('https://api.groq.com/openai/v1/chat/completions'),
+          headers: {
+            'Authorization': 'Bearer $apiKey',
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'User-Agent': 'AI-Scout-Club/2.1.2',
+          },
+          body: json.encode({
+            'model': model,
+            'messages': messages,
+            'temperature': 0.5,
+            'max_tokens': maxTokens,
+          }),
+        )
+        .timeout(const Duration(seconds: 25));
+  }
+
+  Future<String> testGroqKey(String rawKey) async {
+    final key = cleanApiKey(rawKey);
+    if (key.isEmpty) return 'กรุณาวาง Groq API Key ก่อนทดสอบ';
+    try {
+      final res = await _postGroq(
+        key,
+        'llama-3.3-70b-versatile',
+        const [
+          {'role': 'user', 'content': 'Reply with OK only.'},
+        ],
+        maxTokens: 10,
+      );
+      if (res.statusCode == 200) return 'ok';
+      final msg = _extractApiError(res);
+      if (res.statusCode == 401) return 'Key ไม่ถูกต้องหรือหมดอายุ (HTTP 401): $msg';
+      if (res.statusCode == 403) return 'ถูกปฏิเสธการเข้าถึงจาก Groq/Cloudflare (HTTP 403): $msg';
+      return 'Groq ตอบกลับ HTTP ${res.statusCode}: $msg';
+    } catch (e) {
+      return 'เชื่อมต่อ api.groq.com ไม่สำเร็จ: $e';
+    }
+  }
+
   Future<String?> askRemoteLlm(
     String userText,
     List<ChatMessage> history,
     AppSettings settings,
     List<SkillItem> feedContext,
   ) async {
+    final workerUrl = settings.workerUrl.trim();
+    final groqKey = cleanApiKey(settings.groqApiKey);
+    if (workerUrl.isEmpty && groqKey.isEmpty) return null;
+
     final sysPrompt = _buildSystemPrompt(feedContext, settings);
 
     // Build multi-turn OpenAI-compatible messages list (last 12 turns)
-    final recent = history.where((m) => m.id != 'welcome').toList();
+    final recent = history.where((m) => m.id != 'welcome' && m.text.trim().isNotEmpty).toList();
     final slice = recent.length > 12 ? recent.sublist(recent.length - 12) : recent;
     final apiMessages = <Map<String, String>>[
       {'role': 'system', 'content': sysPrompt},
@@ -291,48 +356,56 @@ $topSkills
     }
 
     try {
-      if (settings.workerUrl.trim().isNotEmpty) {
-        final base = settings.workerUrl.trim().replaceAll(RegExp(r'/$'), '');
+      if (workerUrl.isNotEmpty) {
+        final base = workerUrl.replaceAll(RegExp(r'/$'), '');
         final res = await http
             .post(
               Uri.parse('$base/chat'),
-              headers: {'Content-Type': 'application/json'},
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'User-Agent': 'AI-Scout-Club/2.1.2',
+              },
               body: json.encode({'messages': apiMessages, 'message': userText}),
             )
-            .timeout(const Duration(seconds: 20));
+            .timeout(const Duration(seconds: 25));
         if (res.statusCode == 200) {
           final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-          return data['reply']?.toString();
+          final reply = data['reply']?.toString().trim();
+          if (reply != null && reply.isNotEmpty) return reply;
+          return '⚠️ Cloudflare Worker ตอบกลับว่างเปล่า กรุณาลองใหม่อีกครั้ง';
         }
         if (res.statusCode == 429) {
           return '⚠️ ขณะนี้มีผู้ใช้งานแชทพร้อมกันจำนวนมาก (Rate Limit ชั่วคราว) ลองส่งใหม่อีกครั้งในสักครู่นะครับ';
         }
-      } else if (settings.groqApiKey.trim().isNotEmpty) {
-        final res = await http
-            .post(
-              Uri.parse('https://api.groq.com/openai/v1/chat/completions'),
-              headers: {
-                'Authorization': 'Bearer ${settings.groqApiKey.trim()}',
-                'Content-Type': 'application/json',
-              },
-              body: json.encode({
-                'model': 'llama-3.3-70b-versatile',
-                'messages': apiMessages,
-                'temperature': 0.5,
-                'max_tokens': 800,
-              }),
-            )
-            .timeout(const Duration(seconds: 20));
+        return '⚠️ Cloudflare Worker Error (HTTP ${res.statusCode}): ${_extractApiError(res)}';
+      }
+
+      if (groqKey.isNotEmpty) {
+        var res = await _postGroq(groqKey, 'llama-3.3-70b-versatile', apiMessages);
+        if (res.statusCode == 400 || res.statusCode == 404) {
+          final errLower = _extractApiError(res).toLowerCase();
+          if (errLower.contains('model')) {
+            res = await _postGroq(groqKey, 'llama-3.1-8b-instant', apiMessages);
+          }
+        }
         if (res.statusCode == 200) {
           final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-          return data['choices']?[0]?['message']?['content']?.toString();
+          final content = data['choices']?[0]?['message']?['content']?.toString().trim();
+          if (content != null && content.isNotEmpty) return content;
+          return '⚠️ Groq AI ตอบกลับว่างเปล่า กรุณาลองถามใหม่อีกครั้งครับ';
         }
+        final errMsg = _extractApiError(res);
         if (res.statusCode == 401) {
-          return '⚠️ Groq API Key ไม่ถูกต้องหรือหมดอายุ กรุณาตรวจสอบในหน้าตั้งค่า (⚙️) ครับ';
+          return '⚠️ Groq API Key ไม่ถูกต้องหรือหมดอายุ (HTTP 401) กรุณาตรวจสอบในหน้าตั้งค่า (⚙️)\nรายละเอียด: $errMsg';
+        }
+        if (res.statusCode == 403) {
+          return '⚠️ ไม่สามารถเชื่อมต่อ Groq API ได้ (HTTP 403: $errMsg) — หากใช้ VPN/เน็ตโรงเรียน ลองตรวจสอบสิทธิ์ของ Key ที่ console.groq.com ด้วยครับ';
         }
         if (res.statusCode == 429) {
           return '⚠️ โควต้า Groq API ชั่วคราวเต็ม (HTTP 429) รอสักครู่แล้วถามใหม่ได้เลยครับ';
         }
+        return '⚠️ Groq API Error (HTTP ${res.statusCode}): $errMsg';
       }
     } catch (e) {
       return '⚠️ เชื่อมต่อ AI ไม่สำเร็จชั่วคราว ($e)';
@@ -352,7 +425,7 @@ $topSkills
           '💡 หมายเหตุ: ตอนนี้แชทยังใช้โหมดออฟไลน์ในเครื่องอยู่ — ถ้าอยากให้แชทนี้ตอบได้ทุกเรื่องเหมือน ChatGPT แนะนำให้ใส่ Groq API Key ฟรี (ไม่ใช้บัตร) ในหน้า ⚙️ ตั้งค่า ครับ!';
     }
 
-    if (RegExp(r'^(สวัสดี|หวัดดี|ดีครับ|ดีค่ะ|hello|hi)\b').hasMatch(lower)) {
+    if (RegExp(r'^(สวัสดี|หวัดดี|ดีครับ|ดีค่ะ|hello|hi)(?:\s|$|!|ครับ|ค่ะ)').hasMatch(lower)) {
       return 'สวัสดีครับ! 👋 ตอนนี้ผมทำงานในโหมดผู้ช่วยในเครื่อง (ยังไม่เชื่อมต่อ Groq AI Key)\n'
           '• คุณสามารถสั่งตั้งเตือน เช่น "วันที่ 2 ธันวา เตือนส่งงานภาษาไทย"\n'
           '• สั่งเฝ้าสกิล เช่น "เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย"\n'
