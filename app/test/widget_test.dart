@@ -128,6 +128,8 @@ void main() {
     expect(ThaiNluService.detectProvider('AQ.Ab8TestKey123'), 'gemini');
     expect(ThaiNluService.detectProvider('sk-or-v1-test'), 'openrouter');
     expect(ThaiNluService.detectProvider('gsk_test123'), 'groq');
+    expect(const AppSettings().workerUrl, kDefaultWorkerUrl);
+    expect(nlu.activeEngineLabel(const AppSettings()).contains('Club Worker AI'), true);
 
     final sysPrompt = nlu.buildSystemPrompt(
       feedContext: const [],

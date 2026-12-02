@@ -29,13 +29,14 @@ class SkillsRepository {
 
   Future<AppSettings> getSettings() async {
     final prefs = await SharedPreferences.getInstance();
+    final savedWorker = prefs.getString(_workerKey);
     return AppSettings(
       githubRepo: prefs.getString(_githubRepoKey) ?? 'ogannic9593-lab/ai-scout-agent',
       githubToken: prefs.getString(_githubTokenKey) ?? '',
       firebaseProjectId: prefs.getString(_firebaseProjectKey) ?? '',
       customFeedUrl: prefs.getString(_customUrlKey) ?? '',
       ntfyTopic: prefs.getString(_ntfyKey) ?? 'aiscout-club-general',
-      workerUrl: prefs.getString(_workerKey) ?? '',
+      workerUrl: (savedWorker == null || savedWorker.trim().isEmpty) ? kDefaultWorkerUrl : savedWorker.trim(),
       groqApiKey: prefs.getString(_groqKey) ?? '',
       isDarkMode: prefs.getBool(_darkModeKey) ?? false,
     );
@@ -43,12 +44,13 @@ class SkillsRepository {
 
   Future<void> saveSettings(AppSettings settings) async {
     final prefs = await SharedPreferences.getInstance();
+    final worker = settings.workerUrl.trim();
     await prefs.setString(_githubRepoKey, settings.githubRepo.trim());
     await prefs.setString(_githubTokenKey, settings.githubToken.trim());
     await prefs.setString(_firebaseProjectKey, settings.firebaseProjectId.trim());
     await prefs.setString(_customUrlKey, settings.customFeedUrl.trim());
     await prefs.setString(_ntfyKey, settings.ntfyTopic.trim());
-    await prefs.setString(_workerKey, settings.workerUrl.trim());
+    await prefs.setString(_workerKey, worker.isEmpty ? kDefaultWorkerUrl : worker);
     await prefs.setString(_groqKey, settings.groqApiKey.trim());
     await prefs.setBool(_darkModeKey, settings.isDarkMode);
   }

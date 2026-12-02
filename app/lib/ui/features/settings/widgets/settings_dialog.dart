@@ -84,8 +84,10 @@ class _SettingsDialogState extends State<SettingsDialog> {
     if (!mounted) return;
     setState(() {
       _testingGroq = false;
-      _groqTestOk = res == 'ok_free' || res.startsWith('ok:');
-      if (res == 'ok_free') {
+      _groqTestOk = res == 'ok_free' || res == 'ok_worker' || res.startsWith('ok:');
+      if (res == 'ok_worker') {
+        _groqTestStatus = '✅ เชื่อมต่อ Club Worker AI สำเร็จ! พร้อมใช้งานทุกเครื่องโดยไม่ต้องใส่ Key';
+      } else if (res == 'ok_free') {
         _groqTestStatus = '✅ เชื่อมต่อ Club Cloud AI ฟรีสำเร็จ! คุยได้ทันทีโดยไม่ต้องใส่ Key';
       } else if (res.startsWith('ok:')) {
         final model = res.substring(3);

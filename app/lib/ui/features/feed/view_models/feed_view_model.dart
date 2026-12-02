@@ -490,7 +490,8 @@ class FeedViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<String> testGroqConnection(String rawKey) => _nluService.testGroqKey(rawKey);
+  Future<String> testGroqConnection(String rawKey) =>
+      _nluService.testGroqKey(rawKey, workerUrl: _settings.workerUrl);
 
   Future<String> sendTestNtfy() async {
     return await _nluService.sendNtfyPush(

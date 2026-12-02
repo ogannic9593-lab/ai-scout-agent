@@ -79,25 +79,27 @@ class ThaiNluService {
       settings.workerUrl.trim().isNotEmpty || cleanApiKey(settings.groqApiKey).isNotEmpty;
 
   String activeEngineLabel(AppSettings settings) {
+    final apiKey = cleanApiKey(settings.groqApiKey);
+    if (apiKey.isNotEmpty) {
+      final provider = detectProvider(apiKey);
+      switch (provider) {
+        case 'gemini':
+          return 'Google Gemini AI (ตอบได้ทุกเรื่อง)';
+        case 'openrouter':
+          return 'OpenRouter AI (ตอบได้ทุกเรื่อง)';
+        case 'openai':
+          return 'OpenAI ChatGPT (ตอบได้ทุกเรื่อง)';
+        case 'groq':
+          final m = (_cachedGroqKey == apiKey && _cachedGroqModel != null)
+              ? _cachedGroqModel!
+              : 'Auto Model';
+          return 'Groq AI ($m • ตอบได้ทุกเรื่อง)';
+      }
+    }
     if (settings.workerUrl.trim().isNotEmpty) {
-      return 'Club Worker AI (Llama 3.3 70B • ตอบได้ทุกเรื่อง)';
+      return 'Club Worker AI (พร้อมใช้ทันที • ตอบได้ทุกเรื่อง)';
     }
-    final provider = detectProvider(settings.groqApiKey);
-    switch (provider) {
-      case 'gemini':
-        return 'Google Gemini AI (ตอบได้ทุกเรื่อง)';
-      case 'openrouter':
-        return 'OpenRouter AI (ตอบได้ทุกเรื่อง)';
-      case 'openai':
-        return 'OpenAI ChatGPT (ตอบได้ทุกเรื่อง)';
-      case 'groq':
-        final m = (_cachedGroqKey == cleanApiKey(settings.groqApiKey) && _cachedGroqModel != null)
-            ? _cachedGroqModel!
-            : 'Auto Model';
-        return 'Groq AI ($m • ตอบได้ทุกเรื่อง)';
-      default:
-        return 'Club Cloud AI (ฟรี พร้อมใช้ทันที • ตอบได้ทุกเรื่อง)';
-    }
+    return 'Club Cloud AI (ฟรี พร้อมใช้ทันที • ตอบได้ทุกเรื่อง)';
   }
 
   static String categoryLabelFor(String id) {
@@ -585,9 +587,25 @@ $topSkills
     return (content: null, cooldownError: null);
   }
 
-  Future<String> testGroqKey(String rawKey) async {
+  Future<String> testGroqKey(String rawKey, {String workerUrl = ''}) async {
     final key = cleanApiKey(rawKey);
     if (key.isEmpty) {
+      final w = workerUrl.trim().replaceAll(RegExp(r'/$'), '');
+      if (w.isNotEmpty) {
+        try {
+          final res = await http
+              .post(
+                Uri.parse('$w/chat'),
+                headers: const {'Content-Type': 'application/json', 'Accept': 'application/json'},
+                body: json.encode({'message': 'Reply OK only.'}),
+              )
+              .timeout(const Duration(seconds: 20));
+          if (res.statusCode == 200) return 'ok_worker';
+          return 'Club Worker HTTP ${res.statusCode}: ${_extractApiError(res)}';
+        } catch (e) {
+          return 'เชื่อมต่อ Club Worker ไม่สำเร็จ: $e';
+        }
+      }
       final freeRes = await _callFreeCloudAi(const [
         {'role': 'user', 'content': 'Reply OK only.'},
       ], maxTokens: 10);
@@ -677,27 +695,8 @@ $topSkills
     String? providerNote;
 
     try {
-      if (workerUrl.isNotEmpty) {
-        final base = workerUrl.replaceAll(RegExp(r'/$'), '');
-        final res = await http
-            .post(
-              Uri.parse('$base/chat'),
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-                'User-Agent': 'AI-Scout-Club/2.1.6',
-              },
-              body: json.encode({'messages': apiMessages, 'message': userText}),
-            )
-            .timeout(const Duration(seconds: 25));
-        if (res.statusCode == 200) {
-          final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-          final reply = data['reply']?.toString().trim();
-          if (reply != null && reply.isNotEmpty) return reply;
-        } else {
-          providerNote = 'Cloudflare Worker HTTP ${res.statusCode}';
-        }
-      } else if (apiKey.isNotEmpty) {
+      // 1. Personal API key first (if explicitly configured by the user)
+      if (apiKey.isNotEmpty) {
         final provider = detectProvider(apiKey);
         if (provider == 'gemini') {
           final res = await _callGemini(apiKey, apiMessages);
@@ -733,6 +732,35 @@ $topSkills
           final res = await _callGroqAuto(apiKey, apiMessages);
           if (res.content != null) return res.content;
           providerNote = 'Groq (${res.error})';
+        }
+      }
+
+      // 2. Club Cloudflare Worker (default zero-setup engine for all club members & backup if personal key fails)
+      if (workerUrl.isNotEmpty) {
+        final base = workerUrl.replaceAll(RegExp(r'/$'), '');
+        final res = await http
+            .post(
+              Uri.parse('$base/chat'),
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'User-Agent': 'AI-Scout-Club/2.1.7',
+              },
+              body: json.encode({'messages': apiMessages, 'message': userText}),
+            )
+            .timeout(const Duration(seconds: 28));
+        if (res.statusCode == 200) {
+          final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+          final reply = data['reply']?.toString().trim();
+          if (reply != null && reply.isNotEmpty) {
+            if (providerNote != null && providerNote.isNotEmpty) {
+              return '$reply\n\n—\n💡 *(คีย์ส่วนตัวมีปัญหา [$providerNote] ระบบจึงสลับมาใช้ Club Worker AI ให้แทนอัตโนมัติครับ)*';
+            }
+            return reply;
+          }
+        } else {
+          final wErr = 'Club Worker HTTP ${res.statusCode}: ${_extractApiError(res)}';
+          providerNote = providerNote == null ? wErr : '$providerNote | $wErr';
         }
       }
 

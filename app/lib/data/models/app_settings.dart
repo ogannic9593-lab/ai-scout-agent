@@ -1,3 +1,5 @@
+const String kDefaultWorkerUrl = 'https://ai-scout-club.o-gan-nic9593.workers.dev';
+
 class AppSettings {
   final String githubRepo;
   final String githubToken;
@@ -14,7 +16,7 @@ class AppSettings {
     this.firebaseProjectId = '',
     this.customFeedUrl = '',
     this.ntfyTopic = 'aiscout-club-general',
-    this.workerUrl = '',
+    this.workerUrl = kDefaultWorkerUrl,
     this.groqApiKey = '',
     this.isDarkMode = false,
   });
