@@ -6,6 +6,7 @@ import 'package:ai_scout_agent/data/models/feed_result.dart';
 import 'package:ai_scout_agent/data/models/release_info.dart';
 import 'package:ai_scout_agent/data/models/skill_item.dart';
 import 'package:ai_scout_agent/data/repositories/skills_repository.dart';
+import 'package:ai_scout_agent/data/services/local_installer_service.dart';
 import 'package:ai_scout_agent/data/services/skills_service.dart';
 import 'package:ai_scout_agent/data/services/thai_nlu_service.dart';
 import 'package:ai_scout_agent/data/services/update_service.dart';
@@ -43,6 +44,14 @@ class _FakeSkillsService extends SkillsService {
   }
 }
 
+class _FakeLocalInstallerService extends LocalInstallerService {
+  @override
+  bool get isSupported => false;
+
+  @override
+  Future<Set<String>> listInstalledSkills() async => <String>{};
+}
+
 class _FakeUpdateService extends UpdateService {
   @override
   Future<ReleaseInfo?> checkLatestRelease(AppSettings settings) async {
@@ -62,6 +71,7 @@ void main() {
     final repository = SkillsRepository(_FakeSkillsService());
     final viewModel = FeedViewModel(
       repository,
+      installerService: _FakeLocalInstallerService(),
       updateService: _FakeUpdateService(),
     );
 
@@ -71,6 +81,8 @@ void main() {
 
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Sample AI Skill'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
     viewModel.dispose();
   });
 
