@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/app_settings.dart';
 import '../models/release_info.dart';
 
-const String kCurrentAppVersion = '2.1.0';
+const String kCurrentAppVersion = '2.1.1';
 
 class UpdateService {
   bool isNewerVersion(String latestTag, String currentVersion) {
@@ -86,10 +86,95 @@ class UpdateService {
     return const ReleaseInfo(
       version: kCurrentAppVersion,
       tagName: 'v$kCurrentAppVersion',
-      notes: 'AI Scout Club v$kCurrentAppVersion\n• ฟิลเตอร์แบบ YouTube/TikTok (เรียงดาว/ยอดติดตั้ง/คะแนน)\n• คัดแยก 7 หมวดหมู่ชมรมโสตฯ\n• อธิบายประโยชน์/ความแตกต่าง/วิธีใช้จากการวิเคราะห์ต้นทาง\n• ติดตั้ง Skill ลง Global ในตัวโปรแกรม Windows\n• ห้อง Chat AI สั่งตั้งเตือน & เฝ้าสกิล 24 ชม.',
+      notes: 'AI Scout Club v$kCurrentAppVersion\n• แก้ไขระบบอัปเดตอัตโนมัติบน Windows ให้โหลด แตกไฟล์ และสลับเวอร์ชันใหม่ได้จริง\n• สร้างทางลัด AI Scout Club บนหน้าจอ Desktop อัตโนมัติ\n• แสดงเลขเวอร์ชันในหน้าหลักของโปรแกรม\n• ฟิลเตอร์แบบ YouTube/TikTok และ Chat AI หลายห้องแชท',
       htmlUrl: 'https://github.com/ogannic9593-lab/ai-scout-agent/releases',
       hasUpdate: false,
     );
+  }
+
+  Future<void> _writeUtf8BomFile(File file, String content) async {
+    final bytes = <int>[0xEF, 0xBB, 0xBF, ...utf8.encode(content)];
+    await file.writeAsBytes(bytes, flush: true);
+  }
+
+  String? _findExeDirectory(String rootPath, String exeName) {
+    final direct = File('$rootPath\\$exeName');
+    if (direct.existsSync()) return rootPath;
+
+    final rootDir = Directory(rootPath);
+    if (!rootDir.existsSync()) return null;
+    for (final entity in rootDir.listSync(recursive: true, followLinks: false)) {
+      if (entity is File) {
+        final name = entity.uri.pathSegments.isNotEmpty ? entity.uri.pathSegments.last : '';
+        if (name.toLowerCase() == exeName.toLowerCase()) {
+          return entity.parent.path;
+        }
+      }
+    }
+    return null;
+  }
+
+  Future<String?> ensureDesktopShortcut({String? targetExePath}) async {
+    if (!Platform.isWindows || Platform.environment.containsKey('FLUTTER_TEST')) {
+      return null;
+    }
+
+    final exePath = targetExePath ?? Platform.resolvedExecutable;
+    final exeFile = File(exePath);
+    if (!exeFile.existsSync()) {
+      return 'ไม่พบไฟล์โปรแกรมสำหรับสร้างทางลัด';
+    }
+
+    final tempDir = Directory.systemTemp.path;
+    final scriptFile = File('$tempDir\\ai_scout_shortcut.ps1');
+
+    try {
+      const script = r'''
+$ErrorActionPreference = 'Stop'
+$desktop = [Environment]::GetFolderPath('Desktop')
+if ([string]::IsNullOrWhiteSpace($desktop)) {
+  throw 'Desktop folder not found'
+}
+$lnkPath = Join-Path $desktop 'AI Scout Club.lnk'
+$ws = New-Object -ComObject WScript.Shell
+$sc = $ws.CreateShortcut($lnkPath)
+$sc.TargetPath = $env:AI_SCOUT_EXE
+$sc.WorkingDirectory = $env:AI_SCOUT_DIR
+$sc.IconLocation = "$($env:AI_SCOUT_EXE),0"
+$sc.Description = 'AI Scout Club - 24/7 Skill Radar'
+$sc.Save()
+''';
+      await _writeUtf8BomFile(scriptFile, script);
+
+      final result = await Process.run(
+        'powershell.exe',
+        [
+          '-NoProfile',
+          '-WindowStyle',
+          'Hidden',
+          '-ExecutionPolicy',
+          'Bypass',
+          '-File',
+          scriptFile.path,
+        ],
+        environment: {
+          'AI_SCOUT_EXE': exePath,
+          'AI_SCOUT_DIR': exeFile.parent.path,
+        },
+      ).timeout(const Duration(seconds: 15));
+
+      if (result.exitCode != 0) {
+        final err = result.stderr.toString().trim();
+        return err.isEmpty ? 'สร้างทางลัดบน Desktop ไม่สำเร็จ (Exit ${result.exitCode})' : 'สร้างทางลัดไม่สำเร็จ: $err';
+      }
+      return null;
+    } catch (e) {
+      return 'สร้างทางลัดบน Desktop ไม่สำเร็จ: $e';
+    } finally {
+      try {
+        if (scriptFile.existsSync()) scriptFile.deleteSync();
+      } catch (_) {}
+    }
   }
 
   Future<String?> applyUpdate(ReleaseInfo info) async {
@@ -110,38 +195,175 @@ class UpdateService {
         return null;
       }
 
+      final exeFile = File(Platform.resolvedExecutable);
+      final appDir = exeFile.parent.path;
+      final exeName = exeFile.uri.pathSegments.isNotEmpty ? exeFile.uri.pathSegments.last : 'ai_scout_agent.exe';
+
+      // Verify folder write permission before downloading or closing the app
       try {
-        final res = await http.get(Uri.parse(info.windowsZipUrl)).timeout(const Duration(minutes: 2));
-        if (res.statusCode != 200) {
-          return 'ดาวน์โหลดไฟล์อัปเดตไม่สำเร็จ (HTTP ${res.statusCode})';
+        final probe = File('$appDir\\.ai_scout_write_probe');
+        await probe.writeAsString('ok', flush: true);
+        if (probe.existsSync()) await probe.delete();
+      } catch (e) {
+        return 'ไม่สามารถเขียนไฟล์ทับในโฟลเดอร์โปรแกรมได้ ($e) แนะนำให้ย้ายโฟลเดอร์โปรแกรมออกจาก Program Files ไปไว้ใน Desktop หรือ Downloads';
+      }
+
+      try {
+        final res = await http
+            .get(Uri.parse(info.windowsZipUrl), headers: {'User-Agent': 'AI-Scout-Club/$kCurrentAppVersion'})
+            .timeout(const Duration(minutes: 3));
+
+        if (res.statusCode != 200 || res.bodyBytes.length < 500000) {
+          return 'ดาวน์โหลดไฟล์อัปเดตไม่สำเร็จ (HTTP ${res.statusCode}, ขนาด ${res.bodyBytes.length} bytes)';
+        }
+        if (res.bodyBytes.length < 2 || res.bodyBytes[0] != 0x50 || res.bodyBytes[1] != 0x4B) {
+          return 'ไฟล์อัปเดตที่โหลดมาไม่ใช่ ZIP ที่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
         }
 
         final tempDir = Directory.systemTemp.path;
         final zipFile = File('$tempDir\\ai_scout_update.zip');
         final extractDir = '$tempDir\\ai_scout_extract';
+        final extractScript = File('$tempDir\\ai_scout_extract.ps1');
         final swapScript = File('$tempDir\\ai_scout_swap.ps1');
-        final appDir = File(Platform.resolvedExecutable).parent.path;
-        final exeName = File(Platform.resolvedExecutable).uri.pathSegments.last;
 
-        await zipFile.writeAsBytes(res.bodyBytes);
+        await zipFile.writeAsBytes(res.bodyBytes, flush: true);
 
-        final scriptContent = '''
-Start-Sleep -Seconds 2
-if (Test-Path "$extractDir") { Remove-Item "$extractDir" -Recurse -Force }
-Expand-Archive -Path "${zipFile.path}" -DestinationPath "$extractDir" -Force
-Copy-Item -Path "$extractDir\\*" -Destination "$appDir" -Recurse -Force
-Start-Process -FilePath "$appDir\\$exeName"
+        final extractDirObj = Directory(extractDir);
+        if (extractDirObj.existsSync()) {
+          await extractDirObj.delete(recursive: true);
+        }
+
+        const extractPs = r'''
+$ErrorActionPreference = 'Stop'
+if (Test-Path -LiteralPath $env:AI_SCOUT_EXTRACT) {
+  Remove-Item -LiteralPath $env:AI_SCOUT_EXTRACT -Recurse -Force
+}
+Expand-Archive -LiteralPath $env:AI_SCOUT_ZIP -DestinationPath $env:AI_SCOUT_EXTRACT -Force
 ''';
-        await swapScript.writeAsString(scriptContent);
+        await _writeUtf8BomFile(extractScript, extractPs);
+
+        final extractRes = await Process.run(
+          'powershell.exe',
+          [
+            '-NoProfile',
+            '-WindowStyle',
+            'Hidden',
+            '-ExecutionPolicy',
+            'Bypass',
+            '-File',
+            extractScript.path,
+          ],
+          environment: {
+            'AI_SCOUT_ZIP': zipFile.path,
+            'AI_SCOUT_EXTRACT': extractDir,
+          },
+        ).timeout(const Duration(minutes: 2));
+
+        try {
+          if (extractScript.existsSync()) extractScript.deleteSync();
+        } catch (_) {}
+
+        if (extractRes.exitCode != 0) {
+          return 'แตกไฟล์อัปเดตไม่สำเร็จ: ${extractRes.stderr.toString().trim()}';
+        }
+
+        final sourceDir = _findExeDirectory(extractDir, exeName);
+        if (sourceDir == null) {
+          return 'ไม่พบไฟล์โปรแกรม ($exeName) หลังแตกไฟล์อัปเดต จึงยังไม่ปิดโปรแกรมครับ';
+        }
+
+        const swapPs = r'''
+$ErrorActionPreference = 'Continue'
+$logPath = Join-Path $env:TEMP 'ai_scout_update.log'
+function Write-Log($msg) {
+  $ts = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+  Add-Content -LiteralPath $logPath -Value "[$ts] $msg" -Encoding UTF8
+}
+
+try {
+  $appPid = [int]$env:AI_SCOUT_PID
+  $src = $env:AI_SCOUT_SRC
+  $dst = $env:AI_SCOUT_DST
+  $exeName = $env:AI_SCOUT_EXE_NAME
+  $targetExe = Join-Path $dst $exeName
+
+  Write-Log "Updater started (PID=$appPid, src=$src, dst=$dst)"
+  Wait-Process -Id $appPid -Timeout 20 -ErrorAction SilentlyContinue
+
+  for ($i = 0; $i -lt 15; $i++) {
+    $running = Get-Process -ErrorAction SilentlyContinue | Where-Object {
+      try { $_.Path -eq $targetExe } catch { $false }
+    }
+    if (-not $running) { break }
+    Start-Sleep -Milliseconds 500
+  }
+  Start-Sleep -Milliseconds 500
+
+  & robocopy.exe "$src" "$dst" /E /IS /IT /R:8 /W:1 /NFL /NDL /NJH /NJS | Out-Null
+  $rc = $LASTEXITCODE
+  Write-Log "Robocopy exit code=$rc"
+
+  if ($rc -ge 8) {
+    for ($attempt = 1; $attempt -le 5; $attempt++) {
+      try {
+        Copy-Item -Path "$src\*" -Destination $dst -Recurse -Force -ErrorAction Stop
+        Write-Log "Fallback Copy-Item succeeded on attempt $attempt"
+        break
+      } catch {
+        Write-Log "Copy attempt $attempt failed: $_"
+        Start-Sleep -Seconds 1
+      }
+    }
+  }
+
+  try {
+    $desktop = [Environment]::GetFolderPath('Desktop')
+    if (-not [string]::IsNullOrWhiteSpace($desktop)) {
+      $lnkPath = Join-Path $desktop 'AI Scout Club.lnk'
+      $ws = New-Object -ComObject WScript.Shell
+      $sc = $ws.CreateShortcut($lnkPath)
+      $sc.TargetPath = $targetExe
+      $sc.WorkingDirectory = $dst
+      $sc.IconLocation = "$targetExe,0"
+      $sc.Description = 'AI Scout Club - 24/7 Skill Radar'
+      $sc.Save()
+      Write-Log "Desktop shortcut updated: $lnkPath"
+    }
+  } catch {
+    Write-Log "Desktop shortcut warning: $_"
+  }
+
+  Write-Log "Launching updated app: $targetExe"
+  Start-Process -FilePath $targetExe -WorkingDirectory $dst
+} catch {
+  Write-Log "Fatal updater error: $_"
+}
+''';
+        await _writeUtf8BomFile(swapScript, swapPs);
 
         await Process.start(
           'powershell.exe',
-          ['-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', swapScript.path],
+          [
+            '-NoProfile',
+            '-WindowStyle',
+            'Hidden',
+            '-ExecutionPolicy',
+            'Bypass',
+            '-File',
+            swapScript.path,
+          ],
+          environment: {
+            'AI_SCOUT_PID': '$pid',
+            'AI_SCOUT_SRC': sourceDir,
+            'AI_SCOUT_DST': appDir,
+            'AI_SCOUT_EXE_NAME': exeName,
+          },
           mode: ProcessStartMode.detached,
         );
+        await Future<void>.delayed(const Duration(milliseconds: 250));
         exit(0);
       } catch (e) {
-        return 'อัปเดตอัตโนมัติไม่สำเร็จ: $e (แนะนำให้ตรวจสอบว่าโฟลเดอร์โปรแกรมไม่ได้อยู่ใน Program Files)';
+        return 'อัปเดตอัตโนมัติไม่สำเร็จ: $e (สามารถเปิดหน้าเว็บ GitHub Releases เพื่อโหลดไฟล์ ZIP ใหม่ได้)';
       }
     }
 

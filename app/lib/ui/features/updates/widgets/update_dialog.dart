@@ -82,6 +82,13 @@ class _UpdateDialogState extends State<UpdateDialog> {
                   style: const TextStyle(fontSize: 13, height: 1.5),
                 ),
               ),
+              if (_updating) ...[
+                const SizedBox(height: 10),
+                const Text(
+                  '⏳ กำลังดาวน์โหลดและเตรียมติดตั้งเวอร์ชันใหม่... กรุณารอสักครู่ โปรแกรมจะเปิดใหม่อัตโนมัติเมื่อเสร็จ',
+                  style: TextStyle(fontSize: 12.5, color: AppTheme.accent, fontWeight: FontWeight.w500),
+                ),
+              ],
               if (_error != null) ...[
                 const SizedBox(height: 10),
                 Text(_error!, style: const TextStyle(color: Colors.red, fontSize: 12.5)),

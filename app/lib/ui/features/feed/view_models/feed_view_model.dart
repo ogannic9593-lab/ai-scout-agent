@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../../../data/models/app_settings.dart';
 import '../../../../data/models/chat_models.dart';
@@ -83,6 +84,8 @@ class FeedViewModel extends ChangeNotifier {
   AppSettings get settings => _settings;
   ReleaseInfo? get latestRelease => _latestRelease;
   bool get hasUpdate => _latestRelease?.hasUpdate == true;
+  String get appVersion => kCurrentAppVersion;
+  bool get isWindowsPlatform => Platform.isWindows;
   bool get canAutoInstallOnDevice => _installerService.isSupported;
   bool get hasLiveLlm => _nluService.hasLiveLlmConfigured(_settings);
   String get activeAiEngine => _nluService.activeEngineLabel(_settings);
@@ -139,7 +142,32 @@ class FeedViewModel extends ChangeNotifier {
   Future<void> _init() async {
     await loadData();
     await checkUpdates();
+    await _ensureDesktopShortcutOnce();
     _reminderTimer = Timer.periodic(const Duration(seconds: 30), (_) => _checkDueReminders());
+  }
+
+  Future<void> _ensureDesktopShortcutOnce() async {
+    if (!Platform.isWindows || Platform.environment.containsKey('FLUTTER_TEST')) return;
+    try {
+      final currentExe = Platform.resolvedExecutable;
+      final savedExe = await _repository.getShortcutExePath();
+      if (savedExe != currentExe) {
+        final err = await _updateService.ensureDesktopShortcut(targetExePath: currentExe);
+        if (err == null) {
+          await _repository.setShortcutExePath(currentExe);
+        }
+      }
+    } catch (_) {}
+  }
+
+  Future<String?> createDesktopShortcut() async {
+    if (!Platform.isWindows) return 'รองรับเฉพาะบน Windows เท่านั้น';
+    final currentExe = Platform.resolvedExecutable;
+    final err = await _updateService.ensureDesktopShortcut(targetExePath: currentExe);
+    if (err == null && !Platform.environment.containsKey('FLUTTER_TEST')) {
+      await _repository.setShortcutExePath(currentExe);
+    }
+    return err;
   }
 
   @override

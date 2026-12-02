@@ -23,6 +23,7 @@ class SkillsRepository {
   static const String _chatSessionsKey = 'v2_chat_sessions';
   static const String _notifiedKey = 'v2_notified_ids';
   static const String _lastSeenVerKey = 'v2_last_seen_version';
+  static const String _shortcutExeKey = 'v2_shortcut_exe_path';
 
   SkillsRepository(this._service);
 
@@ -158,5 +159,15 @@ class SkillsRepository {
   Future<void> setLastSeenVersion(String version) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_lastSeenVerKey, version);
+  }
+
+  Future<String?> getShortcutExePath() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_shortcutExeKey);
+  }
+
+  Future<void> setShortcutExePath(String path) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_shortcutExeKey, path);
   }
 }

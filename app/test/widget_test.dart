@@ -54,6 +54,9 @@ class _FakeLocalInstallerService extends LocalInstallerService {
 
 class _FakeUpdateService extends UpdateService {
   @override
+  Future<String?> ensureDesktopShortcut({String? targetExePath}) async => null;
+
+  @override
   Future<ReleaseInfo?> checkLatestRelease(AppSettings settings) async {
     return const ReleaseInfo(
       version: kCurrentAppVersion,
@@ -81,6 +84,7 @@ void main() {
 
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Sample AI Skill'), findsOneWidget);
+    expect(find.text('v$kCurrentAppVersion'), findsOneWidget);
 
     await viewModel.createNewChat();
     expect(viewModel.chatSessions.length, 2);

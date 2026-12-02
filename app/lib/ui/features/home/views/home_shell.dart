@@ -49,6 +49,7 @@ class _HomeShellState extends State<HomeShell> {
       builder: (_) => SettingsDialog(
         initialSettings: widget.viewModel.settings,
         onSave: widget.viewModel.saveSettings,
+        onCreateShortcut: widget.viewModel.isWindowsPlatform ? widget.viewModel.createDesktopShortcut : null,
       ),
     );
   }
@@ -163,44 +164,102 @@ class _HomeShellState extends State<HomeShell> {
                           selectedIcon: const Icon(Icons.chat_bubble_rounded),
                           label: const Text('Chat AI'),
                         ),
-                        NavigationRailDestination(
-                          icon: Badge(
-                            isLabelVisible: vm.bookmarkedIds.isNotEmpty,
-                            label: Text('${vm.bookmarkedIds.length}'),
-                            child: const Icon(Icons.bookmark_outline_rounded),
-                          ),
-                          selectedIcon: const Icon(Icons.bookmark_rounded),
-                          label: const Text('บันทึกไว้'),
+                      NavigationRailDestination(
+                        icon: Badge(
+                          isLabelVisible: vm.bookmarkedIds.isNotEmpty,
+                          label: Text('${vm.bookmarkedIds.length}'),
+                          child: const Icon(Icons.bookmark_outline_rounded),
                         ),
-                      ],
-                    ),
-                    const VerticalDivider(width: 1),
-                    Expanded(
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 1120),
-                          child: Column(
-                            children: [
-                              AppBar(
-                                title: Text(titles[_currentIndex]),
-                                actions: actionButtons,
+                        selectedIcon: const Icon(Icons.bookmark_rounded),
+                        label: const Text('บันทึกไว้'),
+                      ),
+                    ],
+                    trailing: Expanded(
+                      child: Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 14),
+                          child: Tooltip(
+                            message: vm.hasUpdate ? 'มีอัปเดตใหม่ คลิกเพื่อดูรายละเอียด' : 'เวอร์ชันปัจจุบัน (คลิกเพื่อตรวจอัปเดต)',
+                            child: InkWell(
+                              onTap: _openUpdateDialog,
+                              borderRadius: BorderRadius.circular(12),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                decoration: BoxDecoration(
+                                  color: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.06),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    if (vm.hasUpdate) ...[
+                                      const CircleAvatar(radius: 3.5, backgroundColor: AppTheme.liveGreen),
+                                      const SizedBox(width: 4),
+                                    ],
+                                    Text(
+                                      'v${vm.appVersion}',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                        color: isDark ? Colors.white70 : Colors.black54,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                              Expanded(child: screens[_currentIndex]),
-                            ],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ],
-                ),
-              );
-            }
-
-            return Scaffold(
-              appBar: AppBar(
-                title: Text(titles[_currentIndex], style: const TextStyle(fontSize: 16)),
-                actions: actionButtons,
+                  ),
+                  const VerticalDivider(width: 1),
+                  Expanded(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1120),
+                        child: Column(
+                          children: [
+                            AppBar(
+                              title: Text(titles[_currentIndex]),
+                              actions: actionButtons,
+                            ),
+                            Expanded(child: screens[_currentIndex]),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
+            );
+          }
+
+          return Scaffold(
+            appBar: AppBar(
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    titles[_currentIndex],
+                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    'v${vm.appVersion}',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: isDark ? Colors.white60 : Colors.black54,
+                    ),
+                  ),
+                ],
+              ),
+              actions: actionButtons,
+            ),
               body: screens[_currentIndex],
               bottomNavigationBar: NavigationBar(
                 selectedIndex: _currentIndex,

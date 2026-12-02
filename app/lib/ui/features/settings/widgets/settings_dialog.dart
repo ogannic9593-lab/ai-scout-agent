@@ -5,11 +5,13 @@ import '../../../core/app_theme.dart';
 class SettingsDialog extends StatefulWidget {
   final AppSettings initialSettings;
   final Future<void> Function(AppSettings) onSave;
+  final Future<String?> Function()? onCreateShortcut;
 
   const SettingsDialog({
     super.key,
     required this.initialSettings,
     required this.onSave,
+    this.onCreateShortcut,
   });
 
   @override
@@ -25,6 +27,9 @@ class _SettingsDialogState extends State<SettingsDialog> {
   late final TextEditingController _firebaseCtrl;
   bool _obscureToken = true;
   bool _saving = false;
+  bool _creatingShortcut = false;
+  String? _shortcutStatus;
+  bool _shortcutSuccess = false;
 
   @override
   void initState() {
@@ -60,6 +65,21 @@ class _SettingsDialogState extends State<SettingsDialog> {
     );
     await widget.onSave(updated);
     if (mounted) Navigator.of(context).pop();
+  }
+
+  Future<void> _handleCreateShortcut() async {
+    if (widget.onCreateShortcut == null) return;
+    setState(() {
+      _creatingShortcut = true;
+      _shortcutStatus = null;
+    });
+    final err = await widget.onCreateShortcut!();
+    if (!mounted) return;
+    setState(() {
+      _creatingShortcut = false;
+      _shortcutSuccess = err == null;
+      _shortcutStatus = err ?? 'สร้างไอคอน AI Scout Club บนหน้าจอ Desktop เรียบร้อยแล้ว!';
+    });
   }
 
   @override
@@ -143,6 +163,29 @@ class _SettingsDialogState extends State<SettingsDialog> {
                   isDense: true,
                 ),
               ),
+              if (widget.onCreateShortcut != null) ...[
+                const SizedBox(height: 16),
+                const Divider(),
+                const Text('ทางลัดบน Windows Desktop', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: _creatingShortcut ? null : _handleCreateShortcut,
+                  icon: _creatingShortcut
+                      ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.desktop_windows_rounded, size: 18),
+                  label: Text(_creatingShortcut ? 'กำลังสร้างทางลัด...' : 'สร้างไอคอนบนหน้า Desktop'),
+                ),
+                if (_shortcutStatus != null) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    _shortcutStatus!,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: _shortcutSuccess ? AppTheme.liveGreen : Colors.red,
+                    ),
+                  ),
+                ],
+              ],
             ],
           ),
         ),
