@@ -187,7 +187,7 @@ class _HomeShellState extends State<HomeShell> {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                                 decoration: BoxDecoration(
-                                  color: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.06),
+                                  color: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.06),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Row(

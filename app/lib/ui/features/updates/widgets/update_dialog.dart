@@ -63,9 +63,9 @@ class _UpdateDialogState extends State<UpdateDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              const Text(
                 'เวอร์ชันที่ติดตั้งอยู่ตอนนี้: v$kCurrentAppVersion',
-                style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppTheme.accent),
+                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppTheme.accent),
               ),
               const SizedBox(height: 10),
               Container(
