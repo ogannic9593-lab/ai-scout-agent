@@ -34,37 +34,52 @@ jobs:
         run: |
           mkdir -p ~/.gradle/init.d
           cat << 'EOF' > ~/.gradle/init.d/maven-mirror.gradle
-          allprojects {
-            buildscript {
-              repositories.all { repo ->
-                if (repo instanceof MavenArtifactRepository) {
-                  def u = repo.url.toString()
-                  if (u.contains("repo1.maven.org/maven2") || u.contains("repo.maven.apache.org/maven2")) {
-                    repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
-                  }
-                }
-              }
-            }
-            repositories.all { repo ->
+          def mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2/"
+          def rewriteRepos = { repos ->
+            repos.all { repo ->
               if (repo instanceof MavenArtifactRepository) {
                 def u = repo.url.toString()
                 if (u.contains("repo1.maven.org/maven2") || u.contains("repo.maven.apache.org/maven2")) {
-                  repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+                  repo.setUrl(mirrorUrl)
                 }
               }
             }
           }
+          allprojects {
+            buildscript { rewriteRepos(repositories) }
+            rewriteRepos(repositories)
+          }
           gradle.settingsEvaluated { settings ->
-            settings.pluginManagement.repositories.all { repo ->
-              if (repo instanceof MavenArtifactRepository) {
-                def u = repo.url.toString()
-                if (u.contains("repo1.maven.org/maven2") || u.contains("repo.maven.apache.org/maven2")) {
-                  repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
-                }
-              }
+            rewriteRepos(settings.pluginManagement.repositories)
+            if (settings.metaClass.respondsTo(settings, "getDependencyResolutionManagement")) {
+              rewriteRepos(settings.dependencyResolutionManagement.repositories)
             }
           }
           EOF
+
+          FLUTTER_ROOT="$(dirname "$(dirname "$(which flutter)")")"
+          export FLUTTER_ROOT
+          python3 - << 'PYEOF'
+          import glob, os
+          gradle_root = os.path.join(os.environ["FLUTTER_ROOT"], "packages", "flutter_tools", "gradle")
+          for path in glob.glob(gradle_root + "/**/*.gradle*", recursive=True):
+            if not os.path.isfile(path):
+              continue
+            mirror = (
+              'maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }'
+              if path.endswith(".kts")
+              else 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }'
+            )
+            with open(path, "r", encoding="utf-8") as f:
+              txt = f.read()
+            if "maven-central.storage-download.googleapis.com" in txt:
+              continue
+            new = txt.replace("mavenCentral()", mirror).replace("gradlePluginPortal()", mirror + "\n        gradlePluginPortal()")
+            if new != txt:
+              with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+              print("Patched Gradle mirror in:", path)
+          PYEOF
 
       - name: "Cache Gradle packages"
         uses: actions/cache@v4
@@ -72,7 +87,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-android-${{ runner.os }}-${{ hashFiles('app/pubspec.yaml') }}
+          key: gradle-android-${{ runner.os }}-agp73-v2
           restore-keys: |
             gradle-android-${{ runner.os }}-
 
@@ -84,6 +99,26 @@ jobs:
             sed -i '/<manifest/a \    <uses-permission android:name="android.permission.INTERNET"/>' android/app/src/main/AndroidManifest.xml
           fi
           sed -i 's/android:label="[^"]*"/android:label="AI Scout Club"/' android/app/src/main/AndroidManifest.xml
+          python3 - << 'PYEOF'
+          import glob, os
+          for path in glob.glob("android/**/*.gradle*", recursive=True):
+            if not os.path.isfile(path):
+              continue
+            mirror = (
+              'maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }'
+              if path.endswith(".kts")
+              else 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }'
+            )
+            with open(path, "r", encoding="utf-8") as f:
+              txt = f.read()
+            if "maven-central.storage-download.googleapis.com" in txt:
+              continue
+            new = txt.replace("mavenCentral()", mirror).replace("gradlePluginPortal()", mirror + "\n        gradlePluginPortal()")
+            if new != txt:
+              with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+              print("Patched app Gradle mirror in:", path)
+          PYEOF
 
       - name: "Install Flutter dependencies"
         working-directory: app
