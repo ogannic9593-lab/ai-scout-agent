@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/app_settings.dart';
 import '../models/release_info.dart';
 
-const String kCurrentAppVersion = '2.1.3';
+const String kCurrentAppVersion = '2.1.4';
 
 class UpdateService {
   bool isNewerVersion(String latestTag, String currentVersion) {
@@ -358,7 +358,7 @@ try {
         await _writeUtf8BomFile(swapScript, swapPs);
 
         final encodedCmd = _toPowerShellEncodedCommand(r'& $env:AI_SCOUT_SWAP_PS');
-        final launchRes = await Process.run(
+        await Process.start(
           'cmd.exe',
           [
             '/c',
@@ -380,15 +380,12 @@ try {
             'AI_SCOUT_DST': appDir,
             'AI_SCOUT_EXE_NAME': exeName,
           },
-        ).timeout(const Duration(seconds: 10));
-
-        if (launchRes.exitCode != 0) {
-          return 'เปิดตัวอัปเดตไม่สำเร็จ (Exit ${launchRes.exitCode}): ${launchRes.stderr.toString().trim()}';
-        }
+          mode: ProcessStartMode.detached,
+        );
 
         // Wait until the independent PowerShell updater confirms startup by creating its log
         bool started = false;
-        for (int i = 0; i < 40; i++) {
+        for (int i = 0; i < 60; i++) {
           if (logFile.existsSync()) {
             started = true;
             break;
@@ -397,7 +394,7 @@ try {
         }
 
         if (!started) {
-          return 'ตัวติดตั้งอัปเดตไม่ตอบสนองภายใน 4 วินาที จึงยังไม่ปิดโปรแกรมครับ';
+          return 'ตัวติดตั้งอัปเดตไม่ตอบสนองภายใน 6 วินาที จึงยังไม่ปิดโปรแกรมครับ';
         }
 
         await Future<void>.delayed(const Duration(milliseconds: 150));

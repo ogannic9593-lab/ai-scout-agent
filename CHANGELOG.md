@@ -1,5 +1,10 @@
 # 📢 ประกาศอัปเดต — AI Scout Club
 
+## v2.1.4 (2026-12-02)
+- 🛡️ **แก้ปัญหา Pipe Deadlock ของตัว Auto-Update Windows (`Process.start` + `cmd start`):**
+  - จากการตรวจสอบเชิงลึกพบว่า `Process.run('cmd.exe', ...)` ใน `v2.1.3` เปิด pipe ค้างไว้ทำให้รอ timeout (10 วินาที) ระหว่างที่ PowerShell รอแอปปิด
+  - แก้เป็น `Process.start('cmd.exe', ['/c', 'start', '/min', 'powershell.exe', ...], mode: ProcessStartMode.detached)` ซึ่งทดสอบยืนยันแล้วทั้งจาก console และ Windows GUI `.exe` (`/target:winexe`) ว่าเปิดตัวอัปเดตได้ทันที (ไม่ค้าง) และสลับไฟล์ + เปิดเวอร์ชันใหม่ได้ครบสมบูรณ์
+
 ## v2.1.3 (2026-12-02)
 - 🔧 **แก้สาเหตุตัวอัปเดต Windows เงียบและไม่สลับเวอร์ชัน (`ProcessStartMode.detached` Bug):**
   - พบว่าบน Windows เมื่อแอป GUI เรียก `powershell.exe` ผ่าน `ProcessStartMode.detached` โดยตรง สคริปต์สลับไฟล์ไม่ถูกรันเลย (แม้โหลดและแตกไฟล์ไว้ใน `%TEMP%` แล้วก็ตาม)
