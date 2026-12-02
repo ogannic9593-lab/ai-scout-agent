@@ -1,23 +1,26 @@
-# ☁️ Optional: Cloudflare Worker (ฟรี 0 บาท ไม่ต้องผูกบัตร)
+# ☁️ วิธีตั้งค่า Cloudflare Worker กลางสำหรับชมรมโสตฯ (3 นาที • งบ 0 บาท)
 
-ไฟล์ในโฟลเดอร์นี้เป็น **ตัวเลือกเสริม** หากคุณต้องการ:
-1. ตั้งแจ้งเตือนล่วงหน้า **เกิน 3 วัน / ข้ามเดือน / ข้ามปี** (โดยไม่ต้องเปิดเว็บค้างไว้)
-2. ให้น้องๆ ในชมรมคุยกับ Chat AI ได้โดย **ไม่ต้องสมัคร Groq API Key เอง** (ซ่อนคีย์ไว้ใน Worker)
+เมื่อตั้งค่า Worker นี้ 1 ครั้งแล้ว **น้องๆ ในชมรมทุกคนแค่โหลดโปรแกรม AI Scout Club ไปเปิด ก็คุย Chat AI ได้ทันทีเหมือน ChatGPT โดยไม่ต้องสมัครหรือกรอก API Key ในเครื่องตัวเองเลยครับ**
 
-## วิธีเปิดใช้งาน (ใช้เวลา ~3 นาที)
-1. สมัครบัญชีฟรีที่ [dash.cloudflare.com](https://dash.cloudflare.com/) (ไม่ต้องใส่บัตรเครดิต)
-2. เปิด PowerShell ในโฟลเดอร์นี้แล้วรัน:
-   ```bash
-   npx wrangler login
-   npx wrangler kv namespace create SCOUT_KV
-   ```
-3. นำ `id` ที่ได้ไปใส่ใน `wrangler.toml` (เอาเครื่องหมาย `#` ออก)
-4. ใส่คีย์ Groq ฟรี:
-   ```bash
-   npx wrangler secret put GROQ_API_KEY
-   ```
-5. อัปโหลดขึ้น Cloudflare:
-   ```bash
-   npx wrangler deploy
-   ```
-6. นำ URL ที่ได้ไปวางในหน้า **⚙️ ตั้งค่า ➔ Cloudflare Worker URL** บน Web App ได้เลย!
+## ขั้นตอนที่ 1: ขอ API Key ฟรี (เลือกอย่างน้อย 1 ค่าย หรือใส่คู่กันก็ได้)
+- **Google Gemini Free API Key (แนะนำ):** เข้า https://aistudio.google.com/apikey → กด **Create API key** → คัดลอกคีย์ (`AIza...`) *(ฟรี ไม่ใช้บัตรเครดิต ได้โควต้า ~10–15 ครั้ง/นาที)*
+- **Groq Free API Key (สำรอง / คู่กัน):** เข้า https://console.groq.com/keys → สร้างคีย์ (`gsk_...`)
+
+*(เคล็ดลับ: ถ้าอยากให้รองรับคนใช้เยอะขึ้นอีก สามารถใส่หลายคีย์คั่นด้วยเครื่องหมายจุลภาค `,` ใน Secret เดียวกันได้เลย)*
+
+## ขั้นตอนที่ 2: สร้าง Worker ฟรีบน Cloudflare
+1. สมัคร/เข้าสู่ระบบที่ https://dash.cloudflare.com (ฟรี ไม่ต้องผูกบัตร)
+2. เลือกเมนู **Compute (Workers)** → **Create** → **Create Worker**
+3. ตั้งชื่อ Worker (เช่น `ai-scout-club`) → กด **Deploy**
+4. กด **Edit code** → ลบโค้ดตัวอย่างออกทั้งหมด แล้ววางโค้ดจากไฟล์ [`worker.js`](./worker.js) → กด **Deploy**
+
+## ขั้นตอนที่ 3: ใส่ API Key เป็นความลับ (Secrets)
+1. กลับไปที่หน้าของ Worker → เข้าแท็บ **Settings** → **Variables and Secrets**
+2. กด **Add** → เลือก Type เป็น **Secret**:
+   - Name: `GEMINI_API_KEY` | Value: วางคีย์ `AIza...` → กด **Deploy**
+   - *(ไม่บังคับ)* กด Add อีกอัน: Name: `GROQ_API_KEY` | Value: วางคีย์ `gsk_...` → กด **Deploy**
+
+## ขั้นตอนที่ 4: ทดสอบและนำไปใช้
+1. เปิด URL ของ Worker (เช่น `https://ai-scout-club.<your-name>.workers.dev`) ในเบราว์เซอร์
+   - ถ้าขึ้น `{"ok":true,"service":"ai-scout-worker","geminiConfigured":true,...}` แปลว่าพร้อมใช้งาน 100%!
+2. ส่ง URL นี้มาให้ผู้พัฒนาฝังเป็นค่าเริ่มต้นในโปรแกรม (หรือลองวางในช่อง **Cloudflare Worker URL** ในหน้า ⚙️ ตั้งค่า ของแอปเพื่อทดสอบก่อนได้เลยครับ!)

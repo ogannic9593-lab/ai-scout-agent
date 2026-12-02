@@ -8,9 +8,17 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
 
     const url = new URL(request.url);
+    const jsonResp = (obj, status = 200) =>
+      new Response(JSON.stringify(obj), {
+        status,
+        headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' },
+      });
 
     // 1. Save Reminder for 24/7 Cron (supports cross-month / unlimited future dates)
     if (request.method === 'POST' && url.pathname === '/reminders') {
+      if (!env.SCOUT_KV) {
+        return jsonResp({ ok: false, error: 'SCOUT_KV not bound (reminders remain local)' }, 200);
+      }
       const body = await request.json();
       const id = body.id || String(Date.now());
       await env.SCOUT_KV.put(`rem:${id}`, JSON.stringify({
@@ -20,83 +28,78 @@ export default {
         ntfyTopic: body.ntfyTopic || env.DEFAULT_NTFY_TOPIC || 'aiscout-club-general',
         fired: false,
       }));
-      return new Response(JSON.stringify({ ok: true, id }), {
-        headers: { ...cors, 'Content-Type': 'application/json' },
-      });
+      return jsonResp({ ok: true, id });
     }
 
-    // 2. Hidden AI Chat Brain Proxy with Multi-Turn Conversation Memory
+    // 2. Club AI Chat Proxy (supports Gemini + Groq + OpenRouter with automatic failover)
     if (request.method === 'POST' && url.pathname === '/chat') {
-      const body = await request.json();
-      if (!env.GROQ_API_KEY) {
-        return new Response(JSON.stringify({ error: 'GROQ_API_KEY not configured on worker' }), {
-          status: 500,
-          headers: { ...cors, 'Content-Type': 'application/json' },
-        });
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResp({ error: 'Invalid JSON body' }, 400);
+      }
+
+      const geminiKeys = parseKeys(env.GEMINI_API_KEY);
+      const groqKeys = parseKeys(env.GROQ_API_KEY);
+      const openRouterKeys = parseKeys(env.OPENROUTER_API_KEY);
+
+      if (geminiKeys.length === 0 && groqKeys.length === 0 && openRouterKeys.length === 0) {
+        return jsonResp({
+          error: 'No GEMINI_API_KEY or GROQ_API_KEY configured in Cloudflare Worker Secrets',
+        }, 500);
       }
 
       const incomingMessages = Array.isArray(body.messages) && body.messages.length > 0
         ? body.messages
         : [
             { role: 'system', content: 'คุณคือ AI Scout Club Assistant ผู้ช่วยชมรมโสตทัศนศึกษา ตอบภาษาไทยสุภาพ ชัดเจน และเป็นธรรมชาติเหมือน ChatGPT' },
-            { role: 'user', content: body.message || '' },
+            { role: 'user', content: String(body.message || 'สวัสดี') },
           ];
 
-      const tryGroqModel = async (modelId) => {
-        return fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${env.GROQ_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: modelId,
-            messages: incomingMessages,
-            temperature: 0.6,
-            max_tokens: 900,
-          }),
-        });
-      };
+      const errors = [];
 
-      let res = await tryGroqModel('llama-3.3-70b-versatile');
-      if (res.status === 400 || res.status === 404) {
-        const modelsRes = await fetch('https://api.groq.com/openai/v1/models', {
-          headers: { 'Authorization': `Bearer ${env.GROQ_API_KEY}` },
-        });
-        if (modelsRes.ok) {
-          const mData = await modelsRes.json();
-          const candidate = (mData.data || []).find(
-            (m) => m.id && !/whisper|tts|guard|orpheus|playai|embed/i.test(m.id)
-          );
-          if (candidate) res = await tryGroqModel(candidate.id);
-        }
+      // Priority A: Google Gemini Free API Keys
+      for (const key of geminiKeys) {
+        const res = await callGemini(key, incomingMessages);
+        if (res.reply) return jsonResp({ reply: res.reply, provider: 'gemini', model: res.model });
+        if (res.error) errors.push(`Gemini: ${res.error}`);
       }
-      if (res.status === 429) {
-        return new Response(JSON.stringify({ error: 'rate_limited' }), {
-          status: 429,
-          headers: { ...cors, 'Content-Type': 'application/json' },
-        });
+
+      // Priority B: Groq API Keys (with live /models auto-discovery)
+      for (const key of groqKeys) {
+        const res = await callGroqAuto(key, incomingMessages);
+        if (res.reply) return jsonResp({ reply: res.reply, provider: 'groq', model: res.model });
+        if (res.error) errors.push(`Groq: ${res.error}`);
       }
-      if (!res.ok) {
-        const errText = await res.text();
-        return new Response(JSON.stringify({ error: `HTTP ${res.status}: ${errText}` }), {
-          status: res.status,
-          headers: { ...cors, 'Content-Type': 'application/json' },
-        });
+
+      // Priority C: OpenRouter API Keys (optional)
+      for (const key of openRouterKeys) {
+        const res = await callOpenRouter(key, incomingMessages);
+        if (res.reply) return jsonResp({ reply: res.reply, provider: 'openrouter', model: res.model });
+        if (res.error) errors.push(`OpenRouter: ${res.error}`);
       }
-      const data = await res.json();
-      const reply = data.choices?.[0]?.message?.content || 'ขออภัย ไม่สามารถตอบกลับได้ในขณะนี้';
-      return new Response(JSON.stringify({ reply }), {
-        headers: { ...cors, 'Content-Type': 'application/json' },
-      });
+
+      const allRateLimited = errors.length > 0 && errors.every((e) => e.includes('429'));
+      return jsonResp(
+        { error: errors.join(' | ') || 'All AI providers failed' },
+        allRateLimited ? 429 : 502
+      );
     }
 
-    return new Response(JSON.stringify({ ok: true, service: 'ai-scout-worker' }), {
-      headers: { ...cors, 'Content-Type': 'application/json' },
+    // 3. Health check
+    return jsonResp({
+      ok: true,
+      service: 'ai-scout-worker',
+      geminiConfigured: parseKeys(env.GEMINI_API_KEY).length > 0,
+      groqConfigured: parseKeys(env.GROQ_API_KEY).length > 0,
+      openRouterConfigured: parseKeys(env.OPENROUTER_API_KEY).length > 0,
+      kvConfigured: Boolean(env.SCOUT_KV),
     });
   },
 
   async scheduled(_event, env) {
+    if (!env.SCOUT_KV) return;
     const list = await env.SCOUT_KV.list({ prefix: 'rem:' });
     const now = Date.now();
     for (const key of list.keys) {
@@ -115,3 +118,166 @@ export default {
     }
   },
 };
+
+function parseKeys(raw) {
+  if (!raw || typeof raw !== 'string') return [];
+  return raw
+    .split(/[\s,;]+/)
+    .map((k) => k.replace(/['"]/g, '').trim())
+    .filter(Boolean);
+}
+
+async function callGemini(apiKey, messages) {
+  const sysText = messages
+    .filter((m) => m.role === 'system')
+    .map((m) => m.content || '')
+    .join('\n')
+    .trim();
+
+  const contents = messages
+    .filter((m) => m.role !== 'system' && String(m.content || '').trim())
+    .map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: String(m.content) }],
+    }));
+
+  if (contents.length === 0) {
+    contents.push({ role: 'user', parts: [{ text: 'สวัสดี' }] });
+  }
+
+  let lastErr = '';
+  for (const model of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const payload = {
+        contents,
+        generationConfig: { temperature: 0.6, maxOutputTokens: 900 },
+      };
+      if (sysText) {
+        payload.systemInstruction = { parts: [{ text: sysText }] };
+      }
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const reply = parts.map((p) => p?.text || '').join('').trim();
+        if (reply) return { reply, model };
+      }
+      const errBody = await res.text();
+      lastErr = `HTTP ${res.status} (${model}): ${errBody.slice(0, 120)}`;
+      if (res.status === 401 || res.status === 403 || res.status === 429) break;
+    } catch (e) {
+      lastErr = String(e);
+    }
+  }
+  return { error: lastErr || 'Gemini failed' };
+}
+
+async function callGroqAuto(apiKey, messages) {
+  const rankModel = (id) => {
+    const l = id.toLowerCase();
+    if (/whisper|tts|guard|orpheus|playai|embed|rerank|moderation/.test(l)) return 999;
+    if (l === 'llama-3.3-70b-versatile') return 1;
+    if (l.includes('llama-3.3') && l.includes('70b')) return 2;
+    if (l.includes('llama-4')) return 3;
+    if (l.includes('gpt-oss')) return 4;
+    if (l.includes('qwen')) return 5;
+    if (l === 'llama-3.1-8b-instant') return 6;
+    if (l.includes('llama-3.1') || l.includes('llama3')) return 7;
+    return 50;
+  };
+
+  const postChat = (model) =>
+    fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: 0.6,
+        max_tokens: 900,
+      }),
+    });
+
+  let candidates = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+  let lastErr = '';
+
+  for (let pass = 0; pass < 2; pass++) {
+    let needDiscover = false;
+    for (const model of candidates) {
+      try {
+        const res = await postChat(model);
+        if (res.ok) {
+          const data = await res.json();
+          const reply = data?.choices?.[0]?.message?.content?.trim();
+          if (reply) return { reply, model };
+        }
+        const errBody = await res.text();
+        lastErr = `HTTP ${res.status} (${model}): ${errBody.slice(0, 120)}`;
+        if (res.status === 401 || res.status === 429) {
+          return { error: lastErr };
+        }
+        if (res.status === 400 || res.status === 404 || res.status === 403) {
+          needDiscover = true;
+        }
+      } catch (e) {
+        lastErr = String(e);
+      }
+    }
+    if (!needDiscover || pass === 1) break;
+    try {
+      const mRes = await fetch('https://api.groq.com/openai/v1/models', {
+        headers: { 'Authorization': `Bearer ${apiKey}` },
+      });
+      if (mRes.ok) {
+        const mData = await mRes.json();
+        const discovered = (mData.data || [])
+          .map((m) => m.id)
+          .filter((id) => id && rankModel(id) < 900)
+          .sort((a, b) => rankModel(a) - rankModel(b))
+          .slice(0, 4);
+        if (discovered.length > 0) {
+          candidates = discovered;
+          continue;
+        }
+      }
+    } catch {}
+    break;
+  }
+
+  return { error: lastErr || 'Groq failed' };
+}
+
+async function callOpenRouter(apiKey, messages) {
+  try {
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'meta-llama/llama-3.3-70b-instruct:free',
+        messages,
+        temperature: 0.6,
+        max_tokens: 900,
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const reply = data?.choices?.[0]?.message?.content?.trim();
+      if (reply) return { reply, model: 'openrouter-free' };
+    }
+    const errBody = await res.text();
+    return { error: `HTTP ${res.status}: ${errBody.slice(0, 120)}` };
+  } catch (e) {
+    return { error: String(e) };
+  }
+}

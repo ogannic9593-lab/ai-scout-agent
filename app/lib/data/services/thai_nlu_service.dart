@@ -539,7 +539,10 @@ $topSkills
     return (content: null, error: 'ไม่สามารถเรียกโมเดล Gemini ได้', usedModel: null);
   }
 
-  Future<String?> _callFreeCloudAi(List<Map<String, String>> messages, {int maxTokens = 900}) async {
+  Future<({String? content, String? cooldownError})> _callFreeCloudAi(
+    List<Map<String, String>> messages, {
+    int maxTokens = 900,
+  }) async {
     try {
       final res = await _postOpenAiCompatible(
         'https://text.pollinations.ai/openai',
@@ -551,21 +554,30 @@ $topSkills
       if (res.statusCode == 200) {
         final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
         final content = data['choices']?[0]?['message']?['content']?.toString().trim();
-        if (content != null && content.isNotEmpty) return content;
+        if (content != null && content.isNotEmpty) {
+          return (content: content, cooldownError: null);
+        }
+      }
+      if (res.statusCode == 402 || res.statusCode == 429) {
+        return (
+          content: null,
+          cooldownError:
+              '⏳ โหมดแชทฟรีกลาง (ไม่ต้องใช้คีย์) ติดคูลดาวน์ชั่วคราว (จำกัด 1 ข้อความ / 45 วินาทีต่อ 1 IP Wi-Fi)\n'
+              '• รอประมาณ 45 วินาทีแล้วกดส่งใหม่ หรือตั้งค่า Cloudflare Worker กลางชมรม / คีย์ฟรีส่วนตัว (Gemini หรือ Groq) ในหน้า ⚙️ ตั้งค่า เพื่อคุยลื่นต่อเนื่องทันทีครับ!',
+        );
       }
     } catch (_) {}
-    return null;
+    return (content: null, cooldownError: null);
   }
 
   Future<String> testGroqKey(String rawKey) async {
     final key = cleanApiKey(rawKey);
     if (key.isEmpty) {
-      final freeReply = await _callFreeCloudAi(const [
+      final freeRes = await _callFreeCloudAi(const [
         {'role': 'user', 'content': 'Reply OK only.'},
       ], maxTokens: 10);
-      return freeReply != null
-          ? 'ok_free'
-          : 'ยังไม่ใส่ Key และไม่สามารถเชื่อมต่อ Club Cloud AI ชั่วคราว';
+      if (freeRes.content != null) return 'ok_free';
+      return freeRes.cooldownError ?? 'ยังไม่ใส่ Key และไม่สามารถเชื่อมต่อ Club Cloud AI ชั่วคราว';
     }
     try {
       final provider = detectProvider(key);
@@ -710,20 +722,27 @@ $topSkills
       }
 
       // Free zero-key Club Cloud AI (primary when no key, automatic fail-safe backup if user's key failed)
-      final freeReply = await _callFreeCloudAi(apiMessages);
-      if (freeReply != null && freeReply.isNotEmpty) {
+      final freeRes = await _callFreeCloudAi(apiMessages);
+      if (freeRes.content != null && freeRes.content!.isNotEmpty) {
         if (providerNote != null && providerNote.isNotEmpty) {
-          return '$freeReply\n\n—\n💡 *(หมายเหตุ: คีย์ส่วนตัวมีปัญหา [$providerNote] ระบบจึงสลับมาใช้ Club Cloud AI ฟรีตอบให้แทนอัตโนมัติครับ)*';
+          return '${freeRes.content}\n\n—\n💡 *(หมายเหตุ: คีย์ส่วนตัวมีปัญหา [$providerNote] ระบบจึงสลับมาใช้ Club Cloud AI ฟรีตอบให้แทนอัตโนมัติครับ)*';
         }
-        return freeReply;
+        return freeRes.content;
+      }
+
+      if (freeRes.cooldownError != null) {
+        return providerNote != null && providerNote.isNotEmpty
+            ? '⚠️ คีย์ส่วนตัวมีปัญหา [$providerNote]\n\n${freeRes.cooldownError}'
+            : freeRes.cooldownError;
       }
 
       if (providerNote != null && providerNote.isNotEmpty) {
         return '⚠️ เชื่อมต่อ AI ไม่สำเร็จ ($providerNote) กรุณาตรวจสอบคีย์ในหน้า ⚙️ ตั้งค่า หรือเช็กการเชื่อมต่ออินเทอร์เน็ตครับ';
       }
     } catch (e) {
-      final freeReply = await _callFreeCloudAi(apiMessages);
-      if (freeReply != null && freeReply.isNotEmpty) return freeReply;
+      final freeRes = await _callFreeCloudAi(apiMessages);
+      if (freeRes.content != null && freeRes.content!.isNotEmpty) return freeRes.content;
+      if (freeRes.cooldownError != null) return freeRes.cooldownError;
       return null;
     }
     return null;
