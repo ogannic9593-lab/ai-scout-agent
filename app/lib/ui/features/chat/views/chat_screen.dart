@@ -323,7 +323,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: const Text('ใส่ Groq Key ฟรี', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
+                  child: const Text('ตั้งค่า AI Key', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
                 ),
               if (isMediumWide || isDesktopWide) ...[
                 const SizedBox(width: 6),
@@ -610,10 +610,9 @@ class _ChatScreenState extends State<ChatScreen> {
       builder: (_) => AlertDialog(
         title: const Text('โมเดล Chat AI & การใช้งานหลายคน'),
         content: const Text(
-          '1) โหมดพื้นฐาน (Built-in Assistant): ทำงานในเครื่อง 100% ตอบคำถามเกี่ยวกับโปรแกรม AI Scout Club + ตั้งเตือน + เฝ้าสกิลได้ทันที ไม่เสีย Token\n\n'
-          '2) โหมด ChatGPT เต็มรูปแบบ (Llama 3.3 70B Versatile ผ่าน Groq ฟรี): สมัครคีย์ฟรี 0 บาทได้ที่ console.groq.com แล้วนำมาวางในหน้า ⚙️ ตั้งค่า จะคุยถาม-ตอบได้ทุกเรื่องพร้อมจำประวัติแชทต่อเนื่อง!\n\n'
-          '• ถ้าใส่คีย์แยกคนละเครื่อง: โควต้าแยกใครแยกมัน\n'
-          '• ถ้าแชร์คีย์กลางผ่าน Cloudflare Worker: ประวัติแชทไม่ปนกัน แต่หากกดแชทพร้อมกันหลายคนอาจเจอ Rate Limit ชั่วคราว (HTTP 429)',
+          '1) โหมดพร้อมใช้ทันที (Club Cloud AI ฟรี): ตอบคำถามทั่วไปได้ทุกเรื่องเหมือน ChatGPT พร้อมจำประวัติแชทต่อเนื่อง และรู้ข้อมูลอัปเดตล่าสุดของโปรแกรม AI Scout Club โดยไม่ต้องใส่คีย์ก็ได้\n\n'
+          '2) โหมดคีย์ส่วนตัว (ไม่บังคับ): รองรับทั้ง Groq (gsk_... + ค้นหาโมเดลที่บัญชีเปิดใช้อัตโนมัติ), Google Gemini (AIza...), OpenRouter (sk-or-...) และ OpenAI — ถ้าคีย์ส่วนตัวติดขัด ระบบจะสลับมา Club Cloud AI ให้ไม่สะดุด\n\n'
+          '• ความรู้โปรแกรมอัปเดตตามเวอร์ชันใหม่ตลอดเวลา: แนบคู่มือ & CHANGELOG ล่าสุดเข้ากับตัวช่วยทุกครั้งที่อัปเดตโปรแกรมครับ',
           style: TextStyle(fontSize: 13, height: 1.5),
         ),
         actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('เข้าใจแล้ว'))],

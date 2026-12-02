@@ -84,8 +84,15 @@ class _SettingsDialogState extends State<SettingsDialog> {
     if (!mounted) return;
     setState(() {
       _testingGroq = false;
-      _groqTestOk = res == 'ok';
-      _groqTestStatus = res == 'ok' ? '✅ เชื่อมต่อ Groq AI (Llama 3.3 70B) สำเร็จ! กด "บันทึกและรีเฟรช" ได้เลย' : '❌ $res';
+      _groqTestOk = res == 'ok_free' || res.startsWith('ok:');
+      if (res == 'ok_free') {
+        _groqTestStatus = '✅ เชื่อมต่อ Club Cloud AI ฟรีสำเร็จ! คุยได้ทันทีโดยไม่ต้องใส่ Key';
+      } else if (res.startsWith('ok:')) {
+        final model = res.substring(3);
+        _groqTestStatus = '✅ เชื่อมต่อสำเร็จ! (โมเดลที่ใช้งาน: $model) กด "บันทึกและรีเฟรช" ได้เลย';
+      } else {
+        _groqTestStatus = '❌ $res';
+      }
     });
   }
 
@@ -161,8 +168,8 @@ class _SettingsDialogState extends State<SettingsDialog> {
                 controller: _groqCtrl,
                 obscureText: _obscureGroq,
                 decoration: InputDecoration(
-                  labelText: 'Groq Free API Key (ใช้โมเดล Llama 3.3 70B)',
-                  hintText: 'gsk_...',
+                  labelText: 'AI Key ส่วนตัว (ไม่บังคับ • รองรับ Groq gsk_ / Gemini AIza / OpenRouter)',
+                  hintText: 'เว้นว่างได้ หรือวาง gsk_... / AIza... / sk-or-...',
                   border: const OutlineInputBorder(),
                   isDense: true,
                   suffixIcon: IconButton(
@@ -180,11 +187,11 @@ class _SettingsDialogState extends State<SettingsDialog> {
                       icon: _testingGroq
                           ? const SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2))
                           : const Icon(Icons.bolt_rounded, size: 16),
-                      label: Text(_testingGroq ? 'กำลังทดสอบ...' : 'ทดสอบ Groq Key', style: const TextStyle(fontSize: 12)),
+                      label: Text(_testingGroq ? 'กำลังทดสอบ...' : 'ทดสอบการเชื่อมต่อ AI', style: const TextStyle(fontSize: 12)),
                     ),
                     const SizedBox(width: 8),
                     const Expanded(
-                      child: Text('กดทดสอบเพื่อให้แน่ใจว่า Key ใช้งานได้จริง', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                      child: Text('เช็ก Key ส่วนตัว หรือทดสอบ Club Cloud AI ฟรีได้เลย', style: TextStyle(fontSize: 11, color: Colors.grey)),
                     ),
                   ],
                 ),

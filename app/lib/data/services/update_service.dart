@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/app_settings.dart';
 import '../models/release_info.dart';
 
-const String kCurrentAppVersion = '2.1.5';
+const String kCurrentAppVersion = '2.1.6';
 
 typedef UpdateProgressCallback = void Function(double? progress, String statusText);
 
@@ -88,10 +88,29 @@ class UpdateService {
     return const ReleaseInfo(
       version: kCurrentAppVersion,
       tagName: 'v$kCurrentAppVersion',
-      notes: 'AI Scout Club v$kCurrentAppVersion\n• แก้ไขระบบอัปเดตอัตโนมัติบน Windows ให้โหลด แตกไฟล์ และสลับเวอร์ชันใหม่ได้จริง\n• สร้างทางลัด AI Scout Club บนหน้าจอ Desktop อัตโนมัติ\n• แสดงเลขเวอร์ชันในหน้าหลักของโปรแกรม\n• ฟิลเตอร์แบบ YouTube/TikTok และ Chat AI หลายห้องแชท',
+      notes: 'AI Scout Club v$kCurrentAppVersion\n• Chat AI ตอบได้ทุกเรื่องทันทีแม้ไม่ใส่ Key (Club Cloud AI + Auto Model Discovery)\n• อัปเดตความรู้โปรแกรมจาก README + CHANGELOG อัตโนมัติทุกครั้งที่อัปเดต\n• หลอดโหลดอัปเดต 0%–100% แบบ Game Launcher & ทางลัด Desktop',
       htmlUrl: 'https://github.com/ogannic9593-lab/ai-scout-agent/releases',
       hasUpdate: false,
     );
+  }
+
+  Future<String?> fetchLatestChangelog(AppSettings settings) async {
+    final repo = settings.githubRepo.trim();
+    if (repo.isEmpty) return null;
+    final headers = <String, String>{'User-Agent': 'AI-Scout-Club/$kCurrentAppVersion'};
+    if (settings.githubToken.trim().isNotEmpty) {
+      headers['Authorization'] = 'Bearer ${settings.githubToken.trim()}';
+    }
+    try {
+      final res = await http
+          .get(Uri.parse('https://raw.githubusercontent.com/$repo/main/CHANGELOG.md'), headers: headers)
+          .timeout(const Duration(seconds: 8));
+      if (res.statusCode == 200) {
+        final text = utf8.decode(res.bodyBytes).trim();
+        return text.length > 3200 ? text.substring(0, 3200) : text;
+      }
+    } catch (_) {}
+    return null;
   }
 
   Future<void> _writeUtf8BomFile(File file, String content) async {

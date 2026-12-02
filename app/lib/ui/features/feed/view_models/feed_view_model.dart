@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../../data/models/app_settings.dart';
 import '../../../../data/models/chat_models.dart';
 import '../../../../data/models/release_info.dart';
@@ -45,6 +46,8 @@ class FeedViewModel extends ChangeNotifier {
   bool _isLoading = false;
   bool _isChatReplying = false;
   String? _errorMessage;
+  String _bundledKnowledge = '';
+  String _liveChangelog = '';
   int _unseenAlerts = 0;
   Timer? _reminderTimer;
 
@@ -121,9 +124,9 @@ class FeedViewModel extends ChangeNotifier {
           isUser: false,
           timestamp: now,
           text:
-              'สวัสดีครับ! ผมคือ AI Scout Club Assistant\n'
-              'ถามได้ทั้งเรื่องการใช้งานโปรแกรม AI Scout Club, ขอคำแนะนำ, ตั้งเตือนวันเวลา หรือเฝ้าสกิล 24 ชม.\n\n'
-              '💡 เคล็ดลับ: ใส่ Groq API Key ฟรี (ไม่ใช้บัตร) ในหน้า ⚙️ ตั้งค่า เพื่อให้ผมตอบได้ทุกเรื่องเหมือน ChatGPT พร้อมจำประวัติแชทต่อเนื่องครับ!',
+              'สวัสดีครับ! ผมคือ AI Scout Club Assistant (v$kCurrentAppVersion)\n'
+              '💬 ถามตอบได้ทุกเรื่องเหมือน ChatGPT ทั้งเรื่องทั่วไปและการใช้งานโปรแกรม AI Scout Club (พร้อมจำประวัติแชทต่อเนื่องและอัปเดตความรู้โปรแกรมตามเวอร์ชันล่าสุดเสมอ)\n'
+              '⏰ สั่งตั้งเตือนวันเวลา หรือ 🔔 เฝ้าสกิล 24 ชม. ในแชทนี้ได้เลยครับ!',
         ),
       ],
     );
@@ -196,6 +199,11 @@ class FeedViewModel extends ChangeNotifier {
         _activeSessionId = _chatSessions.first.id;
       }
       _installedSkills = await _installerService.listInstalledSkills();
+      try {
+        if (_bundledKnowledge.isEmpty) {
+          _bundledKnowledge = await rootBundle.loadString('assets/app_knowledge.md');
+        }
+      } catch (_) {}
       _items = result.items;
       _sourceLabel = result.sourceLabel;
       _isSampleData = result.isSampleData;
@@ -237,6 +245,12 @@ class FeedViewModel extends ChangeNotifier {
   Future<void> checkUpdates() async {
     try {
       _latestRelease = await _updateService.checkLatestRelease(_settings);
+      final cl = await _updateService.fetchLatestChangelog(_settings);
+      if (cl != null && cl.isNotEmpty) {
+        _liveChangelog = cl;
+      } else if (_latestRelease != null && _latestRelease!.notes.trim().isNotEmpty) {
+        _liveChangelog = _latestRelease!.notes.trim();
+      }
       notifyListeners();
     } catch (_) {}
   }
@@ -438,18 +452,26 @@ class FeedViewModel extends ChangeNotifier {
         return;
       }
 
-      // Open-ended / ChatGPT-style conversation with full history + AI Scout Club knowledge
-      if (_nluService.hasLiveLlmConfigured(_settings)) {
-        final llmReply = await _nluService.askRemoteLlm(clean, session.messages, _settings, _items);
-        if (llmReply != null && llmReply.trim().isNotEmpty) {
-          _appendBotMessage(llmReply.trim());
-        } else {
-          _appendBotMessage('⚠️ ไม่ได้รับคำตอบจาก AI ภายนอก กรุณาตรวจสอบ Groq API Key หรือการเชื่อมต่ออินเทอร์เน็ตในหน้า ⚙️ ตั้งค่า');
-        }
+      // Open-ended / ChatGPT-style conversation with full history + always-synced AI Scout Club knowledge
+      final llmReply = await _nluService.askRemoteLlm(
+        clean,
+        session.messages,
+        _settings,
+        _items,
+        appVersion: kCurrentAppVersion,
+        bundledKnowledge: _bundledKnowledge,
+        liveChangelog: _liveChangelog,
+        installedSkills: _installedSkills,
+        watchRules: _watchRules,
+        reminders: _reminders,
+        platformLabel: Platform.isWindows ? 'Windows' : 'Android',
+      );
+      if (llmReply != null && llmReply.trim().isNotEmpty) {
+        _appendBotMessage(llmReply.trim());
         return;
       }
 
-      _appendBotMessage(_nluService.answerBuiltInFallback(clean, _items));
+      _appendBotMessage(_nluService.answerBuiltInFallback(clean, _items, appVersion: kCurrentAppVersion));
     } finally {
       _isChatReplying = false;
       notifyListeners();

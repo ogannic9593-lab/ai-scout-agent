@@ -42,22 +42,45 @@ export default {
             { role: 'user', content: body.message || '' },
           ];
 
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${env.GROQ_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          messages: incomingMessages,
-          temperature: 0.5,
-          max_tokens: 800,
-        }),
-      });
+      const tryGroqModel = async (modelId) => {
+        return fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${env.GROQ_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            model: modelId,
+            messages: incomingMessages,
+            temperature: 0.6,
+            max_tokens: 900,
+          }),
+        });
+      };
+
+      let res = await tryGroqModel('llama-3.3-70b-versatile');
+      if (res.status === 400 || res.status === 404) {
+        const modelsRes = await fetch('https://api.groq.com/openai/v1/models', {
+          headers: { 'Authorization': `Bearer ${env.GROQ_API_KEY}` },
+        });
+        if (modelsRes.ok) {
+          const mData = await modelsRes.json();
+          const candidate = (mData.data || []).find(
+            (m) => m.id && !/whisper|tts|guard|orpheus|playai|embed/i.test(m.id)
+          );
+          if (candidate) res = await tryGroqModel(candidate.id);
+        }
+      }
       if (res.status === 429) {
         return new Response(JSON.stringify({ error: 'rate_limited' }), {
           status: 429,
+          headers: { ...cors, 'Content-Type': 'application/json' },
+        });
+      }
+      if (!res.ok) {
+        const errText = await res.text();
+        return new Response(JSON.stringify({ error: `HTTP ${res.status}: ${errText}` }), {
+          status: res.status,
           headers: { ...cors, 'Content-Type': 'application/json' },
         });
       }

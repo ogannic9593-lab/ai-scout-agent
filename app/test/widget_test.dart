@@ -123,6 +123,20 @@ void main() {
     expect(fallback.contains('2 ชั่วโมง'), true);
 
     expect(ThaiNluService.cleanApiKey('  "gsk_abc 123\n"  '), 'gsk_abc123');
+    expect(ThaiNluService.detectProvider(''), 'club_cloud');
+    expect(ThaiNluService.detectProvider('AIzaSyTestKey123'), 'gemini');
+    expect(ThaiNluService.detectProvider('sk-or-v1-test'), 'openrouter');
+    expect(ThaiNluService.detectProvider('gsk_test123'), 'groq');
+
+    final sysPrompt = nlu.buildSystemPrompt(
+      feedContext: const [],
+      settings: const AppSettings(),
+      appVersion: '2.1.6',
+      liveChangelog: '## v2.1.6\n- Club Cloud AI + Auto Knowledge Sync',
+    );
+    expect(sysPrompt.contains('v2.1.6'), true);
+    expect(sysPrompt.contains('Club Cloud AI + Auto Knowledge Sync'), true);
+
     final greetingReply = nlu.answerBuiltInFallback('สวัสดี', []);
     expect(greetingReply.contains('สวัสดีครับ'), true);
   });

@@ -60,20 +60,44 @@ class ThaiNluService {
     'ธันวาคม': 12, 'ธ.ค.': 12, 'ธค': 12, 'ธันวา': 12,
   };
 
+  String? _cachedGroqKey;
+  String? _cachedGroqModel;
+
   static String cleanApiKey(String raw) =>
       raw.trim().replaceAll('"', '').replaceAll("'", '').replaceAll(RegExp(r'\s+'), '');
+
+  static String detectProvider(String rawKey) {
+    final k = cleanApiKey(rawKey);
+    if (k.isEmpty) return 'club_cloud';
+    if (k.startsWith('AIza')) return 'gemini';
+    if (k.startsWith('sk-or-')) return 'openrouter';
+    if (k.startsWith('sk-')) return 'openai';
+    return 'groq';
+  }
 
   bool hasLiveLlmConfigured(AppSettings settings) =>
       settings.workerUrl.trim().isNotEmpty || cleanApiKey(settings.groqApiKey).isNotEmpty;
 
   String activeEngineLabel(AppSettings settings) {
     if (settings.workerUrl.trim().isNotEmpty) {
-      return 'Llama 3.3 70B (Cloudflare Club AI • ตอบได้ทุกเรื่อง)';
+      return 'Club Worker AI (Llama 3.3 70B • ตอบได้ทุกเรื่อง)';
     }
-    if (cleanApiKey(settings.groqApiKey).isNotEmpty) {
-      return 'Llama 3.3 70B Versatile (Groq Free AI • ตอบได้ทุกเรื่อง)';
+    final provider = detectProvider(settings.groqApiKey);
+    switch (provider) {
+      case 'gemini':
+        return 'Google Gemini AI (ตอบได้ทุกเรื่อง)';
+      case 'openrouter':
+        return 'OpenRouter AI (ตอบได้ทุกเรื่อง)';
+      case 'openai':
+        return 'OpenAI ChatGPT (ตอบได้ทุกเรื่อง)';
+      case 'groq':
+        final m = (_cachedGroqKey == cleanApiKey(settings.groqApiKey) && _cachedGroqModel != null)
+            ? _cachedGroqModel!
+            : 'Auto Model';
+        return 'Groq AI ($m • ตอบได้ทุกเรื่อง)';
+      default:
+        return 'Club Cloud AI (ฟรี พร้อมใช้ทันที • ตอบได้ทุกเรื่อง)';
     }
-    return 'Built-in Assistant (โหมดออฟไลน์ • ใส่ Groq Key ฟรีเพื่อคุยได้เหมือน GPT)';
   }
 
   static String categoryLabelFor(String id) {
@@ -240,37 +264,59 @@ class ThaiNluService {
     return ParsedIntent(type: 'chat', query: clean);
   }
 
-  String _buildSystemPrompt(List<SkillItem> feedContext, AppSettings settings) {
+  String buildSystemPrompt({
+    required List<SkillItem> feedContext,
+    required AppSettings settings,
+    String appVersion = '',
+    String bundledKnowledge = '',
+    String liveChangelog = '',
+    Set<String> installedSkills = const {},
+    List<WatchRule> watchRules = const [],
+    List<ReminderRule> reminders = const [],
+    String platformLabel = 'Desktop/Mobile',
+  }) {
     final counts = <String, int>{};
     for (final s in feedContext) {
       counts[s.categoryLabel] = (counts[s.categoryLabel] ?? 0) + 1;
     }
     final catSummary = counts.entries.map((e) => '${e.key}: ${e.value}').join(', ');
     final topSkills = feedContext
-        .take(10)
+        .take(12)
         .map((s) => '- ${s.title} [${s.categoryLabel}] (ติดตั้ง ${s.installs}, ดาว ${s.stars}, คะแนน ${s.score}): ${s.summary}')
         .join('\n');
 
-    return '''คุณคือ "AI Scout Club Assistant" ผู้ช่วย AI ประจำโปรแกรม AI Scout Club (ชมรมโสตทัศนศึกษา)
-หน้าที่ของคุณ: ตอบคำถามผู้ใช้ได้อย่างเป็นธรรมชาติ ฉลาด รอบด้านเหมือน ChatGPT ทั้งเรื่องทั่วไปและการใช้งานโปรแกรม AI Scout Club
+    final installedList = installedSkills.isEmpty
+        ? 'ยังไม่มีข้อมูลหรือยังไม่พบในเครื่องนี้'
+        : installedSkills.take(25).join(', ');
 
-ความรู้ที่ถูกต้องเกี่ยวกับโปรแกรม AI Scout Club (ต้องตอบตามความจริงนี้เสมอ):
-1. ระบบค้นหาสกิล 24 ชม.: รันอัตโนมัติบน GitHub Actions (`.github/workflows/scout-24-7.yml`) ทุกๆ 2 ชั่วโมงตลอด 24 ชม. แม้ปิดคอมพิวเตอร์ไปแล้ว
-2. แหล่งข้อมูลที่บอทสอดแนมจริงในตอนนี้:
-   - `skills.sh` Leaderboard (ดึงยอดผู้ติดตั้งจริงและชื่อสกิล)
-   - `GitHub API` (ดึงคลัง Agent Skills, Three.js, Blender, Game, Video และยอดดาวจริง + อ่านไฟล์ `SKILL.md` ต้นทาง)
-   - `Dev.to` และ `Hacker News` (บทความและเครื่องมือ AI ใหม่ๆ พร้อมยอดไลค์/คะแนน)
-   - `DuckDuckGo Web Index` (ค้นหาโพสต์สาธารณะที่แชร์สกิลจาก Facebook / Instagram)
-   - หมายเหตุตามจริง: Facebook และ IG มีระบบป้องกันบอท จึงดึงได้เฉพาะโพสต์สาธารณะที่ติด Search Index เท่านั้น ส่วนแหล่งหลักที่ได้สกิลพร้อมติดตั้งครบถ้วนคือ `skills.sh` และ `GitHub`
-3. คลังข้อมูลในแอปขณะนี้: มีทั้งหมด ${feedContext.length} รายการ แยกตาม 7 หมวดหมู่ ($catSummary)
-4. การติดตั้ง Skill ลง Global: ในโปรแกรมบน Windows กดปุ่ม "ติดตั้งลง Global (Windows)" ได้ทันที โปรแกรมจะรัน `npx skills add ... -g -y` เงียบๆ เบื้องหลัง เพื่อบันทึกลง `%USERPROFILE%\\.gemini\\config\\skills` และ `%USERPROFILE%\\.agents\\skills`
-5. ระบบแจ้งเตือน & นัดหมาย: พิมพ์สั่งในแชทได้ เช่น "วันที่ 2 ธันวา เตือนส่งงานภาษาไทย" หรือ "เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย" (รองรับการส่งเข้ามือถือผ่าน ntfy.sh ช่อง `${settings.ntfyTopic}`)
-6. ระบบ Auto-Update: โปรแกรมเช็คเวอร์ชันใหม่จาก GitHub Releases (`${settings.githubRepo}`) และสามารถกดอัปเดตได้จากในโปรแกรม
+    final combinedDocs = [
+      if (liveChangelog.trim().isNotEmpty) liveChangelog.trim(),
+      if (bundledKnowledge.trim().isNotEmpty) bundledKnowledge.trim(),
+    ].join('\n\n');
+    final syncedDocs = combinedDocs.length > 2800 ? combinedDocs.substring(0, 2800) : combinedDocs;
+    final verText = appVersion.trim().isEmpty ? 'ล่าสุด' : 'v${appVersion.trim()}';
 
-รายการสกิลเด่นล่าสุดในระบบ:
+    return '''คุณคือ "AI Scout Club Assistant" ผู้ช่วย AI อัจฉริยะประจำโปรแกรม AI Scout Club (ชมรมโสตทัศนศึกษา)
+หน้าที่หลักของคุณ:
+1. ตอบคำถามผู้ใช้ได้ทุกรูปแบบ ทุกเรื่องทั่วไปในชีวิตประจำวัน การเรียน โค้ด กราฟิก 3D ตัดต่อ เกม และเทคโนโลยี ได้อย่างฉลาด เป็นธรรมชาติ ครบถ้วนเหมือน ChatGPT (จำบริบทการคุยก่อนหน้าในห้องแชทนี้ได้)
+2. เมื่อผู้ใช้ถามเกี่ยวกับโปรแกรม "AI Scout Club" ให้ใช้ข้อมูลจริงด้านล่างซึ่งอัปเดตล่าสุดตามเวอร์ชันโปรแกรมเสมอ:
+
+ข้อมูลสถานะโปรแกรมปัจจุบัน (Live Runtime):
+- เวอร์ชันโปรแกรมที่ติดตั้งอยู่ตอนนี้: $verText (แพลตฟอร์ม: $platformLabel)
+- ระบบสอดแนม 24 ชม.: รันอัตโนมัติบน GitHub Actions (`.github/workflows/scout-24-7.yml`) ทุกๆ 2 ชั่วโมงตลอด 24 ชม.
+- แหล่งข้อมูลหลัก: `skills.sh` (ยอดติดตั้งจริง), `GitHub API` (โค้ด + `SKILL.md` + ดาวจริง), `Dev.to`, `Hacker News`, และโพสต์สาธารณะจาก DuckDuckGo Index (Facebook/IG ดึงเฉพาะโพสต์สาธารณะที่ไม่ติด Login)
+- คลังข้อมูลขณะนี้: ${feedContext.length} รายการ แยกตาม 7 หมวดหมู่ ($catSummary)
+- สกิลที่ติดตั้งไว้แล้วบนเครื่องนี้: $installedList
+- กฎเฝ้าแจ้งเตือนที่ตั้งไว้: ${watchRules.length} กฎ | นัดแจ้งเตือนส่วนตัว: ${reminders.length} รายการ | ช่อง ntfy.sh: `${settings.ntfyTopic}`
+- ฟังก์ชัน UI หลัก: ฟิลเตอร์แบบ YouTube/TikTok (เรียงยอดติดตั้ง/ดาว/คะแนน/ใหม่สุด), ติดตั้งลง Global คลิกเดียวบน Windows (`.gemini/config/skills` & `.agents/skills`), แชท AI หลายห้องแชท (ขยายแชทเต็มจอ/พับแถบข้างได้ + เลื่อนลงล่างอัตโนมัติ), สร้างไอคอนบนหน้า Desktop อัตโนมัติ, แสดงป้ายเลขเวอร์ชันมุมล่างซ้าย, และระบบ Auto-Update ที่มีหลอดโหลด 0%-100% แบบ Game Launcher
+
+เอกสาร & ประวัติการอัปเดตล่าสุดของโปรแกรม (ซิงก์อัตโนมัติ):
+${syncedDocs.isEmpty ? 'AI Scout Club $verText พร้อมใช้งานครบทุกฟีเจอร์หลัก' : syncedDocs}
+
+รายการสกิลเด่นในระบบตอนนี้:
 $topSkills
 
-สไตล์การตอบ: ตอบภาษาไทยสุภาพ ชัดเจน ตรงประเด็น ไม่ตอบมั่ว และถ้าไม่แน่ใจให้บอกตามตรง''';
+สไตล์การตอบ: ตอบภาษาไทยสุภาพ ชัดเจน ฉลาด อธิบายเข้าใจง่าย ถ้าผู้ใช้ถามเรื่องทั่วไปนอกเหนือจากโปรแกรมก็ตอบอย่างเต็มที่เหมือน ChatGPT ได้เลยครับ''';
   }
 
   String _extractApiError(http.Response res) {
@@ -289,45 +335,275 @@ $topSkills
     return raw.length > 160 ? '${raw.substring(0, 160)}...' : raw;
   }
 
-  Future<http.Response> _postGroq(String apiKey, String model, List<Map<String, String>> messages, {int maxTokens = 800}) {
+  Future<http.Response> _postOpenAiCompatible(
+    String url,
+    String apiKey,
+    String model,
+    List<Map<String, String>> messages, {
+    int maxTokens = 900,
+    Map<String, String> extraHeaders = const {},
+  }) {
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'User-Agent': 'AI-Scout-Club/2.1.6',
+      if (apiKey.isNotEmpty) 'Authorization': 'Bearer $apiKey',
+      ...extraHeaders,
+    };
     return http
         .post(
-          Uri.parse('https://api.groq.com/openai/v1/chat/completions'),
-          headers: {
-            'Authorization': 'Bearer $apiKey',
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'User-Agent': 'AI-Scout-Club/2.1.2',
-          },
+          Uri.parse(url),
+          headers: headers,
           body: json.encode({
             'model': model,
             'messages': messages,
-            'temperature': 0.5,
+            'temperature': 0.6,
             'max_tokens': maxTokens,
           }),
         )
-        .timeout(const Duration(seconds: 25));
+        .timeout(const Duration(seconds: 28));
+  }
+
+  int _rankGroqModel(String id) {
+    final l = id.toLowerCase();
+    if (l.contains('whisper') ||
+        l.contains('tts') ||
+        l.contains('guard') ||
+        l.contains('orpheus') ||
+        l.contains('playai') ||
+        l.contains('embed') ||
+        l.contains('rerank') ||
+        l.contains('moderation')) {
+      return 999;
+    }
+    if (l == 'llama-3.3-70b-versatile') return 1;
+    if (l.contains('llama-3.3') && l.contains('70b')) return 2;
+    if (l.contains('llama-4')) return 3;
+    if (l.contains('gpt-oss-120b')) return 4;
+    if (l.contains('gpt-oss')) return 5;
+    if (l.contains('qwen')) return 6;
+    if (l == 'llama-3.1-8b-instant') return 7;
+    if (l.contains('llama-3.1') || l.contains('llama3')) return 8;
+    if (l.contains('gemma')) return 9;
+    if (l.contains('deepseek')) return 10;
+    if (l.contains('mixtral') || l.contains('kimi')) return 11;
+    return 50;
+  }
+
+  Future<List<String>> _discoverGroqModels(String apiKey) async {
+    try {
+      final res = await http
+          .get(
+            Uri.parse('https://api.groq.com/openai/v1/models'),
+            headers: {
+              'Authorization': 'Bearer $apiKey',
+              'Accept': 'application/json',
+              'User-Agent': 'AI-Scout-Club/2.1.6',
+            },
+          )
+          .timeout(const Duration(seconds: 12));
+      if (res.statusCode != 200) return const [];
+      final decoded = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+      final data = (decoded['data'] as List<dynamic>? ?? []);
+      final ids = data
+          .map((e) => (e as Map<String, dynamic>)['id']?.toString() ?? '')
+          .where((id) => id.isNotEmpty && _rankGroqModel(id) < 900)
+          .toList()
+        ..sort((a, b) => _rankGroqModel(a).compareTo(_rankGroqModel(b)));
+      return ids;
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  Future<({String? content, String? error, String? usedModel})> _callGroqAuto(
+    String apiKey,
+    List<Map<String, String>> messages, {
+    int maxTokens = 900,
+  }) async {
+    final candidates = <String>[
+      if (_cachedGroqKey == apiKey && _cachedGroqModel != null) _cachedGroqModel!,
+      'llama-3.3-70b-versatile',
+      'llama-3.1-8b-instant',
+    ];
+
+    http.Response? lastRes;
+    bool triedDiscovery = false;
+    final tried = <String>{};
+
+    Future<String?> tryModelList(List<String> list) async {
+      for (final model in list) {
+        if (!tried.add(model)) continue;
+        final res = await _postOpenAiCompatible(
+          'https://api.groq.com/openai/v1/chat/completions',
+          apiKey,
+          model,
+          messages,
+          maxTokens: maxTokens,
+        );
+        lastRes = res;
+        if (res.statusCode == 200) {
+          final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+          final content = data['choices']?[0]?['message']?['content']?.toString().trim();
+          if (content != null && content.isNotEmpty) {
+            _cachedGroqKey = apiKey;
+            _cachedGroqModel = model;
+            return content;
+          }
+        }
+        // Auth / quota error won't be solved by trying other models
+        if (res.statusCode == 401 || res.statusCode == 429) {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    var reply = await tryModelList(candidates);
+    if (reply != null) {
+      return (content: reply, error: null, usedModel: _cachedGroqModel);
+    }
+
+    // If initial models failed with 400/404/403, dynamically discover models enabled on this key
+    if (!triedDiscovery && lastRes != null && (lastRes!.statusCode == 400 || lastRes!.statusCode == 404 || lastRes!.statusCode == 403)) {
+      triedDiscovery = true;
+      final discovered = await _discoverGroqModels(apiKey);
+      if (discovered.isNotEmpty) {
+        reply = await tryModelList(discovered.take(5).toList());
+        if (reply != null) {
+          return (content: reply, error: null, usedModel: _cachedGroqModel);
+        }
+      } else {
+        return (
+          content: null,
+          error: 'บัญชี Groq นี้ยังไม่มีโมเดลที่เปิดใช้งานไว้ (ตรวจสอบสิทธิ์โมเดลที่ console.groq.com -> Model Permissions)',
+          usedModel: null,
+        );
+      }
+    }
+
+    if (lastRes == null) {
+      return (content: null, error: 'ไม่สามารถเชื่อมต่อ api.groq.com ได้', usedModel: null);
+    }
+    final err = _extractApiError(lastRes!);
+    return (content: null, error: 'HTTP ${lastRes!.statusCode}: $err', usedModel: null);
+  }
+
+  Future<({String? content, String? error, String? usedModel})> _callGemini(
+    String apiKey,
+    List<Map<String, String>> messages, {
+    int maxTokens = 900,
+  }) async {
+    final sysMsg = messages.where((m) => m['role'] == 'system').map((m) => m['content'] ?? '').join('\n');
+    final turns = messages
+        .where((m) => m['role'] != 'system')
+        .map((m) => {
+              'role': m['role'] == 'assistant' ? 'model' : 'user',
+              'parts': [
+                {'text': m['content'] ?? ''}
+              ],
+            })
+        .toList();
+
+    for (final model in const ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
+      final url = 'https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey';
+      final payload = <String, dynamic>{
+        'contents': turns,
+        'generationConfig': {'temperature': 0.6, 'maxOutputTokens': maxTokens},
+        if (sysMsg.isNotEmpty)
+          'systemInstruction': {
+            'parts': [
+              {'text': sysMsg}
+            ]
+          },
+      };
+      final res = await http
+          .post(
+            Uri.parse(url),
+            headers: const {'Content-Type': 'application/json', 'Accept': 'application/json'},
+            body: json.encode(payload),
+          )
+          .timeout(const Duration(seconds: 28));
+      if (res.statusCode == 200) {
+        final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+        final parts = data['candidates']?[0]?['content']?['parts'] as List<dynamic>?;
+        final text = parts?.map((p) => (p as Map<String, dynamic>)['text']?.toString() ?? '').join().trim();
+        if (text != null && text.isNotEmpty) {
+          return (content: text, error: null, usedModel: model);
+        }
+      }
+      if (res.statusCode == 400 || res.statusCode == 401 || res.statusCode == 403) {
+        return (content: null, error: 'Gemini HTTP ${res.statusCode}: ${_extractApiError(res)}', usedModel: null);
+      }
+    }
+    return (content: null, error: 'ไม่สามารถเรียกโมเดล Gemini ได้', usedModel: null);
+  }
+
+  Future<String?> _callFreeCloudAi(List<Map<String, String>> messages, {int maxTokens = 900}) async {
+    try {
+      final res = await _postOpenAiCompatible(
+        'https://text.pollinations.ai/openai',
+        '',
+        'openai',
+        messages,
+        maxTokens: maxTokens,
+      );
+      if (res.statusCode == 200) {
+        final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+        final content = data['choices']?[0]?['message']?['content']?.toString().trim();
+        if (content != null && content.isNotEmpty) return content;
+      }
+    } catch (_) {}
+    return null;
   }
 
   Future<String> testGroqKey(String rawKey) async {
     final key = cleanApiKey(rawKey);
-    if (key.isEmpty) return 'กรุณาวาง Groq API Key ก่อนทดสอบ';
+    if (key.isEmpty) {
+      final freeReply = await _callFreeCloudAi(const [
+        {'role': 'user', 'content': 'Reply OK only.'},
+      ], maxTokens: 10);
+      return freeReply != null
+          ? 'ok_free'
+          : 'ยังไม่ใส่ Key และไม่สามารถเชื่อมต่อ Club Cloud AI ชั่วคราว';
+    }
     try {
-      final res = await _postGroq(
-        key,
-        'llama-3.3-70b-versatile',
-        const [
-          {'role': 'user', 'content': 'Reply with OK only.'},
-        ],
-        maxTokens: 10,
-      );
-      if (res.statusCode == 200) return 'ok';
-      final msg = _extractApiError(res);
-      if (res.statusCode == 401) return 'Key ไม่ถูกต้องหรือหมดอายุ (HTTP 401): $msg';
-      if (res.statusCode == 403) return 'ถูกปฏิเสธการเข้าถึงจาก Groq/Cloudflare (HTTP 403): $msg';
-      return 'Groq ตอบกลับ HTTP ${res.statusCode}: $msg';
+      final provider = detectProvider(key);
+      if (provider == 'gemini') {
+        final res = await _callGemini(key, const [
+          {'role': 'user', 'content': 'Reply OK only.'}
+        ], maxTokens: 10);
+        return res.content != null ? 'ok:${res.usedModel}' : (res.error ?? 'เชื่อมต่อ Gemini ไม่สำเร็จ');
+      }
+      if (provider == 'openrouter') {
+        final res = await _postOpenAiCompatible(
+          'https://openrouter.ai/api/v1/chat/completions',
+          key,
+          'meta-llama/llama-3.3-70b-instruct:free',
+          const [{'role': 'user', 'content': 'Reply OK only.'}],
+          maxTokens: 10,
+        );
+        return res.statusCode == 200 ? 'ok:openrouter' : 'OpenRouter HTTP ${res.statusCode}: ${_extractApiError(res)}';
+      }
+      if (provider == 'openai') {
+        final res = await _postOpenAiCompatible(
+          'https://api.openai.com/v1/chat/completions',
+          key,
+          'gpt-4o-mini',
+          const [{'role': 'user', 'content': 'Reply OK only.'}],
+          maxTokens: 10,
+        );
+        return res.statusCode == 200 ? 'ok:gpt-4o-mini' : 'OpenAI HTTP ${res.statusCode}: ${_extractApiError(res)}';
+      }
+      final groqRes = await _callGroqAuto(key, const [
+        {'role': 'user', 'content': 'Reply OK only.'}
+      ], maxTokens: 10);
+      if (groqRes.content != null) {
+        return 'ok:${groqRes.usedModel ?? 'groq'}';
+      }
+      return groqRes.error ?? 'เชื่อมต่อ Groq ไม่สำเร็จ';
     } catch (e) {
-      return 'เชื่อมต่อ api.groq.com ไม่สำเร็จ: $e';
+      return 'เชื่อมต่อไม่สำเร็จ: $e';
     }
   }
 
@@ -335,13 +611,29 @@ $topSkills
     String userText,
     List<ChatMessage> history,
     AppSettings settings,
-    List<SkillItem> feedContext,
-  ) async {
+    List<SkillItem> feedContext, {
+    String appVersion = '',
+    String bundledKnowledge = '',
+    String liveChangelog = '',
+    Set<String> installedSkills = const {},
+    List<WatchRule> watchRules = const [],
+    List<ReminderRule> reminders = const [],
+    String platformLabel = 'Desktop/Mobile',
+  }) async {
     final workerUrl = settings.workerUrl.trim();
-    final groqKey = cleanApiKey(settings.groqApiKey);
-    if (workerUrl.isEmpty && groqKey.isEmpty) return null;
+    final apiKey = cleanApiKey(settings.groqApiKey);
 
-    final sysPrompt = _buildSystemPrompt(feedContext, settings);
+    final sysPrompt = buildSystemPrompt(
+      feedContext: feedContext,
+      settings: settings,
+      appVersion: appVersion,
+      bundledKnowledge: bundledKnowledge,
+      liveChangelog: liveChangelog,
+      installedSkills: installedSkills,
+      watchRules: watchRules,
+      reminders: reminders,
+      platformLabel: platformLabel,
+    );
 
     // Build multi-turn OpenAI-compatible messages list (last 12 turns)
     final recent = history.where((m) => m.id != 'welcome' && m.text.trim().isNotEmpty).toList();
@@ -355,6 +647,8 @@ $topSkills
       apiMessages.add({'role': 'user', 'content': userText});
     }
 
+    String? providerNote;
+
     try {
       if (workerUrl.isNotEmpty) {
         final base = workerUrl.replaceAll(RegExp(r'/$'), '');
@@ -364,7 +658,7 @@ $topSkills
               headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json',
-                'User-Agent': 'AI-Scout-Club/2.1.2',
+                'User-Agent': 'AI-Scout-Club/2.1.6',
               },
               body: json.encode({'messages': apiMessages, 'message': userText}),
             )
@@ -373,75 +667,96 @@ $topSkills
           final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
           final reply = data['reply']?.toString().trim();
           if (reply != null && reply.isNotEmpty) return reply;
-          return '⚠️ Cloudflare Worker ตอบกลับว่างเปล่า กรุณาลองใหม่อีกครั้ง';
+        } else {
+          providerNote = 'Cloudflare Worker HTTP ${res.statusCode}';
         }
-        if (res.statusCode == 429) {
-          return '⚠️ ขณะนี้มีผู้ใช้งานแชทพร้อมกันจำนวนมาก (Rate Limit ชั่วคราว) ลองส่งใหม่อีกครั้งในสักครู่นะครับ';
+      } else if (apiKey.isNotEmpty) {
+        final provider = detectProvider(apiKey);
+        if (provider == 'gemini') {
+          final res = await _callGemini(apiKey, apiMessages);
+          if (res.content != null) return res.content;
+          providerNote = res.error;
+        } else if (provider == 'openrouter') {
+          final res = await _postOpenAiCompatible(
+            'https://openrouter.ai/api/v1/chat/completions',
+            apiKey,
+            'meta-llama/llama-3.3-70b-instruct:free',
+            apiMessages,
+          );
+          if (res.statusCode == 200) {
+            final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+            final content = data['choices']?[0]?['message']?['content']?.toString().trim();
+            if (content != null && content.isNotEmpty) return content;
+          }
+          providerNote = 'OpenRouter HTTP ${res.statusCode}: ${_extractApiError(res)}';
+        } else if (provider == 'openai') {
+          final res = await _postOpenAiCompatible(
+            'https://api.openai.com/v1/chat/completions',
+            apiKey,
+            'gpt-4o-mini',
+            apiMessages,
+          );
+          if (res.statusCode == 200) {
+            final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+            final content = data['choices']?[0]?['message']?['content']?.toString().trim();
+            if (content != null && content.isNotEmpty) return content;
+          }
+          providerNote = 'OpenAI HTTP ${res.statusCode}: ${_extractApiError(res)}';
+        } else {
+          final res = await _callGroqAuto(apiKey, apiMessages);
+          if (res.content != null) return res.content;
+          providerNote = 'Groq (${res.error})';
         }
-        return '⚠️ Cloudflare Worker Error (HTTP ${res.statusCode}): ${_extractApiError(res)}';
       }
 
-      if (groqKey.isNotEmpty) {
-        var res = await _postGroq(groqKey, 'llama-3.3-70b-versatile', apiMessages);
-        if (res.statusCode == 400 || res.statusCode == 404) {
-          final errLower = _extractApiError(res).toLowerCase();
-          if (errLower.contains('model')) {
-            res = await _postGroq(groqKey, 'llama-3.1-8b-instant', apiMessages);
-          }
+      // Free zero-key Club Cloud AI (primary when no key, automatic fail-safe backup if user's key failed)
+      final freeReply = await _callFreeCloudAi(apiMessages);
+      if (freeReply != null && freeReply.isNotEmpty) {
+        if (providerNote != null && providerNote.isNotEmpty) {
+          return '$freeReply\n\n—\n💡 *(หมายเหตุ: คีย์ส่วนตัวมีปัญหา [$providerNote] ระบบจึงสลับมาใช้ Club Cloud AI ฟรีตอบให้แทนอัตโนมัติครับ)*';
         }
-        if (res.statusCode == 200) {
-          final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-          final content = data['choices']?[0]?['message']?['content']?.toString().trim();
-          if (content != null && content.isNotEmpty) return content;
-          return '⚠️ Groq AI ตอบกลับว่างเปล่า กรุณาลองถามใหม่อีกครั้งครับ';
-        }
-        final errMsg = _extractApiError(res);
-        if (res.statusCode == 401) {
-          return '⚠️ Groq API Key ไม่ถูกต้องหรือหมดอายุ (HTTP 401) กรุณาตรวจสอบในหน้าตั้งค่า (⚙️)\nรายละเอียด: $errMsg';
-        }
-        if (res.statusCode == 403) {
-          return '⚠️ ไม่สามารถเชื่อมต่อ Groq API ได้ (HTTP 403: $errMsg) — หากใช้ VPN/เน็ตโรงเรียน ลองตรวจสอบสิทธิ์ของ Key ที่ console.groq.com ด้วยครับ';
-        }
-        if (res.statusCode == 429) {
-          return '⚠️ โควต้า Groq API ชั่วคราวเต็ม (HTTP 429) รอสักครู่แล้วถามใหม่ได้เลยครับ';
-        }
-        return '⚠️ Groq API Error (HTTP ${res.statusCode}): $errMsg';
+        return freeReply;
+      }
+
+      if (providerNote != null && providerNote.isNotEmpty) {
+        return '⚠️ เชื่อมต่อ AI ไม่สำเร็จ ($providerNote) กรุณาตรวจสอบคีย์ในหน้า ⚙️ ตั้งค่า หรือเช็กการเชื่อมต่ออินเทอร์เน็ตครับ';
       }
     } catch (e) {
-      return '⚠️ เชื่อมต่อ AI ไม่สำเร็จชั่วคราว ($e)';
+      final freeReply = await _callFreeCloudAi(apiMessages);
+      if (freeReply != null && freeReply.isNotEmpty) return freeReply;
+      return null;
     }
     return null;
   }
 
-  /// Smart built-in fallback answers for questions about AI Scout Club when no LLM key is connected yet.
-  String answerBuiltInFallback(String userText, List<SkillItem> feed) {
+  /// Offline emergency answers when the device has no internet access at all.
+  String answerBuiltInFallback(String userText, List<SkillItem> feed, {String appVersion = ''}) {
     final lower = userText.toLowerCase();
+    final ver = appVersion.isEmpty ? '' : ' v$appVersion';
 
     if (RegExp(r'2\s*ชม|ค้นหา|แพลตฟอร์ม|ระบบ.*ทำงาน|บอท.*ทำงาน|ดึง.*ยังไง|facebook|github').hasMatch(lower)) {
-      return '📡 การทำงานของระบบค้นหา Skill ใน AI Scout Club:\n\n'
+      return '📡 การทำงานของระบบค้นหา Skill ใน AI Scout Club$ver:\n\n'
           '1) บอทเบื้องหลังรันอัตโนมัติทุกๆ 2 ชั่วโมงตลอด 24 ชม. บน GitHub Actions (แม้คุณปิดคอมแล้ว)\n'
-          '2) แหล่งข้อมูลหลักที่ดึงจริงตอนนี้: skills.sh (ยอดติดตั้งจริง), GitHub (คลังโค้ด + SKILL.md + ดาวจริง), Dev.to และ Hacker News (ตอนนี้ในคลังมี ${feed.length} รายการ)\n'
+          '2) แหล่งข้อมูลหลักที่ดึงจริง: skills.sh (ยอดติดตั้งจริง), GitHub (คลังโค้ด + SKILL.md + ดาวจริง), Dev.to และ Hacker News (ตอนนี้ในคลังมี ${feed.length} รายการ)\n'
           '3) สำหรับ Facebook / IG บอทค้นหาผ่าน Search Index สาธารณะ (DuckDuckGo) เฉพาะโพสต์ที่ไม่ติด Login ครับ\n\n'
-          '💡 หมายเหตุ: ตอนนี้แชทยังใช้โหมดออฟไลน์ในเครื่องอยู่ — ถ้าอยากให้แชทนี้ตอบได้ทุกเรื่องเหมือน ChatGPT แนะนำให้ใส่ Groq API Key ฟรี (ไม่ใช้บัตร) ในหน้า ⚙️ ตั้งค่า ครับ!';
+          '*(ขณะนี้กำลังตอบจากโหมดสำรองออฟไลน์ในเครื่องเนื่องจากติดต่ออินเทอร์เน็ตไม่ได้)*';
     }
 
     if (RegExp(r'^(สวัสดี|หวัดดี|ดีครับ|ดีค่ะ|hello|hi)(?:\s|$|!|ครับ|ค่ะ)').hasMatch(lower)) {
-      return 'สวัสดีครับ! 👋 ตอนนี้ผมทำงานในโหมดผู้ช่วยในเครื่อง (ยังไม่เชื่อมต่อ Groq AI Key)\n'
-          '• คุณสามารถสั่งตั้งเตือน เช่น "วันที่ 2 ธันวา เตือนส่งงานภาษาไทย"\n'
-          '• สั่งเฝ้าสกิล เช่น "เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย"\n'
-          '• หรือไปที่ปุ่ม ⚙️ ตั้งค่า เพื่อใส่ Groq API Key ฟรี (Llama 3.3 70B) จะคุยถามตอบได้ทุกเรื่องเหมือน ChatGPT เลยครับ!';
+      return 'สวัสดีครับ! 👋 ตอนนี้อุปกรณ์อาจออฟไลน์อยู่ชั่วคราว จึงตอบด้วยโหมดสำรองในเครื่องครับ\n'
+          '• คุณยังสั่งตั้งเตือนได้ เช่น "วันที่ 2 ธันวา เตือนส่งงานภาษาไทย"\n'
+          '• สั่งเฝ้าสกิลได้ เช่น "เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย"\n'
+          '• และเมื่อเชื่อมต่อเน็ตได้แล้ว สามารถถามตอบได้ทุกเรื่องเหมือน ChatGPT ทันทีครับ!';
     }
 
     if (RegExp(r'ติดตั้ง|global|antigravity|อัปเดต').hasMatch(lower)) {
-      return '⚡ การติดตั้งและอัปเดตในโปรแกรม:\n'
-          '• บน Windows: กดปุ่ม "ติดตั้งลง Global (Windows)" บนการ์ดได้เลย ระบบจะติดต่อไปยัง %USERPROFILE%\\.gemini\\config\\skills และ .agents\\skills ให้อัตโนมัติ (พอเปิดแชทใหม่ใน Antigravity ก็พร้อมใช้งานทันที)\n'
-          '• การอัปเดตโปรแกรม: กดไอคอนรูปโทรโข่ง 📢 ด้านบนเพื่อเช็คประกาศและอัปเดตเวอร์ชันใหม่ได้จากในโปรแกรมเลยครับ';
+      return '⚡ การติดตั้งและอัปเดตในโปรแกรม AI Scout Club$ver:\n'
+          '• บน Windows: กดปุ่ม "ติดตั้งลง Global (Windows)" บนการ์ดได้เลย ระบบจะติดต่อไปยัง %USERPROFILE%\\.gemini\\config\\skills และ .agents\\skills ให้อัตโนมัติ\n'
+          '• การอัปเดตโปรแกรม: กดไอคอนรูปโทรโข่ง 📢 หรือคลิกเลขเวอร์ชันมุมล่างซ้ายเพื่อโหลดอัปเดต (0%–100%) และรีสตาร์ทเป็นเวอร์ชันใหม่อัตโนมัติครับ';
     }
 
-    return 'ตอนนี้แชทยังอยู่ในโหมดออฟไลน์ในเครื่องครับ จึงตอบได้เฉพาะคำสั่งตั้งเตือน เฝ้าสกิล และข้อมูลพื้นฐานของโปรแกรม AI Scout Club\n\n'
-        '✨ หากอยากให้คุยตอบได้ทุกเรื่องเหมือน ChatGPT (พร้อมจำประวัติแชทต่อเนื่อง):\n'
-        '1) สมัครคีย์ฟรี (0 บาท ไม่ใช้บัตร) ที่ console.groq.com\n'
-        '2) กดปุ่ม ⚙️ ตั้งค่า มุมขวาบน ➔ วางในช่อง "Groq Free API Key" แล้วกดบันทึกครับ!';
+    return 'ขณะนี้ไม่สามารถติดต่อเซิร์ฟเวอร์ AI ได้ (อาจไม่มีอินเทอร์เน็ตชั่วคราว) จึงตอบเฉพาะข้อมูลในเครื่องของ AI Scout Club$ver ครับ\n'
+        '• ลองเช็กการเชื่อมต่ออินเทอร์เน็ตแล้วส่งข้อความใหม่อีกครั้ง หรือดูรายการสกิลทั้ง ${feed.length} รายการในหน้า "คลังสกิล" ได้เลยครับ!';
   }
 
   Future<String> sendNtfyPush({
