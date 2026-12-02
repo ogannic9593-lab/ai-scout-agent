@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/app_settings.dart';
 import '../models/release_info.dart';
 
-const String kCurrentAppVersion = '2.0.1';
+const String kCurrentAppVersion = '2.0.2';
 
 class UpdateService {
   bool isNewerVersion(String latestTag, String currentVersion) {
