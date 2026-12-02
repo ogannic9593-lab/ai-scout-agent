@@ -414,13 +414,10 @@ class _ChatScreenState extends State<ChatScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SelectableText(
-                            msg.text,
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              height: 1.48,
-                              color: msg.isUser ? Colors.white : null,
-                            ),
+                          _ChatRichMessage(
+                            text: msg.text,
+                            isUser: msg.isUser,
+                            isDark: isDark,
                           ),
                           for (final skill in msg.attachedSkills)
                             _buildAttachedSkillTile(vm, skill, isDark),
@@ -610,13 +607,252 @@ class _ChatScreenState extends State<ChatScreen> {
       builder: (_) => AlertDialog(
         title: const Text('โมเดล Chat AI & การใช้งานหลายคน'),
         content: const Text(
-          '1) โหมดพร้อมใช้ทันที (Club Cloud AI ฟรี): ตอบคำถามทั่วไปได้ทุกเรื่องเหมือน ChatGPT พร้อมจำประวัติแชทต่อเนื่อง และรู้ข้อมูลอัปเดตล่าสุดของโปรแกรม AI Scout Club โดยไม่ต้องใส่คีย์ก็ได้\n\n'
-          '2) โหมดคีย์ส่วนตัว (ไม่บังคับ): รองรับทั้ง Groq (gsk_... + ค้นหาโมเดลที่บัญชีเปิดใช้อัตโนมัติ), Google Gemini (AIza...), OpenRouter (sk-or-...) และ OpenAI — ถ้าคีย์ส่วนตัวติดขัด ระบบจะสลับมา Club Cloud AI ให้ไม่สะดุด\n\n'
+          '1) โหมดพร้อมใช้ทันที (Club Worker AI): เปิดโปรแกรมก็คุยตอบได้ทุกเรื่องเหมือน ChatGPT พร้อมจำประวัติแชทต่อเนื่อง และรู้ข้อมูลอัปเดตล่าสุดของโปรแกรม AI Scout Club โดยไม่ต้องใส่คีย์ก็ได้\n\n'
+          '2) โหมดคีย์ส่วนตัว (ไม่บังคับ): รองรับทั้ง Groq (gsk_... + ค้นหาโมเดลที่บัญชีเปิดใช้อัตโนมัติ), Google Gemini (AQ. / AIza...), OpenRouter (sk-or-...) และ OpenAI — ถ้าคีย์ส่วนตัวติดขัด ระบบจะสลับมา Club Worker AI ให้ไม่สะดุด\n\n'
           '• ความรู้โปรแกรมอัปเดตตามเวอร์ชันใหม่ตลอดเวลา: แนบคู่มือ & CHANGELOG ล่าสุดเข้ากับตัวช่วยทุกครั้งที่อัปเดตโปรแกรมครับ',
-          style: TextStyle(fontSize: 13, height: 1.5),
+          style: TextStyle(fontSize: 13.5, height: 1.55),
         ),
         actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('เข้าใจแล้ว'))],
       ),
+    );
+  }
+}
+
+class _ChatRichMessage extends StatelessWidget {
+  final String text;
+  final bool isUser;
+  final bool isDark;
+
+  const _ChatRichMessage({
+    required this.text,
+    required this.isUser,
+    required this.isDark,
+  });
+
+  static String _normalizeDisplay(String raw) {
+    var out = raw
+        .replaceAll('\r\n', '\n')
+        .replaceAll('\u202F', ' ')
+        .replaceAll('\u00A0', ' ')
+        .replaceAll('\u200B', '')
+        .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
+        .replaceAllMapped(RegExp(r'<(https?://[^>]+)>'), (m) => m.group(1)!);
+
+    // Convert raw Markdown table rows into clean bullet lines so pipes never clutter the chat
+    final lines = out.split('\n');
+    final cleaned = <String>[];
+    for (final line in lines) {
+      final trimmed = line.trim();
+      if (RegExp(r'^\|[\s:-]+\|$').hasMatch(trimmed) || RegExp(r'^\|(?:\s*:?-{2,}:?\s*\|)+$').hasMatch(trimmed)) {
+        continue;
+      }
+      if (trimmed.startsWith('|') && trimmed.endsWith('|') && trimmed.length > 2) {
+        final cells = trimmed
+            .substring(1, trimmed.length - 1)
+            .split('|')
+            .map((c) => c.trim())
+            .where((c) => c.isNotEmpty)
+            .toList();
+        if (cells.isNotEmpty) {
+          cleaned.add(cells.length >= 2 ? '• ${cells.first}: ${cells.sublist(1).join(" — ")}' : '• ${cells.first}');
+          continue;
+        }
+      }
+      cleaned.add(line);
+    }
+    return cleaned.join('\n');
+  }
+
+  TextStyle _baseStyle() => TextStyle(
+        fontSize: 15.0,
+        height: 1.65,
+        letterSpacing: 0,
+        fontFamilyFallback: AppTheme.thaiFontFallback,
+        color: isUser ? Colors.white : (isDark ? const Color(0xFFEDF2F7) : const Color(0xFF14171A)),
+      );
+
+  List<InlineSpan> _parseInline(String line, TextStyle base) {
+    final spans = <InlineSpan>[];
+    final tokenRe = RegExp(r'\*\*(.+?)\*\*|`([^`]+)`');
+    int pos = 0;
+    for (final m in tokenRe.allMatches(line)) {
+      if (m.start > pos) {
+        spans.add(TextSpan(text: line.substring(pos, m.start), style: base));
+      }
+      if (m.group(1) != null) {
+        spans.add(TextSpan(
+          text: m.group(1),
+          style: base.copyWith(fontWeight: FontWeight.w700),
+        ));
+      } else if (m.group(2) != null) {
+        spans.add(TextSpan(
+          text: ' ${m.group(2)} ',
+          style: base.copyWith(
+            fontFamily: 'Consolas',
+            fontFamilyFallback: const ['Courier New', 'monospace', ...AppTheme.thaiFontFallback],
+            fontSize: (base.fontSize ?? 15.0) - 1.0,
+            fontWeight: FontWeight.w600,
+            backgroundColor: isUser
+                ? Colors.white.withOpacity(0.18)
+                : (isDark ? const Color(0xFF262D38) : const Color(0xFFEAECE6)),
+          ),
+        ));
+      }
+      pos = m.end;
+    }
+    if (pos < line.length) {
+      spans.add(TextSpan(text: line.substring(pos), style: base));
+    }
+    if (spans.isEmpty) {
+      spans.add(TextSpan(text: line, style: base));
+    }
+    return spans;
+  }
+
+  Widget _buildProseBlock(String block) {
+    final base = _baseStyle();
+    final widgets = <Widget>[];
+    final lines = block.split('\n');
+    final buf = <String>[];
+
+    void flushBuf() {
+      if (buf.isEmpty) return;
+      final paragraph = buf.join('\n').trimRight();
+      buf.clear();
+      if (paragraph.isEmpty) return;
+      final pLines = paragraph.split('\n');
+      final spans = <InlineSpan>[];
+      for (int i = 0; i < pLines.length; i++) {
+        var ln = pLines[i];
+        final bullet = RegExp(r'^(\s*)[*-]\s+(.*)$').firstMatch(ln);
+        if (bullet != null) {
+          ln = '${bullet.group(1)}• ${bullet.group(2)}';
+        }
+        spans.addAll(_parseInline(ln, base));
+        if (i < pLines.length - 1) spans.add(const TextSpan(text: '\n'));
+      }
+      widgets.add(SelectableText.rich(TextSpan(children: spans)));
+    }
+
+    for (final rawLine in lines) {
+      final t = rawLine.trim();
+      if (RegExp(r'^[-*_]{3,}$').hasMatch(t)) {
+        flushBuf();
+        widgets.add(Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Divider(height: 1, color: isDark ? Colors.white12 : Colors.black12),
+        ));
+        continue;
+      }
+      final heading = RegExp(r'^(#{1,4})\s+(.+)$').firstMatch(t);
+      if (heading != null) {
+        flushBuf();
+        final level = heading.group(1)!.length;
+        final headingStyle = base.copyWith(
+          fontSize: level <= 2 ? 16.5 : 15.5,
+          fontWeight: FontWeight.w700,
+          height: 1.5,
+        );
+        widgets.add(Padding(
+          padding: const EdgeInsets.only(top: 6, bottom: 2),
+          child: SelectableText.rich(TextSpan(children: _parseInline(heading.group(2)!, headingStyle))),
+        ));
+        continue;
+      }
+      buf.add(rawLine);
+    }
+    flushBuf();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: widgets,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final normalized = _normalizeDisplay(text);
+    final codeBlockRe = RegExp(r'```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```');
+    final matches = codeBlockRe.allMatches(normalized).toList();
+    if (matches.isEmpty) {
+      return _buildProseBlock(normalized);
+    }
+
+    final children = <Widget>[];
+    int pos = 0;
+    for (final m in matches) {
+      if (m.start > pos) {
+        final before = normalized.substring(pos, m.start).trim();
+        if (before.isNotEmpty) {
+          children.add(_buildProseBlock(before));
+          children.add(const SizedBox(height: 8));
+        }
+      }
+      final lang = (m.group(1) ?? '').trim();
+      final code = (m.group(2) ?? '').trimRight();
+      children.add(Container(
+        width: double.infinity,
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF0E1116) : const Color(0xFF1F242D),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  lang.isEmpty ? 'code' : lang,
+                  style: const TextStyle(fontSize: 11, color: Colors.white60, fontWeight: FontWeight.w600),
+                ),
+                const Spacer(),
+                InkWell(
+                  onTap: () {
+                    Clipboard.setData(ClipboardData(text: code));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('คัดลอกโค้ดแล้ว'), duration: Duration(seconds: 1)),
+                    );
+                  },
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.copy_rounded, size: 13, color: Colors.white70),
+                      SizedBox(width: 4),
+                      Text('คัดลอก', style: TextStyle(fontSize: 11, color: Colors.white70)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            SelectableText(
+              code,
+              style: const TextStyle(
+                fontFamily: 'Consolas',
+                fontFamilyFallback: ['Courier New', 'monospace'],
+                fontSize: 13,
+                height: 1.45,
+                color: Color(0xFFE6EDF3),
+              ),
+            ),
+          ],
+        ),
+      ));
+      pos = m.end;
+    }
+    if (pos < normalized.length) {
+      final tail = normalized.substring(pos).trim();
+      if (tail.isNotEmpty) {
+        children.add(const SizedBox(height: 6));
+        children.add(_buildProseBlock(tail));
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: children,
     );
   }
 }

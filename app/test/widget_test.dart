@@ -123,6 +123,7 @@ void main() {
     expect(fallback.contains('2 ชั่วโมง'), true);
 
     expect(ThaiNluService.cleanApiKey('  "gsk_abc 123\n"  '), 'gsk_abc123');
+    expect(ThaiNluService.sanitizeAiReply('สวัสดี\u202Fครับ/ค่ะ<br>ทดสอบ'), 'สวัสดี ครับ\nทดสอบ');
     expect(ThaiNluService.detectProvider(''), 'club_cloud');
     expect(ThaiNluService.detectProvider('AIzaSyTestKey123'), 'gemini');
     expect(ThaiNluService.detectProvider('AQ.Ab8TestKey123'), 'gemini');

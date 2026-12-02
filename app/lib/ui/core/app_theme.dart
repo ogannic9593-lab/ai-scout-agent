@@ -15,10 +15,24 @@ class AppTheme {
   static const Color darkText = Color(0xFFF2F4F8);
   static const Color darkMuted = Color(0xFF9AA2AC);
 
+  static const List<String> thaiFontFallback = [
+    'Tahoma',
+    'Leelawadee UI',
+    'Noto Sans Thai',
+    'Segoe UI',
+    'sans-serif',
+  ];
+
   static ThemeData get lightTheme {
+    final base = ThemeData.light(useMaterial3: true);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
+      fontFamilyFallback: thaiFontFallback,
+      textTheme: base.textTheme.apply(
+        bodyColor: textMain,
+        displayColor: textMain,
+      ),
       colorScheme: ColorScheme.fromSeed(
         seedColor: accent,
         brightness: Brightness.light,
@@ -31,9 +45,10 @@ class AppTheme {
         scrolledUnderElevation: 1,
         titleTextStyle: TextStyle(
           color: primary,
-          fontSize: 19,
+          fontSize: 18,
           fontWeight: FontWeight.w700,
-          letterSpacing: -0.4,
+          letterSpacing: 0,
+          fontFamilyFallback: thaiFontFallback,
         ),
         iconTheme: IconThemeData(color: primary),
       ),
@@ -49,9 +64,15 @@ class AppTheme {
   }
 
   static ThemeData get darkTheme {
+    final base = ThemeData.dark(useMaterial3: true);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
+      fontFamilyFallback: thaiFontFallback,
+      textTheme: base.textTheme.apply(
+        bodyColor: darkText,
+        displayColor: darkText,
+      ),
       colorScheme: ColorScheme.fromSeed(
         seedColor: const Color(0xFF4D8BFF),
         brightness: Brightness.dark,
@@ -64,9 +85,10 @@ class AppTheme {
         scrolledUnderElevation: 1,
         titleTextStyle: TextStyle(
           color: darkText,
-          fontSize: 19,
+          fontSize: 18,
           fontWeight: FontWeight.w700,
-          letterSpacing: -0.4,
+          letterSpacing: 0,
+          fontFamilyFallback: thaiFontFallback,
         ),
         iconTheme: IconThemeData(color: darkText),
       ),

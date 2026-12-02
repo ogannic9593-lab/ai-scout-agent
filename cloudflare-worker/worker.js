@@ -149,7 +149,7 @@ async function callGemini(apiKey, messages) {
   for (const model of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
     const payload = {
       contents,
-      generationConfig: { temperature: 0.6, maxOutputTokens: 900 },
+      generationConfig: { temperature: 0.6, maxOutputTokens: 1600 },
     };
     if (sysText) {
       payload.systemInstruction = { parts: [{ text: sysText }] };
@@ -216,7 +216,7 @@ async function callGroqAuto(apiKey, messages) {
         model,
         messages,
         temperature: 0.6,
-        max_tokens: 900,
+        max_tokens: 1600,
       }),
     });
 
@@ -281,7 +281,7 @@ async function callOpenRouter(apiKey, messages) {
         model: 'meta-llama/llama-3.3-70b-instruct:free',
         messages,
         temperature: 0.6,
-        max_tokens: 900,
+        max_tokens: 1600,
       }),
     });
     if (res.ok) {

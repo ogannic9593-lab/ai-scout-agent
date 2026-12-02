@@ -318,7 +318,23 @@ ${syncedDocs.isEmpty ? 'AI Scout Club $verText พร้อมใช้งาน
 รายการสกิลเด่นในระบบตอนนี้:
 $topSkills
 
-สไตล์การตอบ: ตอบภาษาไทยสุภาพ ชัดเจน ฉลาด อธิบายเข้าใจง่าย ถ้าผู้ใช้ถามเรื่องทั่วไปนอกเหนือจากโปรแกรมก็ตอบอย่างเต็มที่เหมือน ChatGPT ได้เลยครับ''';
+สไตล์และรูปแบบการตอบ (สำคัญมาก):
+- ตอบภาษาไทยสุภาพ เป็นกันเอง อ่านง่ายเหมือนคนคุยกันจริงๆ ใช้คำลงท้าย "ครับ" อย่างสม่ำเสมอ (ห้ามใช้ "ครับ/ค่ะ")
+- แบ่งย่อหน้าให้โปร่ง อ่านสบายตา ใช้หัวข้อหรือเลขข้อสั้นๆ (`1.`, `2.`, `- `) เมื่อต้องสรุปหลายจุด
+- ห้ามสร้างตาราง Markdown (`|---|---|`), ห้ามใส่แท็ก HTML (`<br>`), และห้ามแต่งชื่อเว็บไซต์หรือฟีเจอร์ที่ไม่มีอยู่จริงในโปรแกรม
+- ถ้าผู้ใช้ถามเรื่องทั่วไปนอกเหนือจากโปรแกรมก็ตอบอย่างเต็มที่เหมือน ChatGPT ได้เลยครับ''';
+  }
+
+  static String sanitizeAiReply(String raw) {
+    return raw
+        .replaceAll('\r\n', '\n')
+        .replaceAll('\u202F', ' ')
+        .replaceAll('\u00A0', ' ')
+        .replaceAll('\u200B', '')
+        .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
+        .replaceAll('ครับ/ค่ะ', 'ครับ')
+        .replaceAll('ค่ะ/ครับ', 'ครับ')
+        .trim();
   }
 
   String _extractApiError(http.Response res) {
@@ -342,13 +358,13 @@ $topSkills
     String apiKey,
     String model,
     List<Map<String, String>> messages, {
-    int maxTokens = 900,
+    int maxTokens = 1600,
     Map<String, String> extraHeaders = const {},
   }) {
     final headers = <String, String>{
       'Content-Type': 'application/json',
       'Accept': 'application/json',
-      'User-Agent': 'AI-Scout-Club/2.1.6',
+      'User-Agent': 'AI-Scout-Club/2.1.8',
       if (apiKey.isNotEmpty) 'Authorization': 'Bearer $apiKey',
       ...extraHeaders,
     };
@@ -421,7 +437,7 @@ $topSkills
   Future<({String? content, String? error, String? usedModel})> _callGroqAuto(
     String apiKey,
     List<Map<String, String>> messages, {
-    int maxTokens = 900,
+    int maxTokens = 1600,
   }) async {
     final candidates = <String>[
       if (_cachedGroqKey == apiKey && _cachedGroqModel != null) _cachedGroqModel!,
@@ -494,7 +510,7 @@ $topSkills
   Future<({String? content, String? error, String? usedModel})> _callGemini(
     String apiKey,
     List<Map<String, String>> messages, {
-    int maxTokens = 900,
+    int maxTokens = 1600,
   }) async {
     final sysMsg = messages.where((m) => m['role'] == 'system').map((m) => m['content'] ?? '').join('\n');
     final turns = messages
@@ -700,7 +716,7 @@ $topSkills
         final provider = detectProvider(apiKey);
         if (provider == 'gemini') {
           final res = await _callGemini(apiKey, apiMessages);
-          if (res.content != null) return res.content;
+          if (res.content != null) return sanitizeAiReply(res.content!);
           providerNote = res.error;
         } else if (provider == 'openrouter') {
           final res = await _postOpenAiCompatible(
@@ -712,7 +728,7 @@ $topSkills
           if (res.statusCode == 200) {
             final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
             final content = data['choices']?[0]?['message']?['content']?.toString().trim();
-            if (content != null && content.isNotEmpty) return content;
+            if (content != null && content.isNotEmpty) return sanitizeAiReply(content);
           }
           providerNote = 'OpenRouter HTTP ${res.statusCode}: ${_extractApiError(res)}';
         } else if (provider == 'openai') {
@@ -725,12 +741,12 @@ $topSkills
           if (res.statusCode == 200) {
             final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
             final content = data['choices']?[0]?['message']?['content']?.toString().trim();
-            if (content != null && content.isNotEmpty) return content;
+            if (content != null && content.isNotEmpty) return sanitizeAiReply(content);
           }
           providerNote = 'OpenAI HTTP ${res.statusCode}: ${_extractApiError(res)}';
         } else {
           final res = await _callGroqAuto(apiKey, apiMessages);
-          if (res.content != null) return res.content;
+          if (res.content != null) return sanitizeAiReply(res.content!);
           providerNote = 'Groq (${res.error})';
         }
       }
@@ -753,10 +769,11 @@ $topSkills
           final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
           final reply = data['reply']?.toString().trim();
           if (reply != null && reply.isNotEmpty) {
+            final cleanReply = sanitizeAiReply(reply);
             if (providerNote != null && providerNote.isNotEmpty) {
-              return '$reply\n\n—\n💡 *(คีย์ส่วนตัวมีปัญหา [$providerNote] ระบบจึงสลับมาใช้ Club Worker AI ให้แทนอัตโนมัติครับ)*';
+              return '$cleanReply\n\n—\n💡 คีย์ส่วนตัวมีปัญหา ($providerNote) ระบบจึงสลับมาใช้ Club Worker AI ให้แทนอัตโนมัติครับ';
             }
-            return reply;
+            return cleanReply;
           }
         } else {
           final wErr = 'Club Worker HTTP ${res.statusCode}: ${_extractApiError(res)}';
@@ -767,10 +784,11 @@ $topSkills
       // Free zero-key Club Cloud AI (primary when no key, automatic fail-safe backup if user's key failed)
       final freeRes = await _callFreeCloudAi(apiMessages);
       if (freeRes.content != null && freeRes.content!.isNotEmpty) {
+        final cleanFree = sanitizeAiReply(freeRes.content!);
         if (providerNote != null && providerNote.isNotEmpty) {
-          return '${freeRes.content}\n\n—\n💡 *(หมายเหตุ: คีย์ส่วนตัวมีปัญหา [$providerNote] ระบบจึงสลับมาใช้ Club Cloud AI ฟรีตอบให้แทนอัตโนมัติครับ)*';
+          return '$cleanFree\n\n—\n💡 คีย์ส่วนตัวมีปัญหา ($providerNote) ระบบจึงสลับมาใช้ Club Cloud AI ฟรีตอบให้แทนอัตโนมัติครับ';
         }
-        return freeRes.content;
+        return cleanFree;
       }
 
       if (freeRes.cooldownError != null) {
@@ -784,7 +802,7 @@ $topSkills
       }
     } catch (e) {
       final freeRes = await _callFreeCloudAi(apiMessages);
-      if (freeRes.content != null && freeRes.content!.isNotEmpty) return freeRes.content;
+      if (freeRes.content != null && freeRes.content!.isNotEmpty) return sanitizeAiReply(freeRes.content!);
       if (freeRes.cooldownError != null) return freeRes.cooldownError;
       return null;
     }
