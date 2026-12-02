@@ -66,7 +66,7 @@ class _FakeUpdateService extends UpdateService {
 }
 
 void main() {
-  testWidgets('AIScoutApp V2 renders feed item and tabs', (WidgetTester tester) async {
+  testWidgets('AIScoutApp V2.1 renders feed item and manages chat sessions', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
     final repository = SkillsRepository(_FakeSkillsService());
     final viewModel = FeedViewModel(
@@ -82,11 +82,17 @@ void main() {
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Sample AI Skill'), findsOneWidget);
 
+    await viewModel.createNewChat();
+    expect(viewModel.chatSessions.length, 2);
+    final createdId = viewModel.activeSessionId;
+    await viewModel.deleteChat(createdId);
+    expect(viewModel.chatSessions.length, 1);
+
     await tester.pumpWidget(const SizedBox());
     viewModel.dispose();
   });
 
-  test('ThaiNluService parses reminders, watch rules, and categories', () {
+  test('ThaiNluService routes commands vs system questions accurately', () {
     final nlu = ThaiNluService();
     final ref = DateTime(2026, 12, 1, 14, 0);
 
@@ -100,5 +106,14 @@ void main() {
     expect(watch.type, 'watch_rule');
     expect(watch.category, 'web');
     expect(watch.minScore, 9.0);
+
+    // Must NOT hijack questions about the 2-hour scout into skill search
+    final sysQ = nlu.parseIntent(
+      'อยากรู้ว่า โปรแกรมตอนนี้ยังค้นหา skill จากทุกแพลตฟอร์มทุกๆ 2 ชม. รึป่าว หรือมีระบบการทำงานยังไง',
+      now: ref,
+    );
+    expect(sysQ.type, 'chat');
+    final fallback = nlu.answerBuiltInFallback(sysQ.query, []);
+    expect(fallback.contains('2 ชั่วโมง'), true);
   });
 }

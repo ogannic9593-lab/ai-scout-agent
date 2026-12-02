@@ -86,7 +86,7 @@ class _HomeShellState extends State<HomeShell> {
 
             final screens = [
               FeedScreen(viewModel: vm, onOpenSettings: _openSettings),
-              ChatScreen(viewModel: vm),
+              ChatScreen(viewModel: vm, onOpenSettings: _openSettings),
               BookmarksScreen(viewModel: vm),
             ];
 

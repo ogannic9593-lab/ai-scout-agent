@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/app_settings.dart';
+import '../models/chat_models.dart';
 import '../models/skill_item.dart';
 
 class CategoryOption {
@@ -59,14 +60,17 @@ class ThaiNluService {
     'ธันวาคม': 12, 'ธ.ค.': 12, 'ธค': 12, 'ธันวา': 12,
   };
 
+  bool hasLiveLlmConfigured(AppSettings settings) =>
+      settings.workerUrl.trim().isNotEmpty || settings.groqApiKey.trim().isNotEmpty;
+
   String activeEngineLabel(AppSettings settings) {
     if (settings.workerUrl.trim().isNotEmpty) {
-      return 'Cloudflare Proxy (Llama 3.3 70B) + Thai Smart NLU';
+      return 'Llama 3.3 70B (Cloudflare Club AI • ตอบได้ทุกเรื่อง)';
     }
     if (settings.groqApiKey.trim().isNotEmpty) {
-      return 'Llama 3.3 70B Versatile (Groq Free API) + Thai Smart NLU';
+      return 'Llama 3.3 70B Versatile (Groq Free AI • ตอบได้ทุกเรื่อง)';
     }
-    return 'Thai Smart NLU (On-Device • ฟรีไม่จำกัด Token)';
+    return 'Built-in Assistant (โหมดออฟไลน์ • ใส่ Groq Key ฟรีเพื่อคุยได้เหมือน GPT)';
   }
 
   static String categoryLabelFor(String id) {
@@ -180,63 +184,111 @@ class ThaiNluService {
     final clean = text.trim();
     final lower = clean.toLowerCase();
 
-    final isWatch = RegExp(r'(skill|สกิล)').hasMatch(lower) &&
-        RegExp(r'(เจอ|แจ้งเตือน|เตือน|เฝ้า|ติดตาม|หมวด|คะแนน|ดาว)').hasMatch(lower) &&
-        !lower.startsWith('หา') &&
-        !lower.startsWith('แนะนำ') &&
-        !lower.startsWith('ติดตั้ง');
+    // 1. Explicit Watch Rule command (must have command phrasing, not general questions like "อยากรู้ว่า")
+    final isQuestionAboutSystem = RegExp(r'อยากรู้|ทำงานยังไง|รึป่าว|หรือเปล่า|คืออะไร|ทำไม|อธิบาย|ได้ไหม|ยังไงบ้าง').hasMatch(lower);
 
-    if (isWatch) {
-      final cat = detectCategory(clean) ?? 'all';
-      final numMatch = RegExp(r'(?:คะแนน|ดาว|score)?\s*(\d+(?:\.\d+)?)\s*(?:ขึ้นไป|\+|ดาว)?', caseSensitive: false).firstMatch(clean);
-      double minScore = 8.0;
-      int minStars = 0;
-      if (numMatch != null) {
-        final v = double.tryParse(numMatch.group(1)!) ?? 8.0;
-        if (v <= 10) {
-          minScore = v;
-        } else {
-          minStars = v.round();
+    if (!isQuestionAboutSystem) {
+      final isWatch = RegExp(r'(skill|สกิล)').hasMatch(lower) &&
+          RegExp(r'(เมื่อเจอ|เจอ.*แจ้งเตือน|เฝ้า|ติดตาม.*หมวด)').hasMatch(lower);
+
+      if (isWatch) {
+        final cat = detectCategory(clean) ?? 'all';
+        final numMatch = RegExp(r'(?:คะแนน|ดาว|score)?\s*(\d+(?:\.\d+)?)\s*(?:ขึ้นไป|\+|ดาว)?', caseSensitive: false).firstMatch(clean);
+        double minScore = 8.0;
+        int minStars = 0;
+        if (numMatch != null) {
+          final v = double.tryParse(numMatch.group(1)!) ?? 8.0;
+          if (v <= 10) {
+            minScore = v;
+          } else {
+            minStars = v.round();
+          }
         }
+        return ParsedIntent(
+          type: 'watch_rule',
+          category: cat,
+          categoryLabel: categoryLabelFor(cat),
+          minScore: minScore,
+          minStars: minStars,
+        );
       }
-      return ParsedIntent(
-        type: 'watch_rule',
-        category: cat,
-        categoryLabel: categoryLabelFor(cat),
-        minScore: minScore,
-        minStars: minStars,
-      );
-    }
 
-    final due = parseThaiDateTime(clean, now: now);
-    if (due != null && RegExp(r'(เตือน|แจ้งเตือน|นัด|ส่งงาน|อย่าลืม|ประชุม|เตือนว่า)').hasMatch(lower)) {
-      return ParsedIntent(
-        type: 'reminder',
-        dueAt: due,
-        message: _extractReminderMsg(clean),
-      );
-    }
+      final due = parseThaiDateTime(clean, now: now);
+      if (due != null && RegExp(r'(เตือน|แจ้งเตือน|นัด|ส่งงาน|อย่าลืม|ประชุม|เตือนว่า)').hasMatch(lower)) {
+        return ParsedIntent(
+          type: 'reminder',
+          dueAt: due,
+          message: _extractReminderMsg(clean),
+        );
+      }
 
-    final installMatch = RegExp(r'^(?:ติดตั้ง|install|ลงสกิล)\s+(.+)$', caseSensitive: false).firstMatch(clean);
-    if (installMatch != null) {
-      return ParsedIntent(type: 'install', query: installMatch.group(1)!.trim());
-    }
+      final installMatch = RegExp(r'^(?:ติดตั้ง|install|ลงสกิล)\s+(.+)$', caseSensitive: false).firstMatch(clean);
+      if (installMatch != null) {
+        return ParsedIntent(type: 'install', query: installMatch.group(1)!.trim());
+      }
 
-    if (RegExp(r'(สกิล|skill|แนะนำ|หา|อยากทำ|ช่วยค้น)').hasMatch(lower)) {
-      final cat = detectCategory(clean) ?? 'all';
-      return ParsedIntent(type: 'search', query: clean, category: cat, categoryLabel: categoryLabelFor(cat));
+      // Strict search/recommendation phrasing only
+      if (RegExp(r'^(?:แนะนำสกิล|หาสกิล|ขอสกิล|ค้นหาสกิล)').hasMatch(lower)) {
+        final cat = detectCategory(clean) ?? 'all';
+        return ParsedIntent(type: 'search', query: clean, category: cat, categoryLabel: categoryLabelFor(cat));
+      }
     }
 
     return ParsedIntent(type: 'chat', query: clean);
   }
 
-  Future<String?> askRemoteLlm(String userText, AppSettings settings, List<SkillItem> feedContext) async {
-    final topCtx = feedContext
-        .take(8)
-        .map((s) => '- ${s.title} (${s.categoryLabel}, คะแนน ${s.score}): ${s.summary}')
+  String _buildSystemPrompt(List<SkillItem> feedContext, AppSettings settings) {
+    final counts = <String, int>{};
+    for (final s in feedContext) {
+      counts[s.categoryLabel] = (counts[s.categoryLabel] ?? 0) + 1;
+    }
+    final catSummary = counts.entries.map((e) => '${e.key}: ${e.value}').join(', ');
+    final topSkills = feedContext
+        .take(10)
+        .map((s) => '- ${s.title} [${s.categoryLabel}] (ติดตั้ง ${s.installs}, ดาว ${s.stars}, คะแนน ${s.score}): ${s.summary}')
         .join('\n');
-    final sysPrompt =
-        'คุณคือ AI Scout Assistant ผู้ช่วยชมรมโสตทัศนศึกษา ตอบภาษาไทยสั้น กระชับ เป็นมิตร\nรายการสกิลเด่นในระบบ:\n$topCtx';
+
+    return '''คุณคือ "AI Scout Club Assistant" ผู้ช่วย AI ประจำโปรแกรม AI Scout Club (ชมรมโสตทัศนศึกษา)
+หน้าที่ของคุณ: ตอบคำถามผู้ใช้ได้อย่างเป็นธรรมชาติ ฉลาด รอบด้านเหมือน ChatGPT ทั้งเรื่องทั่วไปและการใช้งานโปรแกรม AI Scout Club
+
+ความรู้ที่ถูกต้องเกี่ยวกับโปรแกรม AI Scout Club (ต้องตอบตามความจริงนี้เสมอ):
+1. ระบบค้นหาสกิล 24 ชม.: รันอัตโนมัติบน GitHub Actions (`.github/workflows/scout-24-7.yml`) ทุกๆ 2 ชั่วโมงตลอด 24 ชม. แม้ปิดคอมพิวเตอร์ไปแล้ว
+2. แหล่งข้อมูลที่บอทสอดแนมจริงในตอนนี้:
+   - `skills.sh` Leaderboard (ดึงยอดผู้ติดตั้งจริงและชื่อสกิล)
+   - `GitHub API` (ดึงคลัง Agent Skills, Three.js, Blender, Game, Video และยอดดาวจริง + อ่านไฟล์ `SKILL.md` ต้นทาง)
+   - `Dev.to` และ `Hacker News` (บทความและเครื่องมือ AI ใหม่ๆ พร้อมยอดไลค์/คะแนน)
+   - `DuckDuckGo Web Index` (ค้นหาโพสต์สาธารณะที่แชร์สกิลจาก Facebook / Instagram)
+   - หมายเหตุตามจริง: Facebook และ IG มีระบบป้องกันบอท จึงดึงได้เฉพาะโพสต์สาธารณะที่ติด Search Index เท่านั้น ส่วนแหล่งหลักที่ได้สกิลพร้อมติดตั้งครบถ้วนคือ `skills.sh` และ `GitHub`
+3. คลังข้อมูลในแอปขณะนี้: มีทั้งหมด ${feedContext.length} รายการ แยกตาม 7 หมวดหมู่ ($catSummary)
+4. การติดตั้ง Skill ลง Global: ในโปรแกรมบน Windows กดปุ่ม "ติดตั้งลง Global (Windows)" ได้ทันที โปรแกรมจะรัน `npx skills add ... -g -y` เงียบๆ เบื้องหลัง เพื่อบันทึกลง `%USERPROFILE%\\.gemini\\config\\skills` และ `%USERPROFILE%\\.agents\\skills`
+5. ระบบแจ้งเตือน & นัดหมาย: พิมพ์สั่งในแชทได้ เช่น "วันที่ 2 ธันวา เตือนส่งงานภาษาไทย" หรือ "เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย" (รองรับการส่งเข้ามือถือผ่าน ntfy.sh ช่อง `${settings.ntfyTopic}`)
+6. ระบบ Auto-Update: โปรแกรมเช็คเวอร์ชันใหม่จาก GitHub Releases (`${settings.githubRepo}`) และสามารถกดอัปเดตได้จากในโปรแกรม
+
+รายการสกิลเด่นล่าสุดในระบบ:
+$topSkills
+
+สไตล์การตอบ: ตอบภาษาไทยสุภาพ ชัดเจน ตรงประเด็น ไม่ตอบมั่ว และถ้าไม่แน่ใจให้บอกตามตรง''';
+  }
+
+  Future<String?> askRemoteLlm(
+    String userText,
+    List<ChatMessage> history,
+    AppSettings settings,
+    List<SkillItem> feedContext,
+  ) async {
+    final sysPrompt = _buildSystemPrompt(feedContext, settings);
+
+    // Build multi-turn OpenAI-compatible messages list (last 12 turns)
+    final recent = history.where((m) => m.id != 'welcome').toList();
+    final slice = recent.length > 12 ? recent.sublist(recent.length - 12) : recent;
+    final apiMessages = <Map<String, String>>[
+      {'role': 'system', 'content': sysPrompt},
+      for (final m in slice)
+        {'role': m.isUser ? 'user' : 'assistant', 'content': m.text},
+    ];
+    if (slice.isEmpty || slice.last.text != userText) {
+      apiMessages.add({'role': 'user', 'content': userText});
+    }
 
     try {
       if (settings.workerUrl.trim().isNotEmpty) {
@@ -245,15 +297,15 @@ class ThaiNluService {
             .post(
               Uri.parse('$base/chat'),
               headers: {'Content-Type': 'application/json'},
-              body: json.encode({'message': userText}),
+              body: json.encode({'messages': apiMessages, 'message': userText}),
             )
-            .timeout(const Duration(seconds: 15));
+            .timeout(const Duration(seconds: 20));
         if (res.statusCode == 200) {
           final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
           return data['reply']?.toString();
         }
         if (res.statusCode == 429) {
-          return '⚠️ ขณะนี้มีผู้ใช้งานแชทพร้อมกันจำนวนมาก (Rate Limit) ระบบสลับเป็นโหมดผู้ช่วยในเครื่องให้ชั่วคราวครับ';
+          return '⚠️ ขณะนี้มีผู้ใช้งานแชทพร้อมกันจำนวนมาก (Rate Limit ชั่วคราว) ลองส่งใหม่อีกครั้งในสักครู่นะครับ';
         }
       } else if (settings.groqApiKey.trim().isNotEmpty) {
         final res = await http
@@ -265,24 +317,58 @@ class ThaiNluService {
               },
               body: json.encode({
                 'model': 'llama-3.3-70b-versatile',
-                'messages': [
-                  {'role': 'system', 'content': sysPrompt},
-                  {'role': 'user', 'content': userText},
-                ],
-                'max_tokens': 500,
+                'messages': apiMessages,
+                'temperature': 0.5,
+                'max_tokens': 800,
               }),
             )
-            .timeout(const Duration(seconds: 15));
+            .timeout(const Duration(seconds: 20));
         if (res.statusCode == 200) {
           final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
           return data['choices']?[0]?['message']?['content']?.toString();
         }
+        if (res.statusCode == 401) {
+          return '⚠️ Groq API Key ไม่ถูกต้องหรือหมดอายุ กรุณาตรวจสอบในหน้าตั้งค่า (⚙️) ครับ';
+        }
         if (res.statusCode == 429) {
-          return '⚠️ โควต้า Groq API ชั่วคราวเต็ม (HTTP 429) แต่ระบบสั่งเตือน/ค้นหา/ติดตั้งในเครื่องยังทำงานได้ 100% ครับ';
+          return '⚠️ โควต้า Groq API ชั่วคราวเต็ม (HTTP 429) รอสักครู่แล้วถามใหม่ได้เลยครับ';
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      return '⚠️ เชื่อมต่อ AI ไม่สำเร็จชั่วคราว ($e)';
+    }
     return null;
+  }
+
+  /// Smart built-in fallback answers for questions about AI Scout Club when no LLM key is connected yet.
+  String answerBuiltInFallback(String userText, List<SkillItem> feed) {
+    final lower = userText.toLowerCase();
+
+    if (RegExp(r'2\s*ชม|ค้นหา|แพลตฟอร์ม|ระบบ.*ทำงาน|บอท.*ทำงาน|ดึง.*ยังไง|facebook|github').hasMatch(lower)) {
+      return '📡 การทำงานของระบบค้นหา Skill ใน AI Scout Club:\n\n'
+          '1) บอทเบื้องหลังรันอัตโนมัติทุกๆ 2 ชั่วโมงตลอด 24 ชม. บน GitHub Actions (แม้คุณปิดคอมแล้ว)\n'
+          '2) แหล่งข้อมูลหลักที่ดึงจริงตอนนี้: skills.sh (ยอดติดตั้งจริง), GitHub (คลังโค้ด + SKILL.md + ดาวจริง), Dev.to และ Hacker News (ตอนนี้ในคลังมี ${feed.length} รายการ)\n'
+          '3) สำหรับ Facebook / IG บอทค้นหาผ่าน Search Index สาธารณะ (DuckDuckGo) เฉพาะโพสต์ที่ไม่ติด Login ครับ\n\n'
+          '💡 หมายเหตุ: ตอนนี้แชทยังใช้โหมดออฟไลน์ในเครื่องอยู่ — ถ้าอยากให้แชทนี้ตอบได้ทุกเรื่องเหมือน ChatGPT แนะนำให้ใส่ Groq API Key ฟรี (ไม่ใช้บัตร) ในหน้า ⚙️ ตั้งค่า ครับ!';
+    }
+
+    if (RegExp(r'^(สวัสดี|หวัดดี|ดีครับ|ดีค่ะ|hello|hi)\b').hasMatch(lower)) {
+      return 'สวัสดีครับ! 👋 ตอนนี้ผมทำงานในโหมดผู้ช่วยในเครื่อง (ยังไม่เชื่อมต่อ Groq AI Key)\n'
+          '• คุณสามารถสั่งตั้งเตือน เช่น "วันที่ 2 ธันวา เตือนส่งงานภาษาไทย"\n'
+          '• สั่งเฝ้าสกิล เช่น "เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย"\n'
+          '• หรือไปที่ปุ่ม ⚙️ ตั้งค่า เพื่อใส่ Groq API Key ฟรี (Llama 3.3 70B) จะคุยถามตอบได้ทุกเรื่องเหมือน ChatGPT เลยครับ!';
+    }
+
+    if (RegExp(r'ติดตั้ง|global|antigravity|อัปเดต').hasMatch(lower)) {
+      return '⚡ การติดตั้งและอัปเดตในโปรแกรม:\n'
+          '• บน Windows: กดปุ่ม "ติดตั้งลง Global (Windows)" บนการ์ดได้เลย ระบบจะติดต่อไปยัง %USERPROFILE%\\.gemini\\config\\skills และ .agents\\skills ให้อัตโนมัติ (พอเปิดแชทใหม่ใน Antigravity ก็พร้อมใช้งานทันที)\n'
+          '• การอัปเดตโปรแกรม: กดไอคอนรูปโทรโข่ง 📢 ด้านบนเพื่อเช็คประกาศและอัปเดตเวอร์ชันใหม่ได้จากในโปรแกรมเลยครับ';
+    }
+
+    return 'ตอนนี้แชทยังอยู่ในโหมดออฟไลน์ในเครื่องครับ จึงตอบได้เฉพาะคำสั่งตั้งเตือน เฝ้าสกิล และข้อมูลพื้นฐานของโปรแกรม AI Scout Club\n\n'
+        '✨ หากอยากให้คุยตอบได้ทุกเรื่องเหมือน ChatGPT (พร้อมจำประวัติแชทต่อเนื่อง):\n'
+        '1) สมัครคีย์ฟรี (0 บาท ไม่ใช้บัตร) ที่ console.groq.com\n'
+        '2) กดปุ่ม ⚙️ ตั้งค่า มุมขวาบน ➔ วางในช่อง "Groq Free API Key" แล้วกดบันทึกครับ!';
   }
 
   Future<String> sendNtfyPush({
@@ -317,7 +403,7 @@ class ThaiNluService {
           )
           .timeout(const Duration(seconds: 10));
       return res.statusCode >= 200 && res.statusCode < 300 ? 'ok' : 'http_${res.statusCode}';
-    } catch (e) {
+    } catch (_) {
       return 'error';
     }
   }

@@ -27,7 +27,8 @@ class FeedViewModel extends ChangeNotifier {
   Set<String> _bookmarkedIds = {};
   Set<String> _installedSkills = {};
   Set<String> _notifiedIds = {};
-  List<ChatMessage> _chatMessages = [];
+  List<ChatSession> _chatSessions = [];
+  String _activeSessionId = '';
   List<ReminderRule> _reminders = [];
   List<WatchRule> _watchRules = [];
   AppSettings _settings = const AppSettings();
@@ -41,6 +42,7 @@ class FeedViewModel extends ChangeNotifier {
   String _sourceLabel = 'Loading...';
   bool _isSampleData = false;
   bool _isLoading = false;
+  bool _isChatReplying = false;
   String? _errorMessage;
   int _unseenAlerts = 0;
   Timer? _reminderTimer;
@@ -62,16 +64,31 @@ class FeedViewModel extends ChangeNotifier {
       _items.where((it) => _bookmarkedIds.contains(it.id)).toList();
   Set<String> get bookmarkedIds => _bookmarkedIds;
   Set<String> get installedSkills => _installedSkills;
-  List<ChatMessage> get chatMessages => _chatMessages;
+  List<ChatSession> get chatSessions => _chatSessions;
+  String get activeSessionId => _activeSessionId;
+  ChatSession get activeSession {
+    if (_chatSessions.isEmpty) {
+      _chatSessions.add(_newWelcomeSession());
+      _activeSessionId = _chatSessions.first.id;
+    }
+    return _chatSessions.firstWhere(
+      (s) => s.id == _activeSessionId,
+      orElse: () => _chatSessions.first,
+    );
+  }
+
+  List<ChatMessage> get chatMessages => activeSession.messages;
   List<ReminderRule> get reminders => _reminders;
   List<WatchRule> get watchRules => _watchRules;
   AppSettings get settings => _settings;
   ReleaseInfo? get latestRelease => _latestRelease;
   bool get hasUpdate => _latestRelease?.hasUpdate == true;
   bool get canAutoInstallOnDevice => _installerService.isSupported;
+  bool get hasLiveLlm => _nluService.hasLiveLlmConfigured(_settings);
   String get activeAiEngine => _nluService.activeEngineLabel(_settings);
 
   bool get isLoading => _isLoading;
+  bool get isChatReplying => _isChatReplying;
   bool get isSampleData => _isSampleData;
   String get sourceLabel => _sourceLabel;
   String? get errorMessage => _errorMessage;
@@ -86,6 +103,27 @@ class FeedViewModel extends ChangeNotifier {
       map[it.category] = (map[it.category] ?? 0) + 1;
     }
     return map;
+  }
+
+  ChatSession _newWelcomeSession() {
+    final now = DateTime.now();
+    return ChatSession(
+      id: now.microsecondsSinceEpoch.toString(),
+      title: 'แชทใหม่',
+      createdAt: now,
+      updatedAt: now,
+      messages: [
+        ChatMessage(
+          id: 'welcome',
+          isUser: false,
+          timestamp: now,
+          text:
+              'สวัสดีครับ! ผมคือ AI Scout Club Assistant\n'
+              'ถามได้ทั้งเรื่องการใช้งานโปรแกรม AI Scout Club, ขอคำแนะนำ, ตั้งเตือนวันเวลา หรือเฝ้าสกิล 24 ชม.\n\n'
+              '💡 เคล็ดลับ: ใส่ Groq API Key ฟรี (ไม่ใช้บัตร) ในหน้า ⚙️ ตั้งค่า เพื่อให้ผมตอบได้ทุกเรื่องเหมือน ChatGPT พร้อมจำประวัติแชทต่อเนื่องครับ!',
+        ),
+      ],
+    );
   }
 
   bool isInstalledLocally(SkillItem item) {
@@ -122,17 +160,12 @@ class FeedViewModel extends ChangeNotifier {
       _reminders = await _repository.getReminders();
       _watchRules = await _repository.getWatchRules();
       _notifiedIds = await _repository.getNotifiedIds();
-      _chatMessages = await _repository.getChatHistory();
-      if (_chatMessages.isEmpty) {
-        _chatMessages = [
-          ChatMessage(
-            id: 'welcome',
-            isUser: false,
-            timestamp: DateTime.now(),
-            text:
-                'สวัสดีครับ! ผมคือ AI Scout Club Assistant\nสั่งงานเป็นภาษาไทยได้เลย เช่น:\n• "วันที่ 2 ธันวา เตือนส่งงานภาษาไทย"\n• "เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย"\n• "แนะนำสกิลตัดต่อ/สื่อ หน่อย"\n• "ติดตั้ง frontend-design"',
-          ),
-        ];
+      _chatSessions = await _repository.getChatSessions();
+      if (_chatSessions.isEmpty) {
+        _chatSessions = [_newWelcomeSession()];
+      }
+      if (_activeSessionId.isEmpty || !_chatSessions.any((s) => s.id == _activeSessionId)) {
+        _activeSessionId = _chatSessions.first.id;
       }
       _installedSkills = await _installerService.listInstalledSkills();
       _items = result.items;
@@ -146,6 +179,31 @@ class FeedViewModel extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<void> createNewChat() async {
+    final session = _newWelcomeSession();
+    _chatSessions.insert(0, session);
+    _activeSessionId = session.id;
+    await _repository.saveChatSessions(_chatSessions);
+    notifyListeners();
+  }
+
+  void selectChat(String sessionId) {
+    _activeSessionId = sessionId;
+    notifyListeners();
+  }
+
+  Future<void> deleteChat(String sessionId) async {
+    _chatSessions.removeWhere((s) => s.id == sessionId);
+    if (_chatSessions.isEmpty) {
+      _chatSessions.add(_newWelcomeSession());
+    }
+    if (_activeSessionId == sessionId || !_chatSessions.any((s) => s.id == _activeSessionId)) {
+      _activeSessionId = _chatSessions.first.id;
+    }
+    await _repository.saveChatSessions(_chatSessions);
+    notifyListeners();
   }
 
   Future<void> checkUpdates() async {
@@ -243,117 +301,127 @@ class FeedViewModel extends ChangeNotifier {
     final clean = text.trim();
     if (clean.isEmpty) return;
 
-    _chatMessages.add(ChatMessage(
+    final session = activeSession;
+    if (session.title == 'แชทใหม่') {
+      session.title = clean.length > 28 ? '${clean.substring(0, 28)}...' : clean;
+    }
+    session.updatedAt = DateTime.now();
+    session.messages.add(ChatMessage(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       isUser: true,
       text: clean,
       timestamp: DateTime.now(),
     ));
+    _isChatReplying = true;
     notifyListeners();
 
-    final intent = _nluService.parseIntent(clean);
+    try {
+      final intent = _nluService.parseIntent(clean);
 
-    if (intent.type == 'reminder' && intent.dueAt != null) {
-      final rem = ReminderRule(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
-        message: intent.message,
-        dueAt: intent.dueAt!,
-      );
-      _reminders.add(rem);
-      await _repository.saveReminders(_reminders);
-
-      String pushStatus = 'บันทึกการแจ้งเตือนในโปรแกรมแล้ว';
-      if (_settings.ntfyTopic.trim().isNotEmpty) {
-        final r = await _nluService.sendNtfyPush(
-          topic: _settings.ntfyTopic,
-          title: 'AI Scout Reminder',
-          message: '⏰ ${rem.message}',
-          atDate: rem.dueAt,
+      if (intent.type == 'reminder' && intent.dueAt != null) {
+        final rem = ReminderRule(
+          id: DateTime.now().millisecondsSinceEpoch.toString(),
+          message: intent.message,
+          dueAt: intent.dueAt!,
         );
-        if (r == 'ok') {
-          pushStatus = 'ตั้งเวลาส่งเข้ามือถือผ่าน ntfy (${_settings.ntfyTopic}) แล้ว!';
-        } else if (r == 'exceeds_3_days') {
-          pushStatus = 'บันทึกในโปรแกรมแล้ว (วันนัดเกิน 3 วัน: ntfy โดยตรงตั้งล่วงหน้าได้ 3 วัน หรือเชื่อมต่อ Cloudflare Worker เพิ่มเติม)';
+        _reminders.add(rem);
+        await _repository.saveReminders(_reminders);
+
+        String pushStatus = 'บันทึกการแจ้งเตือนในโปรแกรมแล้ว';
+        if (_settings.ntfyTopic.trim().isNotEmpty) {
+          final r = await _nluService.sendNtfyPush(
+            topic: _settings.ntfyTopic,
+            title: 'AI Scout Reminder',
+            message: '⏰ ${rem.message}',
+            atDate: rem.dueAt,
+          );
+          if (r == 'ok') {
+            pushStatus = 'ตั้งเวลาส่งเข้ามือถือผ่าน ntfy (${_settings.ntfyTopic}) แล้ว!';
+          } else if (r == 'exceeds_3_days') {
+            pushStatus = 'บันทึกในโปรแกรมแล้ว (วันนัดเกิน 3 วัน: ntfy โดยตรงตั้งล่วงหน้าได้ 3 วัน หรือเชื่อมต่อ Cloudflare Worker เพิ่มเติม)';
+          }
         }
-      }
 
-      _appendBotMessage(
-        '⏰ ตั้งนัดแจ้งเตือนเรียบร้อย!\n📌 เรื่อง: ${rem.message}\n🗓 เวลา: ${rem.dueAt.day}/${rem.dueAt.month}/${rem.dueAt.year} ${rem.dueAt.hour.toString().padLeft(2, '0')}:${rem.dueAt.minute.toString().padLeft(2, '0')} น.\n📡 สถานะ: $pushStatus',
-      );
-      return;
-    }
-
-    if (intent.type == 'watch_rule') {
-      final rule = WatchRule(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
-        category: intent.category,
-        categoryLabel: intent.categoryLabel,
-        minScore: intent.minScore,
-        minStars: intent.minStars,
-      );
-      _watchRules.add(rule);
-      await _repository.saveWatchRules(_watchRules);
-
-      final matches = _items
-          .where((s) => (rule.category == 'all' || s.category == rule.category) && s.score >= rule.minScore)
-          .toList()
-        ..sort((a, b) => b.score.compareTo(a.score));
-      final top = matches.take(2).toList();
-      for (final m in top) {
-        _notifiedIds.add('${rule.id}:${m.id}');
-      }
-      await _repository.saveNotifiedIds(_notifiedIds);
-
-      _appendBotMessage(
-        '📡 ตั้งกฎเฝ้าสกิลแล้ว! หมวด: ${rule.categoryLabel} | คะแนน ≥ ${rule.minScore}\n${top.isNotEmpty ? "พบสกิลตรงเงื่อนไขในระบบตอนนี้ ${top.length} ตัวเด่นๆ:" : "เมื่อบอท 24 ชม. เจอสกิลใหม่ที่เข้าเกณฑ์จะแจ้งเตือนทันทีครับ"}',
-        attachedSkills: top,
-      );
-      return;
-    }
-
-    if (intent.type == 'install') {
-      final q = intent.query.toLowerCase();
-      final match = _items.where((s) => s.isInstallable && s.title.toLowerCase().contains(q)).toList();
-      if (match.isEmpty) {
-        _appendBotMessage('ไม่พบสกิลชื่อ "${intent.query}" ที่ติดตั้งได้ ลองดูชื่อจากหน้าคลังสกิลนะครับ');
+        _appendBotMessage(
+          '⏰ ตั้งนัดแจ้งเตือนเรียบร้อย!\n📌 เรื่อง: ${rem.message}\n🗓 เวลา: ${rem.dueAt.day}/${rem.dueAt.month}/${rem.dueAt.year} ${rem.dueAt.hour.toString().padLeft(2, '0')}:${rem.dueAt.minute.toString().padLeft(2, '0')} น.\n📡 สถานะ: $pushStatus',
+        );
         return;
       }
-      final target = match.first;
-      if (_installerService.isSupported) {
-        final res = await installSkillLocally(target);
-        if (!res.ok) {
-          _appendBotMessage('⚠️ ${res.message}', attachedSkills: [target]);
+
+      if (intent.type == 'watch_rule') {
+        final rule = WatchRule(
+          id: DateTime.now().millisecondsSinceEpoch.toString(),
+          category: intent.category,
+          categoryLabel: intent.categoryLabel,
+          minScore: intent.minScore,
+          minStars: intent.minStars,
+        );
+        _watchRules.add(rule);
+        await _repository.saveWatchRules(_watchRules);
+
+        final matches = _items
+            .where((s) => (rule.category == 'all' || s.category == rule.category) && s.score >= rule.minScore)
+            .toList()
+          ..sort((a, b) => b.score.compareTo(a.score));
+        final top = matches.take(2).toList();
+        for (final m in top) {
+          _notifiedIds.add('${rule.id}:${m.id}');
         }
-      } else {
-        _appendBotMessage('พบสกิล "${target.title}" แล้วครับ กดคัดลอก Prompt ด้านล่างได้เลย:', attachedSkills: [target]);
+        await _repository.saveNotifiedIds(_notifiedIds);
+
+        _appendBotMessage(
+          '📡 ตั้งกฎเฝ้าสกิลแล้ว! หมวด: ${rule.categoryLabel} | คะแนน ≥ ${rule.minScore}\n${top.isNotEmpty ? "พบสกิลตรงเงื่อนไขในระบบตอนนี้ ${top.length} ตัวเด่นๆ:" : "เมื่อบอท 24 ชม. เจอสกิลใหม่ที่เข้าเกณฑ์จะแจ้งเตือนทันทีครับ"}',
+          attachedSkills: top,
+        );
+        return;
       }
-      return;
-    }
 
-    if (intent.type == 'search') {
-      final matches = _items
-          .where((s) => intent.category == 'all' || s.category == intent.category)
-          .toList()
-        ..sort((a, b) => b.installs.compareTo(a.installs));
-      final top = matches.take(3).toList();
-      _appendBotMessage(
-        top.isNotEmpty
-            ? '🔎 คัดสกิลยอดนิยมหมวด "${intent.categoryLabel}" มาให้ ${top.length} ตัวครับ:'
-            : 'ยังไม่พบสกิลในหมวด "${intent.categoryLabel}" ลองดูหมวดอื่นในคลังสกิลนะครับ',
-        attachedSkills: top,
-      );
-      return;
-    }
+      if (intent.type == 'install') {
+        final q = intent.query.toLowerCase();
+        final match = _items.where((s) => s.isInstallable && s.title.toLowerCase().contains(q)).toList();
+        if (match.isEmpty) {
+          _appendBotMessage('ไม่พบสกิลชื่อ "${intent.query}" ที่ติดตั้งได้ ลองดูชื่อจากหน้าคลังสกิลนะครับ');
+          return;
+        }
+        final target = match.first;
+        if (_installerService.isSupported) {
+          final res = await installSkillLocally(target);
+          if (!res.ok) {
+            _appendBotMessage('⚠️ ${res.message}', attachedSkills: [target]);
+          }
+        } else {
+          _appendBotMessage('พบสกิล "${target.title}" แล้วครับ กดคัดลอก Prompt ด้านล่างได้เลย:', attachedSkills: [target]);
+        }
+        return;
+      }
 
-    final llmReply = await _nluService.askRemoteLlm(clean, _settings, _items);
-    if (llmReply != null && llmReply.trim().isNotEmpty) {
-      _appendBotMessage(llmReply.trim());
-      return;
-    }
+      if (intent.type == 'search') {
+        final matches = _items
+            .where((s) => intent.category == 'all' || s.category == intent.category)
+            .toList()
+          ..sort((a, b) => b.installs.compareTo(a.installs));
+        final top = matches.take(3).toList();
+        _appendBotMessage(
+          top.isNotEmpty
+              ? '🔎 คัดสกิลยอดนิยมหมวด "${intent.categoryLabel}" มาให้ ${top.length} ตัวครับ:'
+              : 'ยังไม่พบสกิลในหมวด "${intent.categoryLabel}" ลองดูหมวดอื่นในคลังสกิลนะครับ',
+          attachedSkills: top,
+        );
+        return;
+      }
 
-    _appendBotMessage(
-      'โหมดผู้ช่วยในเครื่อง (ไม่เสีย Token) พร้อมช่วย 3 เรื่องหลักครับ:\n1) ตั้งเตือนวันเวลา เช่น "วันที่ 2 ธันวา เตือนส่งงานภาษาไทย"\n2) เฝ้าสกิลใหม่ เช่น "เจอสกิลหมวดทำเว็บ 9.0+ แจ้งเตือน"\n3) ค้นหา/ติดตั้งสกิล เช่น "แนะนำสกิลตัดต่อ" หรือ "ติดตั้ง frontend-design"',
-    );
+      // Open-ended / ChatGPT-style conversation with full history + AI Scout Club knowledge
+      final llmReply = await _nluService.askRemoteLlm(clean, session.messages, _settings, _items);
+      if (llmReply != null && llmReply.trim().isNotEmpty) {
+        _appendBotMessage(llmReply.trim());
+        return;
+      }
+
+      _appendBotMessage(_nluService.answerBuiltInFallback(clean, _items));
+    } finally {
+      _isChatReplying = false;
+      notifyListeners();
+    }
   }
 
   Future<void> deleteWatchRule(String id) async {
@@ -372,12 +440,14 @@ class FeedViewModel extends ChangeNotifier {
     return await _nluService.sendNtfyPush(
       topic: _settings.ntfyTopic,
       title: 'AI Scout Club Test',
-      message: '🔔 ทดสอบการแจ้งเตือนจากโปรแกรม AI Scout Club V2 สำเร็จ!',
+      message: '🔔 ทดสอบการแจ้งเตือนจากโปรแกรม AI Scout Club สำเร็จ!',
     );
   }
 
   void _appendBotMessage(String text, {bool isAlert = false, List<SkillItem> attachedSkills = const []}) {
-    _chatMessages.add(ChatMessage(
+    final session = activeSession;
+    session.updatedAt = DateTime.now();
+    session.messages.add(ChatMessage(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       isUser: false,
       text: text,
@@ -386,7 +456,7 @@ class FeedViewModel extends ChangeNotifier {
       timestamp: DateTime.now(),
     ));
     if (isAlert) _unseenAlerts += 1;
-    _repository.saveChatHistory(_chatMessages);
+    _repository.saveChatSessions(_chatSessions);
     notifyListeners();
   }
 

@@ -20,6 +20,7 @@ class SkillsRepository {
   static const String _remindersKey = 'v2_reminders';
   static const String _watchRulesKey = 'v2_watch_rules';
   static const String _chatKey = 'v2_chat_history';
+  static const String _chatSessionsKey = 'v2_chat_sessions';
   static const String _notifiedKey = 'v2_notified_ids';
   static const String _lastSeenVerKey = 'v2_last_seen_version';
 
@@ -95,18 +96,48 @@ class SkillsRepository {
     await prefs.setString(_watchRulesKey, json.encode(items.map((e) => e.toJson()).toList()));
   }
 
-  Future<List<ChatMessage>> getChatHistory() async {
+  Future<List<ChatSession>> getChatSessions() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_chatKey);
-    if (raw == null) return [];
-    final list = json.decode(raw) as List<dynamic>;
-    return list.map((e) => ChatMessage.fromJson(e as Map<String, dynamic>)).toList();
+    final rawSessions = prefs.getString(_chatSessionsKey);
+    if (rawSessions != null) {
+      final list = json.decode(rawSessions) as List<dynamic>;
+      return list.map((e) => ChatSession.fromJson(e as Map<String, dynamic>)).toList();
+    }
+
+    // Migrate legacy v2_chat_history if present
+    final rawLegacy = prefs.getString(_chatKey);
+    if (rawLegacy != null) {
+      final list = json.decode(rawLegacy) as List<dynamic>;
+      final msgs = list.map((e) => ChatMessage.fromJson(e as Map<String, dynamic>)).toList();
+      if (msgs.isNotEmpty) {
+        final now = DateTime.now();
+        return [
+          ChatSession(
+            id: 'legacy-1',
+            title: 'แชทก่อนหน้า',
+            createdAt: msgs.first.timestamp,
+            updatedAt: now,
+            messages: msgs,
+          ),
+        ];
+      }
+    }
+    return [];
   }
 
-  Future<void> saveChatHistory(List<ChatMessage> items) async {
+  Future<void> saveChatSessions(List<ChatSession> sessions) async {
     final prefs = await SharedPreferences.getInstance();
-    final trimmed = items.length > 50 ? items.sublist(items.length - 50) : items;
-    await prefs.setString(_chatKey, json.encode(trimmed.map((e) => e.toJson()).toList()));
+    final trimmed = sessions.take(30).map((s) {
+      final msgs = s.messages.length > 60 ? s.messages.sublist(s.messages.length - 60) : s.messages;
+      return ChatSession(
+        id: s.id,
+        title: s.title,
+        createdAt: s.createdAt,
+        updatedAt: s.updatedAt,
+        messages: msgs,
+      );
+    }).toList();
+    await prefs.setString(_chatSessionsKey, json.encode(trimmed.map((e) => e.toJson()).toList()));
   }
 
   Future<Set<String>> getNotifiedIds() async {

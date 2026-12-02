@@ -25,7 +25,7 @@ export default {
       });
     }
 
-    // 2. Hidden AI Chat Brain Proxy (keeps GROQ_API_KEY safe on server)
+    // 2. Hidden AI Chat Brain Proxy with Multi-Turn Conversation Memory
     if (request.method === 'POST' && url.pathname === '/chat') {
       const body = await request.json();
       if (!env.GROQ_API_KEY) {
@@ -34,6 +34,14 @@ export default {
           headers: { ...cors, 'Content-Type': 'application/json' },
         });
       }
+
+      const incomingMessages = Array.isArray(body.messages) && body.messages.length > 0
+        ? body.messages
+        : [
+            { role: 'system', content: 'คุณคือ AI Scout Club Assistant ผู้ช่วยชมรมโสตทัศนศึกษา ตอบภาษาไทยสุภาพ ชัดเจน และเป็นธรรมชาติเหมือน ChatGPT' },
+            { role: 'user', content: body.message || '' },
+          ];
+
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: {
@@ -42,12 +50,17 @@ export default {
         },
         body: JSON.stringify({
           model: 'llama-3.3-70b-versatile',
-          messages: [
-            { role: 'system', content: 'คุณคือ AI Scout Assistant ผู้ช่วยชมรมโสตทัศนศึกษา ตอบภาษาไทยสุภาพ กระชับ' },
-            { role: 'user', content: body.message || '' },
-          ],
+          messages: incomingMessages,
+          temperature: 0.5,
+          max_tokens: 800,
         }),
       });
+      if (res.status === 429) {
+        return new Response(JSON.stringify({ error: 'rate_limited' }), {
+          status: 429,
+          headers: { ...cors, 'Content-Type': 'application/json' },
+        });
+      }
       const data = await res.json();
       const reply = data.choices?.[0]?.message?.content || 'ขออภัย ไม่สามารถตอบกลับได้ในขณะนี้';
       return new Response(JSON.stringify({ reply }), {
@@ -60,7 +73,6 @@ export default {
     });
   },
 
-  // Runs every 15 minutes 24/7 via Cron Trigger to check due reminders
   async scheduled(_event, env) {
     const list = await env.SCOUT_KV.list({ prefix: 'rem:' });
     const now = Date.now();
