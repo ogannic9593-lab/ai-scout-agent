@@ -69,7 +69,7 @@ class ThaiNluService {
   static String detectProvider(String rawKey) {
     final k = cleanApiKey(rawKey);
     if (k.isEmpty) return 'club_cloud';
-    if (k.startsWith('AIza')) return 'gemini';
+    if (k.startsWith('AIza') || k.startsWith('AQ.')) return 'gemini';
     if (k.startsWith('sk-or-')) return 'openrouter';
     if (k.startsWith('sk-')) return 'openai';
     return 'groq';
@@ -505,8 +505,8 @@ $topSkills
             })
         .toList();
 
+    String? lastError;
     for (final model in const ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
-      final url = 'https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey';
       final payload = <String, dynamic>{
         'contents': turns,
         'generationConfig': {'temperature': 0.6, 'maxOutputTokens': maxTokens},
@@ -517,26 +517,41 @@ $topSkills
             ]
           },
       };
-      final res = await http
-          .post(
-            Uri.parse(url),
-            headers: const {'Content-Type': 'application/json', 'Accept': 'application/json'},
-            body: json.encode(payload),
-          )
-          .timeout(const Duration(seconds: 28));
-      if (res.statusCode == 200) {
-        final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-        final parts = data['candidates']?[0]?['content']?['parts'] as List<dynamic>?;
-        final text = parts?.map((p) => (p as Map<String, dynamic>)['text']?.toString() ?? '').join().trim();
-        if (text != null && text.isNotEmpty) {
-          return (content: text, error: null, usedModel: model);
+      final endpoints = <({String url, Map<String, String> headers})>[
+        (
+          url: 'https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey',
+          headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'x-goog-api-key': apiKey},
+        ),
+        if (apiKey.startsWith('AQ.'))
+          (
+            url: 'https://aiplatform.googleapis.com/v1/publishers/google/models/$model:generateContent?key=$apiKey',
+            headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+          ),
+      ];
+
+      for (final ep in endpoints) {
+        final res = await http
+            .post(
+              Uri.parse(ep.url),
+              headers: ep.headers,
+              body: json.encode(payload),
+            )
+            .timeout(const Duration(seconds: 28));
+        if (res.statusCode == 200) {
+          final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+          final parts = data['candidates']?[0]?['content']?['parts'] as List<dynamic>?;
+          final text = parts?.map((p) => (p as Map<String, dynamic>)['text']?.toString() ?? '').join().trim();
+          if (text != null && text.isNotEmpty) {
+            return (content: text, error: null, usedModel: model);
+          }
+        }
+        lastError = 'Gemini HTTP ${res.statusCode}: ${_extractApiError(res)}';
+        if (res.statusCode == 429) {
+          return (content: null, error: lastError, usedModel: null);
         }
       }
-      if (res.statusCode == 400 || res.statusCode == 401 || res.statusCode == 403) {
-        return (content: null, error: 'Gemini HTTP ${res.statusCode}: ${_extractApiError(res)}', usedModel: null);
-      }
     }
-    return (content: null, error: 'ไม่สามารถเรียกโมเดล Gemini ได้', usedModel: null);
+    return (content: null, error: lastError ?? 'ไม่สามารถเรียกโมเดล Gemini ได้', usedModel: null);
   }
 
   Future<({String? content, String? cooldownError})> _callFreeCloudAi(

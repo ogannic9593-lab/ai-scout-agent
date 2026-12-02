@@ -147,31 +147,45 @@ async function callGemini(apiKey, messages) {
 
   let lastErr = '';
   for (const model of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const payload = {
-        contents,
-        generationConfig: { temperature: 0.6, maxOutputTokens: 900 },
-      };
-      if (sysText) {
-        payload.systemInstruction = { parts: [{ text: sysText }] };
+    const payload = {
+      contents,
+      generationConfig: { temperature: 0.6, maxOutputTokens: 900 },
+    };
+    if (sysText) {
+      payload.systemInstruction = { parts: [{ text: sysText }] };
+    }
+    const endpoints = [
+      {
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      },
+      ...(apiKey.startsWith('AQ.')
+        ? [{
+            url: `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+            headers: { 'Content-Type': 'application/json' },
+          }]
+        : []),
+    ];
+
+    for (const ep of endpoints) {
+      try {
+        const res = await fetch(ep.url, {
+          method: 'POST',
+          headers: ep.headers,
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const reply = parts.map((p) => p?.text || '').join('').trim();
+          if (reply) return { reply, model };
+        }
+        const errBody = await res.text();
+        lastErr = `HTTP ${res.status} (${model}): ${errBody.slice(0, 120)}`;
+        if (res.status === 429) return { error: lastErr };
+      } catch (e) {
+        lastErr = String(e);
       }
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const parts = data?.candidates?.[0]?.content?.parts || [];
-        const reply = parts.map((p) => p?.text || '').join('').trim();
-        if (reply) return { reply, model };
-      }
-      const errBody = await res.text();
-      lastErr = `HTTP ${res.status} (${model}): ${errBody.slice(0, 120)}`;
-      if (res.status === 401 || res.status === 403 || res.status === 429) break;
-    } catch (e) {
-      lastErr = String(e);
     }
   }
   return { error: lastErr || 'Gemini failed' };

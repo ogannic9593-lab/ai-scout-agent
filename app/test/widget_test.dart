@@ -125,6 +125,7 @@ void main() {
     expect(ThaiNluService.cleanApiKey('  "gsk_abc 123\n"  '), 'gsk_abc123');
     expect(ThaiNluService.detectProvider(''), 'club_cloud');
     expect(ThaiNluService.detectProvider('AIzaSyTestKey123'), 'gemini');
+    expect(ThaiNluService.detectProvider('AQ.Ab8TestKey123'), 'gemini');
     expect(ThaiNluService.detectProvider('sk-or-v1-test'), 'openrouter');
     expect(ThaiNluService.detectProvider('gsk_test123'), 'groq');
 
