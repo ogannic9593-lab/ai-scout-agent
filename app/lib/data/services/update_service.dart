@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/app_settings.dart';
 import '../models/release_info.dart';
 
-const String kCurrentAppVersion = '2.1.2';
+const String kCurrentAppVersion = '2.1.3';
 
 class UpdateService {
   bool isNewerVersion(String latestTag, String currentVersion) {
@@ -95,6 +95,15 @@ class UpdateService {
   Future<void> _writeUtf8BomFile(File file, String content) async {
     final bytes = <int>[0xEF, 0xBB, 0xBF, ...utf8.encode(content)];
     await file.writeAsBytes(bytes, flush: true);
+  }
+
+  String _toPowerShellEncodedCommand(String command) {
+    final utf16Le = <int>[];
+    for (final codeUnit in command.codeUnits) {
+      utf16Le.add(codeUnit & 0xFF);
+      utf16Le.add((codeUnit >> 8) & 0xFF);
+    }
+    return base64Encode(utf16Le);
   }
 
   String? _findExeDirectory(String rootPath, String exeName) {
@@ -339,28 +348,59 @@ try {
   Write-Log "Fatal updater error: $_"
 }
 ''';
+        final logFile = File('$tempDir\\ai_scout_update.log');
+        if (logFile.existsSync()) {
+          try {
+            await logFile.delete();
+          } catch (_) {}
+        }
+
         await _writeUtf8BomFile(swapScript, swapPs);
 
-        await Process.start(
-          'powershell.exe',
+        final encodedCmd = _toPowerShellEncodedCommand(r'& $env:AI_SCOUT_SWAP_PS');
+        final launchRes = await Process.run(
+          'cmd.exe',
           [
+            '/c',
+            'start',
+            '/min',
+            'powershell.exe',
             '-NoProfile',
             '-WindowStyle',
             'Hidden',
             '-ExecutionPolicy',
             'Bypass',
-            '-File',
-            swapScript.path,
+            '-EncodedCommand',
+            encodedCmd,
           ],
           environment: {
+            'AI_SCOUT_SWAP_PS': swapScript.path,
             'AI_SCOUT_PID': '$pid',
             'AI_SCOUT_SRC': sourceDir,
             'AI_SCOUT_DST': appDir,
             'AI_SCOUT_EXE_NAME': exeName,
           },
-          mode: ProcessStartMode.detached,
-        );
-        await Future<void>.delayed(const Duration(milliseconds: 250));
+        ).timeout(const Duration(seconds: 10));
+
+        if (launchRes.exitCode != 0) {
+          return 'เปิดตัวอัปเดตไม่สำเร็จ (Exit ${launchRes.exitCode}): ${launchRes.stderr.toString().trim()}';
+        }
+
+        // Wait until the independent PowerShell updater confirms startup by creating its log
+        bool started = false;
+        for (int i = 0; i < 40; i++) {
+          if (logFile.existsSync()) {
+            started = true;
+            break;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+        }
+
+        if (!started) {
+          return 'ตัวติดตั้งอัปเดตไม่ตอบสนองภายใน 4 วินาที จึงยังไม่ปิดโปรแกรมครับ';
+        }
+
+        await Future<void>.delayed(const Duration(milliseconds: 150));
         exit(0);
       } catch (e) {
         return 'อัปเดตอัตโนมัติไม่สำเร็จ: $e (สามารถเปิดหน้าเว็บ GitHub Releases เพื่อโหลดไฟล์ ZIP ใหม่ได้)';
