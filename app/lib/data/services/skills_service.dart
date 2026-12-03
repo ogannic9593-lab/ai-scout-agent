@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/app_settings.dart';
 import '../models/feed_result.dart';
+import '../models/scout_status.dart';
 import '../models/skill_item.dart';
 
 class SkillsService {
@@ -170,5 +171,45 @@ class SkillsService {
       isSampleData: true,
       errorMessage: lastError,
     );
+  }
+
+  Future<ScoutStatus> fetchScoutStatus(AppSettings settings) async {
+    final repo = settings.githubRepo.trim();
+    if (repo.isEmpty) return ScoutStatus.fallback();
+
+    final rawUrl = 'https://raw.githubusercontent.com/$repo/main/backend/data/scout_status.json';
+    try {
+      final res = await http.get(
+        Uri.parse(rawUrl),
+        headers: {'User-Agent': 'AI-Scout-Club/2.2'},
+      ).timeout(const Duration(seconds: 10));
+      if (res.statusCode == 200) {
+        final decoded = json.decode(utf8.decode(res.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          return ScoutStatus.fromJson(decoded);
+        }
+      }
+    } catch (_) {}
+
+    if (settings.githubToken.trim().isNotEmpty) {
+      try {
+        final apiRes = await http.get(
+          Uri.parse('https://api.github.com/repos/$repo/contents/backend/data/scout_status.json'),
+          headers: {
+            'User-Agent': 'AI-Scout-Club/2.2',
+            'Authorization': 'Bearer ${settings.githubToken.trim()}',
+            'Accept': 'application/vnd.github.raw+json',
+          },
+        ).timeout(const Duration(seconds: 10));
+        if (apiRes.statusCode == 200) {
+          final decoded = json.decode(utf8.decode(apiRes.bodyBytes));
+          if (decoded is Map<String, dynamic>) {
+            return ScoutStatus.fromJson(decoded);
+          }
+        }
+      } catch (_) {}
+    }
+
+    return ScoutStatus.fallback();
   }
 }

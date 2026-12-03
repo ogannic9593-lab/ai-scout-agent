@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../data/models/app_settings.dart';
+import '../../../../data/repositories/skills_repository.dart';
 import '../../../../data/services/thai_nlu_service.dart';
 import '../../../core/app_theme.dart';
 
@@ -30,6 +33,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
   late final TextEditingController _firebaseCtrl;
   bool _obscureToken = true;
   bool _obscureGroq = true;
+  bool _desktopNotify = true;
   bool _saving = false;
   bool _testingGroq = false;
   String? _groqTestStatus;
@@ -47,6 +51,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
     _workerCtrl = TextEditingController(text: widget.initialSettings.workerUrl);
     _groqCtrl = TextEditingController(text: widget.initialSettings.groqApiKey);
     _firebaseCtrl = TextEditingController(text: widget.initialSettings.firebaseProjectId);
+    _desktopNotify = widget.initialSettings.desktopNotificationsEnabled;
   }
 
   @override
@@ -62,13 +67,15 @@ class _SettingsDialogState extends State<SettingsDialog> {
 
   Future<void> _handleSave() async {
     setState(() => _saving = true);
+    final rawTopic = _ntfyCtrl.text.trim();
     final updated = widget.initialSettings.copyWith(
       githubRepo: _repoCtrl.text.trim(),
       githubToken: _tokenCtrl.text.trim(),
-      ntfyTopic: _ntfyCtrl.text.trim().isEmpty ? 'aiscout-club-general' : _ntfyCtrl.text.trim(),
+      ntfyTopic: rawTopic.isEmpty ? SkillsRepository.generateRandomNtfyTopic() : rawTopic,
       workerUrl: _workerCtrl.text.trim(),
       groqApiKey: ThaiNluService.cleanApiKey(_groqCtrl.text),
       firebaseProjectId: _firebaseCtrl.text.trim(),
+      desktopNotificationsEnabled: _desktopNotify,
     );
     await widget.onSave(updated);
     if (mounted) Navigator.of(context).pop();
@@ -86,14 +93,14 @@ class _SettingsDialogState extends State<SettingsDialog> {
       _testingGroq = false;
       _groqTestOk = res == 'ok_free' || res == 'ok_worker' || res.startsWith('ok:');
       if (res == 'ok_worker') {
-        _groqTestStatus = '✅ เชื่อมต่อ Club Worker AI สำเร็จ! พร้อมใช้งานทุกเครื่องโดยไม่ต้องใส่ Key';
+        _groqTestStatus = 'เชื่อมต่อ Club Worker AI สำเร็จ! พร้อมใช้งานทุกเครื่องโดยไม่ต้องใส่ Key';
       } else if (res == 'ok_free') {
-        _groqTestStatus = '✅ เชื่อมต่อ Club Cloud AI ฟรีสำเร็จ! คุยได้ทันทีโดยไม่ต้องใส่ Key';
+        _groqTestStatus = 'เชื่อมต่อ Club Cloud AI ฟรีสำเร็จ! คุยได้ทันทีโดยไม่ต้องใส่ Key';
       } else if (res.startsWith('ok:')) {
         final model = res.substring(3);
-        _groqTestStatus = '✅ เชื่อมต่อสำเร็จ! (โมเดลที่ใช้งาน: $model) กด "บันทึกและรีเฟรช" ได้เลย';
+        _groqTestStatus = 'เชื่อมต่อสำเร็จ! (โมเดลที่ใช้งาน: $model) กด "บันทึกและรีเฟรช" ได้เลย';
       } else {
-        _groqTestStatus = '❌ $res';
+        _groqTestStatus = res;
       }
     });
   }
@@ -124,7 +131,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
         ],
       ),
       content: SizedBox(
-        width: 460,
+        width: 480,
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -141,14 +148,68 @@ class _SettingsDialogState extends State<SettingsDialog> {
               const SizedBox(height: 12),
               TextField(
                 controller: _ntfyCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'ช่องรับแจ้งเตือนมือถือ (ntfy.sh Topic)',
-                  hintText: 'เช่น aiscout-noter-club',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: 'ช่องรับแจ้งเตือนมือถือส่วนตัว (ntfy.sh Topic)',
+                  hintText: 'เช่น aiscout-ab12cd3',
+                  helperText: 'ใช้สำหรับนัดเตือนจาก Chat AI เท่านั้น (ไม่ปนกับรอบค้นหา 2 ชม.)',
+                  border: const OutlineInputBorder(),
                   isDense: true,
+                  suffixIcon: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: 'สุ่ม Topic ใหม่เฉพาะเครื่องนี้',
+                        icon: const Icon(Icons.casino_rounded, size: 19),
+                        onPressed: () {
+                          setState(() {
+                            _ntfyCtrl.text = SkillsRepository.generateRandomNtfyTopic();
+                          });
+                        },
+                      ),
+                      IconButton(
+                        tooltip: 'เปิดช่อง ntfy.sh บนเบราว์เซอร์',
+                        icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                        onPressed: () async {
+                          final topic = _ntfyCtrl.text.trim();
+                          if (topic.isEmpty) return;
+                          final uri = Uri.parse('https://ntfy.sh/$topic');
+                          if (await canLaunchUrl(uri)) {
+                            await launchUrl(uri, mode: LaunchMode.externalApplication);
+                          }
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 6),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () {
+                    final topic = _ntfyCtrl.text.trim();
+                    if (topic.isEmpty) return;
+                    Clipboard.setData(ClipboardData(text: 'https://ntfy.sh/$topic'));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('คัดลอกลิงก์ https://ntfy.sh/$topic แล้ว')),
+                    );
+                  },
+                  icon: const Icon(Icons.copy_rounded, size: 15),
+                  label: const Text('คัดลอกลิงก์รับแจ้งเตือนสำหรับแอป ntfy บนมือถือ', style: TextStyle(fontSize: 12)),
+                ),
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                title: const Text('เด้งแจ้งเตือนบน Windows (Desktop Toast)', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
+                subtitle: const Text(
+                  'แจ้งเตือนเฉพาะนัดสำคัญและกฎที่คุณสั่งใน Chat AI เท่านั้น',
+                  style: TextStyle(fontSize: 11.5),
+                ),
+                value: _desktopNotify,
+                onChanged: (v) => setState(() => _desktopNotify = v),
+              ),
+              const SizedBox(height: 8),
               TextField(
                 controller: _tokenCtrl,
                 obscureText: _obscureToken,

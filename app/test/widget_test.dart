@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ai_scout_agent/data/models/app_settings.dart';
 import 'package:ai_scout_agent/data/models/feed_result.dart';
 import 'package:ai_scout_agent/data/models/release_info.dart';
+import 'package:ai_scout_agent/data/models/scout_status.dart';
 import 'package:ai_scout_agent/data/models/skill_item.dart';
 import 'package:ai_scout_agent/data/repositories/skills_repository.dart';
 import 'package:ai_scout_agent/data/services/local_installer_service.dart';
@@ -16,6 +17,25 @@ import 'package:ai_scout_agent/ui/features/feed/view_models/feed_view_model.dart
 import 'package:ai_scout_agent/ui/features/updates/widgets/update_dialog.dart';
 
 class _FakeSkillsService extends SkillsService {
+  @override
+  Future<ScoutStatus> fetchScoutStatus(AppSettings settings) async {
+    final nowUtc = DateTime.now().toUtc();
+    return ScoutStatus(
+      lastRunAt: nowUtc.subtract(const Duration(minutes: 15)),
+      nextRunAt: ScoutStatus.computeNextCronRunUtc(nowUtc),
+      cycleSeconds: 7200,
+      cycles: [
+        ScoutCycleLog(
+          runAt: nowUtc.subtract(const Duration(minutes: 15)),
+          status: 'no_new',
+          newCount: 0,
+          checkedCount: 45,
+          newSkills: const [],
+        ),
+      ],
+    );
+  }
+
   @override
   Future<FeedResult> fetchFeedItems(AppSettings settings) async {
     return FeedResult(
@@ -33,9 +53,9 @@ class _FakeSkillsService extends SkillsService {
           installs: 25000,
           isInstallable: true,
           installCommand: 'npx skills add vercel-labs/skills --skill find-skills -g -y',
-          summary: 'สกิลทดสอบสำหรับหมวดทำเว็บ',
+          summary: 'สกิลทดสอบสำหรับหมวดทำเว็บ ใช้เมื่อเริ่มออกแบบเว็บไซต์',
           howToUse: 'กดติดตั้งแล้วใช้งาน',
-          benefits: 'ลดข้อผิดพลาดในการเขียนโค้ด',
+          benefits: 'ลดข้อผิดพลาดในการเขียนโค้ดเมื่อเทียบกับไม่ใช้สกิล',
           tags: ['ทำเว็บ'],
           createdAt: DateTime(2026, 12, 1),
         ),
@@ -52,6 +72,9 @@ class _FakeLocalInstallerService extends LocalInstallerService {
 
   @override
   Future<Set<String>> listInstalledSkills() async => <String>{};
+
+  @override
+  Future<List<InstalledSkillEntry>> listInstalledSkillEntries() async => const [];
 }
 
 class _FakeUpdateService extends UpdateService {
@@ -71,7 +94,7 @@ class _FakeUpdateService extends UpdateService {
 }
 
 void main() {
-  testWidgets('AIScoutApp V2.1 renders feed item and manages chat sessions', (WidgetTester tester) async {
+  testWidgets('AIScoutApp V2.2 renders feed item, sort chips, detail modal, and countdown', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
     final repository = SkillsRepository(_FakeSkillsService());
     final viewModel = FeedViewModel(
@@ -86,7 +109,25 @@ void main() {
 
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Sample AI Skill'), findsOneWidget);
-    expect(find.text('v$kCurrentAppVersion'), findsOneWidget);
+    expect(find.text('ดูรายละเอียดเชิงลึก'), findsOneWidget);
+    expect(find.text('ติดตั้งเยอะสุด'), findsOneWidget);
+    expect(find.text('v$kCurrentAppVersion'), findsWidgets);
+    expect(viewModel.settings.ntfyTopic.startsWith('aiscout-'), true);
+    expect(viewModel.settings.ntfyTopic != 'aiscout-club-general', true);
+
+    // Open in-app detail dialog from card
+    final detailBtn = find.text('ดูรายละเอียดเชิงลึก');
+    await tester.ensureVisible(detailBtn);
+    await tester.tap(detailBtn);
+    await tester.pump();
+    expect(find.text('สกิลนี้ใช้ทำอะไร & ทำงานอย่างไร'), findsOneWidget);
+    await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.byIcon(Icons.close_rounded)));
+    await tester.pump();
+
+    // Navigate to Chat AI tab and verify Quick Prompt Pills are removed
+    await tester.tap(find.text('Chat AI').last);
+    await tester.pump();
+    expect(find.text('📅 เตือนวันที่ 2 ธันวา'), findsNothing);
 
     await viewModel.createNewChat();
     expect(viewModel.chatSessions.length, 2);

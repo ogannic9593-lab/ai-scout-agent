@@ -9,6 +9,7 @@ class AppSettings {
   final String workerUrl;
   final String groqApiKey;
   final bool isDarkMode;
+  final bool desktopNotificationsEnabled;
 
   const AppSettings({
     this.githubRepo = 'ogannic9593-lab/ai-scout-agent',
@@ -19,6 +20,7 @@ class AppSettings {
     this.workerUrl = kDefaultWorkerUrl,
     this.groqApiKey = '',
     this.isDarkMode = false,
+    this.desktopNotificationsEnabled = true,
   });
 
   AppSettings copyWith({
@@ -30,6 +32,7 @@ class AppSettings {
     String? workerUrl,
     String? groqApiKey,
     bool? isDarkMode,
+    bool? desktopNotificationsEnabled,
   }) {
     return AppSettings(
       githubRepo: githubRepo ?? this.githubRepo,
@@ -40,6 +43,8 @@ class AppSettings {
       workerUrl: workerUrl ?? this.workerUrl,
       groqApiKey: groqApiKey ?? this.groqApiKey,
       isDarkMode: isDarkMode ?? this.isDarkMode,
+      desktopNotificationsEnabled:
+          desktopNotificationsEnabled ?? this.desktopNotificationsEnabled,
     );
   }
 }

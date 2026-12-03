@@ -4,7 +4,7 @@ import json
 import html
 import hashlib
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse, parse_qs, unquote
 import requests
 from dotenv import load_dotenv
@@ -23,6 +23,8 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 os.makedirs(DATA_DIR, exist_ok=True)
 CACHE_FILE = os.path.join(DATA_DIR, "seen_urls.json")
 LOCAL_FEED_FILE = os.path.join(DATA_DIR, "skills_feed.json")
+STATUS_FILE = os.path.join(DATA_DIR, "scout_status.json")
+DEFAULT_WORKER_CHAT_URL = "https://ai-scout-club.o-gan-nic9593.workers.dev/chat"
 
 CATEGORIES = {
     "web": {
@@ -146,11 +148,38 @@ def fetch_upstream_skill_md(repo_slug, skill_id=""):
         for branch in ["main", "master"]:
             url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}/{path}"
             try:
-                r = requests.get(url, timeout=6)
+                r = requests.get(url, timeout=8)
                 if r.status_code == 200 and len(r.text) > 30:
-                    return r.text[:1800]
+                    return r.text[:3200]
             except Exception:
                 pass
+    return ""
+
+
+def fetch_upstream_context(item):
+    """Fetch richer upstream markdown or page excerpt for accurate Thai analysis."""
+    if item.get("repo_slug"):
+        md = fetch_upstream_skill_md(item["repo_slug"], item.get("skill_id", ""))
+        if md:
+            return md
+        for branch in ["main", "master"]:
+            try:
+                r = requests.get(f"https://raw.githubusercontent.com/{item['repo_slug']}/{branch}/README.md", timeout=6)
+                if r.status_code == 200 and len(r.text) > 40:
+                    return r.text[:2400]
+            except Exception:
+                pass
+    url = item.get("url") or ""
+    if "dev.to/" in url:
+        try:
+            r = requests.get(url, headers={"User-Agent": "AI-Scout-Club/2.2"}, timeout=6)
+            if r.status_code == 200:
+                paras = re.findall(r"<p[^>]*>(.*?)</p>", r.text, re.S)
+                text = " ".join(_clean_text(p) for p in paras[:6])
+                if text:
+                    return text[:1800]
+        except Exception:
+            pass
     return ""
 
 
@@ -445,21 +474,28 @@ def _parse_json_object(text):
 
 
 def _build_eval_prompt(item, upstream_md):
-    extra = f"\n- เนื้อหาจาก SKILL.md ต้นทาง:\n{upstream_md[:1000]}" if upstream_md else ""
-    return f"""คุณเป็นผู้เชี่ยวชาญ AI Agent Skills สำหรับชมรมโสตทัศนศึกษาและนักพัฒนาซอฟต์แวร์
-วิเคราะห์ข้อมูลต้นทางของรายการนี้แบบเจาะจง (ห้ามเขียนคำตอบกว้างๆ เหมือนกันทุกอัน):
+    extra = f"\n- เนื้อหาต้นทาง (SKILL.md / README / บทความ):\n{upstream_md[:2400]}" if upstream_md else ""
+    return f"""คุณเป็นผู้เชี่ยวชาญ AI Agent Skills ชมรมโสตทัศนศึกษา วิเคราะห์ข้อมูลต้นทางรายการนี้และตอบเป็นภาษาไทยทั้งหมดที่อ่านเข้าใจง่ายทันที (ห้ามคัดลอกภาษาอังกฤษดิบๆ มาแปะแทนคำอธิบาย):
 - ชื่อ: {item['title']}
 - แหล่งที่มา: {item['platform']} ({item.get('repo_slug') or item['url']})
-- รายละเอียด: {item['raw_content']}{extra}
+- ข้อมูลเบื้องต้น: {item['raw_content']}{extra}
 
 ตอบเป็น JSON เท่านั้น:
 {{
   "decision": "KEEP" หรือ "SKIP",
   "category": "เลือก 1 ค่าจาก: web, game, 3d, media, concept, automation, other",
   "score": <คะแนนคุณภาพ 1.0 - 10.0>,
-  "summary": "<ใช้ทำอะไรได้บ้าง / เหมาะกับงานอะไร (ภาษาไทย 1-2 ประโยค อ้างอิงจากความสามารถจริงของตัวนี้)>",
-  "benefits": "<มีประโยชน์อะไร และแตกต่างจากสกิลอื่นอย่างไร (ภาษาไทย 1-2 ประโยค แบบเฉพาะเจาะจง)>",
-  "how_to_use": "<สอนวิธีใช้สั้นๆ เป็นขั้นตอน (ติดตั้งแล้วพิมพ์สั่ง AI ว่าอะไร / ใช้กับงานไหน)>",
+  "summary": "<สรุปสั้นๆ หน้าการ์ด: ใช้ทำอะไร เหมาะกับงานแบบไหน และควรเรียกใช้ตอนไหน (ภาษาไทย 2 ประโยค)>",
+  "benefits": "<สรุปหน้าการ์ด: มีประโยชน์กว่าตอนไม่ใช้สกิลนี้ยังไง และจะได้ผลลัพธ์แบบไหน (ภาษาไทย 2 ประโยค)>",
+  "how_to_use": "<สอนวิธีใช้ย่อหน้าการ์ด 2 ขั้นตอนเป็นภาษาไทย>",
+  "details": {{
+    "what_it_does": "<อธิบายเชิงลึกว่าสกิล/เครื่องมือนี้ทำอะไรได้บ้าง (ภาษาไทย 2-4 ประโยค)>",
+    "suitable_for": "<เหมาะกับงาน/โปรเจกต์/คนสายไหนบ้าง>",
+    "when_to_use": "<ควรใช้ตอนไหน หรือสถานการณ์ไหนที่ได้ผลดีที่สุด>",
+    "without_vs_with": "<เปรียบเทียบชัดๆ: ตอนไม่ใช้สกิลนี้เจอปัญหาอะไร vs พอใช้แล้วดีขึ้นยังไง>",
+    "expected_results": "<ผลลัพธ์จริงที่ผู้ใช้จะได้หลังใช้งาน>",
+    "step_by_step": "<วิธีติดตั้งและตัวอย่างคำสั่ง/พรอมป์ใช้งานทีละขั้น>"
+  }},
   "tags": ["<แท็กสั้นๆ 2-4 คำ>"]
 }}"""
 
@@ -467,17 +503,19 @@ def _build_eval_prompt(item, upstream_md):
 def _eval_via_github_models(prompt):
     if not GITHUB_TOKEN:
         return None
-    for model_id in ["openai/gpt-4o-mini", "meta/llama-3.3-70b-instruct"]:
+    for model_id in ["openai/gpt-4o-mini", "openai/gpt-4.1-mini", "meta/llama-3.3-70b-instruct"]:
         try:
             r = requests.post(
                 "https://models.github.ai/inference/chat/completions",
                 headers={"Authorization": f"Bearer {GITHUB_TOKEN}", "Content-Type": "application/json"},
-                json={"model": model_id, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2, "max_tokens": 500},
-                timeout=20,
+                json={"model": model_id, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2, "max_tokens": 1100},
+                timeout=28,
             )
             if r.status_code == 200:
                 content = r.json()["choices"][0]["message"]["content"]
                 return _parse_json_object(content), f"GitHub Models ({model_id})"
+            if r.status_code == 429:
+                time.sleep(2.5)
         except Exception:
             continue
     return None
@@ -490,12 +528,29 @@ def _eval_via_groq(prompt):
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
-            json={"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}], "temperature": 0.2, "max_tokens": 500},
-            timeout=20,
+            json={"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}], "temperature": 0.2, "max_tokens": 1100},
+            timeout=25,
         )
         if r.status_code == 200:
             content = r.json()["choices"][0]["message"]["content"]
             return _parse_json_object(content), "Groq (llama-3.3-70b)"
+    except Exception:
+        pass
+    return None
+
+
+def _eval_via_worker(prompt):
+    try:
+        r = requests.post(
+            DEFAULT_WORKER_CHAT_URL,
+            headers={"Content-Type": "application/json"},
+            json={"messages": [{"role": "user", "content": prompt}]},
+            timeout=30,
+        )
+        if r.status_code == 200:
+            reply = r.json().get("reply") or ""
+            if reply:
+                return _parse_json_object(reply), "Club Worker AI"
     except Exception:
         pass
     return None
@@ -511,7 +566,7 @@ def _eval_via_gemini_rest(prompt):
                 url,
                 headers={"Content-Type": "application/json"},
                 json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}},
-                timeout=20,
+                timeout=25,
             )
             if r.status_code == 200:
                 text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
@@ -519,6 +574,28 @@ def _eval_via_gemini_rest(prompt):
         except Exception:
             continue
     return None
+
+
+def _build_default_details(item, cat_label, rich_desc, install_cmd):
+    title = item.get("title") or "สกิลนี้"
+    src = item.get("repo_slug") or item.get("platform") or "ต้นทาง"
+    if item.get("is_installable"):
+        return {
+            "what_it_does": f"'{title}' เป็นสกิลเฉพาะทางในหมวด{cat_label} ที่รวบรวมกติกา แนวทาง และคำสั่งทำงานอัตโนมัติสำหรับผู้ช่วย AI เพื่อทำงานด้าน {rich_desc[:180]}",
+            "suitable_for": f"เหมาะสำหรับสมาชิกชมรมและผู้พัฒนาที่ทำงานด้าน{cat_label} หรือโปรเจกต์ที่เกี่ยวข้องกับ {title}",
+            "when_to_use": f"ควรเรียกใช้เมื่อเริ่มวางโครงสร้าง สร้างชิ้นงาน หรือต้องการให้ AI ทำตามมาตรฐานเฉพาะของ {title}",
+            "without_vs_with": f"ตอนไม่ใช้ AI อาจตอบแบบกว้างๆ หรือพลาดขั้นตอนสำคัญของงาน{cat_label} แต่เมื่อใช้สกิลนี้ AI จะเดินตามคู่มือจาก {src} ทำให้งานแม่นยำขึ้นตั้งแต่ครั้งแรก",
+            "expected_results": f"ได้โครงสร้างงาน โค้ด หรือผลลัพธ์ด้าน{cat_label} ที่เป็นระบบ ลดเวลาแก้ซ้ำหลายรอบ",
+            "step_by_step": f"1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `{install_cmd}`\n2. เปิดแชท AI ใหม่แล้วพิมพ์สั่งงานโดยอ้างถึง '{title}'",
+        }
+    return {
+        "what_it_does": f"แหล่งความรู้และแนวทางปฏิบัติในหมวด{cat_label} เกี่ยวกับ {rich_desc[:180]}",
+        "suitable_for": f"เหมาะสำหรับผู้ที่กำลังศึกษาหรือต่อยอดงานในสาย{cat_label}",
+        "when_to_use": "ควรอ่านประกอบก่อนออกแบบระบบ แก้ปัญหาเทคนิค หรือหาไอเดียใหม่ๆ",
+        "without_vs_with": f"ช่วยประหยัดเวลาลองผิดลองถูกเทียบกับการค้นหาเองจากศูนย์ ได้เห็นวิธีแก้ปัญหาจริงจากชุมชนนักพัฒนาสาย{cat_label}",
+        "expected_results": f"ได้ไอเดีย แนวทาง และวิธีประยุกต์ใช้งานด้าน{cat_label} ที่ชัดเจนขึ้นทันที",
+        "step_by_step": "1. อ่านสรุปแนวทางในหน้าต่างนี้\n2. กดปุ่ม 'ถาม Chat AI เพิ่มเกี่ยวกับสกิลนี้' เพื่อขอตัวอย่างประยุกต์เข้ากับงานชมรม",
+    }
 
 
 def _eval_smart_fallback(item, upstream_md=""):
@@ -547,19 +624,19 @@ def _eval_smart_fallback(item, upstream_md=""):
 
     rich_desc = md_desc or _clean_text(item.get("raw_content") or item["title"])
     if item.get("is_installable"):
-        summary = f"ใช้สำหรับงานหมวด{cat_label} — {rich_desc[:210]}"
+        summary = f"สกิลหมวด{cat_label} ช่วยให้ AI ทำงาน '{item['title']}' ได้ตรงมาตรฐาน เหมาะกับงานสร้าง/ปรับแต่งในสาย{cat_label} เมื่อต้องการความแม่นยำสูง"
         benefits = (
-            f"จุดเด่นเฉพาะของ '{item['title']}': ให้กติกาและขั้นตอนเฉพาะทางจากคลัง {item.get('repo_slug') or item['platform']} "
-            f"ช่วยลดอาการ AI ตอบมั่วหรืองานหลุดมาตรฐาน (ต่างจากสกิลทั่วไปตรงที่โฟกัสโจทย์ '{item['title']}' โดยเฉพาะ)"
+            f"ต่างจากตอนไม่ใช้สกิลที่ AI มักเดาขั้นตอนเอง สกิลนี้ช่วยวางกติกาจาก {item.get('repo_slug') or item['platform']} "
+            f"ทำให้ได้ผลลัพธ์ตรงโจทย์ตั้งแต่รอบแรกและลดเวลาแก้ซ้ำ"
         )
         how_to_use = (
-            f"1) กดปุ่ม 'ติดตั้งลงเครื่อง (Global)' หรือรัน `{item['install_command']}`\n"
-            f"2) จากนั้นพิมพ์สั่ง AI ในโปรเจกต์ของคุณพร้อมเรียกใช้สกิล '{item['title']}'"
+            f"1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `{item['install_command']}`\n"
+            f"2) พิมพ์สั่ง AI โดยอ้างอิง '{item['title']}' กับงาน{cat_label}"
         )
     else:
-        summary = f"บทความ/เครื่องมือหมวด{cat_label}: {rich_desc[:210]}"
-        benefits = f"ช่วยให้เข้าใจแนวคิดและปัญหาจริงจากชุมชนนักพัฒนาสาย{cat_label} นำไปปรับใช้แก้บั๊กหรือต่อยอดโปรเจกต์ได้ทันที"
-        how_to_use = "กดปุ่ม 'เปิดดูต้นทาง' เพื่ออ่านรายละเอียดบทความ โค้ดตัวอย่าง หรือคัดลอก Prompt ไปถามต่อกับ Chat AI"
+        summary = f"แหล่งความรู้หมวด{cat_label} เรื่อง '{item['title']}' เหมาะใช้ศึกษาแนวคิดและต่อยอดเทคนิคใหม่ๆ ในสาย{cat_label}"
+        benefits = f"ช่วยย่นเวลาค้นหาเองเมื่อเทียบกับการลองผิดลองถูก ได้แนวทางแก้ปัญหาจริงจากชุมชนนักพัฒนาและนำไปปรับใช้กับงานได้ทันที"
+        how_to_use = "กด 'ดูรายละเอียดเชิงลึก' เพื่ออ่านสรุปภาษาไทยครบถ้วน หรือกดถาม Chat AI เพิ่มเติมได้ทันที"
 
     tags = [cat_label, item["platform"].split(" ")[0]]
     if item.get("is_official"):
@@ -572,18 +649,30 @@ def _eval_smart_fallback(item, upstream_md=""):
         "summary": summary,
         "how_to_use": how_to_use,
         "benefits": benefits,
+        "details": _build_default_details(item, cat_label, rich_desc, item.get("install_command", "")),
         "tags": tags,
     }
 
 
-def evaluate_item(item, use_ai=True):
-    upstream_md = ""
-    if item.get("is_installable") and item.get("repo_slug"):
-        upstream_md = fetch_upstream_skill_md(item["repo_slug"], item.get("skill_id", ""))
+def _needs_thai_enrichment(record):
+    d = record.get("details")
+    if not isinstance(d, dict) or not str(d.get("what_it_does") or "").strip():
+        return True
+    what = str(d.get("what_it_does") or "")
+    summary = str(record.get("summary") or "")
+    if "เป็นสกิลชุดคำสั่งเฉพาะทาง" in what or "สรุปประสบการณ์จริง สถาปัตยกรรม" in what:
+        return True
+    if "ช่วยให้ AI ทำงาน '" in summary or summary.startswith("บทความ/เครื่องมือหมวด"):
+        return True
+    return False
 
-    if use_ai and (GITHUB_TOKEN or GROQ_API_KEY or GEMINI_API_KEY):
+
+def evaluate_item(item, use_ai=True, ai_only=False):
+    upstream_md = fetch_upstream_context(item)
+
+    if use_ai:
         prompt = _build_eval_prompt(item, upstream_md)
-        for provider_fn in [_eval_via_github_models, _eval_via_groq, _eval_via_gemini_rest]:
+        for provider_fn in [_eval_via_github_models, _eval_via_groq, _eval_via_gemini_rest, _eval_via_worker]:
             try:
                 res = provider_fn(prompt)
                 if not res:
@@ -591,7 +680,7 @@ def evaluate_item(item, use_ai=True):
                 parsed, provider_name = res
                 if not isinstance(parsed, dict):
                     continue
-                if str(parsed.get("decision") or "KEEP").upper() == "SKIP":
+                if not ai_only and str(parsed.get("decision") or "KEEP").upper() == "SKIP":
                     return "SKIP", None
                 cat_id = str(parsed.get("category") or "").lower().strip()
                 if cat_id not in CATEGORIES:
@@ -602,19 +691,31 @@ def evaluate_item(item, use_ai=True):
                     score = max(1.0, min(10.0, float(parsed.get("score") or 7.5)))
                 except (TypeError, ValueError):
                     score = 7.5
+                summary_txt = str(parsed.get("summary") or "").strip().replace("**", "")
+                benefits_txt = str(parsed.get("benefits") or "").strip().replace("**", "")
+                how_txt = str(parsed.get("how_to_use") or "").strip().replace("**", "")
+                raw_details = parsed.get("details") if isinstance(parsed.get("details"), dict) else {}
+                default_d = _build_default_details(item, cat_label, summary_txt or item["title"], item.get("install_command", ""))
+                details = {
+                    k: str(raw_details.get(k) or default_d[k]).strip().replace("**", "")
+                    for k in ["what_it_does", "suitable_for", "when_to_use", "without_vs_with", "expected_results", "step_by_step"]
+                }
                 print(f"  [AI:{provider_name}] {item['title'][:45]} -> {cat_id} ({score})")
                 return "OK", {
                     "category": cat_id,
                     "category_label": cat_label,
                     "score": round(score, 1),
-                    "summary": str(parsed.get("summary") or "").strip(),
-                    "how_to_use": str(parsed.get("how_to_use") or "").strip(),
-                    "benefits": str(parsed.get("benefits") or "").strip(),
+                    "summary": summary_txt,
+                    "how_to_use": how_txt,
+                    "benefits": benefits_txt,
+                    "details": details,
                     "tags": [str(t) for t in (parsed.get("tags") or [])][:5],
                 }
             except Exception:
                 continue
 
+    if ai_only:
+        return "MISS", None
     fallback = _eval_smart_fallback(item, upstream_md)
     if fallback:
         return "OK", fallback
@@ -631,36 +732,13 @@ def build_install_prompt(item):
 
 
 def send_notifications(new_records):
+    # 2-hour public skill discoveries are logged strictly to scout_status.json
+    # so they appear only in the in-app shared notification panel (no 2h phone/Chat AI spam).
     if not new_records:
         return
     top_items = [r for r in new_records if r.get("score", 0) >= 8.0][:5]
     if not top_items:
         return
-
-    if NTFY_TOPIC_PREFIX:
-        for rec in top_items:
-            for suffix in ["all", rec["category"]]:
-                topic = f"{NTFY_TOPIC_PREFIX}-{suffix}"
-                try:
-                    body = (
-                        f"{rec['summary']}\n"
-                        f"ประโยชน์: {rec['benefits']}\n"
-                        f"⭐ ดาว: {rec['stars']} | 👥 ติดตั้ง: {rec['installs']:,}\n"
-                        f"🛠 คำสั่ง: {rec.get('install_command') or rec['url']}"
-                    )
-                    requests.post(
-                        f"https://ntfy.sh/{topic}",
-                        data=body.encode("utf-8"),
-                        headers={
-                            "Title": f"AI Scout [{rec['category']}]: {rec['title']}".encode("ascii", "ignore").decode("ascii") or "AI Scout Alert",
-                            "Priority": "default",
-                            "Tags": "sparkles,robot",
-                            "Click": rec["url"],
-                        },
-                        timeout=8,
-                    )
-                except Exception:
-                    pass
 
     if DISCORD_WEBHOOK_URL:
         try:
@@ -698,7 +776,56 @@ def save_feeds(feed_list):
     print(f"[Feed] Saved {len(feed_list)} total items to backend/data/skills_feed.json.")
 
 
+def compute_next_cron_run(now_utc):
+    base = now_utc.replace(minute=0, second=0, microsecond=0)
+    hours_ahead = 2 - (now_utc.hour % 2)
+    return base + timedelta(hours=hours_ahead)
+
+
+def update_scout_status(run_at_utc, new_records, checked_count):
+    cycles = []
+    if os.path.exists(STATUS_FILE):
+        try:
+            with open(STATUS_FILE, "r", encoding="utf-8") as f:
+                old = json.load(f)
+                if isinstance(old, dict) and isinstance(old.get("cycles"), list):
+                    cycles = old["cycles"]
+        except Exception:
+            pass
+
+    entry = {
+        "run_at": run_at_utc.isoformat(),
+        "status": "found" if new_records else "no_new",
+        "new_count": len(new_records),
+        "checked_count": checked_count,
+        "new_skills": [
+            {
+                "id": r["id"],
+                "title": r["title"],
+                "category": r["category"],
+                "category_label": r["category_label"],
+                "platform": r["platform"],
+                "score": r["score"],
+            }
+            for r in new_records[:15]
+        ],
+    }
+    cycles = [entry] + cycles[:39]
+    next_run = compute_next_cron_run(run_at_utc)
+    payload = {
+        "last_run_at": run_at_utc.isoformat(),
+        "next_run_at": next_run.isoformat(),
+        "cycle_seconds": 7200,
+        "cycles": cycles,
+    }
+    with open(STATUS_FILE, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"[Status] Updated scout_status.json (status={entry['status']}, next={payload['next_run_at']})")
+
+
 def run_scout_cycle():
+    start_ts = time.time()
+    run_started = datetime.now(timezone.utc)
     seen = load_seen_cache()
     existing_feed = load_existing_feed()
     existing_by_id = {item["id"]: item for item in existing_feed if item.get("id")}
@@ -712,7 +839,7 @@ def run_scout_cycle():
 
     new_records = []
     batch_ids = set()
-    ai_budget = 20
+    ai_budget = 40
     updated_existing = False
 
     for c in candidates:
@@ -740,7 +867,7 @@ def run_scout_cycle():
 
         seen.add(item_id)
         status, eval_res = evaluate_item(c, use_ai=(ai_budget > 0))
-        if ai_budget > 0 and (GITHUB_TOKEN or GROQ_API_KEY or GEMINI_API_KEY):
+        if ai_budget > 0:
             ai_budget -= 1
 
         if status == "OK" and eval_res and eval_res.get("score", 0) >= 6.0:
@@ -764,6 +891,7 @@ def run_scout_cycle():
                 "summary": eval_res["summary"],
                 "how_to_use": eval_res["how_to_use"],
                 "benefits": eval_res["benefits"],
+                "details": eval_res.get("details", {}),
                 "tags": eval_res["tags"],
                 "created_at": datetime.now(timezone.utc).isoformat(),
             }
@@ -774,13 +902,51 @@ def run_scout_cycle():
                 except Exception:
                     pass
 
+    # Backfill existing cards that still use fallback/half-English summaries using CI GitHub Models / AI
+    backfilled = 0
+    for old in existing_feed:
+        if backfilled >= 130 or (time.time() - start_ts) >= 620:
+            break
+        if not _needs_thai_enrichment(old):
+            continue
+        cmd = old.get("install_command") or ""
+        m = re.search(r"npx\s+skills\s+add\s+([^\s]+)(?:.*?--skill\s+([^\s]+))?", cmd)
+        probe = {
+            "title": old.get("title") or "",
+            "platform": old.get("platform") or "Web",
+            "author": old.get("author") or "",
+            "url": old.get("url") or "",
+            "repo_url": old.get("repo_url") or "",
+            "repo_slug": m.group(1) if m else "",
+            "skill_slug": m.group(2) if m and m.group(2) else "",
+            "install_command": cmd,
+            "is_installable": old.get("is_installable", False),
+            "is_official": old.get("is_official", False),
+            "installs": old.get("installs", 0),
+            "stars": old.get("stars", 0),
+            "raw_content": old.get("summary") or old.get("title") or "",
+        }
+        status, eval_res = evaluate_item(probe, use_ai=True, ai_only=True)
+        if status == "OK" and eval_res and eval_res.get("summary"):
+            old["summary"] = eval_res["summary"]
+            old["benefits"] = eval_res["benefits"]
+            old["how_to_use"] = eval_res["how_to_use"]
+            old["details"] = eval_res.get("details", {})
+            updated_existing = True
+            backfilled += 1
+            if backfilled % 15 == 0:
+                save_feeds(new_records + existing_feed)
+                print(f"[Backfill] Upgraded {backfilled} existing cards so far...")
+        time.sleep(1.5)
+
     if new_records or updated_existing:
         save_feeds(new_records + existing_feed)
         if new_records:
             send_notifications(new_records)
 
+    update_scout_status(run_started, new_records, len(batch_ids))
     save_seen_cache(seen)
-    print(f"[Scout] Cycle done. New added: {len(new_records)}, Total in feed: {len(new_records) + len(existing_feed)}")
+    print(f"[Scout] Cycle done. New: {len(new_records)}, Backfilled: {backfilled}, Total: {len(new_records) + len(existing_feed)}")
 
 
 if __name__ == "__main__":

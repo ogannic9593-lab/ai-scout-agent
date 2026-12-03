@@ -5,8 +5,10 @@ import 'package:flutter/services.dart';
 import '../../../../data/models/app_settings.dart';
 import '../../../../data/models/chat_models.dart';
 import '../../../../data/models/release_info.dart';
+import '../../../../data/models/scout_status.dart';
 import '../../../../data/models/skill_item.dart';
 import '../../../../data/repositories/skills_repository.dart';
+import '../../../../data/services/desktop_notify_service.dart';
 import '../../../../data/services/local_installer_service.dart';
 import '../../../../data/services/thai_nlu_service.dart';
 import '../../../../data/services/update_service.dart';
@@ -24,10 +26,12 @@ class FeedViewModel extends ChangeNotifier {
   final ThaiNluService _nluService;
   final LocalInstallerService _installerService;
   final UpdateService _updateService;
+  final DesktopNotifyService _desktopNotifyService;
 
   List<SkillItem> _items = [];
   Set<String> _bookmarkedIds = {};
   Set<String> _installedSkills = {};
+  List<InstalledSkillEntry> _installedEntries = [];
   Set<String> _notifiedIds = {};
   List<ChatSession> _chatSessions = [];
   String _activeSessionId = '';
@@ -35,12 +39,19 @@ class FeedViewModel extends ChangeNotifier {
   List<WatchRule> _watchRules = [];
   AppSettings _settings = const AppSettings();
   ReleaseInfo? _latestRelease;
+  ScoutStatus _scoutStatus = ScoutStatus.fallback();
+  String? _lastSeenScoutRun;
+  Duration _timeUntilNextScout = Duration.zero;
+  bool _isRefreshingFromCountdown = false;
   bool _hasShownUpdatePopup = false;
 
   String _searchQuery = '';
   String _selectedCategory = 'all';
   SortMode _sortMode = SortMode.installsDesc;
   bool _installableOnly = false;
+  bool _installedOnly = false;
+  bool _starterPackOnly = false;
+  bool _isInstallingStarterPack = false;
   String _sourceLabel = 'Loading...';
   bool _isSampleData = false;
   bool _isLoading = false;
@@ -50,15 +61,18 @@ class FeedViewModel extends ChangeNotifier {
   String _liveChangelog = '';
   int _unseenAlerts = 0;
   Timer? _reminderTimer;
+  Timer? _countdownTimer;
 
   FeedViewModel(
     this._repository, {
     ThaiNluService? nluService,
     LocalInstallerService? installerService,
     UpdateService? updateService,
+    DesktopNotifyService? desktopNotifyService,
   })  : _nluService = nluService ?? ThaiNluService(),
         _installerService = installerService ?? LocalInstallerService(),
-        _updateService = updateService ?? UpdateService() {
+        _updateService = updateService ?? UpdateService(),
+        _desktopNotifyService = desktopNotifyService ?? DesktopNotifyService() {
     _init();
   }
 
@@ -68,6 +82,9 @@ class FeedViewModel extends ChangeNotifier {
       _items.where((it) => _bookmarkedIds.contains(it.id)).toList();
   Set<String> get bookmarkedIds => _bookmarkedIds;
   Set<String> get installedSkills => _installedSkills;
+  List<InstalledSkillEntry> get installedEntries => _installedEntries;
+  List<SkillItem> get starterPackItems =>
+      _items.where((s) => s.isStarterPack && s.isInstallable).toList();
   List<ChatSession> get chatSessions => _chatSessions;
   String get activeSessionId => _activeSessionId;
   ChatSession get activeSession {
@@ -90,8 +107,28 @@ class FeedViewModel extends ChangeNotifier {
   String get appVersion => kCurrentAppVersion;
   bool get isWindowsPlatform => Platform.isWindows;
   bool get canAutoInstallOnDevice => _installerService.isSupported;
+  bool get desktopNotifySupported => _desktopNotifyService.isSupported;
   bool get hasLiveLlm => _nluService.hasLiveLlmConfigured(_settings);
   String get activeAiEngine => _nluService.activeEngineLabel(_settings);
+
+  ScoutStatus get scoutStatus => _scoutStatus;
+  List<ScoutCycleLog> get scoutCycles => _scoutStatus.cycles;
+  Duration get timeUntilNextScout => _timeUntilNextScout;
+  String get formattedCountdown {
+    final totalSecs = _timeUntilNextScout.inSeconds.clamp(0, 7200);
+    final h = (totalSecs ~/ 3600).toString().padLeft(2, '0');
+    final m = ((totalSecs % 3600) ~/ 60).toString().padLeft(2, '0');
+    final s = (totalSecs % 60).toString().padLeft(2, '0');
+    return '$h:$m:$s';
+  }
+
+  int get unseenScoutCycles {
+    if (_scoutStatus.cycles.isEmpty) return 0;
+    if (_lastSeenScoutRun == null) return 1;
+    final lastSeenDt = DateTime.tryParse(_lastSeenScoutRun!);
+    if (lastSeenDt == null) return 1;
+    return _scoutStatus.cycles.where((c) => c.runAt.isAfter(lastSeenDt)).length;
+  }
 
   bool get isLoading => _isLoading;
   bool get isChatReplying => _isChatReplying;
@@ -101,6 +138,9 @@ class FeedViewModel extends ChangeNotifier {
   String get selectedCategory => _selectedCategory;
   SortMode get sortMode => _sortMode;
   bool get installableOnly => _installableOnly;
+  bool get installedOnly => _installedOnly;
+  bool get starterPackOnly => _starterPackOnly;
+  bool get isInstallingStarterPack => _isInstallingStarterPack;
   int get unseenAlerts => _unseenAlerts;
 
   Map<String, int> get categoryCounts {
@@ -125,8 +165,8 @@ class FeedViewModel extends ChangeNotifier {
           timestamp: now,
           text:
               'สวัสดีครับ! ผมคือ AI Scout Club Assistant (v$kCurrentAppVersion)\n'
-              '💬 ถามตอบได้ทุกเรื่องเหมือน ChatGPT ทั้งเรื่องทั่วไปและการใช้งานโปรแกรม AI Scout Club (พร้อมจำประวัติแชทต่อเนื่องและอัปเดตความรู้โปรแกรมตามเวอร์ชันล่าสุดเสมอ)\n'
-              '⏰ สั่งตั้งเตือนวันเวลา หรือ 🔔 เฝ้าสกิล 24 ชม. ในแชทนี้ได้เลยครับ!',
+              'ถามตอบได้ทุกเรื่องเหมือน ChatGPT ทั้งเรื่องทั่วไปและการใช้งานโปรแกรม AI Scout Club (จำประวัติแชทต่อเนื่องและอัปเดตความรู้ตามเวอร์ชันล่าสุด)\n'
+              'สั่งตั้งเตือนวันเวลา หรือ เฝ้าสกิลส่วนตัวได้ที่นี่ (แยกจากการแจ้งเตือนระบบสอดแนม 24 ชม. บนแถบด้านบน)',
         ),
       ],
     );
@@ -134,19 +174,87 @@ class FeedViewModel extends ChangeNotifier {
 
   bool isInstalledLocally(SkillItem item) {
     if (!_installerService.isSupported) return false;
+    final slugLower = item.skillSlug.toLowerCase();
     final titleLower = item.title.toLowerCase();
     final cmdLower = item.installCommand.toLowerCase();
     for (final name in _installedSkills) {
-      if (titleLower.contains(name) || cmdLower.contains(name)) return true;
+      if (name == slugLower || name == titleLower || cmdLower.contains('--skill $name')) {
+        return true;
+      }
     }
     return false;
   }
 
+  SkillItem? findSkillById(String id) {
+    for (final item in _items) {
+      if (item.id == id) return item;
+    }
+    return null;
+  }
+
   Future<void> _init() async {
+    _updateCountdown(triggerCycleRefresh: false);
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) => _onCountdownTick());
     await loadData();
     await checkUpdates();
     await _ensureDesktopShortcutOnce();
     _reminderTimer = Timer.periodic(const Duration(seconds: 30), (_) => _checkDueReminders());
+  }
+
+  void _onCountdownTick() {
+    _updateCountdown(triggerCycleRefresh: true);
+  }
+
+  void _updateCountdown({required bool triggerCycleRefresh}) {
+    final nowUtc = DateTime.now().toUtc();
+    var diff = _scoutStatus.nextRunAt.difference(nowUtc);
+    if (diff <= Duration.zero) {
+      if (triggerCycleRefresh &&
+          !_isRefreshingFromCountdown &&
+          !_isLoading &&
+          !Platform.environment.containsKey('FLUTTER_TEST')) {
+        _triggerCountdownRefresh(nowUtc);
+        return;
+      }
+      final nextTarget = ScoutStatus.computeNextCronRunUtc(nowUtc);
+      _scoutStatus = ScoutStatus(
+        lastRunAt: _scoutStatus.lastRunAt,
+        nextRunAt: nextTarget,
+        cycleSeconds: _scoutStatus.cycleSeconds,
+        cycles: _scoutStatus.cycles,
+      );
+      diff = nextTarget.difference(nowUtc);
+    }
+    final clamped = diff.isNegative
+        ? Duration.zero
+        : (diff > const Duration(hours: 2) ? const Duration(hours: 2) : diff);
+    if (clamped.inSeconds != _timeUntilNextScout.inSeconds) {
+      _timeUntilNextScout = clamped;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _triggerCountdownRefresh(DateTime nowUtc) async {
+    _isRefreshingFromCountdown = true;
+    _timeUntilNextScout = Duration.zero;
+    notifyListeners();
+    try {
+      await loadData();
+      // Advance countdown cleanly to next 2h UTC window even if remote cron takes ~1-2 min to commit
+      if (! _scoutStatus.nextRunAt.isAfter(DateTime.now().toUtc())) {
+        final nextTarget = ScoutStatus.computeNextCronRunUtc(DateTime.now().toUtc());
+        _scoutStatus = ScoutStatus(
+          lastRunAt: _scoutStatus.lastRunAt,
+          nextRunAt: nextTarget,
+          cycleSeconds: _scoutStatus.cycleSeconds,
+          cycles: _scoutStatus.cycles,
+        );
+      }
+    } finally {
+      _isRefreshingFromCountdown = false;
+      _updateCountdown(triggerCycleRefresh: false);
+      notifyListeners();
+    }
   }
 
   Future<void> _ensureDesktopShortcutOnce() async {
@@ -176,6 +284,7 @@ class FeedViewModel extends ChangeNotifier {
   @override
   void dispose() {
     _reminderTimer?.cancel();
+    _countdownTimer?.cancel();
     super.dispose();
   }
 
@@ -187,6 +296,12 @@ class FeedViewModel extends ChangeNotifier {
     try {
       _settings = await _repository.getSettings();
       final result = await _repository.getSkillsFeed(_settings);
+      try {
+        _scoutStatus = await _repository.getScoutStatus(_settings);
+      } catch (_) {
+        _scoutStatus = ScoutStatus.fallback();
+      }
+      _lastSeenScoutRun = await _repository.getLastSeenScoutRun();
       _bookmarkedIds = await _repository.getBookmarks();
       _reminders = await _repository.getReminders();
       _watchRules = await _repository.getWatchRules();
@@ -199,6 +314,7 @@ class FeedViewModel extends ChangeNotifier {
         _activeSessionId = _chatSessions.first.id;
       }
       _installedSkills = await _installerService.listInstalledSkills();
+      _installedEntries = await _installerService.listInstalledSkillEntries();
       try {
         if (_bundledKnowledge.isEmpty) {
           _bundledKnowledge = await rootBundle.loadString('assets/app_knowledge.md');
@@ -208,6 +324,7 @@ class FeedViewModel extends ChangeNotifier {
       _sourceLabel = result.sourceLabel;
       _isSampleData = result.isSampleData;
       _errorMessage = result.errorMessage;
+      _updateCountdown(triggerCycleRefresh: false);
       _evaluateWatchRules();
     } catch (e) {
       _errorMessage = 'โหลดข้อมูลไม่สำเร็จ: $e';
@@ -305,6 +422,24 @@ class FeedViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void toggleInstalledOnly() {
+    _installedOnly = !_installedOnly;
+    notifyListeners();
+  }
+
+  void toggleStarterPackOnly() {
+    _starterPackOnly = !_starterPackOnly;
+    notifyListeners();
+  }
+
+  Future<void> markScoutLogSeen() async {
+    if (_scoutStatus.cycles.isEmpty) return;
+    final latestIso = _scoutStatus.cycles.first.runAt.toIso8601String();
+    _lastSeenScoutRun = latestIso;
+    await _repository.setLastSeenScoutRun(latestIso);
+    notifyListeners();
+  }
+
   void markAlertsRead() {
     if (_unseenAlerts != 0) {
       _unseenAlerts = 0;
@@ -329,6 +464,7 @@ class FeedViewModel extends ChangeNotifier {
     );
     if (res.ok) {
       _installedSkills = await _installerService.listInstalledSkills();
+      _installedEntries = await _installerService.listInstalledSkillEntries();
       _appendBotMessage(
         '✅ ติดตั้งสกิล "${item.title}" ลงโฟลเดอร์ Global (${res.targetPath}) เรียบร้อยแล้ว!',
         isAlert: true,
@@ -337,6 +473,55 @@ class FeedViewModel extends ChangeNotifier {
     }
     notifyListeners();
     return res;
+  }
+
+  Future<InstallResult> uninstallLocalSkill(String skillOrFolderName) async {
+    final res = await _installerService.uninstallSkill(skillOrFolderName);
+    if (res.ok) {
+      _installedSkills = await _installerService.listInstalledSkills();
+      _installedEntries = await _installerService.listInstalledSkillEntries();
+    }
+    notifyListeners();
+    return res;
+  }
+
+  Future<String> installStarterPack() async {
+    if (!canAutoInstallOnDevice) {
+      return 'การติดตั้งอัตโนมัติรองรับเฉพาะบน Windows ครับ';
+    }
+    final targets = starterPackItems.where((s) => !isInstalledLocally(s)).toList();
+    if (targets.isEmpty) {
+      return 'Starter Pack ชมรมโสตฯ ติดตั้งครบทุกตัวในเครื่องแล้ว!';
+    }
+    _isInstallingStarterPack = true;
+    notifyListeners();
+    int okCount = 0;
+    int failCount = 0;
+    try {
+      for (final item in targets) {
+        final res = await _installerService.installSkill(
+          installCommand: item.installCommand,
+          repoUrl: item.repoUrl.isNotEmpty ? item.repoUrl : item.url,
+        );
+        if (res.ok) {
+          okCount++;
+        } else {
+          failCount++;
+        }
+      }
+      _installedSkills = await _installerService.listInstalledSkills();
+      _installedEntries = await _installerService.listInstalledSkillEntries();
+      return 'ติดตั้ง Starter Pack เสร็จสิ้น: สำเร็จ $okCount รายการ${failCount > 0 ? ', ข้าม/ไม่สำเร็จ $failCount รายการ' : ''}';
+    } finally {
+      _isInstallingStarterPack = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> askAboutSkillInChat(SkillItem item) async {
+    await sendChatMessage(
+      'ช่วยอธิบายเชิงลึกและแนะนำขั้นตอนนำสกิล "${item.title}" (หมวด${item.categoryLabel}) ไปใช้กับงานจริงหน่อย พร้อมตัวอย่างคำสั่งที่ใช้ได้ทันที',
+    );
   }
 
   Future<void> sendChatMessage(String text) async {
@@ -520,6 +705,7 @@ class FeedViewModel extends ChangeNotifier {
   void _evaluateWatchRules() {
     if (_watchRules.isEmpty || _items.isEmpty) return;
     bool changed = false;
+    final matchedSummary = <String>[];
     for (final rule in _watchRules) {
       final matches = _items.where((s) {
         if (_notifiedIds.contains('${rule.id}:${s.id}')) return false;
@@ -532,8 +718,9 @@ class FeedViewModel extends ChangeNotifier {
       for (final m in matches) {
         _notifiedIds.add('${rule.id}:${m.id}');
         changed = true;
+        matchedSummary.add('${m.title} (${m.categoryLabel})');
         _appendBotMessage(
-          '🔔 พบ Skill ใหม่ตรงเงื่อนไข [${rule.categoryLabel} | คะแนน ≥ ${rule.minScore}]!\n'
+          '🔔 พบสกิลตรงเงื่อนไขที่คุณตั้งเฝ้าไว้ [${rule.categoryLabel} | คะแนน ≥ ${rule.minScore}]!\n'
           '• ใช้ทำอะไร: ${m.summary}\n'
           '• ประโยชน์: ${m.benefits}\n'
           '• วิธีใช้: ${m.howToUse}',
@@ -542,7 +729,23 @@ class FeedViewModel extends ChangeNotifier {
         );
       }
     }
-    if (changed) _repository.saveNotifiedIds(_notifiedIds);
+    if (changed) {
+      _repository.saveNotifiedIds(_notifiedIds);
+      final summaryText = matchedSummary.take(3).join(', ');
+      if (_settings.desktopNotificationsEnabled) {
+        _desktopNotifyService.showNotification(
+          title: 'AI Scout Watch Rule ตรงเงื่อนไข!',
+          body: 'พบสกิลที่คุณตั้งเฝ้าไว้ใน Chat AI: $summaryText',
+        );
+      }
+      if (_settings.ntfyTopic.trim().isNotEmpty && !Platform.environment.containsKey('FLUTTER_TEST')) {
+        _nluService.sendNtfyPush(
+          topic: _settings.ntfyTopic,
+          title: 'AI Scout Watch Alert',
+          message: '🔔 พบสกิลตามกฎที่คุณตั้งไว้: $summaryText',
+        );
+      }
+    }
   }
 
   void _checkDueReminders() {
@@ -553,6 +756,12 @@ class FeedViewModel extends ChangeNotifier {
         rem.fired = true;
         changed = true;
         _appendBotMessage('⏰ ถึงเวลานัดแจ้งเตือนแล้ว!\n📌 ${rem.message}', isAlert: true);
+        if (_settings.desktopNotificationsEnabled) {
+          _desktopNotifyService.showNotification(
+            title: 'AI Scout Club — เตือนความจำส่วนตัว',
+            body: rem.message,
+          );
+        }
       }
     }
     if (changed) {
@@ -566,8 +775,12 @@ class FeedViewModel extends ChangeNotifier {
     final list = _items.where((item) {
       if (_selectedCategory != 'all' && item.category != _selectedCategory) return false;
       if (_installableOnly && !item.isInstallable) return false;
+      if (_installedOnly && !isInstalledLocally(item)) return false;
+      if (_starterPackOnly && !item.isStarterPack) return false;
       if (q.isNotEmpty) {
-        final hay = '${item.title} ${item.summary} ${item.benefits} ${item.author} ${item.categoryLabel} ${item.tags.join(' ')} ${item.installCommand}'.toLowerCase();
+        final hay =
+            '${item.title} ${item.summary} ${item.benefits} ${item.details.whatItDoes} ${item.details.suitableFor} ${item.author} ${item.categoryLabel} ${item.tags.join(' ')} ${item.installCommand}'
+                .toLowerCase();
         if (!hay.contains(q)) return false;
       }
       return true;

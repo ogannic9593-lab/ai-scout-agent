@@ -7,11 +7,28 @@ class InstallResult {
   const InstallResult({required this.ok, required this.message, this.targetPath = ''});
 }
 
+class InstalledSkillEntry {
+  final String folderName;
+  final String fullPath;
+  final String sourceDirLabel;
+  final String description;
+  final bool hasSkillMd;
+
+  const InstalledSkillEntry({
+    required this.folderName,
+    required this.fullPath,
+    required this.sourceDirLabel,
+    this.description = '',
+    this.hasSkillMd = false,
+  });
+}
+
 class LocalInstallerService {
-  bool get isSupported => Platform.isWindows;
+  bool get isSupported =>
+      !Platform.environment.containsKey('FLUTTER_TEST') && Platform.isWindows;
 
   List<String> _skillDirs() {
-    if (!Platform.isWindows) return [];
+    if (!isSupported) return [];
     final home = Platform.environment['USERPROFILE'] ?? '';
     if (home.isEmpty) return [];
     return [
@@ -27,7 +44,7 @@ class LocalInstallerService {
 
   Future<Set<String>> listInstalledSkills() async {
     final found = <String>{};
-    if (!Platform.isWindows) return found;
+    if (!isSupported) return found;
     for (final dirPath in _skillDirs()) {
       try {
         final dir = Directory(dirPath);
@@ -42,6 +59,90 @@ class LocalInstallerService {
       } catch (_) {}
     }
     return found;
+  }
+
+  Future<List<InstalledSkillEntry>> listInstalledSkillEntries() async {
+    final entries = <InstalledSkillEntry>[];
+    final seenFolders = <String>{};
+    if (!isSupported) return entries;
+
+    for (final dirPath in _skillDirs()) {
+      final dirLabel = dirPath.contains('.gemini') ? '.gemini\\config\\skills' : '.agents\\skills';
+      try {
+        final dir = Directory(dirPath);
+        if (!await dir.exists()) continue;
+        await for (final entity in dir.list()) {
+          if (entity is! Directory) continue;
+          final folderName = entity.path.split(Platform.pathSeparator).last;
+          final key = '${dirLabel.toLowerCase()}::$folderName';
+          if (folderName.isEmpty || seenFolders.contains(key)) continue;
+          seenFolders.add(key);
+
+          String desc = '';
+          bool hasMd = false;
+          final skillMd = File('${entity.path}${Platform.pathSeparator}SKILL.md');
+          if (await skillMd.exists()) {
+            hasMd = true;
+            try {
+              final raw = await skillMd.readAsString();
+              final m = RegExp(r'^description:\s*(.+)$', multiLine: true).firstMatch(raw);
+              if (m != null) {
+                desc = m.group(1)!.replaceAll(RegExp(r'''^["']|["']$'''), '').trim();
+              }
+            } catch (_) {}
+          }
+          entries.add(InstalledSkillEntry(
+            folderName: folderName,
+            fullPath: entity.path,
+            sourceDirLabel: dirLabel,
+            description: desc,
+            hasSkillMd: hasMd,
+          ));
+        }
+      } catch (_) {}
+    }
+    entries.sort((a, b) => a.folderName.toLowerCase().compareTo(b.folderName.toLowerCase()));
+    return entries;
+  }
+
+  Future<InstallResult> uninstallSkill(String skillOrFolderName) async {
+    if (!isSupported) {
+      return const InstallResult(
+        ok: false,
+        message: 'การถอนการติดตั้งอัตโนมัติรองรับเฉพาะบน Windows ครับ',
+      );
+    }
+
+    final cleanTarget = skillOrFolderName.trim().toLowerCase();
+    if (cleanTarget.isEmpty || cleanTarget.contains('..') || cleanTarget.contains('/') || cleanTarget.contains('\\')) {
+      return const InstallResult(ok: false, message: 'ชื่อโฟลเดอร์สกิลไม่ถูกต้อง');
+    }
+
+    int removedCount = 0;
+    for (final dirPath in _skillDirs()) {
+      try {
+        final rootDir = Directory(dirPath);
+        if (!await rootDir.exists()) continue;
+        await for (final entity in rootDir.list()) {
+          if (entity is! Directory) continue;
+          final folder = entity.path.split(Platform.pathSeparator).last;
+          if (folder.toLowerCase() == cleanTarget) {
+            await entity.delete(recursive: true);
+            removedCount++;
+          }
+        }
+      } catch (e) {
+        return InstallResult(ok: false, message: 'ถอนการติดตั้งไม่สำเร็จ: $e');
+      }
+    }
+
+    if (removedCount == 0) {
+      return InstallResult(ok: false, message: 'ไม่พบโฟลเดอร์สกิล "$skillOrFolderName" ในเครื่อง');
+    }
+    return InstallResult(
+      ok: true,
+      message: 'ถอนการติดตั้ง "$skillOrFolderName" ออกเรียบร้อยแล้ว ($removedCount ตำแหน่ง)',
+    );
   }
 
   Future<InstallResult> installSkill({

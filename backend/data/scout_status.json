@@ -1,0 +1,542 @@
+{
+  "last_run_at": "2026-12-03T06:00:00.000Z",
+  "next_run_at": "2026-12-03T08:00:00.000Z",
+  "cycle_seconds": 7200,
+  "cycles": [
+    {
+      "run_at": "2026-12-03T06:00:00.000Z",
+      "status": "no_new",
+      "new_count": 0,
+      "checked_count": 168,
+      "new_skills": []
+    },
+    {
+      "run_at": "2026-12-02T22:00:00.000Z",
+      "status": "found",
+      "new_count": 8,
+      "checked_count": 45,
+      "new_skills": [
+        {
+          "id": "bffae59e4300488536aba68ae9128ad5",
+          "title": "remotion-studio",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "152eb5c3a4734d0b16db186ac56724da",
+          "title": "What Breaks After You Ship With AI?",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "336b4a2b97c7868ae2ff5df759f4f041",
+          "title": "Gemma 4 as an Agent on an 8 GB GPU: E2B, E4B or 12B?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "361514c2e1cc1e96a589ed8d4afe3069",
+          "title": "Claude Code Sabotage: My engine ran 300x slower, every motion ballooned to 2,000 lines, and the logic completely broke",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "7c3c9f31bba035d2058e49dd17cfc8ac",
+          "title": "Declarative WebMCP in React: Read the Form Before Updating State",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "e2c07a6f3c04fb5715ced92e1d26a28f",
+          "title": "Two machines, one AI conversation, bit for bit: lockstep LLM NPCs on a laptop GPU and an H100",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "26c6ca931dc1c897921888dbd1bc2617",
+          "title": "My game's playtester is a Kiro Crew app, and it beat my own level",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "94f1776e2d3f051e51a1f341271bf700",
+          "title": "How to Move a Character in Godot 4 with GDScript",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "run_at": "2026-12-02T00:00:00.000Z",
+      "status": "found",
+      "new_count": 8,
+      "checked_count": 45,
+      "new_skills": [
+        {
+          "id": "18b674b6dba3c1a39de23fbf609e9efb",
+          "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "667199cd58a6d96435301d634d6c4db8",
+          "title": "A Practical Guide to Engineering with AI Agents",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "35dd3cbdc290f833264bdacbcd2c14f5",
+          "title": "🧑‍💻 Portfolio Revamp: Powered by Agents, Steered by Me 🤖",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "0cada0b687f9a76bdb1f4434dd0c8b6e",
+          "title": "Retry all: emailing invoices to a former employee",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "e56b58e77ddd0827e5f243fb268d29f4",
+          "title": "My body is the controller: I built a webcam workout for GTA 6's gym",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "071ead27782dca905aba6f15c4d817ac",
+          "title": "A Prompt Is Not a Lock: Building Warden with Kiro for Kiroween 2026",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "759aa656858a71bc8b69ef63e038e42d",
+          "title": "Unbeatable on 3x3, just tough on 5x5: how the Twig Tac Toe frog picks its moves",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "f3661e0875d09a0d52bc224701605092",
+          "title": "Handling Interrupted Sessions on Android: Saving State When Calls, Low Battery and App Switching Hit Your Players",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "run_at": "2026-12-01T16:00:00.000Z",
+      "status": "found",
+      "new_count": 60,
+      "checked_count": 60,
+      "new_skills": [
+        {
+          "id": "fb9dac6334de3165d955fa2f9d8165b2",
+          "title": "I didn't know what a \"git forge\" was until last month",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "903225ae8f60e064ae7c6e82467f3c7a",
+          "title": "Classifying chess moves from Stockfish evals: the rules behind \"blunder\", \"mistake\" and \"inaccuracy\"",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "e81d883645549ffa5a45a886d7762ca5",
+          "title": "teach",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "757e343ca57bc12dc016f62e8c274e45",
+          "title": "hyperframes-animation",
+          "category": "media",
+          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "53745c4814a03bdee6addefbee8a3465",
+          "title": "diagnosing-bugs",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "75822f9107d2d093cec462a5b8343c59",
+          "title": "ai-image-generation",
+          "category": "media",
+          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "1e5c8703a1422302ce86592c8273abbb",
+          "title": "twitter-automation",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "7b40311f0a386b21ea7119f8aaeca331",
+          "title": "code-review",
+          "category": "concept",
+          "category_label": "แนวคิด / วางแผน",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "c70885fb9fc42e46e822fa536e102d77",
+          "title": "lark-doc",
+          "category": "concept",
+          "category_label": "แนวคิด / วางแผน",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "422417c491ef00c5537f0426a34e3d0f",
+          "title": "video-edit",
+          "category": "media",
+          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "1e634bdfab1249c1006de13b17251ac8",
+          "title": "image-to-video",
+          "category": "media",
+          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "24e990e37594014c1752bfa59ab4938e",
+          "title": "lark-slides",
+          "category": "media",
+          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "072dacfe9bf1e15fcd60f2d7291173db",
+          "title": "brainstorming",
+          "category": "concept",
+          "category_label": "แนวคิด / วางแผน",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "f4cb0a9279383fdad5f09197c0757088",
+          "title": "pr-to-video",
+          "category": "media",
+          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "7b79e3a16eb7a70da4f8d2f0335661e8",
+          "title": "remotion-upgrade",
+          "category": "media",
+          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+          "platform": "skills.sh",
+          "score": 9.2
+        }
+      ]
+    },
+    {
+      "run_at": "2026-12-01T14:00:00.000Z",
+      "status": "found",
+      "new_count": 60,
+      "checked_count": 60,
+      "new_skills": [
+        {
+          "id": "30561505081d54bb79dd060e9ea304f0",
+          "title": "find-skills",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "e8818f5214db4ae00026baa41c500991",
+          "title": "agent-browser",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "a6a50b52ce1c5df3345cfe2056682ca1",
+          "title": "hyperframes-cli",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "2b92fa454784890acd2093afbf2c5670",
+          "title": "hyperframes",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "9a87dd852af40d04e75b0cbf009f40e1",
+          "title": "design-mobile-apps",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "57dc155cdfbd7f8b34b2221f315479cd",
+          "title": "media-use",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "0fd8e7a5ad803601a931730d7df9a370",
+          "title": "grill-me",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "9e09a45effc0b432cc85684a3b108a4b",
+          "title": "reddit-automation",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "8e48a2e5f958a823fe22da6fea6438df",
+          "title": "hyperframes-registry",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "1c7dba19abe97e4ffe71064162706d07",
+          "title": "grill-with-docs",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "3e7b3aac911b62e8c14969ce74f116ae",
+          "title": "improve-codebase-architecture",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "9c7a3148aa4008b165c3e999cd537164",
+          "title": "tdd",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "9bff85c014a2f3476b90f0cb1de1755c",
+          "title": "setup-matt-pocock-skills",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "8e59db51605b92dcdb3fd42194ec709e",
+          "title": "grilling",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "f93c79750be6f134b6aa1598b53a3e7d",
+          "title": "handoff",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.6
+        }
+      ]
+    },
+    {
+      "run_at": "2026-12-01T06:00:00.000Z",
+      "status": "found",
+      "new_count": 32,
+      "checked_count": 45,
+      "new_skills": [
+        {
+          "id": "6d0c4298aef9a26438efb1f9060364a2",
+          "title": "Show HN: AJX – Find out where AI agents get stuck using your product",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / HN",
+          "score": 8
+        },
+        {
+          "id": "0738ab9234a0f83c7983eb93908c49ff",
+          "title": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / HN",
+          "score": 7.5
+        },
+        {
+          "id": "315c2f9399b5a986b30c731f2fccc2e2",
+          "title": "Show HN: Klad, a paint app your coding agent can drive (source-available)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / HN",
+          "score": 7.5
+        },
+        {
+          "id": "b866b1a1179ef269fe491678f345fba7",
+          "title": "Show HN: Skillset: Easily curate and install agent skills collection",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / HN",
+          "score": 8
+        },
+        {
+          "id": "e60fa0da67f8bc8c156cd51c3d75566e",
+          "title": "Show HN: Crosshead - Working memory and persistent identity for agents",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / HN",
+          "score": 8
+        },
+        {
+          "id": "cf6f013926829f25ea095cfcb1e6dc83",
+          "title": "Show HN: Appstore for your AI (that also checks for malware)",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / HN",
+          "score": 8.5
+        },
+        {
+          "id": "65782c74d055a7b4ed92bcdee2b8cf20",
+          "title": "I measured whether AI agents can find my 16 Apify Actors. The answer was 0 of 16.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "e8d16716aca23fbb05f92553b41e01f0",
+          "title": "How I'd Hire in the Age of AI | Coffee with Debbie #2",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "6c148edf9b054625707c561b2be4f7e7",
+          "title": "Beyond the IDE: Installing & Running Google Cloud Data Agent Kit in the Antigravity App",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "993444833640d507f5d32d0666b87cec",
+          "title": "Should you split your agent's brain from its hands?",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "cd0f161f89b2c161b810df6fe863021f",
+          "title": "LiteLLM Rust vs Bifrost: Which AI Gateway Can Handle Production Traffic?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "5f69f990ceb09ed19b03468dd50fbb91",
+          "title": "I let AI agents run my production site for 6 months. Here's everything they broke.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "f07b71b69b0ae92a41f29f5bb8303fae",
+          "title": "What to do when users create multiple accounts to abuse your AI",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7
+        },
+        {
+          "id": "c8404eb8eb5e1c079ee7ee4661b71fed",
+          "title": "cq-dong/prompt-craft-skill",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "GitHub",
+          "score": 8.5
+        },
+        {
+          "id": "8d9201ffa12762219aec364c4979b2e3",
+          "title": "runeditrun/agent-harness",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "GitHub",
+          "score": 7.5
+        }
+      ]
+    }
+  ]
+}

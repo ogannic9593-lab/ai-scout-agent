@@ -430,25 +430,9 @@ class _ChatScreenState extends State<ChatScreen> {
             },
           ),
         ),
-        // Quick Prompt Pills
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          child: Row(
-            children: [
-              _quickChip('➕ แชทใหม่', null, onCustomTap: vm.createNewChat),
-              const SizedBox(width: 6),
-              _quickChip('📅 เตือนวันที่ 2 ธันวา', 'วันที่ 2 ธันวา เตือนส่งงานภาษาไทย'),
-              const SizedBox(width: 6),
-              _quickChip('🌐 เฝ้าเว็บ 9.0+', 'เมื่อเจอ skill หมวดทำเว็บ ดาว 9.0 ขึ้นไป ให้แจ้งเตือนด้วย'),
-              const SizedBox(width: 6),
-              _quickChip('❓ ระบบทำงานยังไง', 'อยากรู้ว่าโปรแกรมตอนนี้ยังค้นหา skill ทุก 2 ชม. รึป่าว หรือทำงานยังไง'),
-            ],
-          ),
-        ),
         // Input Bar
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
           child: Row(
             children: [
               Expanded(
@@ -474,13 +458,6 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _quickChip(String label, String? prompt, {VoidCallback? onCustomTap}) {
-    return ActionChip(
-      label: Text(label, style: const TextStyle(fontSize: 12)),
-      onPressed: onCustomTap ?? () => _send(prompt),
     );
   }
 

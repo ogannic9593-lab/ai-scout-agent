@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/app_settings.dart';
 import '../models/chat_models.dart';
 import '../models/feed_result.dart';
+import '../models/scout_status.dart';
 import '../services/skills_service.dart';
 
 class SkillsRepository {
@@ -16,6 +18,7 @@ class SkillsRepository {
   static const String _workerKey = 'cfg_worker_url';
   static const String _groqKey = 'cfg_groq_key';
   static const String _darkModeKey = 'cfg_dark_mode';
+  static const String _desktopNotifyKey = 'cfg_desktop_notify';
 
   static const String _remindersKey = 'v2_reminders';
   static const String _watchRulesKey = 'v2_watch_rules';
@@ -23,6 +26,7 @@ class SkillsRepository {
   static const String _chatSessionsKey = 'v2_chat_sessions';
   static const String _notifiedKey = 'v2_notified_ids';
   static const String _lastSeenVerKey = 'v2_last_seen_version';
+  static const String _lastSeenScoutRunKey = 'v2_last_seen_scout_run';
   static const String _shortcutExeKey = 'v2_shortcut_exe_path';
 
   SkillsRepository(this._service);
@@ -30,32 +34,49 @@ class SkillsRepository {
   Future<AppSettings> getSettings() async {
     final prefs = await SharedPreferences.getInstance();
     final savedWorker = prefs.getString(_workerKey);
+    var ntfyTopic = prefs.getString(_ntfyKey)?.trim() ?? '';
+    if (ntfyTopic.isEmpty || ntfyTopic == 'aiscout-club-general') {
+      ntfyTopic = generateRandomNtfyTopic();
+      await prefs.setString(_ntfyKey, ntfyTopic);
+    }
     return AppSettings(
       githubRepo: prefs.getString(_githubRepoKey) ?? 'ogannic9593-lab/ai-scout-agent',
       githubToken: prefs.getString(_githubTokenKey) ?? '',
       firebaseProjectId: prefs.getString(_firebaseProjectKey) ?? '',
       customFeedUrl: prefs.getString(_customUrlKey) ?? '',
-      ntfyTopic: prefs.getString(_ntfyKey) ?? 'aiscout-club-general',
+      ntfyTopic: ntfyTopic,
       workerUrl: (savedWorker == null || savedWorker.trim().isEmpty) ? kDefaultWorkerUrl : savedWorker.trim(),
       groqApiKey: prefs.getString(_groqKey) ?? '',
       isDarkMode: prefs.getBool(_darkModeKey) ?? false,
+      desktopNotificationsEnabled: prefs.getBool(_desktopNotifyKey) ?? true,
     );
+  }
+
+  static String generateRandomNtfyTopic() {
+    const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+    final rand = Random();
+    final code = List.generate(7, (_) => chars[rand.nextInt(chars.length)]).join();
+    return 'aiscout-$code';
   }
 
   Future<void> saveSettings(AppSettings settings) async {
     final prefs = await SharedPreferences.getInstance();
     final worker = settings.workerUrl.trim();
+    final ntfy = settings.ntfyTopic.trim();
     await prefs.setString(_githubRepoKey, settings.githubRepo.trim());
     await prefs.setString(_githubTokenKey, settings.githubToken.trim());
     await prefs.setString(_firebaseProjectKey, settings.firebaseProjectId.trim());
     await prefs.setString(_customUrlKey, settings.customFeedUrl.trim());
-    await prefs.setString(_ntfyKey, settings.ntfyTopic.trim());
+    await prefs.setString(_ntfyKey, ntfy.isEmpty ? generateRandomNtfyTopic() : ntfy);
     await prefs.setString(_workerKey, worker.isEmpty ? kDefaultWorkerUrl : worker);
     await prefs.setString(_groqKey, settings.groqApiKey.trim());
     await prefs.setBool(_darkModeKey, settings.isDarkMode);
+    await prefs.setBool(_desktopNotifyKey, settings.desktopNotificationsEnabled);
   }
 
   Future<FeedResult> getSkillsFeed(AppSettings settings) => _service.fetchFeedItems(settings);
+
+  Future<ScoutStatus> getScoutStatus(AppSettings settings) => _service.fetchScoutStatus(settings);
 
   Future<Set<String>> getBookmarks() async {
     final prefs = await SharedPreferences.getInstance();
@@ -171,5 +192,15 @@ class SkillsRepository {
   Future<void> setShortcutExePath(String path) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_shortcutExeKey, path);
+  }
+
+  Future<String?> getLastSeenScoutRun() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_lastSeenScoutRunKey);
+  }
+
+  Future<void> setLastSeenScoutRun(String runAtIso) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_lastSeenScoutRunKey, runAtIso);
   }
 }

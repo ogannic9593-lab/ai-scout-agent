@@ -1,4 +1,82 @@
+class SkillDetails {
+  final String whatItDoes;
+  final String suitableFor;
+  final String whenToUse;
+  final String withoutVsWith;
+  final String expectedResults;
+  final String stepByStep;
+
+  const SkillDetails({
+    required this.whatItDoes,
+    required this.suitableFor,
+    required this.whenToUse,
+    required this.withoutVsWith,
+    required this.expectedResults,
+    required this.stepByStep,
+  });
+
+  factory SkillDetails.fromJson(
+    Map<String, dynamic>? json, {
+    required String title,
+    required String categoryLabel,
+    required String platform,
+    required String summary,
+    required String benefits,
+    required String howToUse,
+    required bool isInstallable,
+    required String installCommand,
+  }) {
+    final map = json ?? const <String, dynamic>{};
+    String pick(String key, String fallback) {
+      final v = map[key]?.toString().trim() ?? '';
+      return v.isNotEmpty ? v : fallback;
+    }
+
+    final defaultWhat = summary.trim().isNotEmpty
+        ? summary.trim()
+        : 'สกิล/ความรู้หมวด$categoryLabel เรื่อง $title จาก $platform';
+    final defaultSuitable =
+        'เหมาะสำหรับสมาชิกชมรมและผู้พัฒนาที่ทำงานด้าน$categoryLabel หรือกำลังสร้างชิ้นงานที่เกี่ยวข้องกับ $title';
+    final defaultWhen = isInstallable
+        ? 'ควรเรียกใช้เมื่อเริ่มออกแบบ สร้างชิ้นงาน หรือแก้ปัญหาด้าน$categoryLabel เพื่อให้ AI เดินตามมาตรฐานชัดเจน'
+        : 'ควรอ่านก่อนเริ่มวางโครงสร้างงานหรือเมื่อเจอปัญหาลักษณะเดียวกับ $title';
+    final defaultVs = benefits.trim().isNotEmpty
+        ? benefits.trim()
+        : 'ตอนไม่ได้ใช้ AI อาจตอบแบบกว้างๆ แต่เมื่อใช้งานสกิล/แนวทางนี้จะช่วยให้ผลลัพธ์แม่นยำและตรงโจทย์มากขึ้น';
+    final defaultResults =
+        'ได้โครงสร้างงาน โค้ด หรือแนวทางด้าน$categoryLabel ที่เป็นระบบและลดเวลาปรับแก้ซ้ำ';
+    final defaultSteps = howToUse.trim().isNotEmpty
+        ? howToUse.trim()
+        : (installCommand.isNotEmpty
+            ? '1. กด "ติดตั้งลง Global (Windows)" หรือคัดลอกคำสั่ง `$installCommand`\n2. เปิดแชท AI แล้วสั่งงานโดยอ้างถึง $title'
+            : '1. อ่านสรุปแต่ละหัวข้อในหน้าต่างรายละเอียดนี้\n2. กด "ถาม Chat AI เพิ่ม" เพื่อนำไปประยุกต์กับงานจริง');
+
+    return SkillDetails(
+      whatItDoes: pick('what_it_does', defaultWhat),
+      suitableFor: pick('suitable_for', defaultSuitable),
+      whenToUse: pick('when_to_use', defaultWhen),
+      withoutVsWith: pick('without_vs_with', defaultVs),
+      expectedResults: pick('expected_results', defaultResults),
+      stepByStep: pick('step_by_step', defaultSteps),
+    );
+  }
+}
+
 class SkillItem {
+  static const Set<String> kStarterPackSlugs = {
+    'find-skills',
+    'frontend-design',
+    'brainstorming',
+    'ui-ux-pro-max',
+    'systematic-debugging',
+    'webapp-testing',
+    'mcp-builder',
+    'canvas-design',
+    'video',
+    'remotion',
+    'blender',
+  };
+
   final String id;
   final String title;
   final String platform;
@@ -18,6 +96,7 @@ class SkillItem {
   final String summary;
   final String howToUse;
   final String benefits;
+  final SkillDetails details;
   final List<String> tags;
   final DateTime createdAt;
 
@@ -41,37 +120,87 @@ class SkillItem {
     required this.summary,
     this.howToUse = '',
     this.benefits = '',
+    SkillDetails? details,
     required this.tags,
     required this.createdAt,
-  });
+  }) : details = details ??
+            SkillDetails.fromJson(
+              null,
+              title: title,
+              categoryLabel: categoryLabel,
+              platform: platform,
+              summary: summary,
+              benefits: benefits,
+              howToUse: howToUse,
+              isInstallable: isInstallable,
+              installCommand: installCommand,
+            );
+
+  bool get isStarterPack {
+    final lowerTitle = title.toLowerCase().trim();
+    if (kStarterPackSlugs.contains(lowerTitle)) return true;
+    for (final slug in kStarterPackSlugs) {
+      if (lowerTitle == slug || installCommand.toLowerCase().contains('--skill $slug')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  String get skillSlug {
+    final m = RegExp(r'--skill\s+([A-Za-z0-9_.-]+)').firstMatch(installCommand);
+    if (m != null) return m.group(1)!;
+    return title.trim();
+  }
 
   factory SkillItem.fromJson(Map<String, dynamic> json) {
     final cmd = json['install_command']?.toString() ?? '';
     final url = json['url']?.toString() ?? '';
     final title = json['title']?.toString() ?? 'Untitled';
+    final platform = json['platform']?.toString() ?? 'Web';
+    final categoryLabel = json['category_label']?.toString() ?? 'อื่นๆ';
+    final isInst = json['is_installable'] == true || cmd.isNotEmpty;
+    final summary = json['summary']?.toString() ?? '';
+    final howToUse = json['how_to_use']?.toString() ?? '';
+    final benefits = json['benefits']?.toString() ?? '';
+    final rawDetails = json['details'] is Map<String, dynamic>
+        ? json['details'] as Map<String, dynamic>
+        : null;
+
     return SkillItem(
       id: json['id']?.toString() ?? '',
       title: title,
-      platform: json['platform']?.toString() ?? 'Web',
+      platform: platform,
       author: json['author']?.toString() ?? 'Unknown',
       url: url,
       repoUrl: json['repo_url']?.toString() ?? '',
       category: json['category']?.toString() ?? 'other',
-      categoryLabel: json['category_label']?.toString() ?? 'อื่นๆ',
+      categoryLabel: categoryLabel,
       score: (json['score'] as num?)?.toDouble() ?? 7.5,
       stars: (json['stars'] as num?)?.toInt() ?? 0,
       likes: (json['likes'] as num?)?.toInt() ?? 0,
       installs: (json['installs'] as num?)?.toInt() ?? 0,
       isOfficial: json['is_official'] == true,
-      isInstallable: json['is_installable'] == true || cmd.isNotEmpty,
+      isInstallable: isInst,
       installCommand: cmd,
       installPrompt: json['install_prompt']?.toString() ??
           (cmd.isNotEmpty
               ? "ช่วยติดตั้งสกิล '$title' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `$cmd`"
               : "ช่วยสรุปวิธีนำเทคนิคจาก $url ($title) มาประยุกต์ใช้หน่อย"),
-      summary: json['summary']?.toString() ?? '',
-      howToUse: json['how_to_use']?.toString() ?? '',
-      benefits: json['benefits']?.toString() ?? '',
+      summary: summary,
+      howToUse: howToUse,
+      benefits: benefits,
+      details: SkillDetails.fromJson(
+        rawDetails,
+        title: title,
+        categoryLabel: categoryLabel,
+        platform: platform,
+        summary: summary,
+        benefits: benefits,
+        howToUse: howToUse,
+        isInstallable: isInst,
+        installCommand: cmd,
+      ),
       tags: (json['tags'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? [],
       createdAt: json['created_at'] != null
           ? DateTime.tryParse(json['created_at'].toString()) ?? DateTime.now()

@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import '../../../../data/models/skill_item.dart';
 import '../../feed/view_models/feed_view_model.dart';
 import '../../feed/widgets/skill_card.dart';
 
 class BookmarksScreen extends StatelessWidget {
   final FeedViewModel viewModel;
+  final void Function(SkillItem item)? onOpenSkillDetail;
 
-  const BookmarksScreen({super.key, required this.viewModel});
+  const BookmarksScreen({
+    super.key,
+    required this.viewModel,
+    this.onOpenSkillDetail,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +43,7 @@ class BookmarksScreen extends StatelessWidget {
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           itemCount: bookmarked.length,
           itemBuilder: (context, index) {
             final item = bookmarked[index];
@@ -47,8 +53,15 @@ class BookmarksScreen extends StatelessWidget {
               isInstalled: viewModel.isInstalledLocally(item),
               canDirectInstall: viewModel.canAutoInstallOnDevice,
               onBookmarkToggle: () => viewModel.toggleBookmark(item.id),
+              onOpenDetail: onOpenSkillDetail != null ? () => onOpenSkillDetail!(item) : null,
               onDirectInstall: () async {
                 final res = await viewModel.installSkillLocally(item);
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
+                }
+              },
+              onUninstall: () async {
+                final res = await viewModel.uninstallLocalSkill(item.skillSlug);
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
                 }
