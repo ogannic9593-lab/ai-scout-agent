@@ -61,7 +61,7 @@ class BookmarksScreen extends StatelessWidget {
                 }
               },
               onUninstall: () async {
-                final res = await viewModel.uninstallLocalSkill(item.skillSlug);
+                final res = await viewModel.uninstallSkillForItem(item);
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
                 }

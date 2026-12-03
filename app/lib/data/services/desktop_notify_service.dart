@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 /// Sends local desktop toast/balloon notifications on Windows.
@@ -56,7 +57,7 @@ try {
       tempDir = await Directory.systemTemp.createTemp('aiscout_toast_');
       final scriptFile = File('${tempDir.path}\\notify.ps1');
       // UTF-8 BOM ensures Thai characters render accurately in PowerShell 5.1
-      await scriptFile.writeAsBytes([0xEF, 0xBB, 0xBF, ...psScript.codeUnits]);
+      await scriptFile.writeAsBytes([0xEF, 0xBB, 0xBF, ...utf8.encode(psScript)]);
       final result = await Process.run(
         'powershell',
         ['-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', scriptFile.path],

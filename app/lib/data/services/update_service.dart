@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/app_settings.dart';
 import '../models/release_info.dart';
 
-const String kCurrentAppVersion = '2.2.1';
+const String kCurrentAppVersion = '2.2.2';
 
 typedef UpdateProgressCallback = void Function(double? progress, String statusText);
 
@@ -277,6 +277,9 @@ $sc.Save()
           }
         }
 
+        if (total > 0 && bodyBytes.length < total) {
+          return 'ดาวน์โหลดไฟล์อัปเดตไม่ครบถ้วน (${bodyBytes.length} / $total bytes) กรุณาลองใหม่อีกครั้ง';
+        }
         if (bodyBytes.length < 500000) {
           return 'ดาวน์โหลดไฟล์อัปเดตไม่สำเร็จ (ขนาด ${bodyBytes.length} bytes เล็กผิดปกติ)';
         }
@@ -402,6 +405,12 @@ try {
 
   Write-Log "Launching updated app: $targetExe"
   Start-Process -FilePath $targetExe -WorkingDirectory $dst
+  try {
+    $zipCleanup = Join-Path $env:TEMP 'ai_scout_update.zip'
+    $extCleanup = Join-Path $env:TEMP 'ai_scout_extract'
+    if (Test-Path -LiteralPath $zipCleanup) { Remove-Item -LiteralPath $zipCleanup -Force -ErrorAction SilentlyContinue }
+    if (Test-Path -LiteralPath $extCleanup) { Remove-Item -LiteralPath $extCleanup -Recurse -Force -ErrorAction SilentlyContinue }
+  } catch {}
 } catch {
   Write-Log "Fatal updater error: $_"
 }

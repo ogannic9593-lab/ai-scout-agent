@@ -82,16 +82,18 @@ def load_seen_cache():
     if os.path.exists(CACHE_FILE):
         try:
             with open(CACHE_FILE, "r", encoding="utf-8") as f:
-                return set(json.load(f))
+                data = json.load(f)
+                if isinstance(data, list):
+                    return list(dict.fromkeys(str(x) for x in data if x))
         except Exception:
-            return set()
-    return set()
+            return []
+    return []
 
 
-def save_seen_cache(seen_set):
-    recent = list(seen_set)[-1000:]
+def save_seen_cache(seen_list):
+    deduped = list(dict.fromkeys(str(x) for x in seen_list if x))[-1500:]
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
-        json.dump(recent, f, ensure_ascii=False, indent=2)
+        json.dump(deduped, f, ensure_ascii=False, indent=2)
 
 
 def _gh_headers():
@@ -263,7 +265,18 @@ def fetch_skillssh_leaderboard():
             except Exception:
                 pass
 
-        unique_sources = list({s.get("source") for s in selected if s.get("source")})[:40]
+        ranked_for_gh = sorted(selected, key=lambda item: int(item.get("installs") or 0), reverse=True)
+        unique_sources = []
+        seen_gh_srcs = set()
+        for item in ranked_for_gh:
+            src = (item.get("source") or "").strip()
+            if not src or "/" not in src or "." in src.split("/")[0]:
+                continue
+            if src not in seen_gh_srcs:
+                seen_gh_srcs.add(src)
+                unique_sources.append(src)
+                if len(unique_sources) >= 40:
+                    break
         for src in unique_sources:
             try:
                 repo_r = requests.get(f"https://api.github.com/repos/{src}", headers=_gh_headers(), timeout=8)
@@ -278,17 +291,18 @@ def fetch_skillssh_leaderboard():
                 pass
 
         for s in selected:
-            source = s.get("source", "")
+            source = (s.get("source") or "").strip()
             skill_id = s.get("skillId", "")
             name = s.get("name") or skill_id
             installs = int(s.get("installs") or 0)
             is_official = bool(s.get("isOfficial", False))
+            is_github_repo = "/" in source and "." not in source.split("/")[0]
             repo_meta = repo_cache.get(source, {})
             stars = repo_meta.get("stars", 0)
             repo_desc = repo_meta.get("description", "")
 
             install_cmd = f"npx skills add {source} --skill {skill_id} -g -y"
-            github_url = f"https://github.com/{source}"
+            github_url = f"https://github.com/{source}" if is_github_repo else f"https://{source}"
             skill_page_url = f"https://skills.sh/{source}/{skill_id}"
 
             results.append({
@@ -297,9 +311,9 @@ def fetch_skillssh_leaderboard():
                 "raw_content": repo_desc or f"Skill {name} from {source}",
                 "url": skill_page_url,
                 "repo_url": github_url,
-                "repo_slug": source,
+                "repo_slug": source if is_github_repo else "",
                 "skill_id": skill_id,
-                "author": source.split("/")[0] if "/" in source else source,
+                "author": source.split("/")[0] if is_github_repo else source,
                 "stars": stars,
                 "likes": stars,
                 "installs": installs,
@@ -794,10 +808,27 @@ def load_existing_feed():
 
 
 def save_feeds(feed_list):
-    feed_list = feed_list[:450]
+    deduped = []
+    seen_ids = set()
+    for item in feed_list:
+        iid = item.get("id")
+        if iid and iid not in seen_ids:
+            seen_ids.add(iid)
+            deduped.append(item)
+
+    if len(deduped) > 450:
+        head = deduped[:350]
+        head_ids = {x.get("id") for x in head}
+        tail_popular = sorted(
+            [x for x in deduped[350:] if x.get("id") not in head_ids],
+            key=lambda o: (o.get("installs", 0) + o.get("stars", 0) * 50),
+            reverse=True,
+        )
+        deduped = head + tail_popular[:450 - len(head)]
+
     with open(LOCAL_FEED_FILE, "w", encoding="utf-8") as f:
-        json.dump(feed_list, f, ensure_ascii=False, indent=2)
-    print(f"[Feed] Saved {len(feed_list)} total items to backend/data/skills_feed.json.")
+        json.dump(deduped, f, ensure_ascii=False, indent=2)
+    print(f"[Feed] Saved {len(deduped)} total items to backend/data/skills_feed.json.")
 
 
 def compute_next_cron_run(now_utc):
@@ -850,7 +881,8 @@ def update_scout_status(run_at_utc, new_records, checked_count):
 def run_scout_cycle():
     start_ts = time.time()
     run_started = datetime.now(timezone.utc)
-    seen = load_seen_cache()
+    seen_order = load_seen_cache()
+    seen = set(seen_order)
     existing_feed = load_existing_feed()
     existing_by_id = {item["id"]: item for item in existing_feed if item.get("id")}
 
@@ -890,6 +922,7 @@ def run_scout_cycle():
             continue
 
         seen.add(item_id)
+        seen_order.append(item_id)
         status, eval_res = evaluate_item(c, use_ai=(ai_budget > 0))
         if ai_budget > 0:
             ai_budget -= 1
@@ -926,11 +959,11 @@ def run_scout_cycle():
                 except Exception:
                     pass
 
-    # Backfill existing cards that still use fallback/half-English summaries, highest-impact skills first
+    # Backfill both same-run overflow items and existing cards that still use fallback summaries, highest-impact first
     backfilled = 0
     consecutive_misses = 0
     backfill_candidates = sorted(
-        [old for old in existing_feed if _needs_thai_enrichment(old)],
+        [old for old in (new_records + existing_feed) if _needs_thai_enrichment(old)],
         key=lambda o: (o.get("installs", 0) + o.get("stars", 0) * 50),
         reverse=True,
     )
@@ -939,14 +972,16 @@ def run_scout_cycle():
             break
         cmd = old.get("install_command") or ""
         m = re.search(r"npx\s+skills\s+add\s+([^\s]+)(?:.*?--skill\s+([^\s]+))?", cmd)
+        raw_slug = m.group(1) if m else ""
+        repo_slug = raw_slug if ("/" in raw_slug and "." not in raw_slug.split("/")[0]) else ""
         probe = {
             "title": old.get("title") or "",
             "platform": old.get("platform") or "Web",
             "author": old.get("author") or "",
             "url": old.get("url") or "",
             "repo_url": old.get("repo_url") or "",
-            "repo_slug": m.group(1) if m else "",
-            "skill_slug": m.group(2) if m and m.group(2) else "",
+            "repo_slug": repo_slug,
+            "skill_id": m.group(2) if m and m.group(2) else "",
             "install_command": cmd,
             "is_installable": old.get("is_installable", False),
             "is_official": old.get("is_official", False),
@@ -960,6 +995,11 @@ def run_scout_cycle():
             old["benefits"] = eval_res["benefits"]
             old["how_to_use"] = eval_res["how_to_use"]
             old["details"] = eval_res.get("details", {})
+            if eval_res.get("tags"):
+                old["tags"] = eval_res["tags"]
+            if old.get("category") == "other" and eval_res.get("category") and eval_res["category"] != "other":
+                old["category"] = eval_res["category"]
+                old["category_label"] = eval_res["category_label"]
             updated_existing = True
             backfilled += 1
             consecutive_misses = 0
@@ -976,7 +1016,7 @@ def run_scout_cycle():
             send_notifications(new_records)
 
     update_scout_status(run_started, new_records, len(batch_ids))
-    save_seen_cache(seen)
+    save_seen_cache(seen_order)
     print(f"[Scout] Cycle done. New: {len(new_records)}, Backfilled: {backfilled}, Total: {len(new_records) + len(existing_feed)}")
 
 

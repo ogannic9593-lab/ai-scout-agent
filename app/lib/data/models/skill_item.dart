@@ -15,6 +15,15 @@ class SkillDetails {
     required this.stepByStep,
   });
 
+  Map<String, dynamic> toJson() => {
+        'what_it_does': whatItDoes,
+        'suitable_for': suitableFor,
+        'when_to_use': whenToUse,
+        'without_vs_with': withoutVsWith,
+        'expected_results': expectedResults,
+        'step_by_step': stepByStep,
+      };
+
   factory SkillDetails.fromJson(
     Map<String, dynamic>? json, {
     required String title,
@@ -193,6 +202,7 @@ class SkillItem {
       installs: (json['installs'] as num?)?.toInt() ?? 0,
       isOfficial: json['is_official'] == true,
       isInstallable: isInst,
+      isRemoteSearch: json['is_remote_search'] == true,
       installCommand: cmd,
       installPrompt: json['install_prompt']?.toString() ??
           (cmd.isNotEmpty
@@ -218,4 +228,30 @@ class SkillItem {
           : DateTime.now(),
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'platform': platform,
+        'author': author,
+        'url': url,
+        'repo_url': repoUrl,
+        'category': category,
+        'category_label': categoryLabel,
+        'score': score,
+        'stars': stars,
+        'likes': likes,
+        'installs': installs,
+        'is_official': isOfficial,
+        'is_installable': isInstallable,
+        'is_remote_search': isRemoteSearch,
+        'install_command': installCommand,
+        'install_prompt': installPrompt,
+        'summary': summary,
+        'how_to_use': howToUse,
+        'benefits': benefits,
+        'details': details.toJson(),
+        'tags': tags,
+        'created_at': createdAt.toIso8601String(),
+      };
 }

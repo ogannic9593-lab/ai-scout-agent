@@ -30,6 +30,7 @@ class FeedViewModel extends ChangeNotifier {
 
   List<SkillItem> _items = [];
   Set<String> _bookmarkedIds = {};
+  Map<String, SkillItem> _bookmarkedRemoteItems = {};
   Set<String> _installedSkills = {};
   List<InstalledSkillEntry> _installedEntries = [];
   Set<String> _notifiedIds = {};
@@ -44,6 +45,7 @@ class FeedViewModel extends ChangeNotifier {
   Duration _timeUntilNextScout = Duration.zero;
   bool _isRefreshingFromCountdown = false;
   bool _hasShownUpdatePopup = false;
+  bool _isCheckingWhatsNew = false;
 
   String _searchQuery = '';
   List<SkillItem> _remoteSearchResults = [];
@@ -82,8 +84,22 @@ class FeedViewModel extends ChangeNotifier {
 
   List<SkillItem> get items => _filteredAndSortedItems();
   List<SkillItem> get allItems => _items;
-  List<SkillItem> get bookmarkedItems =>
-      _items.where((it) => _bookmarkedIds.contains(it.id)).toList();
+  List<SkillItem> get bookmarkedItems {
+    final result = <SkillItem>[];
+    final seenIds = <String>{};
+    for (final it in _items) {
+      if (_bookmarkedIds.contains(it.id) && seenIds.add(it.id)) result.add(it);
+    }
+    for (final it in _remoteSearchResults) {
+      if (_bookmarkedIds.contains(it.id) && seenIds.add(it.id)) result.add(it);
+    }
+    for (final entry in _bookmarkedRemoteItems.entries) {
+      if (_bookmarkedIds.contains(entry.key) && seenIds.add(entry.key)) {
+        result.add(entry.value);
+      }
+    }
+    return result;
+  }
   Set<String> get bookmarkedIds => _bookmarkedIds;
   Set<String> get installedSkills => _installedSkills;
   List<InstalledSkillEntry> get installedEntries => _installedEntries;
@@ -182,8 +198,8 @@ class FeedViewModel extends ChangeNotifier {
     );
   }
 
-  bool isInstalledLocally(SkillItem item) {
-    if (!_installerService.isSupported) return false;
+  String? resolveInstalledFolderName(SkillItem item) {
+    if (!_installerService.isSupported) return null;
     final slugLower = item.skillSlug.toLowerCase();
     final titleLower = item.title.toLowerCase();
     final cmdLower = item.installCommand.toLowerCase();
@@ -191,18 +207,20 @@ class FeedViewModel extends ChangeNotifier {
     final titleNorm = normalizeForSearch(item.title);
     for (final name in _installedSkills) {
       if (name == slugLower || name == titleLower || cmdLower.contains('--skill $name')) {
-        return true;
+        return name;
       }
       final nameNorm = normalizeForSearch(name);
       if (nameNorm.length >= 6 &&
           (nameNorm == slugNorm ||
               nameNorm == titleNorm ||
               (cmdLower.contains('--all') && titleNorm.contains(nameNorm)))) {
-        return true;
+        return name;
       }
     }
-    return false;
+    return null;
   }
+
+  bool isInstalledLocally(SkillItem item) => resolveInstalledFolderName(item) != null;
 
   SkillItem? findSkillById(String id) {
     for (final item in _items) {
@@ -211,7 +229,7 @@ class FeedViewModel extends ChangeNotifier {
     for (final item in _remoteSearchResults) {
       if (item.id == id) return item;
     }
-    return null;
+    return _bookmarkedRemoteItems[id];
   }
 
   Future<void> _init() async {
@@ -326,6 +344,7 @@ class FeedViewModel extends ChangeNotifier {
       }
       _lastSeenScoutRun = await _repository.getLastSeenScoutRun();
       _bookmarkedIds = await _repository.getBookmarks();
+      _bookmarkedRemoteItems = await _repository.getBookmarkedRemoteItems();
       _reminders = await _repository.getReminders();
       _watchRules = await _repository.getWatchRules();
       _notifiedIds = await _repository.getNotifiedIds();
@@ -396,14 +415,19 @@ class FeedViewModel extends ChangeNotifier {
   }
 
   Future<bool> shouldAutoOpenWhatsNew() async {
-    if (_hasShownUpdatePopup) return false;
-    final lastSeen = await _repository.getLastSeenVersion();
-    if (hasUpdate || lastSeen != kCurrentAppVersion) {
-      _hasShownUpdatePopup = true;
-      await _repository.setLastSeenVersion(kCurrentAppVersion);
-      return true;
+    if (_hasShownUpdatePopup || _isCheckingWhatsNew) return false;
+    _isCheckingWhatsNew = true;
+    try {
+      final lastSeen = await _repository.getLastSeenVersion();
+      if (hasUpdate || lastSeen != kCurrentAppVersion) {
+        _hasShownUpdatePopup = true;
+        await _repository.setLastSeenVersion(kCurrentAppVersion);
+        return true;
+      }
+      return false;
+    } finally {
+      _isCheckingWhatsNew = false;
     }
-    return false;
   }
 
   Future<String?> applyUpdate({UpdateProgressCallback? onProgress}) async {
@@ -519,8 +543,22 @@ class FeedViewModel extends ChangeNotifier {
     await _repository.toggleBookmark(id);
     if (_bookmarkedIds.contains(id)) {
       _bookmarkedIds.remove(id);
+      if (_bookmarkedRemoteItems.remove(id) != null) {
+        await _repository.saveBookmarkedRemoteItems(_bookmarkedRemoteItems);
+      }
     } else {
       _bookmarkedIds.add(id);
+      SkillItem? remoteMatch;
+      for (final r in _remoteSearchResults) {
+        if (r.id == id) {
+          remoteMatch = r;
+          break;
+        }
+      }
+      if (remoteMatch != null) {
+        _bookmarkedRemoteItems[id] = remoteMatch;
+        await _repository.saveBookmarkedRemoteItems(_bookmarkedRemoteItems);
+      }
     }
     notifyListeners();
   }
@@ -543,8 +581,24 @@ class FeedViewModel extends ChangeNotifier {
     return res;
   }
 
+  Future<InstallResult> uninstallSkillForItem(SkillItem item) async {
+    final target = resolveInstalledFolderName(item) ?? item.skillSlug;
+    return uninstallLocalSkill(target);
+  }
+
   Future<InstallResult> uninstallLocalSkill(String skillOrFolderName) async {
-    final res = await _installerService.uninstallSkill(skillOrFolderName);
+    var res = await _installerService.uninstallSkill(skillOrFolderName);
+    if (!res.ok) {
+      final normTarget = normalizeForSearch(skillOrFolderName);
+      if (normTarget.length >= 6) {
+        final normMatches = _installedEntries
+            .where((e) => normalizeForSearch(e.folderName) == normTarget)
+            .toList();
+        if (normMatches.length == 1) {
+          res = await _installerService.uninstallSkill(normMatches.first.folderName);
+        }
+      }
+    }
     if (res.ok) {
       _installedSkills = await _installerService.listInstalledSkills();
       _installedEntries = await _installerService.listInstalledSkillEntries();
@@ -596,12 +650,12 @@ class FeedViewModel extends ChangeNotifier {
     final clean = text.trim();
     if (clean.isEmpty) return;
 
-    final session = activeSession;
-    if (session.title == 'แชทใหม่') {
-      session.title = clean.length > 28 ? '${clean.substring(0, 28)}...' : clean;
+    final targetSession = activeSession;
+    if (targetSession.title == 'แชทใหม่') {
+      targetSession.title = clean.length > 28 ? '${clean.substring(0, 28)}...' : clean;
     }
-    session.updatedAt = DateTime.now();
-    session.messages.add(ChatMessage(
+    targetSession.updatedAt = DateTime.now();
+    targetSession.messages.add(ChatMessage(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       isUser: true,
       text: clean,
@@ -623,7 +677,7 @@ class FeedViewModel extends ChangeNotifier {
         await _repository.saveReminders(_reminders);
 
         String pushStatus = 'บันทึกการแจ้งเตือนในโปรแกรมแล้ว';
-        if (_settings.ntfyTopic.trim().isNotEmpty) {
+        if (_settings.ntfyTopic.trim().isNotEmpty && !Platform.environment.containsKey('FLUTTER_TEST')) {
           final r = await _nluService.sendNtfyPush(
             topic: _settings.ntfyTopic,
             title: 'AI Scout Reminder',
@@ -633,12 +687,22 @@ class FeedViewModel extends ChangeNotifier {
           if (r == 'ok') {
             pushStatus = 'ตั้งเวลาส่งเข้ามือถือผ่าน ntfy (${_settings.ntfyTopic}) แล้ว!';
           } else if (r == 'exceeds_3_days') {
-            pushStatus = 'บันทึกในโปรแกรมแล้ว (วันนัดเกิน 3 วัน: ntfy โดยตรงตั้งล่วงหน้าได้ 3 วัน หรือเชื่อมต่อ Cloudflare Worker เพิ่มเติม)';
+            final workerOk = await _nluService.postWorkerReminder(
+              workerUrl: _settings.workerUrl,
+              id: rem.id,
+              message: '⏰ ${rem.message}',
+              dueAt: rem.dueAt,
+              ntfyTopic: _settings.ntfyTopic,
+            );
+            pushStatus = workerOk
+                ? 'บันทึกในโปรแกรม + ฝากคิวแจ้งเตือนข้ามเดือนบน Club Worker แล้ว!'
+                : 'บันทึกในโปรแกรมแล้ว (วันนัดเกิน 3 วัน: ntfy โดยตรงตั้งล่วงหน้าได้ 3 วัน)';
           }
         }
 
         _appendBotMessage(
           '⏰ ตั้งนัดแจ้งเตือนเรียบร้อย!\n📌 เรื่อง: ${rem.message}\n🗓 เวลา: ${rem.dueAt.day}/${rem.dueAt.month}/${rem.dueAt.year} ${rem.dueAt.hour.toString().padLeft(2, '0')}:${rem.dueAt.minute.toString().padLeft(2, '0')} น.\n📡 สถานะ: $pushStatus',
+          targetSession: targetSession,
         );
         return;
       }
@@ -655,7 +719,10 @@ class FeedViewModel extends ChangeNotifier {
         await _repository.saveWatchRules(_watchRules);
 
         final matches = _items
-            .where((s) => (rule.category == 'all' || s.category == rule.category) && s.score >= rule.minScore)
+            .where((s) =>
+                (rule.category == 'all' || s.category == rule.category) &&
+                s.score >= rule.minScore &&
+                s.stars >= rule.minStars)
             .toList()
           ..sort((a, b) => b.score.compareTo(a.score));
         final top = matches.take(2).toList();
@@ -664,9 +731,13 @@ class FeedViewModel extends ChangeNotifier {
         }
         await _repository.saveNotifiedIds(_notifiedIds);
 
+        final thresholdText = rule.minStars > 0
+            ? 'ดาว ≥ ${rule.minStars}'
+            : 'คะแนน ≥ ${rule.minScore}';
         _appendBotMessage(
-          '📡 ตั้งกฎเฝ้าสกิลแล้ว! หมวด: ${rule.categoryLabel} | คะแนน ≥ ${rule.minScore}\n${top.isNotEmpty ? "พบสกิลตรงเงื่อนไขในระบบตอนนี้ ${top.length} ตัวเด่นๆ:" : "เมื่อบอท 24 ชม. เจอสกิลใหม่ที่เข้าเกณฑ์จะแจ้งเตือนทันทีครับ"}',
+          '📡 ตั้งกฎเฝ้าสกิลแล้ว! หมวด: ${rule.categoryLabel} | $thresholdText\n${top.isNotEmpty ? "พบสกิลตรงเงื่อนไขในระบบตอนนี้ ${top.length} ตัวเด่นๆ:" : "เมื่อบอท 24 ชม. เจอสกิลใหม่ที่เข้าเกณฑ์จะแจ้งเตือนทันทีครับ"}',
           attachedSkills: top,
+          targetSession: targetSession,
         );
         return;
       }
@@ -675,17 +746,24 @@ class FeedViewModel extends ChangeNotifier {
         final q = intent.query.toLowerCase();
         final match = _items.where((s) => s.isInstallable && s.title.toLowerCase().contains(q)).toList();
         if (match.isEmpty) {
-          _appendBotMessage('ไม่พบสกิลชื่อ "${intent.query}" ที่ติดตั้งได้ ลองดูชื่อจากหน้าคลังสกิลนะครับ');
+          _appendBotMessage(
+            'ไม่พบสกิลชื่อ "${intent.query}" ที่ติดตั้งได้ ลองดูชื่อจากหน้าคลังสกิลนะครับ',
+            targetSession: targetSession,
+          );
           return;
         }
         final target = match.first;
         if (_installerService.isSupported) {
           final res = await installSkillLocally(target);
           if (!res.ok) {
-            _appendBotMessage('⚠️ ${res.message}', attachedSkills: [target]);
+            _appendBotMessage('⚠️ ${res.message}', attachedSkills: [target], targetSession: targetSession);
           }
         } else {
-          _appendBotMessage('พบสกิล "${target.title}" แล้วครับ กดคัดลอก Prompt ด้านล่างได้เลย:', attachedSkills: [target]);
+          _appendBotMessage(
+            'พบสกิล "${target.title}" แล้วครับ กดคัดลอก Prompt ด้านล่างได้เลย:',
+            attachedSkills: [target],
+            targetSession: targetSession,
+          );
         }
         return;
       }
@@ -701,6 +779,7 @@ class FeedViewModel extends ChangeNotifier {
               ? '🔎 คัดสกิลยอดนิยมหมวด "${intent.categoryLabel}" มาให้ ${top.length} ตัวครับ:'
               : 'ยังไม่พบสกิลในหมวด "${intent.categoryLabel}" ลองดูหมวดอื่นในคลังสกิลนะครับ',
           attachedSkills: top,
+          targetSession: targetSession,
         );
         return;
       }
@@ -708,7 +787,7 @@ class FeedViewModel extends ChangeNotifier {
       // Open-ended / ChatGPT-style conversation with full history + always-synced AI Scout Club knowledge
       final llmReply = await _nluService.askRemoteLlm(
         clean,
-        session.messages,
+        targetSession.messages,
         _settings,
         _items,
         appVersion: kCurrentAppVersion,
@@ -720,11 +799,14 @@ class FeedViewModel extends ChangeNotifier {
         platformLabel: Platform.isWindows ? 'Windows' : 'Android',
       );
       if (llmReply != null && llmReply.trim().isNotEmpty) {
-        _appendBotMessage(llmReply.trim());
+        _appendBotMessage(llmReply.trim(), targetSession: targetSession);
         return;
       }
 
-      _appendBotMessage(_nluService.answerBuiltInFallback(clean, _items, appVersion: kCurrentAppVersion));
+      _appendBotMessage(
+        _nluService.answerBuiltInFallback(clean, _items, appVersion: kCurrentAppVersion),
+        targetSession: targetSession,
+      );
     } finally {
       _isChatReplying = false;
       notifyListeners();
@@ -743,8 +825,8 @@ class FeedViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<String> testGroqConnection(String rawKey) =>
-      _nluService.testGroqKey(rawKey, workerUrl: _settings.workerUrl);
+  Future<String> testGroqConnection(String rawKey, {String? workerUrl}) =>
+      _nluService.testGroqKey(rawKey, workerUrl: workerUrl ?? _settings.workerUrl);
 
   Future<String> sendTestNtfy() async {
     return await _nluService.sendNtfyPush(
@@ -754,8 +836,13 @@ class FeedViewModel extends ChangeNotifier {
     );
   }
 
-  void _appendBotMessage(String text, {bool isAlert = false, List<SkillItem> attachedSkills = const []}) {
-    final session = activeSession;
+  void _appendBotMessage(
+    String text, {
+    bool isAlert = false,
+    List<SkillItem> attachedSkills = const [],
+    ChatSession? targetSession,
+  }) {
+    final session = targetSession ?? activeSession;
     session.updatedAt = DateTime.now();
     session.messages.add(ChatMessage(
       id: DateTime.now().microsecondsSinceEpoch.toString(),

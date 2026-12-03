@@ -145,6 +145,40 @@ class LocalInstallerService {
     );
   }
 
+  static ({String target, String skillName})? parseInstallTarget({
+    required String installCommand,
+    required String repoUrl,
+  }) {
+    final trimmedCmd = installCommand.trim();
+    final cmdMatch = RegExp(
+      r'^npx\s+skills\s+add\s+([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*)(?:\s+--skill\s+([A-Za-z0-9_.-]+))?(?:\s|$)',
+    ).firstMatch(trimmedCmd);
+    if (cmdMatch != null) {
+      final target = cmdMatch.group(1)!;
+      final skillName = cmdMatch.group(2) ?? '';
+      if (!target.contains('..') && target != '.' && (target.contains('/') || target.contains('.'))) {
+        return (target: target, skillName: skillName);
+      }
+    }
+
+    final cleanUrl = repoUrl.trim();
+    final ghMatch = RegExp(r'^https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)').firstMatch(cleanUrl);
+    if (ghMatch != null) {
+      final slug = ghMatch.group(1)!.replaceAll(RegExp(r'\.git$'), '');
+      if (!slug.contains('..')) return (target: slug, skillName: '');
+    }
+
+    final skillsShMatch = RegExp(r'^https://skills\.sh/([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?)/([A-Za-z0-9_.-]+)').firstMatch(cleanUrl);
+    if (skillsShMatch != null) {
+      final src = skillsShMatch.group(1)!;
+      final sid = skillsShMatch.group(2)!;
+      if (!src.contains('..') && !sid.contains('..')) {
+        return (target: src, skillName: sid);
+      }
+    }
+    return null;
+  }
+
   Future<InstallResult> installSkill({
     required String installCommand,
     required String repoUrl,
@@ -156,25 +190,12 @@ class LocalInstallerService {
       );
     }
 
-    String repoSlug = '';
-    String skillName = '';
-
-    final cmdMatch = RegExp(
-      r'^npx skills add ([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)(?:\s+--skill\s+([A-Za-z0-9_.-]+))?',
-    ).firstMatch(installCommand.trim());
-    if (cmdMatch != null) {
-      repoSlug = cmdMatch.group(1)!;
-      skillName = cmdMatch.group(2) ?? '';
-    } else {
-      final urlMatch = RegExp(r'^https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)').firstMatch(repoUrl.trim());
-      if (urlMatch != null) {
-        repoSlug = urlMatch.group(1)!.replaceAll(RegExp(r'\.git$'), '');
-      }
-    }
-
-    if (repoSlug.isEmpty) {
+    final parsed = parseInstallTarget(installCommand: installCommand, repoUrl: repoUrl);
+    if (parsed == null) {
       return const InstallResult(ok: false, message: 'ไม่พบ Repository ปลายทางสำหรับติดตั้งสกิลนี้');
     }
+    final repoSlug = parsed.target;
+    final skillName = parsed.skillName;
 
     // Check if npx exists
     try {
@@ -187,14 +208,20 @@ class LocalInstallerService {
       }
     } catch (_) {}
 
-    final args = skillName.isNotEmpty
-        ? 'npx.cmd skills add $repoSlug --skill $skillName -g -y'
-        : 'npx.cmd skills add $repoSlug --all -g -y';
+    final npxArgs = <String>[
+      'skills',
+      'add',
+      repoSlug,
+      if (skillName.isNotEmpty) ...['--skill', skillName] else '--all',
+      '-g',
+      '-y',
+    ];
 
     try {
       final result = await Process.run(
-        'powershell.exe',
-        ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', args],
+        'npx.cmd',
+        npxArgs,
+        runInShell: false,
       ).timeout(const Duration(minutes: 2));
 
       if (result.exitCode == 0) {

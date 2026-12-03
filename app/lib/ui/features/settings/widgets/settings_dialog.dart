@@ -10,7 +10,7 @@ class SettingsDialog extends StatefulWidget {
   final AppSettings initialSettings;
   final Future<void> Function(AppSettings) onSave;
   final Future<String?> Function()? onCreateShortcut;
-  final Future<String> Function(String)? onTestGroq;
+  final Future<String> Function(String rawKey, {String? workerUrl})? onTestGroq;
 
   const SettingsDialog({
     super.key,
@@ -87,7 +87,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
       _testingGroq = true;
       _groqTestStatus = null;
     });
-    final res = await widget.onTestGroq!(_groqCtrl.text);
+    final res = await widget.onTestGroq!(_groqCtrl.text, workerUrl: _workerCtrl.text);
     if (!mounted) return;
     setState(() {
       _testingGroq = false;
@@ -127,7 +127,14 @@ class _SettingsDialogState extends State<SettingsDialog> {
         children: [
           Icon(Icons.tune_rounded, color: AppTheme.accent),
           SizedBox(width: 8),
-          Text('ตั้งค่าระบบ AI Scout Club', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          Expanded(
+            child: Text(
+              'ตั้งค่าระบบ AI Scout Club',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+          ),
         ],
       ),
       content: SizedBox(
@@ -185,7 +192,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
               const SizedBox(height: 6),
               Align(
                 alignment: Alignment.centerLeft,
-                child: TextButton.icon(
+                child: TextButton(
                   onPressed: () {
                     final topic = _ntfyCtrl.text.trim();
                     if (topic.isEmpty) return;
@@ -194,8 +201,19 @@ class _SettingsDialogState extends State<SettingsDialog> {
                       SnackBar(content: Text('คัดลอกลิงก์ https://ntfy.sh/$topic แล้ว')),
                     );
                   },
-                  icon: const Icon(Icons.copy_rounded, size: 15),
-                  label: const Text('คัดลอกลิงก์รับแจ้งเตือนสำหรับแอป ntfy บนมือถือ', style: TextStyle(fontSize: 12)),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.copy_rounded, size: 15),
+                      SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          'คัดลอกลิงก์รับแจ้งเตือนสำหรับแอป ntfy บนมือถือ',
+                          style: TextStyle(fontSize: 12),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               SwitchListTile(
@@ -248,12 +266,24 @@ class _SettingsDialogState extends State<SettingsDialog> {
                   runSpacing: 6,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    OutlinedButton.icon(
+                    OutlinedButton(
                       onPressed: _testingGroq ? null : _handleTestGroq,
-                      icon: _testingGroq
-                          ? const SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Icon(Icons.bolt_rounded, size: 16),
-                      label: Text(_testingGroq ? 'กำลังทดสอบ...' : 'ทดสอบการเชื่อมต่อ AI', style: const TextStyle(fontSize: 12)),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (_testingGroq)
+                            const SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2))
+                          else
+                            const Icon(Icons.bolt_rounded, size: 16),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              _testingGroq ? 'กำลังทดสอบ...' : 'ทดสอบการเชื่อมต่อ AI',
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     const Text('เช็ก Key ส่วนตัว หรือทดสอบ Club Cloud AI ฟรีได้เลย', style: TextStyle(fontSize: 11, color: Colors.grey)),
                   ],
@@ -293,12 +323,21 @@ class _SettingsDialogState extends State<SettingsDialog> {
                 const Divider(),
                 const Text('ทางลัดบน Windows Desktop', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
-                OutlinedButton.icon(
+                OutlinedButton(
                   onPressed: _creatingShortcut ? null : _handleCreateShortcut,
-                  icon: _creatingShortcut
-                      ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Icon(Icons.desktop_windows_rounded, size: 18),
-                  label: Text(_creatingShortcut ? 'กำลังสร้างทางลัด...' : 'สร้างไอคอนบนหน้า Desktop'),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (_creatingShortcut)
+                        const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                      else
+                        const Icon(Icons.desktop_windows_rounded, size: 18),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(_creatingShortcut ? 'กำลังสร้างทางลัด...' : 'สร้างไอคอนบนหน้า Desktop'),
+                      ),
+                    ],
+                  ),
                 ),
                 if (_shortcutStatus != null) ...[
                   const SizedBox(height: 6),

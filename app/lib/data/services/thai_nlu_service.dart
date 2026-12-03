@@ -121,6 +121,13 @@ class ThaiNluService {
     return null;
   }
 
+  static DateTime? _validCalendarDate(int year, int month, int day) {
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    final dt = DateTime(year, month, day, 9, 0);
+    if (dt.year != year || dt.month != month || dt.day != day) return null;
+    return dt;
+  }
+
   DateTime? parseThaiDateTime(String text, {DateTime? now}) {
     final ref = now ?? DateTime.now();
     final lower = text.toLowerCase();
@@ -148,10 +155,11 @@ class ThaiNluService {
         if (m != null) {
           final day = int.parse(m.group(1)!);
           var year = ref.year;
-          var cand = DateTime(year, entry.value, day, 9, 0);
+          var cand = _validCalendarDate(year, entry.value, day);
+          if (cand == null) return null;
           if (cand.isBefore(ref.subtract(const Duration(days: 1)))) {
             year += 1;
-            cand = DateTime(year, entry.value, day, 9, 0);
+            cand = _validCalendarDate(year, entry.value, day) ?? cand;
           }
           target = cand;
           break;
@@ -166,9 +174,11 @@ class ThaiNluService {
           var year = slash.group(3) != null ? int.parse(slash.group(3)!) : ref.year;
           if (year > 2400) year -= 543;
           if (year < 100) year += 2000;
-          target = DateTime(year, month, day, 9, 0);
+          final cand = _validCalendarDate(year, month, day);
+          if (cand == null) return null;
+          target = cand;
           if (slash.group(3) == null && target.isBefore(ref.subtract(const Duration(days: 1)))) {
-            target = DateTime(year + 1, month, day, 9, 0);
+            target = _validCalendarDate(year + 1, month, day) ?? target;
           }
         }
       }
@@ -176,20 +186,55 @@ class ThaiNluService {
 
     if (target == null) return null;
 
-    final hhmm = RegExp(r'(\d{1,2})[:.](\d{2})\s*(?:น\.?)?').firstMatch(text);
-    final afternoon = RegExp(r'บ่าย\s*(\d{1,2})').firstMatch(text);
+    // Require ':' or explicit time marker ('เวลา ' or ' น.') so version numbers like 2.20 aren't parsed as 02:20
+    final colonTime = RegExp(r'(?:^|\s)(\d{1,2}):(\d{2})\s*(?:น\.?)?(?=\s|$)').firstMatch(text);
+    final dotTime = RegExp(r'(?:เวลา\s*(\d{1,2})\.(\d{2})\s*(?:น\.?)?|(?:^|\s)(\d{1,2})\.(\d{2})\s*น\.?)').firstMatch(text);
+    final afternoon = RegExp(r'บ่าย\s*(\d{1,2})(?:\s*(?:โมง)?(\d{1,2})?\s*นาที?)?').firstMatch(text);
+    final thum = RegExp(r'(\d{1,2})\s*ทุ่ม').firstMatch(text);
+    final tee = RegExp(r'ตี\s*(\d{1,2})').firstMatch(text);
     final thaiHour = RegExp(r'(?:เวลา\s*)?(\d{1,2})\s*โมง').firstMatch(text);
 
-    if (hhmm != null) {
-      target = DateTime(target.year, target.month, target.day, int.parse(hhmm.group(1)!), int.parse(hhmm.group(2)!));
+    if (colonTime != null) {
+      final h = int.parse(colonTime.group(1)!);
+      final min = int.parse(colonTime.group(2)!);
+      if (h >= 0 && h <= 23 && min >= 0 && min <= 59) {
+        target = DateTime(target.year, target.month, target.day, h, min);
+      }
+    } else if (dotTime != null) {
+      final h = int.parse((dotTime.group(1) ?? dotTime.group(3))!);
+      final min = int.parse((dotTime.group(2) ?? dotTime.group(4))!);
+      if (h >= 0 && h <= 23 && min >= 0 && min <= 59) {
+        target = DateTime(target.year, target.month, target.day, h, min);
+      }
     } else if (afternoon != null) {
       var h = int.parse(afternoon.group(1)!);
-      if (h < 12) h += 12;
-      target = DateTime(target.year, target.month, target.day, h, 0);
+      if (h >= 1 && h <= 11) h += 12;
+      if (h >= 0 && h <= 23) {
+        target = DateTime(target.year, target.month, target.day, h, 0);
+      }
+    } else if (thum != null) {
+      var h = int.parse(thum.group(1)!);
+      if (h >= 1 && h <= 6) h += 18;
+      if (h >= 19 && h <= 23) {
+        target = DateTime(target.year, target.month, target.day, h, 0);
+      } else if (h == 24) {
+        target = DateTime(target.year, target.month, target.day, 23, 59);
+      }
+    } else if (tee != null) {
+      final h = int.parse(tee.group(1)!);
+      if (h >= 1 && h <= 6) {
+        target = DateTime(target.year, target.month, target.day, h, 0);
+      }
     } else if (thaiHour != null) {
       var h = int.parse(thaiHour.group(1)!);
-      if (lower.contains('เย็น') && h < 12) h += 12;
-      target = DateTime(target.year, target.month, target.day, h, 0);
+      if ((lower.contains('เย็น') || lower.contains('ค่ำ')) && h < 12) h += 12;
+      if (h >= 0 && h <= 23) {
+        target = DateTime(target.year, target.month, target.day, h, 0);
+      }
+    } else if (lower.contains('เที่ยงคืน')) {
+      target = DateTime(target.year, target.month, target.day, 0, 0);
+    } else if (lower.contains('เที่ยง')) {
+      target = DateTime(target.year, target.month, target.day, 12, 0);
     }
 
     return target;
@@ -564,7 +609,7 @@ $topSkills
           }
         }
         lastError = 'Gemini HTTP ${res.statusCode}: ${_extractApiError(res)}';
-        if (res.statusCode == 429) {
+        if (res.statusCode == 401 || res.statusCode == 403) {
           return (content: null, error: lastError, usedModel: null);
         }
       }
@@ -708,7 +753,8 @@ $topSkills
       apiMessages.add({'role': 'user', 'content': userText});
     }
 
-    String? providerNote;
+    String? personalKeyError;
+    String? workerError;
 
     try {
       // 1. Personal API key first (if explicitly configured by the user)
@@ -717,7 +763,7 @@ $topSkills
         if (provider == 'gemini') {
           final res = await _callGemini(apiKey, apiMessages);
           if (res.content != null) return sanitizeAiReply(res.content!);
-          providerNote = res.error;
+          personalKeyError = res.error;
         } else if (provider == 'openrouter') {
           final res = await _postOpenAiCompatible(
             'https://openrouter.ai/api/v1/chat/completions',
@@ -730,7 +776,7 @@ $topSkills
             final content = data['choices']?[0]?['message']?['content']?.toString().trim();
             if (content != null && content.isNotEmpty) return sanitizeAiReply(content);
           }
-          providerNote = 'OpenRouter HTTP ${res.statusCode}: ${_extractApiError(res)}';
+          personalKeyError = 'OpenRouter HTTP ${res.statusCode}: ${_extractApiError(res)}';
         } else if (provider == 'openai') {
           final res = await _postOpenAiCompatible(
             'https://api.openai.com/v1/chat/completions',
@@ -743,70 +789,112 @@ $topSkills
             final content = data['choices']?[0]?['message']?['content']?.toString().trim();
             if (content != null && content.isNotEmpty) return sanitizeAiReply(content);
           }
-          providerNote = 'OpenAI HTTP ${res.statusCode}: ${_extractApiError(res)}';
+          personalKeyError = 'OpenAI HTTP ${res.statusCode}: ${_extractApiError(res)}';
         } else {
           final res = await _callGroqAuto(apiKey, apiMessages);
           if (res.content != null) return sanitizeAiReply(res.content!);
-          providerNote = 'Groq (${res.error})';
+          personalKeyError = 'Groq (${res.error})';
         }
       }
 
       // 2. Club Cloudflare Worker (default zero-setup engine for all club members & backup if personal key fails)
       if (workerUrl.isNotEmpty) {
-        final base = workerUrl.replaceAll(RegExp(r'/$'), '');
-        final res = await http
-            .post(
-              Uri.parse('$base/chat'),
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-                'User-Agent': 'AI-Scout-Club/2.1.7',
-              },
-              body: json.encode({'messages': apiMessages, 'message': userText}),
-            )
-            .timeout(const Duration(seconds: 28));
-        if (res.statusCode == 200) {
-          final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-          final reply = data['reply']?.toString().trim();
-          if (reply != null && reply.isNotEmpty) {
-            final cleanReply = sanitizeAiReply(reply);
-            if (providerNote != null && providerNote.isNotEmpty) {
-              return '$cleanReply\n\n—\n💡 คีย์ส่วนตัวมีปัญหา ($providerNote) ระบบจึงสลับมาใช้ Club Worker AI ให้แทนอัตโนมัติครับ';
+        try {
+          final base = workerUrl.replaceAll(RegExp(r'/$'), '');
+          final res = await http
+              .post(
+                Uri.parse('$base/chat'),
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json',
+                  'User-Agent': 'AI-Scout-Club/${appVersion.isEmpty ? '2.2' : appVersion}',
+                },
+                body: json.encode({'messages': apiMessages, 'message': userText}),
+              )
+              .timeout(const Duration(seconds: 28));
+          if (res.statusCode == 200) {
+            final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+            final reply = data['reply']?.toString().trim();
+            if (reply != null && reply.isNotEmpty) {
+              final cleanReply = sanitizeAiReply(reply);
+              if (personalKeyError != null && personalKeyError.isNotEmpty) {
+                return '$cleanReply\n\n—\n💡 คีย์ส่วนตัวมีปัญหา ($personalKeyError) ระบบจึงสลับมาใช้ Club Worker AI ให้แทนอัตโนมัติครับ';
+              }
+              return cleanReply;
             }
-            return cleanReply;
+          } else {
+            workerError = 'Club Worker HTTP ${res.statusCode}: ${_extractApiError(res)}';
           }
-        } else {
-          final wErr = 'Club Worker HTTP ${res.statusCode}: ${_extractApiError(res)}';
-          providerNote = providerNote == null ? wErr : '$providerNote | $wErr';
+        } catch (e) {
+          workerError = 'Club Worker เชื่อมต่อชั่วคราวไม่สำเร็จ ($e)';
         }
       }
 
-      // Free zero-key Club Cloud AI (primary when no key, automatic fail-safe backup if user's key failed)
+      // 3. Free zero-key Club Cloud AI (fail-safe backup if Worker & personal key are unavailable)
       final freeRes = await _callFreeCloudAi(apiMessages);
       if (freeRes.content != null && freeRes.content!.isNotEmpty) {
         final cleanFree = sanitizeAiReply(freeRes.content!);
-        if (providerNote != null && providerNote.isNotEmpty) {
-          return '$cleanFree\n\n—\n💡 คีย์ส่วนตัวมีปัญหา ($providerNote) ระบบจึงสลับมาใช้ Club Cloud AI ฟรีตอบให้แทนอัตโนมัติครับ';
+        if (personalKeyError != null && personalKeyError.isNotEmpty) {
+          return '$cleanFree\n\n—\n💡 คีย์ส่วนตัวมีปัญหา ($personalKeyError) ระบบจึงสลับมาใช้ Club Cloud AI ฟรีตอบให้แทนอัตโนมัติครับ';
         }
         return cleanFree;
       }
 
+      final combinedNote = [
+        if (personalKeyError != null && personalKeyError.isNotEmpty) 'คีย์ส่วนตัว: $personalKeyError',
+        if (workerError != null && workerError.isNotEmpty) workerError,
+      ].join(' | ');
+
       if (freeRes.cooldownError != null) {
-        return providerNote != null && providerNote.isNotEmpty
-            ? '⚠️ คีย์ส่วนตัวมีปัญหา [$providerNote]\n\n${freeRes.cooldownError}'
-            : freeRes.cooldownError;
+        if (personalKeyError != null && personalKeyError.isNotEmpty) {
+          return '⚠️ คีย์ส่วนตัวมีปัญหา [$personalKeyError]\n\n${freeRes.cooldownError}';
+        }
+        if (workerError != null && workerError.isNotEmpty) {
+          return '⚠️ ระบบ AI กลางติดคิวชั่วคราว ($workerError)\n\n${freeRes.cooldownError}';
+        }
+        return freeRes.cooldownError;
       }
 
-      if (providerNote != null && providerNote.isNotEmpty) {
-        return '⚠️ เชื่อมต่อ AI ไม่สำเร็จ ($providerNote) กรุณาตรวจสอบคีย์ในหน้า ⚙️ ตั้งค่า หรือเช็กการเชื่อมต่ออินเทอร์เน็ตครับ';
+      if (combinedNote.isNotEmpty) {
+        return '⚠️ เชื่อมต่อ AI ไม่สำเร็จ ($combinedNote) กรุณาตรวจสอบคีย์ในหน้า ⚙️ ตั้งค่า หรือเช็กการเชื่อมต่ออินเทอร์เน็ตครับ';
       }
-    } catch (e) {
+    } catch (_) {
       final freeRes = await _callFreeCloudAi(apiMessages);
       if (freeRes.content != null && freeRes.content!.isNotEmpty) return sanitizeAiReply(freeRes.content!);
       if (freeRes.cooldownError != null) return freeRes.cooldownError;
       return null;
     }
     return null;
+  }
+
+  Future<bool> postWorkerReminder({
+    required String workerUrl,
+    required String id,
+    required String message,
+    required DateTime dueAt,
+    required String ntfyTopic,
+  }) async {
+    final base = workerUrl.trim().replaceAll(RegExp(r'/$'), '');
+    if (base.isEmpty || ntfyTopic.trim().isEmpty) return false;
+    try {
+      final res = await http
+          .post(
+            Uri.parse('$base/reminders'),
+            headers: const {'Content-Type': 'application/json', 'Accept': 'application/json'},
+            body: json.encode({
+              'id': id,
+              'message': message,
+              'dueAt': dueAt.toUtc().toIso8601String(),
+              'ntfyTopic': ntfyTopic.trim(),
+            }),
+          )
+          .timeout(const Duration(seconds: 10));
+      if (res.statusCode == 200) {
+        final decoded = json.decode(utf8.decode(res.bodyBytes));
+        return decoded is Map<String, dynamic> && decoded['ok'] == true;
+      }
+    } catch (_) {}
+    return false;
   }
 
   /// Offline emergency answers when the device has no internet access at all.

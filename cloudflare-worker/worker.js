@@ -19,13 +19,23 @@ export default {
       if (!env.SCOUT_KV) {
         return jsonResp({ ok: false, error: 'SCOUT_KV not bound (reminders remain local)' }, 200);
       }
-      const body = await request.json();
-      const id = body.id || String(Date.now());
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResp({ error: 'Invalid JSON body' }, 400);
+      }
+      const message = String(body.message || '').trim();
+      const dueMs = new Date(body.dueAt || '').getTime();
+      if (!message || !Number.isFinite(dueMs)) {
+        return jsonResp({ error: 'message and valid ISO dueAt are required' }, 400);
+      }
+      const id = String(body.id || Date.now());
       await env.SCOUT_KV.put(`rem:${id}`, JSON.stringify({
         id,
-        message: body.message,
-        dueAt: body.dueAt,
-        ntfyTopic: body.ntfyTopic || env.DEFAULT_NTFY_TOPIC || 'aiscout-club-general',
+        message,
+        dueAt: new Date(dueMs).toISOString(),
+        ntfyTopic: String(body.ntfyTopic || env.DEFAULT_NTFY_TOPIC || 'aiscout-club-general').trim(),
         fired: false,
       }));
       return jsonResp({ ok: true, id });
@@ -105,16 +115,20 @@ export default {
     for (const key of list.keys) {
       const raw = await env.SCOUT_KV.get(key.name);
       if (!raw) continue;
-      const rem = JSON.parse(raw);
-      if (!rem.fired && new Date(rem.dueAt).getTime() <= now) {
-        await fetch(`https://ntfy.sh/${encodeURIComponent(rem.ntfyTopic)}`, {
-          method: 'POST',
-          headers: { 'Title': 'AI Scout Reminder', 'Tags': 'alarm_clock' },
-          body: rem.message,
-        });
-        rem.fired = true;
-        await env.SCOUT_KV.put(key.name, JSON.stringify(rem), { expirationTtl: 86400 * 7 });
-      }
+      try {
+        const rem = JSON.parse(raw);
+        if (!rem.fired && new Date(rem.dueAt).getTime() <= now) {
+          const res = await fetch(`https://ntfy.sh/${encodeURIComponent(rem.ntfyTopic)}`, {
+            method: 'POST',
+            headers: { 'Title': 'AI Scout Reminder', 'Tags': 'alarm_clock' },
+            body: rem.message,
+          });
+          if (res.ok) {
+            rem.fired = true;
+            await env.SCOUT_KV.put(key.name, JSON.stringify(rem), { expirationTtl: 86400 * 7 });
+          }
+        }
+      } catch {}
     }
   },
 };
@@ -182,7 +196,7 @@ async function callGemini(apiKey, messages) {
         }
         const errBody = await res.text();
         lastErr = `HTTP ${res.status} (${model}): ${errBody.slice(0, 120)}`;
-        if (res.status === 429) return { error: lastErr };
+        if (res.status === 401 || res.status === 403) return { error: lastErr };
       } catch (e) {
         lastErr = String(e);
       }

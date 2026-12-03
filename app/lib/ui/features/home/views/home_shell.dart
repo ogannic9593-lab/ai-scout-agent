@@ -22,6 +22,7 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _currentIndex = 0;
+  bool _openingUpdateDialog = false;
 
   @override
   void initState() {
@@ -60,17 +61,23 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   Future<void> _openUpdateDialog() async {
-    if (widget.viewModel.latestRelease == null) {
-      await widget.viewModel.checkUpdates();
+    if (_openingUpdateDialog) return;
+    _openingUpdateDialog = true;
+    try {
+      if (widget.viewModel.latestRelease == null) {
+        await widget.viewModel.checkUpdates();
+      }
+      if (!mounted || widget.viewModel.latestRelease == null) return;
+      await showDialog(
+        context: context,
+        builder: (_) => UpdateDialog(
+          info: widget.viewModel.latestRelease!,
+          onUpdate: widget.viewModel.applyUpdate,
+        ),
+      );
+    } finally {
+      _openingUpdateDialog = false;
     }
-    if (!mounted || widget.viewModel.latestRelease == null) return;
-    showDialog(
-      context: context,
-      builder: (_) => UpdateDialog(
-        info: widget.viewModel.latestRelease!,
-        onUpdate: widget.viewModel.applyUpdate,
-      ),
-    );
   }
 
   void _openScoutLog() {
@@ -90,28 +97,31 @@ class _HomeShellState extends State<HomeShell> {
     final vm = widget.viewModel;
     showDialog(
       context: context,
-      builder: (_) => SkillDetailDialog(
-        item: item,
-        isBookmarked: vm.bookmarkedIds.contains(item.id),
-        isInstalled: vm.isInstalledLocally(item),
-        canAutoInstall: vm.canAutoInstallOnDevice,
-        onToggleBookmark: () => vm.toggleBookmark(item.id),
-        onInstallLocally: () async {
-          final res = await vm.installSkillLocally(item);
-          if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
-          }
-        },
-        onUninstallLocally: () async {
-          final res = await vm.uninstallLocalSkill(item.skillSlug);
-          if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
-          }
-        },
-        onAskChatAi: () {
-          _selectTab(2);
-          vm.askAboutSkillInChat(item);
-        },
+      builder: (_) => ListenableBuilder(
+        listenable: vm,
+        builder: (dialogCtx, __) => SkillDetailDialog(
+          item: item,
+          isBookmarked: vm.bookmarkedIds.contains(item.id),
+          isInstalled: vm.isInstalledLocally(item),
+          canAutoInstall: vm.canAutoInstallOnDevice,
+          onToggleBookmark: () => vm.toggleBookmark(item.id),
+          onInstallLocally: () async {
+            final res = await vm.installSkillLocally(item);
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
+            }
+          },
+          onUninstallLocally: () async {
+            final res = await vm.uninstallSkillForItem(item);
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
+            }
+          },
+          onAskChatAi: () {
+            _selectTab(2);
+            vm.askAboutSkillInChat(item);
+          },
+        ),
       ),
     );
   }

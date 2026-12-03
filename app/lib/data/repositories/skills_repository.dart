@@ -11,6 +11,7 @@ import '../services/skills_service.dart';
 class SkillsRepository {
   final SkillsService _service;
   static const String _bookmarksKey = 'saved_bookmarks_ids';
+  static const String _bookmarkedRemoteKey = 'saved_bookmarked_remote_items';
   static const String _githubRepoKey = 'cfg_github_repo';
   static const String _githubTokenKey = 'cfg_github_token';
   static const String _firebaseProjectKey = 'cfg_firebase_project_id';
@@ -98,12 +99,44 @@ class SkillsRepository {
     await prefs.setStringList(_bookmarksKey, list);
   }
 
+  Future<Map<String, SkillItem>> getBookmarkedRemoteItems() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_bookmarkedRemoteKey);
+    if (raw == null || raw.isEmpty) return {};
+    try {
+      final list = json.decode(raw) as List<dynamic>;
+      final map = <String, SkillItem>{};
+      for (final e in list) {
+        if (e is Map<String, dynamic>) {
+          final item = SkillItem.fromJson(e);
+          if (item.id.isNotEmpty) map[item.id] = item;
+        }
+      }
+      return map;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> saveBookmarkedRemoteItems(Map<String, SkillItem> items) async {
+    final prefs = await SharedPreferences.getInstance();
+    final list = items.values.map((e) => e.toJson()).toList();
+    await prefs.setString(_bookmarkedRemoteKey, json.encode(list));
+  }
+
   Future<List<ReminderRule>> getReminders() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_remindersKey);
-    if (raw == null) return [];
-    final list = json.decode(raw) as List<dynamic>;
-    return list.map((e) => ReminderRule.fromJson(e as Map<String, dynamic>)).toList();
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final list = json.decode(raw) as List<dynamic>;
+      return list
+          .whereType<Map<String, dynamic>>()
+          .map(ReminderRule.fromJson)
+          .toList();
+    } catch (_) {
+      return [];
+    }
   }
 
   Future<void> saveReminders(List<ReminderRule> items) async {
@@ -114,9 +147,16 @@ class SkillsRepository {
   Future<List<WatchRule>> getWatchRules() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_watchRulesKey);
-    if (raw == null) return [];
-    final list = json.decode(raw) as List<dynamic>;
-    return list.map((e) => WatchRule.fromJson(e as Map<String, dynamic>)).toList();
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final list = json.decode(raw) as List<dynamic>;
+      return list
+          .whereType<Map<String, dynamic>>()
+          .map(WatchRule.fromJson)
+          .toList();
+    } catch (_) {
+      return [];
+    }
   }
 
   Future<void> saveWatchRules(List<WatchRule> items) async {
@@ -127,28 +167,38 @@ class SkillsRepository {
   Future<List<ChatSession>> getChatSessions() async {
     final prefs = await SharedPreferences.getInstance();
     final rawSessions = prefs.getString(_chatSessionsKey);
-    if (rawSessions != null) {
-      final list = json.decode(rawSessions) as List<dynamic>;
-      return list.map((e) => ChatSession.fromJson(e as Map<String, dynamic>)).toList();
+    if (rawSessions != null && rawSessions.isNotEmpty) {
+      try {
+        final list = json.decode(rawSessions) as List<dynamic>;
+        return list
+            .whereType<Map<String, dynamic>>()
+            .map(ChatSession.fromJson)
+            .toList();
+      } catch (_) {}
     }
 
     // Migrate legacy v2_chat_history if present
     final rawLegacy = prefs.getString(_chatKey);
-    if (rawLegacy != null) {
-      final list = json.decode(rawLegacy) as List<dynamic>;
-      final msgs = list.map((e) => ChatMessage.fromJson(e as Map<String, dynamic>)).toList();
-      if (msgs.isNotEmpty) {
-        final now = DateTime.now();
-        return [
-          ChatSession(
-            id: 'legacy-1',
-            title: 'แชทก่อนหน้า',
-            createdAt: msgs.first.timestamp,
-            updatedAt: now,
-            messages: msgs,
-          ),
-        ];
-      }
+    if (rawLegacy != null && rawLegacy.isNotEmpty) {
+      try {
+        final list = json.decode(rawLegacy) as List<dynamic>;
+        final msgs = list
+            .whereType<Map<String, dynamic>>()
+            .map(ChatMessage.fromJson)
+            .toList();
+        if (msgs.isNotEmpty) {
+          final now = DateTime.now();
+          return [
+            ChatSession(
+              id: 'legacy-1',
+              title: 'แชทก่อนหน้า',
+              createdAt: msgs.first.timestamp,
+              updatedAt: now,
+              messages: msgs,
+            ),
+          ];
+        }
+      } catch (_) {}
     }
     return [];
   }

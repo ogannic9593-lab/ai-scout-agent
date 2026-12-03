@@ -241,10 +241,11 @@ class SkillsService {
         final installs = ((entry['installs'] ?? 0) as num).toInt();
         if (source.isEmpty || skillId.isEmpty) continue;
 
-        final author = source.contains('/') ? source.split('/').first : source;
+        final isGithubSource = source.contains('/') && !source.split('/').first.contains('.');
+        final author = isGithubSource ? source.split('/').first : source;
         final cmd = 'npx skills add $source --skill $skillId -g -y';
         final url = 'https://skills.sh/$source/$skillId';
-        final repoUrl = 'https://github.com/$source';
+        final repoUrl = isGithubSource ? 'https://github.com/$source' : 'https://$source';
 
         items.add(
           SkillItem(

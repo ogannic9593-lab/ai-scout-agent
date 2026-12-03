@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ai_scout_agent/data/models/app_settings.dart';
+import 'package:ai_scout_agent/data/models/chat_models.dart';
 import 'package:ai_scout_agent/data/models/feed_result.dart';
 import 'package:ai_scout_agent/data/models/release_info.dart';
 import 'package:ai_scout_agent/data/models/scout_status.dart';
@@ -14,6 +15,7 @@ import 'package:ai_scout_agent/data/services/thai_nlu_service.dart';
 import 'package:ai_scout_agent/data/services/update_service.dart';
 import 'package:ai_scout_agent/main.dart';
 import 'package:ai_scout_agent/ui/features/feed/view_models/feed_view_model.dart';
+import 'package:ai_scout_agent/ui/features/settings/widgets/settings_dialog.dart';
 import 'package:ai_scout_agent/ui/features/updates/widgets/update_dialog.dart';
 
 class _FakeSkillsService extends SkillsService {
@@ -183,6 +185,23 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('สกิลนี้ใช้ทำอะไร & ทำงานอย่างไร'), findsOneWidget);
 
+    // Live bookmark toggle updates icon inside open SkillDetailDialog
+    final dialogBookmarkBtn = find.descendant(
+      of: find.byType(Dialog),
+      matching: find.byIcon(Icons.bookmark_border_rounded),
+    );
+    expect(dialogBookmarkBtn, findsOneWidget);
+    await tester.tap(dialogBookmarkBtn);
+    await tester.pump();
+    expect(
+      find.descendant(of: find.byType(Dialog), matching: find.byIcon(Icons.bookmark_rounded)),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.descendant(of: find.byType(Dialog), matching: find.byIcon(Icons.bookmark_rounded)),
+    );
+    await tester.pump();
+
     await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.byIcon(Icons.close_rounded)));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 350));
@@ -294,4 +313,192 @@ void main() {
     completer.complete(null);
     await tester.pump();
   });
+
+  test('LocalInstallerService.parseInstallTarget accepts domains and rejects unsafe input', () {
+    final gh = LocalInstallerService.parseInstallTarget(
+      installCommand: 'npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -y',
+      repoUrl: '',
+    );
+    expect(gh?.target, 'nextlevelbuilder/ui-ux-pro-max-skill');
+    expect(gh?.skillName, 'ui-ux-pro-max');
+
+    final domain = LocalInstallerService.parseInstallTarget(
+      installCommand: 'npx skills add open.feishu.cn --skill lark-shared -g -y',
+      repoUrl: 'https://open.feishu.cn',
+    );
+    expect(domain?.target, 'open.feishu.cn');
+    expect(domain?.skillName, 'lark-shared');
+
+    final unsafe = LocalInstallerService.parseInstallTarget(
+      installCommand: 'npx skills add ../etc/passwd',
+      repoUrl: '',
+    );
+    expect(unsafe, isNull);
+  });
+
+  test('ThaiNluService.parseThaiDateTime rejects invalid dates, ignores versions, and parses Thai hours', () {
+    final nlu = ThaiNluService();
+    final ref = DateTime(2026, 12, 1, 10, 0);
+
+    expect(nlu.parseThaiDateTime('วันที่ 30 กุมภาพันธ์ เตือนประชุม', now: ref), isNull);
+
+    final verMsg = nlu.parseThaiDateTime('พรุ่งนี้ เตือนอัปเดตเวอร์ชั่น 2.20', now: ref);
+    expect(verMsg?.day, 2);
+    expect(verMsg?.hour, 9);
+    expect(verMsg?.minute, 0);
+
+    final evening = nlu.parseThaiDateTime('พรุ่งนี้ 2 ทุ่ม เตือนประชุม', now: ref);
+    expect(evening?.hour, 20);
+    expect(evening?.minute, 0);
+
+    final earlyMorning = nlu.parseThaiDateTime('พรุ่งนี้ ตี 4 เตือนตื่น', now: ref);
+    expect(earlyMorning?.hour, 4);
+  });
+
+  test('SkillsRepository recovers safely from corrupted SharedPreferences JSON', () async {
+    SharedPreferences.setMockInitialValues({
+      'v2_reminders': '{corrupt json',
+      'v2_watch_rules': '[broken',
+      'v2_chat_sessions': 'null',
+      'saved_bookmarked_remote_items': 'oops',
+    });
+    final repo = SkillsRepository(_FakeSkillsService());
+    expect(await repo.getReminders(), isEmpty);
+    expect(await repo.getWatchRules(), isEmpty);
+    expect(await repo.getChatSessions(), isEmpty);
+    expect(await repo.getBookmarkedRemoteItems(), isEmpty);
+  });
+
+  test('FeedViewModel uninstallSkillForItem resolves normalized pack folder and keeps remote bookmarks', () async {
+    SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
+    final fakeInstaller = _MutableFakeInstaller({'ui-ux-pro-max'});
+    final repo = SkillsRepository(_FakeSkillsService());
+    final vm = FeedViewModel(
+      repo,
+      installerService: fakeInstaller,
+      updateService: _FakeUpdateService(),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    final uiUxCard = vm.allItems[1]; // ui-ux-pro-max-skill (--all)
+    expect(vm.isInstalledLocally(uiUxCard), true);
+    final res = await vm.uninstallSkillForItem(uiUxCard);
+    expect(res.ok, true);
+    expect(fakeInstaller.folders, isEmpty);
+
+    await vm.searchOnlineSkillsSh('banner-design');
+    expect(vm.remoteSearchResults.length, 1);
+    final remoteId = vm.remoteSearchResults.first.id;
+    await vm.toggleBookmark(remoteId);
+    vm.setSearchQuery('');
+    expect(vm.bookmarkedItems.any((e) => e.id == remoteId), true);
+    vm.dispose();
+  });
+
+  testWidgets('SettingsDialog renders without overflow on 320px width and passes unsaved workerUrl to test', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    String? testedWorker;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SettingsDialog(
+            initialSettings: const AppSettings(),
+            onSave: (_) async {},
+            onTestGroq: (key, {workerUrl}) async {
+              testedWorker = workerUrl;
+              return 'ok_worker';
+            },
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    final workerField = find.byWidgetPredicate(
+      (w) => w is TextField && (w.decoration?.labelText?.contains('Cloudflare Worker') ?? false),
+    );
+    await tester.ensureVisible(workerField);
+    await tester.enterText(workerField, 'https://custom-worker.example.dev');
+    final testBtn = find.text('ทดสอบการเชื่อมต่อ AI');
+    await tester.ensureVisible(testBtn);
+    await tester.tap(testBtn);
+    await tester.pump();
+    expect(testedWorker, 'https://custom-worker.example.dev');
+  });
+
+  test('FeedViewModel.sendChatMessage writes async reply to originating session even after switching chats', () async {
+    SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
+    final completer = Completer<String?>();
+    final vm = FeedViewModel(
+      SkillsRepository(_FakeSkillsService()),
+      nluService: _SlowFakeNluService(completer.future),
+      installerService: _FakeLocalInstallerService(),
+      updateService: _FakeUpdateService(),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    final firstSession = vm.activeSession;
+    final sendFuture = vm.sendChatMessage('สวัสดีช่วยอธิบายหน่อย');
+    await vm.createNewChat();
+    final secondSession = vm.activeSession;
+    expect(secondSession.id != firstSession.id, true);
+
+    completer.complete('คำตอบของห้องแรกครับ');
+    await sendFuture;
+
+    expect(firstSession.messages.last.text, 'คำตอบของห้องแรกครับ');
+    expect(secondSession.messages.length, 1); // Only welcome message in room 2
+    vm.dispose();
+  });
+}
+
+class _SlowFakeNluService extends ThaiNluService {
+  final Future<String?> replyFuture;
+  _SlowFakeNluService(this.replyFuture);
+
+  @override
+  Future<String?> askRemoteLlm(
+    String userText,
+    List<ChatMessage> history,
+    AppSettings settings,
+    List<SkillItem> feedContext, {
+    String appVersion = '',
+    String bundledKnowledge = '',
+    String liveChangelog = '',
+    Set<String> installedSkills = const {},
+    List<WatchRule> watchRules = const [],
+    List<ReminderRule> reminders = const [],
+    String platformLabel = 'Desktop/Mobile',
+  }) =>
+      replyFuture;
+}
+
+class _MutableFakeInstaller extends LocalInstallerService {
+  final Set<String> folders;
+  _MutableFakeInstaller(this.folders);
+
+  @override
+  bool get isSupported => true;
+
+  @override
+  Future<Set<String>> listInstalledSkills() async => folders.map((e) => e.toLowerCase()).toSet();
+
+  @override
+  Future<List<InstalledSkillEntry>> listInstalledSkillEntries() async => folders
+      .map((f) => InstalledSkillEntry(folderName: f, fullPath: 'C:\\fake\\$f', sourceDirLabel: '.agents\\skills'))
+      .toList();
+
+  @override
+  Future<InstallResult> uninstallSkill(String skillOrFolderName) async {
+    final target = skillOrFolderName.trim().toLowerCase();
+    final match = folders.where((f) => f.toLowerCase() == target).toList();
+    if (match.isEmpty) {
+      return InstallResult(ok: false, message: 'ไม่พบ $skillOrFolderName');
+    }
+    folders.removeAll(match);
+    return InstallResult(ok: true, message: 'ถอน $skillOrFolderName แล้ว');
+  }
 }

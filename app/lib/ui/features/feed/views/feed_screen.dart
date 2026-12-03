@@ -30,10 +30,33 @@ class _FeedScreenState extends State<FeedScreen> {
   void initState() {
     super.initState();
     _searchCtrl = TextEditingController(text: widget.viewModel.searchQuery);
+    widget.viewModel.addListener(_syncSearchController);
+  }
+
+  @override
+  void didUpdateWidget(covariant FeedScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.viewModel != widget.viewModel) {
+      oldWidget.viewModel.removeListener(_syncSearchController);
+      widget.viewModel.addListener(_syncSearchController);
+      _syncSearchController();
+    }
+  }
+
+  void _syncSearchController() {
+    if (!mounted) return;
+    final vmQ = widget.viewModel.searchQuery;
+    if (_searchCtrl.text != vmQ) {
+      _searchCtrl.value = TextEditingValue(
+        text: vmQ,
+        selection: TextSelection.collapsed(offset: vmQ.length),
+      );
+    }
   }
 
   @override
   void dispose() {
+    widget.viewModel.removeListener(_syncSearchController);
     _searchCtrl.dispose();
     super.dispose();
   }
@@ -77,7 +100,7 @@ class _FeedScreenState extends State<FeedScreen> {
         }
       },
       onUninstall: () async {
-        final res = await vm.uninstallLocalSkill(item.skillSlug);
+        final res = await vm.uninstallSkillForItem(item);
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(res.message)),

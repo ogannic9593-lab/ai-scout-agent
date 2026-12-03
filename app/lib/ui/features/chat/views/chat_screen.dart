@@ -127,9 +127,12 @@ class _ChatScreenState extends State<ChatScreen> {
   void _openHistorySheet(FeedViewModel vm) {
     showModalBottomSheet(
       context: context,
-      builder: (_) => SizedBox(
-        height: 420,
-        child: _buildHistoryColumn(vm, onSelected: () => Navigator.pop(context)),
+      builder: (sheetCtx) => ListenableBuilder(
+        listenable: vm,
+        builder: (_, __) => SizedBox(
+          height: 420,
+          child: _buildHistoryColumn(vm, onSelected: () => Navigator.pop(sheetCtx)),
+        ),
       ),
     );
   }
@@ -523,7 +526,12 @@ class _ChatScreenState extends State<ChatScreen> {
                 margin: const EdgeInsets.only(bottom: 8),
                 child: ListTile(
                   dense: true,
-                  title: Text('${r.categoryLabel} • ≥ ${r.minScore}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                  title: Text(
+                    r.minStars > 0
+                        ? '${r.categoryLabel} • ≥ ${r.minStars} ดาว'
+                        : '${r.categoryLabel} • ≥ ${r.minScore} คะแนน',
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  ),
                   trailing: IconButton(
                     icon: const Icon(Icons.close_rounded, size: 16),
                     onPressed: () => vm.deleteWatchRule(r.id),
