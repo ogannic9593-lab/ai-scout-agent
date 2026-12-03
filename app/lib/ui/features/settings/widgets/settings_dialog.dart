@@ -359,12 +359,19 @@ class _SettingsDialogState extends State<SettingsDialog> {
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
           child: const Text('ยกเลิก'),
         ),
-        FilledButton.icon(
+        FilledButton(
           onPressed: _saving ? null : _handleSave,
-          icon: _saving
-              ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-              : const Icon(Icons.save_rounded, size: 18),
-          label: const Text('บันทึกและรีเฟรช'),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_saving)
+                const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+              else
+                const Icon(Icons.save_rounded, size: 18),
+              const SizedBox(width: 6),
+              const Flexible(child: Text('บันทึกและรีเฟรช')),
+            ],
+          ),
         ),
       ],
     );

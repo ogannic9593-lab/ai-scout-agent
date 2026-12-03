@@ -192,7 +192,7 @@ void main() {
     );
     expect(dialogBookmarkBtn, findsOneWidget);
     await tester.tap(dialogBookmarkBtn);
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
     expect(
       find.descendant(of: find.byType(Dialog), matching: find.byIcon(Icons.bookmark_rounded)),
       findsOneWidget,
@@ -200,7 +200,7 @@ void main() {
     await tester.tap(
       find.descendant(of: find.byType(Dialog), matching: find.byIcon(Icons.bookmark_rounded)),
     );
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
 
     await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.byIcon(Icons.close_rounded)));
     await tester.pump();
@@ -378,7 +378,9 @@ void main() {
       installerService: fakeInstaller,
       updateService: _FakeUpdateService(),
     );
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    while (vm.isLoading) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
 
     final uiUxCard = vm.allItems[1]; // ui-ux-pro-max-skill (--all)
     expect(vm.isInstalledLocally(uiUxCard), true);
@@ -421,11 +423,14 @@ void main() {
       (w) => w is TextField && (w.decoration?.labelText?.contains('Cloudflare Worker') ?? false),
     );
     await tester.ensureVisible(workerField);
+    await tester.pump();
     await tester.enterText(workerField, 'https://custom-worker.example.dev');
+    await tester.pump();
     final testBtn = find.text('ทดสอบการเชื่อมต่อ AI');
     await tester.ensureVisible(testBtn);
-    await tester.tap(testBtn);
     await tester.pump();
+    await tester.tap(testBtn);
+    await tester.pump(const Duration(milliseconds: 50));
     expect(testedWorker, 'https://custom-worker.example.dev');
   });
 
@@ -438,7 +443,9 @@ void main() {
       installerService: _FakeLocalInstallerService(),
       updateService: _FakeUpdateService(),
     );
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    while (vm.isLoading) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
 
     final firstSession = vm.activeSession;
     final sendFuture = vm.sendChatMessage('สวัสดีช่วยอธิบายหน่อย');

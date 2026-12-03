@@ -540,27 +540,22 @@ class FeedViewModel extends ChangeNotifier {
   }
 
   Future<void> toggleBookmark(String id) async {
-    await _repository.toggleBookmark(id);
-    if (_bookmarkedIds.contains(id)) {
+    final wasBookmarked = _bookmarkedIds.contains(id);
+    if (wasBookmarked) {
       _bookmarkedIds.remove(id);
-      if (_bookmarkedRemoteItems.remove(id) != null) {
-        await _repository.saveBookmarkedRemoteItems(_bookmarkedRemoteItems);
-      }
+      _bookmarkedRemoteItems.remove(id);
     } else {
       _bookmarkedIds.add(id);
-      SkillItem? remoteMatch;
       for (final r in _remoteSearchResults) {
         if (r.id == id) {
-          remoteMatch = r;
+          _bookmarkedRemoteItems[id] = r;
           break;
         }
       }
-      if (remoteMatch != null) {
-        _bookmarkedRemoteItems[id] = remoteMatch;
-        await _repository.saveBookmarkedRemoteItems(_bookmarkedRemoteItems);
-      }
     }
     notifyListeners();
+    await _repository.toggleBookmark(id);
+    await _repository.saveBookmarkedRemoteItems(_bookmarkedRemoteItems);
   }
 
   Future<InstallResult> installSkillLocally(SkillItem item) async {
