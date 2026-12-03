@@ -235,10 +235,10 @@ async function callGroqAuto(apiKey, messages) {
         }
         const errBody = await res.text();
         lastErr = `HTTP ${res.status} (${model}): ${errBody.slice(0, 120)}`;
-        if (res.status === 401 || res.status === 429) {
+        if (res.status === 401) {
           return { error: lastErr };
         }
-        if (res.status === 400 || res.status === 404 || res.status === 403) {
+        if (res.status === 429 || res.status === 400 || res.status === 404 || res.status === 403) {
           needDiscover = true;
         }
       } catch (e) {
@@ -256,7 +256,7 @@ async function callGroqAuto(apiKey, messages) {
           .map((m) => m.id)
           .filter((id) => id && rankModel(id) < 900)
           .sort((a, b) => rankModel(a) - rankModel(b))
-          .slice(0, 4);
+          .slice(0, 6);
         if (discovered.length > 0) {
           candidates = discovered;
           continue;
