@@ -1,8 +1,136 @@
 {
-  "last_run_at": "2026-12-03T08:06:32.921Z",
-  "next_run_at": "2026-12-03T08:00:00+00:00",
+  "last_run_at": "2026-12-03T08:13:14.518854+00:00",
+  "next_run_at": "2026-12-03T10:00:00+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-03T08:13:14.518854+00:00",
+      "status": "found",
+      "new_count": 186,
+      "checked_count": 315,
+      "new_skills": [
+        {
+          "id": "a06d85a1cfbf8bdf96fc22eecb89d8af",
+          "title": "lark-shared",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "1059bb2a8832b2af7fbbb1cefb60f5b5",
+          "title": "lark-drive",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "f00408a481fac4c0c45484d7896c6bfc",
+          "title": "lark-base",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "f6bb0e6348db998b8ea88e34554830ac",
+          "title": "lark-sheets",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "dcadd2db373acc58ccdd42764ad4c8d0",
+          "title": "lark-im",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "77041676d691d1731b3247e2815c8264",
+          "title": "lark-wiki",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "7f5a31840dbcecaab02d5bc56c695d6f",
+          "title": "lark-calendar",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "a9476b2ca7ca356daf2b770a4ae7e393",
+          "title": "lark-approval",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "7955965e01b45fd15c4cbc49c5289004",
+          "title": "lark-contact",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "cab9a98c6668386286a951887171c59a",
+          "title": "lark-task",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "9a8b6e426d18fd0df6eb82e1a4cf9a46",
+          "title": "lark-mail",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "ecc471243adb6fa6dba6c864fd2c1440",
+          "title": "lark-whiteboard",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "b4aec5419353e4ba7cbde0af31a03427",
+          "title": "lark-event",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        },
+        {
+          "id": "51d3bd519355b6c02d4fea192654ebd9",
+          "title": "lark-openapi-explorer",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "141c336a8470d3a886e8933f3cbe2111",
+          "title": "lark-attendance",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.6
+        }
+      ]
+    },
     {
       "run_at": "2026-12-03T08:06:32.921Z",
       "status": "found",
