@@ -5,7 +5,7 @@ import '../../../core/app_theme.dart';
 import '../view_models/feed_view_model.dart';
 import '../widgets/skill_card.dart';
 
-class FeedScreen extends StatelessWidget {
+class FeedScreen extends StatefulWidget {
   final FeedViewModel viewModel;
   final VoidCallback? onOpenSettings;
   final VoidCallback? onOpenScoutLog;
@@ -18,6 +18,25 @@ class FeedScreen extends StatelessWidget {
     this.onOpenScoutLog,
     this.onOpenSkillDetail,
   });
+
+  @override
+  State<FeedScreen> createState() => _FeedScreenState();
+}
+
+class _FeedScreenState extends State<FeedScreen> {
+  late final TextEditingController _searchCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchCtrl = TextEditingController(text: widget.viewModel.searchQuery);
+  }
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   static IconData _categoryIcon(String id) {
     switch (id) {
@@ -40,59 +59,73 @@ class FeedScreen extends StatelessWidget {
     }
   }
 
+  Widget _buildSkillTile(BuildContext context, SkillItem item) {
+    final vm = widget.viewModel;
+    return SkillCard(
+      item: item,
+      isBookmarked: vm.bookmarkedIds.contains(item.id),
+      isInstalled: vm.isInstalledLocally(item),
+      canDirectInstall: vm.canAutoInstallOnDevice,
+      onBookmarkToggle: () => vm.toggleBookmark(item.id),
+      onOpenDetail: widget.onOpenSkillDetail != null ? () => widget.onOpenSkillDetail!(item) : null,
+      onDirectInstall: () async {
+        final res = await vm.installSkillLocally(item);
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(res.message)),
+          );
+        }
+      },
+      onUninstall: () async {
+        final res = await vm.uninstallLocalSkill(item.skillSlug);
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(res.message)),
+          );
+        }
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final vm = widget.viewModel;
     return ListenableBuilder(
-      listenable: viewModel,
+      listenable: vm,
       builder: (context, _) {
-        if (viewModel.isLoading && viewModel.allItems.isEmpty) {
+        if (vm.isLoading && vm.allItems.isEmpty) {
           return const Center(child: CircularProgressIndicator());
         }
 
-        final items = viewModel.items;
-        final counts = viewModel.categoryCounts;
+        final items = vm.items;
+        final remoteItems = vm.remoteSearchResults;
+        final counts = vm.categoryCounts;
+        final hasRemoteSection = vm.searchQuery.trim().length >= 2 && (vm.isSearchingRemote || remoteItems.isNotEmpty);
 
         return Column(
           children: [
             _buildScoutCountdownStrip(context),
             _buildFilterHeader(context, counts),
-            if (viewModel.isSampleData || viewModel.errorMessage != null)
+            if (vm.isSampleData || vm.errorMessage != null)
               _buildStatusBanner(context),
             Expanded(
               child: RefreshIndicator(
-                onRefresh: viewModel.loadData,
-                child: items.isEmpty
-                    ? _buildEmptyState()
+                onRefresh: vm.loadData,
+                child: (items.isEmpty && !hasRemoteSection)
+                    ? _buildEmptyState(context)
                     : ListView.builder(
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                        itemCount: items.length,
+                        itemCount: items.length + (hasRemoteSection ? 1 + remoteItems.length : 0),
                         itemBuilder: (context, index) {
-                          final item = items[index];
-                          return SkillCard(
-                            item: item,
-                            isBookmarked: viewModel.bookmarkedIds.contains(item.id),
-                            isInstalled: viewModel.isInstalledLocally(item),
-                            canDirectInstall: viewModel.canAutoInstallOnDevice,
-                            onBookmarkToggle: () => viewModel.toggleBookmark(item.id),
-                            onOpenDetail: onOpenSkillDetail != null ? () => onOpenSkillDetail!(item) : null,
-                            onDirectInstall: () async {
-                              final res = await viewModel.installSkillLocally(item);
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text(res.message)),
-                                );
-                              }
-                            },
-                            onUninstall: () async {
-                              final res = await viewModel.uninstallLocalSkill(item.skillSlug);
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text(res.message)),
-                                );
-                              }
-                            },
-                          );
+                          if (index < items.length) {
+                            return _buildSkillTile(context, items[index]);
+                          }
+                          if (index == items.length) {
+                            return _buildRemoteSearchBanner(context);
+                          }
+                          final rItem = remoteItems[index - items.length - 1];
+                          return _buildSkillTile(context, rItem);
                         },
                       ),
               ),
@@ -103,12 +136,45 @@ class FeedScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildRemoteSearchBanner(BuildContext context) {
+    final vm = widget.viewModel;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(top: 4, bottom: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF132238) : const Color(0xFFE0F2FE),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: cs.primary.withOpacity(0.25)),
+      ),
+      child: Row(
+        children: [
+          if (vm.isSearchingRemote)
+            const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+          else
+            Icon(Icons.public_rounded, size: 18, color: cs.primary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              vm.isSearchingRemote
+                  ? 'กำลังค้นหาเพิ่มเติมจากคลังออนไลน์ skills.sh...'
+                  : 'พบเพิ่มเติมจากคลังออนไลน์ skills.sh (${vm.remoteSearchResults.length} รายการ) — ติดตั้งฟรีได้ทันที',
+              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildScoutCountdownStrip(BuildContext context) {
+    final vm = widget.viewModel;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cs = Theme.of(context).colorScheme;
     final border = isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.07);
-    final latestCycle = viewModel.scoutCycles.isNotEmpty ? viewModel.scoutCycles.first : null;
-    final unseen = viewModel.unseenScoutCycles;
+    final latestCycle = vm.scoutCycles.isNotEmpty ? vm.scoutCycles.first : null;
+    final unseen = vm.unseenScoutCycles;
 
     String latestLabel = 'ระบบสอดแนมอัตโนมัติทำงานทุก 2 ชั่วโมง';
     if (latestCycle != null) {
@@ -159,7 +225,7 @@ class FeedScreen extends StatelessWidget {
                       const Icon(Icons.timer_outlined, size: 16, color: AppTheme.liveGreen),
                       const SizedBox(width: 6),
                       Text(
-                        'ค้นหารอบถัดไป ${viewModel.formattedCountdown}',
+                        'ค้นหารอบถัดไป ${vm.formattedCountdown}',
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w800,
@@ -184,28 +250,28 @@ class FeedScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                   decoration: BoxDecoration(
-                    color: viewModel.isSampleData
+                    color: vm.isSampleData
                         ? const Color(0xFFFEF3C7)
                         : AppTheme.liveGreen.withOpacity(0.14),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    viewModel.isSampleData ? 'Preview' : 'Live ${viewModel.allItems.length} สกิล',
+                    vm.isSampleData ? 'Preview' : 'Live ${vm.allItems.length} สกิล',
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
-                      color: viewModel.isSampleData
+                      color: vm.isSampleData
                           ? const Color(0xFF92400E)
                           : (isDark ? const Color(0xFF6EE7B7) : const Color(0xFF0A6C38)),
                     ),
                   ),
                 ),
-                if (onOpenScoutLog != null)
+                if (widget.onOpenScoutLog != null)
                   Badge(
                     isLabelVisible: unseen > 0,
                     label: Text('$unseen'),
                     child: OutlinedButton.icon(
-                      onPressed: onOpenScoutLog,
+                      onPressed: widget.onOpenScoutLog,
                       icon: const Icon(Icons.notifications_active_outlined, size: 16),
                       label: const Text('ประวัติค้นหา 24 ชม.', style: TextStyle(fontSize: 12)),
                     ),
@@ -219,7 +285,8 @@ class FeedScreen extends StatelessWidget {
   }
 
   Widget _buildStatusBanner(BuildContext context) {
-    final msg = viewModel.errorMessage ??
+    final vm = widget.viewModel;
+    final msg = vm.errorMessage ??
         'กำลังแสดงข้อมูลตัวอย่าง — เปิด Repo เป็น Public เพื่อรับฟีดจริง 24 ชม.';
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
@@ -235,9 +302,9 @@ class FeedScreen extends StatelessWidget {
             const Icon(Icons.info_outline_rounded, size: 18, color: Color(0xFF92400E)),
             const SizedBox(width: 8),
             Expanded(child: Text(msg, style: const TextStyle(fontSize: 12, color: Color(0xFF92400E)))),
-            if (onOpenSettings != null)
+            if (widget.onOpenSettings != null)
               TextButton(
-                onPressed: onOpenSettings,
+                onPressed: widget.onOpenSettings,
                 child: const Text('ตั้งค่า', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
               ),
           ],
@@ -247,6 +314,7 @@ class FeedScreen extends StatelessWidget {
   }
 
   Widget _buildFilterHeader(BuildContext context, Map<String, int> counts) {
+    final vm = widget.viewModel;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cs = Theme.of(context).colorScheme;
     final headerBg = isDark ? const Color(0xFF171E30) : Colors.white;
@@ -254,13 +322,13 @@ class FeedScreen extends StatelessWidget {
     final border = isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.08);
 
     Widget sortPill(SortMode mode, String label, IconData icon) {
-      final selected = viewModel.sortMode == mode;
+      final selected = vm.sortMode == mode;
       return ChoiceChip(
         showCheckmark: true,
         avatar: selected ? null : Icon(icon, size: 16, color: cs.onSurface.withOpacity(0.7)),
         label: Text(label, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
         selected: selected,
-        onSelected: (_) => viewModel.setSortMode(mode),
+        onSelected: (_) => vm.setSortMode(mode),
       );
     }
 
@@ -284,12 +352,28 @@ class FeedScreen extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 ConstrainedBox(
-                  constraints: const BoxConstraints(minWidth: 240, maxWidth: 340),
+                  constraints: const BoxConstraints(minWidth: 240, maxWidth: 360),
                   child: TextField(
-                    onChanged: viewModel.setSearchQuery,
+                    controller: _searchCtrl,
+                    onChanged: (val) {
+                      vm.setSearchQuery(val);
+                      setState(() {});
+                    },
+                    onSubmitted: (_) => vm.searchOnlineSkillsSh(),
                     decoration: InputDecoration(
-                      hintText: 'ค้นหาชื่อสกิล, วิธีใช้, เหมาะกับงานไหน...',
+                      hintText: 'ค้นหาสกิล (เช่น UI/UX Promax), วิธีใช้, คำสั่ง...',
                       prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                      suffixIcon: _searchCtrl.text.isEmpty
+                          ? null
+                          : IconButton(
+                              icon: const Icon(Icons.close_rounded, size: 18),
+                              tooltip: 'ล้างคำค้นหา',
+                              onPressed: () {
+                                _searchCtrl.clear();
+                                vm.setSearchQuery('');
+                                setState(() {});
+                              },
+                            ),
                       filled: true,
                       fillColor: inputBg,
                       isDense: true,
@@ -301,45 +385,53 @@ class FeedScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (vm.searchQuery.trim().length >= 2)
+                  ActionChip(
+                    avatar: vm.isSearchingRemote
+                        ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                        : Icon(Icons.public_rounded, size: 16, color: cs.primary),
+                    label: const Text('ค้นหาใน skills.sh ออนไลน์', style: TextStyle(fontSize: 12)),
+                    onPressed: vm.isSearchingRemote ? null : () => vm.searchOnlineSkillsSh(),
+                  ),
                 FilterChip(
                   showCheckmark: true,
-                  avatar: viewModel.installableOnly
+                  avatar: vm.installableOnly
                       ? null
                       : Icon(Icons.bolt_rounded, size: 16, color: cs.primary),
                   label: const Text('เฉพาะที่ติดตั้งได้', style: TextStyle(fontSize: 12.5)),
-                  selected: viewModel.installableOnly,
-                  onSelected: (_) => viewModel.toggleInstallableOnly(),
+                  selected: vm.installableOnly,
+                  onSelected: (_) => vm.toggleInstallableOnly(),
                 ),
                 FilterChip(
                   showCheckmark: true,
-                  avatar: viewModel.starterPackOnly
+                  avatar: vm.starterPackOnly
                       ? null
                       : const Icon(Icons.auto_awesome_rounded, size: 16, color: Color(0xFFF59E0B)),
                   label: Text(
-                    'Starter Pack ชมรมฯ (${viewModel.starterPackItems.length})',
+                    'Starter Pack ชมรมฯ (${vm.starterPackItems.length})',
                     style: const TextStyle(fontSize: 12.5),
                   ),
-                  selected: viewModel.starterPackOnly,
-                  onSelected: (_) => viewModel.toggleStarterPackOnly(),
+                  selected: vm.starterPackOnly,
+                  onSelected: (_) => vm.toggleStarterPackOnly(),
                 ),
-                if (viewModel.canAutoInstallOnDevice)
+                if (vm.canAutoInstallOnDevice)
                   FilterChip(
                     showCheckmark: true,
-                    avatar: viewModel.installedOnly
+                    avatar: vm.installedOnly
                         ? null
                         : const Icon(Icons.folder_special_rounded, size: 16, color: AppTheme.liveGreen),
                     label: Text(
-                      'ในเครื่องฉัน (${viewModel.installedEntries.length})',
+                      'ในเครื่องฉัน (${vm.installedEntries.length})',
                       style: const TextStyle(fontSize: 12.5),
                     ),
-                    selected: viewModel.installedOnly,
-                    onSelected: (_) => viewModel.toggleInstalledOnly(),
+                    selected: vm.installedOnly,
+                    onSelected: (_) => vm.toggleInstalledOnly(),
                   ),
               ],
             ),
             const SizedBox(height: 10),
 
-            // Tickable Sort Filter Chips (Replaces DropdownButton)
+            // Tickable Sort Filter Chips
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
@@ -368,7 +460,7 @@ class FeedScreen extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: kAppCategories.map((cat) {
-                  final selected = viewModel.selectedCategory == cat.id;
+                  final selected = vm.selectedCategory == cat.id;
                   final c = counts[cat.id] ?? 0;
                   return Padding(
                     padding: const EdgeInsets.only(right: 8),
@@ -379,7 +471,7 @@ class FeedScreen extends StatelessWidget {
                           : Icon(_categoryIcon(cat.id), size: 16, color: cs.onSurface.withOpacity(0.75)),
                       label: Text('${cat.label} ($c)', style: const TextStyle(fontSize: 12.5)),
                       selected: selected,
-                      onSelected: (_) => viewModel.selectCategory(cat.id),
+                      onSelected: (_) => vm.selectCategory(cat.id),
                     ),
                   );
                 }).toList(),
@@ -391,19 +483,29 @@ class FeedScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
+    final vm = widget.viewModel;
+    final hasQuery = vm.searchQuery.trim().length >= 2;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      children: const [
+      children: [
         Padding(
-          padding: EdgeInsets.all(48),
+          padding: const EdgeInsets.all(48),
           child: Column(
             children: [
-              Icon(Icons.radar_rounded, size: 56, color: Colors.grey),
-              SizedBox(height: 12),
-              Text('ยังไม่พบสกิลที่ตรงกับเงื่อนไขนี้', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-              SizedBox(height: 6),
-              Text('ลองเปลี่ยนหมวดหมู่ ยกเลิกติ๊กตัวกรอง หรือล้างคำค้นหาดูนะครับ', textAlign: TextAlign.center),
+              const Icon(Icons.radar_rounded, size: 56, color: Colors.grey),
+              const SizedBox(height: 12),
+              const Text('ยังไม่พบสกิลในคลังหลักที่ตรงกับเงื่อนไขนี้', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 6),
+              const Text('ลองเปลี่ยนหมวดหมู่ ยกเลิกติ๊กตัวกรอง หรือกดค้นหาออนไลน์จาก skills.sh ด้านล่าง', textAlign: TextAlign.center),
+              if (hasQuery) ...[
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: vm.isSearchingRemote ? null : () => vm.searchOnlineSkillsSh(),
+                  icon: const Icon(Icons.public_rounded, size: 18),
+                  label: Text('ค้นหา "${vm.searchQuery.trim()}" จากคลัง skills.sh ออนไลน์'),
+                ),
+              ],
             ],
           ),
         ),

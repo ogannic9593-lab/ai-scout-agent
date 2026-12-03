@@ -212,4 +212,73 @@ class SkillsService {
 
     return ScoutStatus.fallback();
   }
+
+  Future<List<SkillItem>> searchRemoteSkillsSh(String query) async {
+    final clean = query.trim();
+    if (clean.length < 2) return const [];
+
+    try {
+      final uri = Uri.parse(
+        'https://skills.sh/api/search?q=${Uri.encodeQueryComponent(clean)}&limit=20',
+      );
+      final res = await http.get(
+        uri,
+        headers: {'User-Agent': 'AI-Scout-Club/2.2'},
+      ).timeout(const Duration(seconds: 9));
+      if (res.statusCode != 200) return const [];
+
+      final decoded = json.decode(utf8.decode(res.bodyBytes));
+      final rawList = (decoded is Map<String, dynamic>)
+          ? (decoded['skills'] as List<dynamic>? ?? const [])
+          : const [];
+
+      final items = <SkillItem>[];
+      for (final entry in rawList) {
+        if (entry is! Map<String, dynamic>) continue;
+        final source = (entry['source'] ?? '').toString().trim();
+        final skillId = (entry['skillId'] ?? '').toString().trim();
+        final name = (entry['name'] ?? skillId).toString().trim();
+        final installs = ((entry['installs'] ?? 0) as num).toInt();
+        if (source.isEmpty || skillId.isEmpty) continue;
+
+        final author = source.contains('/') ? source.split('/').first : source;
+        final cmd = 'npx skills add $source --skill $skillId -g -y';
+        final url = 'https://skills.sh/$source/$skillId';
+        final repoUrl = 'https://github.com/$source';
+
+        items.add(
+          SkillItem(
+            id: 'remote:$source/$skillId',
+            title: name,
+            platform: 'skills.sh',
+            author: author,
+            url: url,
+            repoUrl: repoUrl,
+            category: 'other',
+            categoryLabel: 'ค้นหาออนไลน์',
+            score: installs >= 100000
+                ? 9.2
+                : (installs >= 10000 ? 8.6 : (installs >= 1000 ? 8.0 : 7.5)),
+            installs: installs,
+            isInstallable: true,
+            isRemoteSearch: true,
+            installCommand: cmd,
+            installPrompt:
+                "ช่วยติดตั้งสกิล '$name' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `$cmd` หรือดึงไฟล์ SKILL.md จาก $repoUrl",
+            summary:
+                'พบสกิล "$name" แบบเรียลไทม์จากคลังสาธารณะ skills.sh ($source) พร้อมติดตั้งใช้งานฟรีทันที เหมาะกับการต่อยอดความสามารถเฉพาะทางของ AI ตามคำค้นหาของคุณ',
+            howToUse:
+                "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `$cmd`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ '$name' กับงานที่ต้องการ",
+            benefits:
+                'ค้นพบตรงจากฐานข้อมูลสดของ skills.sh แม้อยู่นอกฟีดหลัก 24 ชม. สามารถกดติดตั้งหรืออ่านต้นฉบับก่อนนำไปใช้งานจริงได้ทันที',
+            tags: const ['skills.sh', 'ค้นหาออนไลน์'],
+            createdAt: DateTime.now(),
+          ),
+        );
+      }
+      return items;
+    } catch (_) {
+      return const [];
+    }
+  }
 }

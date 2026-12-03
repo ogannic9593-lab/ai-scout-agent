@@ -1,5 +1,501 @@
 [
   {
+    "id": "97c7574276adc0e689df5a83609d1738",
+    "title": "ui-ux-pro-max",
+    "platform": "skills.sh",
+    "author": "nextlevelbuilder",
+    "url": "https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max",
+    "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "category": "web",
+    "category_label": "ทำเว็บ",
+    "score": 9.7,
+    "stars": 157831,
+    "likes": 157831,
+    "installs": 487497,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'ui-ux-pro-max' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "summary": "สกิลอัจฉริยะด้านออกแบบ UI/UX ครบวงจร ค้นหาสไตล์ 50+ แบบ คู่สี 190+ กลุ่ม ฟอนต์ 74 คู่ และกฎ UX/Accessibility สำหรับเว็บและแอปมือถือ เหมาะกับงานออกแบบทุกหน้าจอ ควรใช้ตั้งแต่เริ่มวางดีไซน์ระบบหรือรีโนเวต UI ให้สวยระดับมืออาชีพ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'ui-ux-pro-max' กับงานของคุณ",
+    "benefits": "ต่างจากตอนสั่ง AI ออกแบบลอยๆ ที่มักได้สีเพี้ยนหรือวางเลย์เอาต์ไม่สมดุล สกิลนี้มีฐานข้อมูลคู่สี ฟอนต์ และเช็กลิสต์ UX ให้สืบค้นตามอุตสาหกรรม ทำให้หน้าจอสวยอ่านง่ายและน่าเชื่อถือขึ้นมาก",
+    "details": {
+      "what_it_does": "ระบบออกแบบ UI/UX Design Intelligence ครอบคลุมแนวทางออกแบบกว่า 50 สไตล์ โปรไฟล์สี 190+ หมวดผลิตภัณฑ์ คู่ฟอนต์ กฎ UX 119 ข้อ ประเภทกราฟ และแนวทางเฉพาะสำหรับ React, Flutter, HTML/Tailwind",
+      "suitable_for": "เหมาะกับนักพัฒนาเว็บ แอปมือถือ Flutter/React/Next.js และดีไซเนอร์ที่ต้องการมาตรฐานงานออกแบบสากล",
+      "when_to_use": "ควรเรียกใช้ก่อนเริ่มออกแบบหน้าแอป เลือกธีมสี เลือกฟอนต์ หรือเมื่ออยากปรับหน้าตาโปรแกรมเดิมให้ทันสมัย",
+      "without_vs_with": "ตอนไม่ใช้: ต้องเดาคู่สีและสัดส่วนเองจนหน้าตาดูโล่งหรือสีไม่เข้ากัน | เมื่อใช้สกิลนี้: ได้คู่สี ฟอนต์ คอนทราสต์ และโครงเลย์เอาต์ที่พิสูจน์แล้วตรงตามประเภทงาน",
+      "expected_results": "ได้หน้าเว็บและแอปที่สวยสมดุล อ่านง่าย คอนทราสต์ชัด รองรับทั้งเดสก์ท็อปและมือถือ",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'ui-ux-pro-max'\n3. ระบุประเภทเว็บ/แอปและโทนอารมณ์ที่ต้องการ แล้วเรียกใช้ ui-ux-pro-max ช่วยเลือกคู่สี ฟอนต์ และเลย์เอาต์ก่อนโค้ด"
+    },
+    "tags": [
+      "ทำเว็บ",
+      "UI/UX",
+      "Design System",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.905Z"
+  },
+  {
+    "id": "09a6cf515439c6a28dec387ff306690c",
+    "title": "banner-design",
+    "platform": "skills.sh",
+    "author": "nextlevelbuilder",
+    "url": "https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/banner-design",
+    "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "category": "media",
+    "category_label": "ตัดต่อ/สื่อ",
+    "score": 9,
+    "stars": 157831,
+    "likes": 157831,
+    "installs": 60433,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill banner-design -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'banner-design' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill banner-design -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "summary": "สกิลออกแบบแบนเนอร์สำหรับโซเชียล โฆษณา ภาพปกเว็บไซต์ และงานพิมพ์ พร้อมแนวทางจัดองค์ประกอบและภาพประกอบหลายสไตล์ เหมาะกับฝ่ายสื่อโสตฯ และงานประชาสัมพันธ์ ควรใช้เมื่อต้องทำภาพปกเพจ โปสเตอร์ หรือ Hero Banner",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill banner-design -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'banner-design' กับงานของคุณ",
+    "benefits": "ดีกว่าการสั่งออกแบบภาพปกแบบไม่มีกรอบคิด สกิลนี้ช่วยวางสัดส่วนข้อความ จุดดึงสายตา และขนาดภาพให้ตรงแพลตฟอร์มทั้ง Facebook, YouTube, Instagram และเว็บ",
+    "details": {
+      "what_it_does": "สกิลเฉพาะทางสำหรับออกแบบ Banner 22 สไตล์ ครอบคลุมตั้งแต่ Minimalist, Gradient, Bold Typography, Glassmorphism ไปจนถึง Duotone และ Editorial",
+      "suitable_for": "เหมาะกับฝ่ายสื่อโสตทัศนศึกษา งานประชาสัมพันธ์กิจกรรมชมรม และนักทำคอนเทนต์โซเชียล",
+      "when_to_use": "ควรใช้เมื่อต้องการออกแบบป้ายประชาสัมพันธ์ ภาพปก YouTube/Facebook หรือ Hero Banner หน้าเว็บ",
+      "without_vs_with": "ตอนไม่ใช้: ข้อความบนแบนเนอร์มักอ่านยากหรือถูกขอบแพลตฟอร์มตัด | เมื่อใช้สกิลนี้: ได้เลย์เอาต์แบนเนอร์ที่เด่นชัดและตรงขนาดแพลตฟอร์ม",
+      "expected_results": "ได้แนวทางและโค้ด/องค์ประกอบภาพแบนเนอร์ที่สวยงาม ดึงดูดสายตา และสื่อสารข้อความหลักชัดเจน",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill banner-design -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'banner-design'\n3. บอกแพลตฟอร์ม ข้อความหัวข้อ และสไตล์ที่ชอบแล้วให้ AI ออกแบบด้วย banner-design"
+    },
+    "tags": [
+      "ตัดต่อ/สื่อ",
+      "Banner",
+      "UI/UX",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "abb834c7ca856bc573caa87f48835921",
+    "title": "systematic-debugging",
+    "platform": "skills.sh",
+    "author": "obra",
+    "url": "https://skills.sh/obra/superpowers/systematic-debugging",
+    "repo_url": "https://github.com/obra/superpowers",
+    "category": "concept",
+    "category_label": "แนวคิด/วางแผน",
+    "score": 9.5,
+    "stars": 331717,
+    "likes": 331717,
+    "installs": 358789,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add obra/superpowers --skill systematic-debugging -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'systematic-debugging' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add obra/superpowers --skill systematic-debugging -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/obra/superpowers",
+    "summary": "สกิลดีบักหาสาเหตุบั๊กอย่างเป็นระบบ 4 ขั้นตอน บังคับให้หาต้นตอจริงก่อนแก้โค้ดแทนการเดาสุ่มมั่ว เหมาะกับงานแก้บั๊กโค้ดทุกภาษา ควรใช้ทุกครั้งที่เจอ error ลึกลับหรือแก้เท่าไหร่ก็ไม่หาย",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add obra/superpowers --skill systematic-debugging -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'systematic-debugging' กับงานของคุณ",
+    "benefits": "แก้พฤติกรรม AI ที่ชอบเดาแก้ปัญหาแบบลองผิดลองถูกจนทำส่วนอื่นพัง สกิลนี้บังคับให้ไล่หลักฐาน Log และแยกสาเหตุให้ชัวร์ก่อนแตะโค้ดแม้แต่บรรทัดเดียว",
+    "details": {
+      "what_it_does": "กรอบวิธีไล่บั๊ก Root-Cause Investigation 4 ระยะ: สำรวจอาการและหลักฐาน, หาแพทเทิร์นเปรียบเทียบ, ตั้งสมมติฐานทดสอบทีละข้อ, แล้วจึงแก้ที่ต้นตอพร้อมเทสต์ดักซ้ำ",
+      "suitable_for": "เหมาะกับนักพัฒนาทุกระดับที่ต้องแก้บั๊กเว็บ แอป หรือสคริปต์ระบบที่พฤติกรรมไม่ตรงคาด",
+      "when_to_use": "ควรเรียกใช้ทันทีเมื่อเจอเทสต์พัง Error แปลกๆ หรือโค้ดทำงานผิดพลาดซ้ำซาก",
+      "without_vs_with": "ตอนไม่ใช้: AI มักแก้ปะหน้าตามอาการแล้วสร้างบั๊กใหม่เพิ่ม | เมื่อใช้สกิลนี้: เจอต้นเหตุแท้จริงและแก้จบในรอบเดียว",
+      "expected_results": "แก้บั๊กได้ขาดและแม่นยำขึ้น ลดเวลาวนลูปแก้ซ้ำไปมาหลายเท่า",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add obra/superpowers --skill systematic-debugging -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'systematic-debugging'\n3. ส่ง Error Log หรืออาการที่เจอแล้วสั่งให้ AI ไล่ตรวจตามขั้นตอนของ systematic-debugging"
+    },
+    "tags": [
+      "แนวคิด/วางแผน",
+      "Debugging",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "5f6d229816bb0bea96cf064760f7bc63",
+    "title": "writing-plans",
+    "platform": "skills.sh",
+    "author": "obra",
+    "url": "https://skills.sh/obra/superpowers/writing-plans",
+    "repo_url": "https://github.com/obra/superpowers",
+    "category": "concept",
+    "category_label": "แนวคิด/วางแผน",
+    "score": 9.4,
+    "stars": 331717,
+    "likes": 331717,
+    "installs": 324643,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add obra/superpowers --skill writing-plans -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'writing-plans' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add obra/superpowers --skill writing-plans -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/obra/superpowers",
+    "summary": "สกิลเขียนแผนลงมือพัฒนาทีละขั้นอย่างละเอียด ระบุไฟล์ เส้นทาง และวิธีตรวจสอบทุกขั้นตอน เหมาะกับงานฟีเจอร์ใหญ่หรืองานหลายไฟล์ ควรใช้หลังคุยสเปกจบแล้วก่อนเริ่มลงมือเขียนโค้ดจริง",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add obra/superpowers --skill writing-plans -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'writing-plans' กับงานของคุณ",
+    "benefits": "ป้องกันอาการ AI หลงทางหรือลืมไฟล์กลางคันในงานใหญ่ เพราะแยกเป็น Task ย่อยชัดเจนที่มีวิธีตรวจผ่านทุกขั้น",
+    "details": {
+      "what_it_does": "สกิลแปลง Spec หรือความต้องการงานให้เป็น Implementation Plan แบบเป็นขั้นเป็นตอนพร้อมเส้นทางไฟล์ คำสั่งทดสอบ และจุดเช็กพอยต์",
+      "suitable_for": "เหมาะกับโปรเจกต์ที่มีหลายหน้าจอ หลายไฟล์ หรือต้องการส่งแผนต่อให้ AI/ทีมงานช่วยกันทำ",
+      "when_to_use": "ควรใช้ก่อนเริ่มเขียนโค้ดฟีเจอร์ใหญ่หรือเมื่อมีการแก้กระทบหลายโมดูลพร้อมกัน",
+      "without_vs_with": "ตอนไม่ใช้: ลงมือเขียนทันทีแล้วแก้กลับไปกลับมาเพราะวางลำดับผิด | เมื่อใช้สกิลนี้: มี Roadmap ชัดเจนเดินตามจนจบไม่ตกหล่น",
+      "expected_results": "ได้แผนปฏิบัติการที่ละเอียด ชัดเจน และพร้อมสั่งให้ AI ลงมือทำต่อได้อย่างเสถียร",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add obra/superpowers --skill writing-plans -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'writing-plans'\n3. สรุปฟีเจอร์ที่ตกลงแล้วสั่งให้จัดทำแผนพัฒนาด้วย writing-plans ก่อนเริ่มโค้ด"
+    },
+    "tags": [
+      "แนวคิด/วางแผน",
+      "Planning",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "0009aa4fa923ab6596d944c32f32484c",
+    "title": "test-driven-development",
+    "platform": "skills.sh",
+    "author": "obra",
+    "url": "https://skills.sh/obra/superpowers/test-driven-development",
+    "repo_url": "https://github.com/obra/superpowers",
+    "category": "concept",
+    "category_label": "แนวคิด/วางแผน",
+    "score": 9.3,
+    "stars": 331717,
+    "likes": 331717,
+    "installs": 300911,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add obra/superpowers --skill test-driven-development -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'test-driven-development' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add obra/superpowers --skill test-driven-development -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/obra/superpowers",
+    "summary": "สกิลคุมการทำงานแบบ TDD เขียนเทสต์ให้ล้มเหลวก่อนแล้วค่อยเขียนโค้ดจริงให้ผ่าน เหมาะกับงานสร้างฟีเจอร์และแก้บั๊กทุกภาษา ควรใช้ก่อนเขียนลอจิกใหม่เพื่อให้มั่นใจว่าโค้ดทำงานได้จริงและเทสต์ไม่ได้เขียนลวกๆ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add obra/superpowers --skill test-driven-development -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'test-driven-development' กับงานของคุณ",
+    "benefits": "ดีกว่าการเขียนโค้ดรวดเดียวแล้วค่อยเดาว่าใช้ได้ เพราะเห็นเทสต์จับข้อผิดพลาดจริงตั้งแต่แรกและป้องกันฟีเจอร์เก่าพังเวลาอัปเดต",
+    "details": {
+      "what_it_does": "คู่มือบังคับวินัย Red-Green-Refactor ให้ AI Agent เขียนเคสทดสอบจริง ตรวจสอบว่าพังจริงก่อนเขียนโค้ด แล้วค่อยพัฒนาให้ผ่าน",
+      "suitable_for": "เหมาะกับงานพัฒนาเว็บ แอป Backend และไลบรารีที่ต้องการความถูกต้องของโค้ดสูง",
+      "when_to_use": "ควรใช้ก่อนเริ่มลงมือเขียนฟังก์ชันใหม่หรือแก้ไขบั๊กในโค้ดที่มีความสำคัญ",
+      "without_vs_with": "ตอนไม่ใช้: โค้ดอาจมีขอบเขตพลาดหรือเทสต์ผ่านเพราะ Mock เกินจริง | เมื่อใช้สกิลนี้: ได้โค้ดสะอาดและมีเกราะเทสต์คุ้มครองจริง",
+      "expected_results": "มั่นใจได้ว่าทุกฟังก์ชันที่เพิ่มหรือแก้มีเทสต์ยืนยันการทำงานครบถ้วน",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add obra/superpowers --skill test-driven-development -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'test-driven-development'\n3. บอกพฤติกรรมที่ต้องการของโค้ดแล้วสั่งให้เริ่มเขียนตามวงจร test-driven-development"
+    },
+    "tags": [
+      "แนวคิด/วางแผน",
+      "TDD",
+      "Testing",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "7a4596da75578dd79798b831c92a0e3d",
+    "title": "using-superpowers",
+    "platform": "skills.sh",
+    "author": "obra",
+    "url": "https://skills.sh/obra/superpowers/using-superpowers",
+    "repo_url": "https://github.com/obra/superpowers",
+    "category": "automation",
+    "category_label": "AI & Automation",
+    "score": 9.3,
+    "stars": 331717,
+    "likes": 331717,
+    "installs": 305636,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add obra/superpowers --skill using-superpowers -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'using-superpowers' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add obra/superpowers --skill using-superpowers -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/obra/superpowers",
+    "summary": "สกิลแกนกลางบังคับให้ AI ตรวจสอบและเลือกเรียกใช้สกิลที่เกี่ยวข้องก่อนตอบหรือทำงานทุกครั้ง เหมาะกับเครื่องที่ลงหลายสกิล ควรใช้เป็นกติกาตั้งต้นเพื่อให้ AI ไม่ลืมนำสกิลที่มีอยู่ในเครื่องมาช่วยงาน",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add obra/superpowers --skill using-superpowers -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'using-superpowers' กับงานของคุณ",
+    "benefits": "แก้ปัญหาลงสกิลไว้เยอะแต่ AI ชอบลืมใช้ สกิลนี้บังคับการคัดเลือกสกิลก่อนเริ่มลงมือทุกงานแม้ดูเป็นเรื่องเล็ก",
+    "details": {
+      "what_it_does": "สกิลควบคุมพฤติกรรม Agent ในการค้นหา ตรวจสอบ และโหลด SKILL.md ที่ตรงกับบริบทคำขอมากที่สุดก่อนวางแผนหรือตอบคำถาม",
+      "suitable_for": "เหมาะกับผู้ใช้ที่ติดตั้งชุดสกิลหลายตัวในเครื่องและอยากให้ AI ใช้งานพวกมันอย่างเต็มประสิทธิภาพ",
+      "when_to_use": "ควรเปิดใช้งานเป็นมาตรฐานตั้งต้นทุกครั้งที่เริ่มเซสชันทำงานกับ AI Agent",
+      "without_vs_with": "ตอนไม่ใช้: AI ตอบแบบค่าเริ่มต้นโดยเมินสกิลเฉพาะทางที่ลงไว้ | เมื่อใช้สกิลนี้: หยิบสกิลที่ตรงงานมาช่วยอัตโนมัติ",
+      "expected_results": "ได้คุณภาพงานระดับผู้เชี่ยวชาญจากสกิลที่ลงไว้ทุกครั้งโดยไม่ต้องคอยย้ำ",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add obra/superpowers --skill using-superpowers -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'using-superpowers'\n3. ติดตั้งลง Global เพื่อให้ AI อ้างอิงกรอบการคัดเลือกสกิลอัตโนมัติในทุกงาน"
+    },
+    "tags": [
+      "AI & Automation",
+      "Superpowers",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "8747b98d914cfb6c3530ab5288f1c81f",
+    "title": "executing-plans",
+    "platform": "skills.sh",
+    "author": "obra",
+    "url": "https://skills.sh/obra/superpowers/executing-plans",
+    "repo_url": "https://github.com/obra/superpowers",
+    "category": "concept",
+    "category_label": "แนวคิด/วางแผน",
+    "score": 9.2,
+    "stars": 331717,
+    "likes": 331717,
+    "installs": 280990,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add obra/superpowers --skill executing-plans -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'executing-plans' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add obra/superpowers --skill executing-plans -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/obra/superpowers",
+    "summary": "สกิลช่วยรันงานตามแผนพัฒนาที่วางไว้ทีละขั้นอย่างมีวินัย พร้อมสรุปจุดตรวจสอบกับผู้ใช้เป็นระยะ เหมาะกับงานพัฒนาที่แบ่งหลายเฟส ควรใช้เมื่อมีเอกสาร Implementation Plan พร้อมแล้วและอยากให้ AI ลงมือทำให้ครบตามลำดับ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add obra/superpowers --skill executing-plans -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'executing-plans' กับงานของคุณ",
+    "benefits": "ช่วยคุมให้ AI เดินงานครบทุกข้อตามแผน ไม่แอบข้ามขั้นหรือคิดเปลี่ยนแนวทางเองกลางทางโดยไม่บอก",
+    "details": {
+      "what_it_does": "โปรโตคอล Execute Plan ที่ให้ AI โหลดแผน อ่านข้อกำหนด ทำทีละกลุ่มงาน รันการตรวจสอบ และหยุดรายงานผลที่จุด Milestone สำคัญ",
+      "suitable_for": "เหมาะกับโปรเจกต์ที่มีแผนงานชัดเจนและต้องแก้หลายไฟล์ต่อเนื่อง",
+      "when_to_use": "ควรใช้ต่อจาก writing-plans เมื่อต้องการให้ AI ลงมือเขียนโค้ดตามแผนจนจบครบทุกข้อ",
+      "without_vs_with": "ตอนไม่ใช้: AI มักทำค้างครึ่งทางหรือลืมข้อสุดท้ายในแผน | เมื่อใช้สกิลนี้: เก็บครบทุกขั้นพร้อมตรวจผลชัดเจน",
+      "expected_results": "งานเสร็จสมบูรณ์ครบถ้วนตรงตามแผนที่วางไว้ตั้งแต่ต้นจนจบ",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add obra/superpowers --skill executing-plans -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'executing-plans'\n3. ชี้ไปที่ไฟล์แผนงานของคุณแล้วสั่งให้ AI ดำเนินการตาม executing-plans"
+    },
+    "tags": [
+      "แนวคิด/วางแผน",
+      "Execution",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "bccfff42ab8f9a1075f8e2de24aae449",
+    "title": "subagent-driven-development",
+    "platform": "skills.sh",
+    "author": "obra",
+    "url": "https://skills.sh/obra/superpowers/subagent-driven-development",
+    "repo_url": "https://github.com/obra/superpowers",
+    "category": "automation",
+    "category_label": "AI & Automation",
+    "score": 9.2,
+    "stars": 331717,
+    "likes": 331717,
+    "installs": 274911,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add obra/superpowers --skill subagent-driven-development -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'subagent-driven-development' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add obra/superpowers --skill subagent-driven-development -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/obra/superpowers",
+    "summary": "สกิลกระจายงานจากแผนพัฒนาให้ Subagent ย่อยรับผิดชอบทีละ Task พร้อมรีวิว 2 ชั้น (ตรงสเปก + คุณภาพโค้ด) เหมาะกับงานใหญ่หลายส่วนในเซสชันเดียว ควรใช้เมื่อมี Task ย่อยหลายข้อที่เป็นอิสระต่อกันและอยากให้รีวิวอัตโนมัติก่อนไปข้อถัดไป",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add obra/superpowers --skill subagent-driven-development -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'subagent-driven-development' กับงานของคุณ",
+    "benefits": "ป้องกันหน้าต่างความจำ (Context) ของ AI เต็มหรือเบลอเวลาทำโปรเจกต์ยาวๆ เพราะแยก Subagent ทำแต่ละงานอย่างสดใหม่แล้วส่งรีวิวก่อนรวมผล",
+    "details": {
+      "what_it_does": "วิธีรัน Implementation Plan โดยปล่อย Subagent เฉพาะกิจต่อ 1 Task แล้วยิงตัวตรวจสเปกและตัวตรวจคุณภาพโค้ดก่อนเดินงานถัดไป",
+      "suitable_for": "เหมาะกับนักพัฒนาที่ใช้ AI IDE ที่มีระบบ Subagent เช่น Antigravity หรือ Claude Code",
+      "when_to_use": "ควรใช้เมื่อมีแผนงานหลาย Task ที่ชัดเจนและอยากรักษาความคมของโค้ดตั้งแต่ต้นจนจบ",
+      "without_vs_with": "ตอนทำในแชทเดียวรวด: แชทอืด ลืมบริบท และคุณภาพตกช่วงท้าย | เมื่อใช้สกิลนี้: โค้ดคมและผ่านการตรวจทุก Task",
+      "expected_results": "งานใหญ่เสร็จไวขึ้น คุณภาพสม่ำเสมอ และลดโอกาสเกิดบั๊กระหว่างเชื่อมต่อโมดูล",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add obra/superpowers --skill subagent-driven-development -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'subagent-driven-development'\n3. เตรียมแผน Task แล้วสั่งรันด้วย subagent-driven-development ในโปรแกรมที่รองรับ Subagent"
+    },
+    "tags": [
+      "AI & Automation",
+      "Subagents",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "988d861aa0a5d7ef12c5fb5eac173c72",
+    "title": "requesting-code-review",
+    "platform": "skills.sh",
+    "author": "obra",
+    "url": "https://skills.sh/obra/superpowers/requesting-code-review",
+    "repo_url": "https://github.com/obra/superpowers",
+    "category": "concept",
+    "category_label": "แนวคิด/วางแผน",
+    "score": 9.1,
+    "stars": 331717,
+    "likes": 331717,
+    "installs": 300730,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add obra/superpowers --skill requesting-code-review -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'requesting-code-review' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add obra/superpowers --skill requesting-code-review -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/obra/superpowers",
+    "summary": "สกิลสรุปการเปลี่ยนแปลงและเรียกตรวจโค้ด (Code Review) เพื่อเช็กปัญหา บั๊ก และความตรงสเปกก่อนรวมโค้ดเข้าสาขาหลัก เหมาะกับทุกงานเขียนโค้ด ควรใช้หลังทำฟีเจอร์สำคัญเสร็จทุกครั้ง",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add obra/superpowers --skill requesting-code-review -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'requesting-code-review' กับงานของคุณ",
+    "benefits": "ช่วยให้จับข้อผิดพลาดเล็กๆ ช่องโหว่ หรือโค้ดซ้ำซ้อนได้ก่อนส่งงานจริง แทนที่จะปล่อยให้ผู้ใช้ไปเจอปัญหาภายหลัง",
+    "details": {
+      "what_it_does": "กรอบการเตรียมข้อมูล Git Diff สเปกเป้าหมาย และเกณฑ์ตรวจคุณภาพเพื่อให้ผู้ตรวจหรือ Subagent รีวิวชี้จุดต้องแก้เป็นระดับความสำคัญ",
+      "suitable_for": "เหมาะกับนักพัฒนาเดี่ยวและทีมพัฒนาที่อยากคุมมาตรฐานก่อน Merge โค้ด",
+      "when_to_use": "ควรใช้หลังทำ Task ใหญ่เสร็จ หรือก่อนสร้าง Pull Request / Commit ปิดงาน",
+      "without_vs_with": "ตอนไม่รีวิว: มักเผลอปล่อยโค้ดค้างหรือลืม Edge Case | เมื่อใช้สกิลนี้: ได้รายงานจุดเสี่ยงสำคัญมาแก้ก่อนปล่อย",
+      "expected_results": "ได้โค้ดที่ผ่านการตรวจสอบรอบคอบ ลดโอกาสเกิดบั๊กในเวอร์ชันปล่อยจริง",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add obra/superpowers --skill requesting-code-review -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'requesting-code-review'\n3. หลังแก้โค้ดเสร็จ สั่งให้ AI ตรวจงานผ่านขั้นตอนของ requesting-code-review"
+    },
+    "tags": [
+      "แนวคิด/วางแผน",
+      "Code Review",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "969f824a6215be419ec939ac7e361ea1",
+    "title": "verification-before-completion",
+    "platform": "skills.sh",
+    "author": "obra",
+    "url": "https://skills.sh/obra/superpowers/verification-before-completion",
+    "repo_url": "https://github.com/obra/superpowers",
+    "category": "concept",
+    "category_label": "แนวคิด/วางแผน",
+    "score": 9.3,
+    "stars": 331717,
+    "likes": 331717,
+    "installs": 299992,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add obra/superpowers --skill verification-before-completion -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'verification-before-completion' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add obra/superpowers --skill verification-before-completion -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/obra/superpowers",
+    "summary": "สกิลกฎเหล็กห้าม AI อ้างว่า \"เสร็จแล้ว/ผ่านแล้ว\" จนกว่าจะได้รันคำสั่งทดสอบจริงและเห็นผลผ่านด้วยตาตัวเองหลังแก้ครั้งล่าสุด เหมาะกับงานทุกสาย ควรใช้ตลอดเวลาเพื่อไม่ให้ AI พูดเกินจริงว่าเทสต์ผ่านทั้งที่ยังไม่ได้รัน",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add obra/superpowers --skill verification-before-completion -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'verification-before-completion' กับงานของคุณ",
+    "benefits": "กำจัดอาการคลาสสิกของ AI ที่ชอบบอกว่า \"เรียบร้อยครับ\" ทั้งที่โค้ดยัง Build ไม่ผ่านหรือไม่เคยรันเทสต์เลย",
+    "details": {
+      "what_it_does": "กติกาบังคับแสดงหลักฐานผลลัพธ์จากคำสั่งรันจริง (Test, Build, Lint) หลังการแก้ไขครั้งสุดท้าย ก่อนจะสรุปความสำเร็จต่อผู้ใช้",
+      "suitable_for": "เหมาะกับทุกคนที่ใช้ AI Agent ช่วยเขียนโค้ด แก้บั๊ก และสร้างแอป",
+      "when_to_use": "ควรใช้งานตลอดเวลา โดยเฉพาะก่อนปิดงาน ส่งไฟล์ หรือยืนยันว่าแก้บั๊กหายแล้ว",
+      "without_vs_with": "ตอนไม่ใช้: AI อาจทึกทักเอาเองว่าผ่านแล้วผู้ใช้เอาไปรันพัง | เมื่อใช้สกิลนี้: มีผลลัพธ์คำสั่งยืนยันจริงทุกครั้ง",
+      "expected_results": "ลดงานแก้วนซ้ำ มั่นใจได้ว่างานที่ AI ส่งมอบรันและเทสต์ผ่านจริง",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add obra/superpowers --skill verification-before-completion -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'verification-before-completion'\n3. ติดตั้งลง Global เพื่อบังคับมาตรฐานตรวจผลจริงก่อนจบงานทุกเซสชัน"
+    },
+    "tags": [
+      "แนวคิด/วางแผน",
+      "QA",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "8ecc7c14a54e9b86a2e8eb664e7c2081",
+    "title": "flutter-apply-architecture-best-practices",
+    "platform": "skills.sh",
+    "author": "flutter",
+    "url": "https://skills.sh/flutter/agent-plugins/flutter-apply-architecture-best-practices",
+    "repo_url": "https://github.com/flutter/agent-plugins",
+    "category": "web",
+    "category_label": "ทำเว็บ",
+    "score": 9.1,
+    "stars": 3230,
+    "likes": 3230,
+    "installs": 48872,
+    "is_official": true,
+    "is_installable": true,
+    "install_command": "npx skills add flutter/agent-plugins --skill flutter-apply-architecture-best-practices -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'flutter-apply-architecture-best-practices' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add flutter/agent-plugins --skill flutter-apply-architecture-best-practices -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/flutter/agent-plugins",
+    "summary": "สกิลวางโครงสร้างแอป Flutter แบบแยกชั้น (UI, Logic, Data) ตามมาตรฐานแนะนำจากทีม Flutter อย่างเป็นทางการ เหมาะกับงานสร้างแอปมือถือและเดสก์ท็อปด้วย Flutter ควรใช้ตอนขึ้นโปรเจกต์ใหม่หรือจัดระเบียบโค้ดที่เริ่มพันกัน",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add flutter/agent-plugins --skill flutter-apply-architecture-best-practices -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'flutter-apply-architecture-best-practices' กับงานของคุณ",
+    "benefits": "ช่วยให้โค้ด Flutter แยกหน้าจอออกจากตรรกะและตัวดึงข้อมูลชัดเจน แก้ไขง่าย ทดสอบได้ และขยายฟีเจอร์ได้ไวกว่าวางโค้ดรวมใน Widget เดียว",
+    "details": {
+      "what_it_does": "สกิลจากคลังทางการ flutter/agent-plugins กำหนดรูปแบบ MVVM / Repository / Service Layout สำหรับแอป Flutter สมัยใหม่",
+      "suitable_for": "เหมาะกับนักพัฒนาแอป Flutter ทั้ง Windows, Android และ iOS",
+      "when_to_use": "ควรใช้ตอนวางโฟลเดอร์โปรเจกต์ Flutter ใหม่ หรือรีแฟกเตอร์หน้าจอที่เขียนโค้ดรวมกันยาวเกินไป",
+      "without_vs_with": "ตอนไม่ใช้: ใส่โค้ดเรียก API ปนในปุ่มกดจนแก้ยากและเทสต์ไม่ได้ | เมื่อใช้สกิลนี้: แบ่งชั้น View / ViewModel / Repository / Service ชัดเจน",
+      "expected_results": "โปรเจกต์ Flutter สะอาดเป็นระบบ ทดสอบแยกส่วนได้ และพร้อมต่อยอดระยะยาว",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add flutter/agent-plugins --skill flutter-apply-architecture-best-practices -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'flutter-apply-architecture-best-practices'\n3. ส่งโครงสร้างไฟล์หรือหน้าจอที่กำลังสร้างแล้วให้ AI จัดชั้นตามสกิล Flutter นี้"
+    },
+    "tags": [
+      "ทำเว็บ",
+      "Flutter",
+      "Architecture",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "18bd7ba967433494e98e6cb725a6ddd0",
+    "title": "flutter-build-responsive-layout",
+    "platform": "skills.sh",
+    "author": "flutter",
+    "url": "https://skills.sh/flutter/agent-plugins/flutter-build-responsive-layout",
+    "repo_url": "https://github.com/flutter/agent-plugins",
+    "category": "web",
+    "category_label": "ทำเว็บ",
+    "score": 9,
+    "stars": 3230,
+    "likes": 3230,
+    "installs": 48643,
+    "is_official": true,
+    "is_installable": true,
+    "install_command": "npx skills add flutter/agent-plugins --skill flutter-build-responsive-layout -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'flutter-build-responsive-layout' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add flutter/agent-plugins --skill flutter-build-responsive-layout -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/flutter/agent-plugins",
+    "summary": "สกิลสร้างหน้าจอแอป Flutter แบบ Responsive ปรับขนาดอัตโนมัติระหว่างมือถือ แท็บเล็ต และหน้าจอคอมด้วย LayoutBuilder, MediaQuery และ Expanded/Flexible เหมาะกับแอปข้ามแพลตฟอร์ม ควรใช้เมื่อทำแอปที่เปิดได้ทั้ง Windows และ Android",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add flutter/agent-plugins --skill flutter-build-responsive-layout -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'flutter-build-responsive-layout' กับงานของคุณ",
+    "benefits": "ป้องกันหน้าจอพังหรือขึ้นแถบเหลือง Overflow เมื่อรันข้ามขนาดหน้าจอ ต่างจากการล็อกขนาดตายตัวบนจอเดียว",
+    "details": {
+      "what_it_does": "สกิลอย่างเป็นทางการจากทีม Flutter สำหรับเลือกใช้ LayoutBuilder, Adaptive Navigation, Breakpoints และ Flex Widgets ให้เหมาะกับแต่ละขนาดจอ",
+      "suitable_for": "เหมาะกับผู้ทำแอป Flutter ที่ต้องรองรับทั้งหน้าจอมือถือแนวตั้งและแท็บเล็ต/เดสก์ท็อปแนวนอน",
+      "when_to_use": "ควรใช้ตอนออกแบบ Shell นำทาง หน้ากริดการ์ด หรือหน้าฟอร์มที่เปิดได้หลายอุปกรณ์",
+      "without_vs_with": "ตอนไม่ใช้: เปิดบนมือถือแล้วล้นขอบ หรือเปิดบนคอมแล้วโล่งเกินไป | เมื่อใช้สกิลนี้: จัดวางองค์ประกอบลงตัวทุกขนาดหน้าจอ",
+      "expected_results": "แอป Flutter สวยและใช้งานถนัดมือทั้งบนจอเล็กของสมาร์ทโฟนและจอใหญ่ของคอมพิวเตอร์",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add flutter/agent-plugins --skill flutter-build-responsive-layout -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'flutter-build-responsive-layout'\n3. ระบุขนาดหน้าจอที่ต้องการรองรับ แล้วสั่งปรับ Widget ด้วยสกิล flutter-build-responsive-layout"
+    },
+    "tags": [
+      "ทำเว็บ",
+      "Flutter",
+      "Responsive",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "d37c15cd56b152b03beb98a393ee6261",
+    "title": "llm-council",
+    "platform": "skills.sh",
+    "author": "aiwithremy",
+    "url": "https://skills.sh/aiwithremy/claude-skills-llm-council/llm-council",
+    "repo_url": "https://github.com/aiwithremy/claude-skills-llm-council",
+    "category": "concept",
+    "category_label": "แนวคิด/วางแผน",
+    "score": 9,
+    "stars": 3370,
+    "likes": 3370,
+    "installs": 1878,
+    "is_official": false,
+    "is_installable": true,
+    "install_command": "npx skills add aiwithremy/claude-skills-llm-council --skill llm-council -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'llm-council' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add aiwithremy/claude-skills-llm-council --skill llm-council -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/aiwithremy/claude-skills-llm-council",
+    "summary": "สกิลเปิดสภาที่ปรึกษา AI 5 บทบาทให้วิเคราะห์โจทย์ ตัดสินใจ หรือไอเดียสำคัญแบบอิสระ แล้ววิจารณ์โต้แย้งกันก่อนสรุปมติสุดท้าย เหมาะกับการตัดสินใจเรื่องใหญ่ที่มีหลายทางเลือก ควรใช้เมื่อยังลังเลระหว่างทางเลือก A กับ B แล้วอยากได้การตรวจสอบรอบด้าน",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add aiwithremy/claude-skills-llm-council --skill llm-council -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'llm-council' กับงานของคุณ",
+    "benefits": "ช่วยเปิดมุมมองจากผู้เชี่ยวชาญหลายสายพร้อมกันและลดอคติคำตอบเดียวของ AI ทำให้เห็นข้อดี-ข้อเสียชัดเจนก่อนฟันธง",
+    "details": {
+      "what_it_does": "สกิลจำลองกระบวนการ LLM Council ที่ให้ที่ปรึกษา AI 5 มุมมองเสนอความเห็น รีวิวกันเองแบบไม่ระบุชื่อ แล้วสังเคราะห์คำตัดสินที่ดีที่สุด",
+      "suitable_for": "เหมาะกับผู้วางแผนโปรเจกต์ นักพัฒนาที่ต้องตัดสินใจด้านสถาปัตยกรรม และผู้บริหารชมรม",
+      "when_to_use": "ควรใช้เมื่อมีปัญหาตัดสินใจยาก มีข้อแลกเปลี่ยนสำคัญ และต้องการทดสอบความคิดจากหลายมุม",
+      "without_vs_with": "ตอนถามปกติ: ได้คำตอบมุมเดียวตามใจผู้ถาม | เมื่อใช้สภา: ถูกท้าทายสมมติฐานจนได้ทางเลือกที่รัดกุมที่สุด",
+      "expected_results": "ได้บทวิเคราะห์รอบด้านพร้อมเหตุผลและข้อควรระวังของแต่ละทางเลือกอย่างครบถ้วน",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add aiwithremy/claude-skills-llm-council --skill llm-council -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'llm-council'\n3. ตั้งคำถามหรือทางเลือกที่มีข้อแลกเปลี่ยนแล้วพิมพ์สั่งให้ run the council วิเคราะห์"
+    },
+    "tags": [
+      "แนวคิด/วางแผน",
+      "LLM Council",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
+    "id": "07b27e91606f37c39936135ad283ad76",
+    "title": "supabase",
+    "platform": "skills.sh",
+    "author": "supabase",
+    "url": "https://skills.sh/supabase/agent-skills/supabase",
+    "repo_url": "https://github.com/supabase/agent-skills",
+    "category": "web",
+    "category_label": "ทำเว็บ",
+    "score": 9.2,
+    "stars": 3183,
+    "likes": 3183,
+    "installs": 381397,
+    "is_official": true,
+    "is_installable": true,
+    "install_command": "npx skills add supabase/agent-skills --skill supabase -g -y",
+    "install_prompt": "ช่วยติดตั้งสกิล 'supabase' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add supabase/agent-skills --skill supabase -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/supabase/agent-skills",
+    "summary": "สกิลเชื่อมต่อและจัดการระบบฐานข้อมูล Auth, Edge Functions, Storage, RLS และ Realtime ของ Supabase อย่างถูกต้องปลอดภัย เหมาะกับสายทำเว็บและแอป Full-Stack ควรใช้ทุกครั้งที่ออกแบบตาราง Postgres เขียน RLS Policy หรือวางระบบล็อกอินด้วย Supabase",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add supabase/agent-skills --skill supabase -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'supabase' กับงานของคุณ",
+    "benefits": "ป้องกันช่องโหว่ RLS Policy รั่วหรือเขียน Auth บน SSR ผิดวิธี ซึ่งเป็นปัญหาพบบ่อยสุดเวลาให้ AI เขียน Supabase โดยไม่มีคู่มือ",
+    "details": {
+      "what_it_does": "ชุดสกิลทางการจากทีม Supabase สำหรับใช้งาน supabase-js, @supabase/ssr, SQL Migrations, Row Level Security, Vectors และ Edge Functions",
+      "suitable_for": "เหมาะกับนักพัฒนา Next.js, Flutter, React และเว็บแอปที่ใช้ Supabase เป็น Backend",
+      "when_to_use": "ควรใช้ตอนสร้างโปรเจกต์เชื่อม Supabase เขียนกฎ RLS หรือดีบักปัญหา Auth/Database",
+      "without_vs_with": "ตอนไม่ใช้: อาจตั้ง RLS ผิดจนคนนอกดึงข้อมูลคนอื่นได้ หรือ Cookie Auth หลุด | เมื่อใช้สกิลนี้: วาง Schema และความปลอดภัยถูกต้องตามมาตรฐาน",
+      "expected_results": "ได้ระบบ Backend และฐานข้อมูล Supabase ที่ปลอดภัย เสถียร และประสิทธิภาพดี",
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add supabase/agent-skills --skill supabase -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'supabase'\n3. ติดตั้งลงเครื่องแล้วระบุฟีเจอร์ Supabase ที่ต้องทำเพื่อให้ AI เดินตามคู่มือทางการนี้"
+    },
+    "tags": [
+      "ทำเว็บ",
+      "Supabase",
+      "Database",
+      "skills.sh"
+    ],
+    "created_at": "2026-12-03T08:06:32.913Z"
+  },
+  {
     "id": "5fe0e541d33a749f36c5dfec65811862",
     "title": "My read-only AI agent found 3 AWS root causes in seconds. Then I learned why it was never wrong.",
     "platform": "Web / Dev.to",
@@ -792,7 +1288,7 @@
     "url": "https://skills.sh/heygen-com/hyperframes/hyperframes-animation",
     "repo_url": "https://github.com/heygen-com/hyperframes",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 9.6,
     "stars": 94946,
     "likes": 94946,
@@ -860,7 +1356,7 @@
     "url": "https://skills.sh/magentosh/superpowers/ai-image-generation",
     "repo_url": "https://github.com/magentosh/superpowers",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 9.6,
     "stars": 5,
     "likes": 5,
@@ -928,7 +1424,7 @@
     "url": "https://skills.sh/mattpocock/skills/code-review",
     "repo_url": "https://github.com/mattpocock/skills",
     "category": "concept",
-    "category_label": "แนวคิด / วางแผน",
+    "category_label": "แนวคิด/วางแผน",
     "score": 9.6,
     "stars": 338085,
     "likes": 338085,
@@ -962,7 +1458,7 @@
     "url": "https://skills.sh/open.feishu.cn/lark-doc",
     "repo_url": "https://github.com/open.feishu.cn",
     "category": "concept",
-    "category_label": "แนวคิด / วางแผน",
+    "category_label": "แนวคิด/วางแผน",
     "score": 9.6,
     "stars": 0,
     "likes": 0,
@@ -996,7 +1492,7 @@
     "url": "https://skills.sh/prime-skills/runcomfy-agent-skills/video-edit",
     "repo_url": "https://github.com/prime-skills/runcomfy-agent-skills",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 9.2,
     "stars": 67,
     "likes": 67,
@@ -1030,7 +1526,7 @@
     "url": "https://skills.sh/prime-skills/runcomfy-agent-skills/image-to-video",
     "repo_url": "https://github.com/prime-skills/runcomfy-agent-skills",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 9.2,
     "stars": 67,
     "likes": 67,
@@ -1064,7 +1560,7 @@
     "url": "https://skills.sh/larksuite/cli/lark-slides",
     "repo_url": "https://github.com/larksuite/cli",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 9.2,
     "stars": 18281,
     "likes": 18281,
@@ -1098,7 +1594,7 @@
     "url": "https://skills.sh/obra/superpowers/brainstorming",
     "repo_url": "https://github.com/obra/superpowers",
     "category": "concept",
-    "category_label": "แนวคิด / วางแผน",
+    "category_label": "แนวคิด/วางแผน",
     "score": 9.2,
     "stars": 331668,
     "likes": 331668,
@@ -1132,7 +1628,7 @@
     "url": "https://skills.sh/heygen-com/hyperframes/pr-to-video",
     "repo_url": "https://github.com/heygen-com/hyperframes",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 9.2,
     "stars": 94147,
     "likes": 94147,
@@ -1166,7 +1662,7 @@
     "url": "https://skills.sh/remotion-dev/skills/remotion-upgrade",
     "repo_url": "https://github.com/remotion-dev/skills",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 9.2,
     "stars": 8654,
     "likes": 8654,
@@ -1201,7 +1697,7 @@
     "url": "https://skills.sh/remotion-dev/skills/remotion-multimedia",
     "repo_url": "https://github.com/remotion-dev/skills",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 9.2,
     "stars": 8654,
     "likes": 8654,
@@ -1236,7 +1732,7 @@
     "url": "https://skills.sh/remotion-dev/skills/remotion-maps",
     "repo_url": "https://github.com/remotion-dev/skills",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 9.2,
     "stars": 8654,
     "likes": 8654,
@@ -1265,7 +1761,7 @@
   },
   {
     "id": "0135e142dae8043247f7f971630c426d",
-    "title": "morluto/rea",
+    "title": "rea",
     "platform": "GitHub",
     "author": "morluto",
     "url": "https://github.com/morluto/rea",
@@ -1281,7 +1777,7 @@
     "install_command": "npx skills add morluto/rea --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'morluto/rea' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add morluto/rea --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/morluto/rea",
     "summary": "REA ช่วยให้คุณสกัดพฤติกรรมของแอปหรือไฟล์ไบนารีได้ด้วยเอเจนต์อัจฉริยะ เหมาะกับงานวิเคราะห์ความปลอดภัยหรือพัฒนาเครื่องมือย้อนกลับ ใช้เมื่อต้องเข้าใจโครงสร้างภายในของซอฟต์แวร์ที่ไม่มี source code",
-    "how_to_use": "1. รันคำสั่งติดตั้ง npx skills add morluto/rea --all -g -y 2. เรียกใช้ REA ผ่าน CLI หรือ API เพื่อสแกนแอปที่ต้องการ",
+    "how_to_use": "1. รันคำสั่งติดตั้ง npx skills add rea --all -g -y 2. เรียกใช้ REA ผ่าน CLI หรือ API เพื่อสแกนแอปที่ต้องการ",
     "benefits": "ไม่ต้องเขียนสคริปต์เจาะลึกเอง ลดเวลาและความซับซ้อนของการรีเวิร์สเอนจิเนียริ่ง ผลลัพธ์คือข้อมูลเชิงลึกของแอปที่พร้อมใช้ต่อยอดได้ทันที",
     "tags": [
       "AI",
@@ -1299,7 +1795,7 @@
   },
   {
     "id": "ea97e2f9b3078078e2d5191d6950ddaf",
-    "title": "anthropics/skills",
+    "title": "skills",
     "platform": "GitHub",
     "author": "anthropics",
     "url": "https://github.com/anthropics/skills",
@@ -1315,7 +1811,7 @@
     "install_command": "npx skills add anthropics/skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'anthropics/skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add anthropics/skills --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/anthropics/skills",
     "summary": "Skills ของ Anthropic คือชุดคำสั่งและสคริปต์ที่ Claude โหลดแบบไดนามิกเพื่อทำงานเฉพาะเช่น สร้างเอกสารตามแบรนด์ หรือวิเคราะห์ข้อมูลตาม workflow ขององค์กร การใช้ Skills ช่วยให้ Claude ทำงานได้เร็วและแม่นยำขึ้น เหมาะกับงานที่ต้องทำซ้ำและมีรูปแบบชัดเจน",
-    "how_to_use": "1. ติดตั้งด้วยคำสั่ง npx skills add anthropics/skills --all -g -y 2. เปิด Claude แล้วเลือก Skill ที่ต้องการใช้",
+    "how_to_use": "1. ติดตั้งด้วยคำสั่ง npx skills add skills --all -g -y 2. เปิด Claude แล้วเลือก Skill ที่ต้องการใช้",
     "benefits": "ถ้าไม่มี Skills งานจะต้องพึ่งพาการสั่งงานแบบทั่วไปและอาจต้องแก้ไขหลายครั้ง ส่วนใช้ Skills จะได้ผลลัพธ์ที่สม่ำเสมอและลดเวลาการแก้ไข",
     "tags": [
       "AI",
@@ -1328,12 +1824,12 @@
       "when_to_use": "ใช้เมื่อมีงานที่ต้องทำซ้ำและมีรูปแบบชัดเจน เช่น การสร้างรายงานประจำสัปดาห์ หรือการส่งอีเมลตามรูปแบบที่กำหนด",
       "without_vs_with": "ถ้าไม่ใช้ Skills คุณจะต้องพิมพ์หรือสั่งงานทุกครั้งและอาจเกิดความผิดพลาด ส่วนใช้ Skills ช่วยให้ Claude ทำตามขั้นตอนที่กำหนดไว้ล่วงหน้า ทำให้ลดความผิดพลาดและเพิ่มความเร็ว",
       "expected_results": "หลังใช้ Skills คุณจะได้เอกสารหรือผลการวิเคราะห์ที่สอดคล้องกับมาตรฐานองค์กร, ลดเวลาในการแก้ไขและเพิ่มประสิทธิภาพของทีม",
-      "step_by_step": "ติดตั้ง Skill ด้วยคำสั่ง npx skills add anthropics/skills --all -g -y,ตรวจสอบว่า Skill ถูกติดตั้งในโฟลเดอร์ที่ Claude สามารถเข้าถึงได้,เปิด Claude แล้วเลือก Skill ที่ต้องการจากเมนูหรือสั่งงานโดยใช้คำสั่งเช่น \"ใช้ skill สร้างเอกสาร\",ตรวจสอบผลลัพธ์และทำการปรับแต่งถ้าจำเป็น"
+      "step_by_step": "ติดตั้ง Skill ด้วยคำสั่ง npx skills add skills --all -g -y,ตรวจสอบว่า Skill ถูกติดตั้งในโฟลเดอร์ที่ Claude สามารถเข้าถึงได้,เปิด Claude แล้วเลือก Skill ที่ต้องการจากเมนูหรือสั่งงานโดยใช้คำสั่งเช่น \"ใช้ skill สร้างเอกสาร\",ตรวจสอบผลลัพธ์และทำการปรับแต่งถ้าจำเป็น"
     }
   },
   {
     "id": "2526d3aeeaafdd092d80e3d8a6ac133f",
-    "title": "DietrichGebert/ponytail",
+    "title": "ponytail",
     "platform": "GitHub",
     "author": "DietrichGebert",
     "url": "https://github.com/DietrichGebert/ponytail",
@@ -1349,7 +1845,7 @@
     "install_command": "npx skills add DietrichGebert/ponytail --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'DietrichGebert/ponytail' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add DietrichGebert/ponytail --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/DietrichGebert/ponytail",
     "summary": "Ponytail เป็นเครื่องมืออัตโนมัติสำหรับปรับปรุงโค้ด AI ให้สั้นลงและมีประสิทธิภาพสูงขึ้น เหมาะกับการพัฒนาแอปพลิเคชันที่ต้องการลดโค้ด, เวลา, ค่าใช้จ่าย และโทเคน; ควรใช้เมื่อมีโค้ดที่ซับซ้อนหรือมีความเสี่ยงสูง.",
-    "how_to_use": "1. รันคำสั่ง npx skills add DietrichGebert/ponytail --all -g -y 2. เรียกใช้ฟังก์ชัน Ponytail ใน AI agent ของคุณ.",
+    "how_to_use": "1. รันคำสั่ง npx skills add ponytail --all -g -y 2. เรียกใช้ฟังก์ชัน Ponytail ใน AI agent ของคุณ.",
     "benefits": "ใช้ Ponytail จะลดขนาดโค้ดและเวลาการประมวลผลได้ถึง 50% ทำให้ระบบทำงานเร็วและประหยัดทรัพยากร; ผลลัพธ์คือโค้ดที่สั้นลงแต่ยังคงทำงานได้ครบถ้วนและปลอดภัย.",
     "tags": [
       "AI",
@@ -1367,13 +1863,13 @@
   },
   {
     "id": "8ed11f9c07a08ee31c5f06faef39354a",
-    "title": "garrytan/gstack",
+    "title": "gstack",
     "platform": "GitHub",
     "author": "garrytan",
     "url": "https://github.com/garrytan/gstack",
     "repo_url": "https://github.com/garrytan/gstack",
     "category": "concept",
-    "category_label": "แนวคิด / วางแผน",
+    "category_label": "แนวคิด/วางแผน",
     "score": 8.3,
     "stars": 143304,
     "likes": 143304,
@@ -1383,7 +1879,7 @@
     "install_command": "npx skills add garrytan/gstack --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'garrytan/gstack' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add garrytan/gstack --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/garrytan/gstack",
     "summary": "ใช้เพื่อเลือกทักษะ gstack ที่เหมาะสมกับคำขอ เช่น การวางแผน การทบทวน QA การจัดส่ง เอกสาร ความปลอดภัย หรือการออกแบบ เหมาะกับนักพัฒนาที่ต้องจัดการหลายงานพร้อมกัน ควรใช้เมื่อมีคำขอหลายประเภทและต้องการการจัดเส้นทางอัตโนมัติ",
-    "how_to_use": "ติดตั้งด้วยคำสั่ง npx skills add garrytan/gstack --all -g -y แล้วเรียกใช้ gstack พร้อมคำอธิบายงาน",
+    "how_to_use": "ติดตั้งด้วยคำสั่ง npx skills add gstack --all -g -y แล้วเรียกใช้ gstack พร้อมคำอธิบายงาน",
     "benefits": "ดีกว่าการเลือกด้วยมือ เพราะลดเวลาคิดและลดข้อผิดพลาด การทำงานรวดเร็วขึ้น ทำให้กระบวนการพัฒนามีประสิทธิภาพและสอดคล้องกับขั้นตอนที่กำหนด",
     "tags": [
       "แนวคิด",
@@ -1396,18 +1892,18 @@
       "when_to_use": "ใช้เมื่อมีหลายทักษะ gstack ให้เลือกและต้องการลดขั้นตอนการตัดสินใจด้วยมือ",
       "without_vs_with": "ถ้าไม่ใช้: ต้องเลือกทักษะเองและอาจเสียเวลา คิดผิดพลาดได้สูงขึ้น การใช้: ระบบเลือกอัตโนมัติ ลดเวลาตัดสินใจและเพิ่มความแม่นยำ",
       "expected_results": "งานถูกจัดสรรอย่างถูกต้องตามประเภท ทำให้กระบวนการพัฒนามีความต่อเนื่องและประสิทธิภาพสูงขึ้น",
-      "step_by_step": "1. ติดตั้งทักษะด้วย npx skills add garrytan/gstack --all -g -y 2. รันคำสั่ง gstack พร้อมคำอธิบายงาน 3. ระบบจะเลือกและเรียกใช้งานทักษะย่อยที่เหมาะสม"
+      "step_by_step": "1. ติดตั้งทักษะด้วย npx skills add gstack --all -g -y 2. รันคำสั่ง gstack พร้อมคำอธิบายงาน 3. ระบบจะเลือกและเรียกใช้งานทักษะย่อยที่เหมาะสม"
     }
   },
   {
     "id": "36584af2f7390ffc8bc403fc56842993",
-    "title": "Leonxlnx/taste-skill",
+    "title": "taste-skill",
     "platform": "GitHub",
     "author": "Leonxlnx",
     "url": "https://github.com/Leonxlnx/taste-skill",
     "repo_url": "https://github.com/Leonxlnx/taste-skill",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 8.3,
     "stars": 124873,
     "likes": 124873,
@@ -1417,7 +1913,7 @@
     "install_command": "npx skills add Leonxlnx/taste-skill --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'Leonxlnx/taste-skill' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add Leonxlnx/taste-skill --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/Leonxlnx/taste-skill",
     "summary": "ชุดสกิลหลักด้านรสนิยมการออกแบบ Frontend (Taste Skill) ช่วยคุมมาตรฐานหน้าเว็บให้สะอาด สมดุล และระดับโปรดักชัน เหมาะกับงานสร้างเว็บและปรับโฉม UI ควรใช้เมื่อต้องการยกระดับงาน Frontend ให้ดูมืออาชีพ",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add Leonxlnx/taste-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'Leonxlnx/taste-skill' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add taste-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'taste-skill' กับงานของคุณ",
     "benefits": "ดีกว่าตอนปล่อยให้ AI ใช้สไตล์เริ่มต้นทั่วไปที่ดูซ้ำซาก เพราะได้ชุดกติกาที่บังคับความสมส่วนของขอบ สี ฟอนต์ และองค์ประกอบในทุกหน้าจอ",
     "tags": [
       "ตัดต่อ",
@@ -1430,12 +1926,12 @@
       "when_to_use": "ควรใช้ตั้งแต่เริ่มสร้างโปรเจกต์ Frontend หรือตอนวางเลย์เอาต์หน้าจอสำคัญ",
       "without_vs_with": "ตอนไม่ใช้: งานภาพมักดูเป็นบล็อกเดิมๆ และขาดความประณีต | เมื่อใช้สกิลนี้: ได้งานดีไซน์ที่ดูตั้งใจและสมดุลระดับมืออาชีพ",
       "expected_results": "เว็บไซต์ดูสวยทันสมัย คอมโพเนนต์เข้าชุดกัน และลดเวลาแต่ง CSS เองทีหลัง",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add Leonxlnx/taste-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'Leonxlnx/taste-skill'\n3. ติดตั้งลงเครื่องแล้วสั่งออกแบบเว็บโดยเรียกใช้สกิลจาก taste-skill"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add taste-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'taste-skill'\n3. ติดตั้งลงเครื่องแล้วสั่งออกแบบเว็บโดยเรียกใช้สกิลจาก taste-skill"
     }
   },
   {
     "id": "0d1bd25a3199bf22dba37c9f95546f3f",
-    "title": "addyosmani/agent-skills",
+    "title": "agent-skills",
     "platform": "GitHub",
     "author": "addyosmani",
     "url": "https://github.com/addyosmani/agent-skills",
@@ -1451,7 +1947,7 @@
     "install_command": "npx skills add addyosmani/agent-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'addyosmani/agent-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add addyosmani/agent-skills --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/addyosmani/agent-skills",
     "summary": "ชุดสกิลวิศวกรรมซอฟต์แวร์ระดับโปรดักชันจาก Addy Osmani ครอบคลุม 10 คำสั่งตามวงจรพัฒนาจริงตั้งแต่สเปกจนถึงการส่งมอบ เหมาะกับทีมและนักพัฒนาที่เน้นมาตรฐานวิศวกรอาวุโส ควรใช้คุมคุณภาพงานทุกเฟสของซอฟต์แวร์",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add addyosmani/agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'addyosmani/agent-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'agent-skills' กับงานของคุณ",
     "benefits": "ดีกว่าตอนสั่งงาน AI แบบไม่มีกรอบคุณภาพ สกิลนี้ฝังด่านตรวจคุณภาพ (Quality Gates) และวิธีทำงานแบบ Senior Engineer ทำให้ผลลัพธ์เสถียรและพลาดน้อยลงมาก",
     "tags": [
       "AI",
@@ -1464,18 +1960,18 @@
       "when_to_use": "ควรใช้ตั้งแต่เริ่มนิยามโจทย์ (/spec) ระหว่างลงมือเขียน ไปจนถึงการตรวจสอบก่อนปล่อยงาน",
       "without_vs_with": "ตอนไม่ใช้: AI อาจทำข้ามขั้นตอนสำคัญหรือหลุดมาตรฐานโปรดักชัน | เมื่อใช้สกิลนี้: มีกรอบตรวจสอบครบทุกเฟสอัตโนมัติ",
       "expected_results": "ได้ซอฟต์แวร์และโค้ดที่มีความน่าเชื่อถือสูง โครงสร้างชัดเจนตามหลักวิศวกรรม",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add addyosmani/agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'addyosmani/agent-skills'\n3. ติดตั้งแล้วเริ่มใช้คำสั่งตามระยะของงาน เช่น /spec ก่อนลงมือเขียนโค้ดจริง"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'agent-skills'\n3. ติดตั้งแล้วเริ่มใช้คำสั่งตามระยะของงาน เช่น /spec ก่อนลงมือเขียนโค้ดจริง"
     }
   },
   {
     "id": "be8acfaf11180d2a2c4da5ed4e8832e2",
-    "title": "pbakaus/impeccable",
+    "title": "impeccable",
     "platform": "GitHub",
     "author": "pbakaus",
     "url": "https://github.com/pbakaus/impeccable",
     "repo_url": "https://github.com/pbakaus/impeccable",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 8.3,
     "stars": 121115,
     "likes": 121115,
@@ -1485,7 +1981,7 @@
     "install_command": "npx skills add pbakaus/impeccable --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'pbakaus/impeccable' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add pbakaus/impeccable --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/pbakaus/impeccable",
     "summary": "ใช้เพื่อปรับปรุงและตรวจสอบโค้ดที่สร้างโดย AI ให้มีคุณภาพสูงและสวยงาม เหมาะสำหรับนักพัฒนาที่ใช้ AI ในการเขียนโค้ดและต้องการความแม่นยำ",
-    "how_to_use": "ติดตั้งด้วยคำสั่ง npx skills add pbakaus/impeccable --all -g -y แล้วรัน /impeccable init ใน agent ของคุณ",
+    "how_to_use": "ติดตั้งด้วยคำสั่ง npx skills add impeccable --all -g -y แล้วรัน /impeccable init ใน agent ของคุณ",
     "benefits": "ช่วยลดข้อผิดพลาดและสลอปของ AI ก่อนปล่อยสู่ production ได้อย่างรวดเร็ว ผลลัพธ์คือโค้ดที่สะอาดและพร้อมใช้งาน",
     "tags": [
       "ตัดต่อ",
@@ -1503,7 +1999,7 @@
   },
   {
     "id": "e596fc31d0dc4f76944587ed134a714f",
-    "title": "paperclipai/paperclip",
+    "title": "paperclip",
     "platform": "GitHub",
     "author": "paperclipai",
     "url": "https://github.com/paperclipai/paperclip",
@@ -1519,7 +2015,7 @@
     "install_command": "npx skills add paperclipai/paperclip --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'paperclipai/paperclip' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add paperclipai/paperclip --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/paperclipai/paperclip",
     "summary": "Paperclip เป็นแอปโอเพ่นซอร์สที่ช่วยจัดการและควบคุมทีม AI agent ในงานธุรกิจได้อย่างมีประสิทธิภาพ ใช้งานได้ทั้งในองค์กรขนาดเล็กและใหญ่ สามารถตั้งเป้าหมาย กำหนดโมเดล และติดตามค่าใช้จ่ายจากแดชบอร์ดเดียว",
-    "how_to_use": "1. ติดตั้งด้วยคำสั่ง npx skills add paperclipai/paperclip --all -g -y 2. เปิดเว็บ UI ของ Paperclip และสร้างองค์กร พร้อมเพิ่ม AI agent ตามความต้องการ",
+    "how_to_use": "1. ติดตั้งด้วยคำสั่ง npx skills add paperclip --all -g -y 2. เปิดเว็บ UI ของ Paperclip และสร้างองค์กร พร้อมเพิ่ม AI agent ตามความต้องการ",
     "benefits": "เมื่อใช้ Paperclip จะได้การจัดการงานแบบรวมศูนย์ ลดความซับซ้อนของการประสานงานระหว่าง AI agent และผู้ใช้ โดยไม่ต้องพัฒนาโครงสร้างพื้นฐานเอง ผลลัพธ์คือการทำงานเร็วขึ้นและควบคุมต้นทุนได้ดีกว่าเมื่อใช้วิธีเดิม",
     "tags": [
       "AI",
@@ -1537,7 +2033,7 @@
   },
   {
     "id": "f08d8cf2c7baf95fd61fd19a3441e4e4",
-    "title": "thedotmack/claude-mem",
+    "title": "claude-mem",
     "platform": "GitHub",
     "author": "thedotmack",
     "url": "https://github.com/thedotmack/claude-mem",
@@ -1553,7 +2049,7 @@
     "install_command": "npx skills add thedotmack/claude-mem --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'thedotmack/claude-mem' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add thedotmack/claude-mem --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/thedotmack/claude-mem",
     "summary": "Claude-Mem ทำให้เอเจนต์ AI จำข้อมูลระหว่างเซสชันได้ ไม่ต้องเริ่มจากศูนย์ทุกครั้ง เหมาะกับงานที่ต้องอ้างอิงข้อมูลเก่า เช่น การสนทนาต่อเนื่องหรือการทำงานอัตโนมัติที่ต้องใช้ประวัติ ควรใช้เมื่อต้องการความต่อเนื่องและความแม่นยำของผลลัพธ์",
-    "how_to_use": "รันคำสั่ง npx skills add thedotmack/claude-mem --all -g -y แล้วเริ่มใช้งานเอเจนต์ตามปกติ",
+    "how_to_use": "รันคำสั่ง npx skills add claude-mem --all -g -y แล้วเริ่มใช้งานเอเจนต์ตามปกติ",
     "benefits": "การใช้ Claude-Mem ลดการอ่านซ้ำข้อมูลเดิม ทำให้เวลาตอบสนองเร็วขึ้นและผลลัพธ์สอดคล้องกับบริบทก่อนหน้า ได้ผลลัพธ์ที่ต่อเนื่องและแม่นยำมากขึ้น",
     "tags": [
       "AI",
@@ -1571,13 +2067,13 @@
   },
   {
     "id": "717af6605a957a5cd4e003a1f727b28f",
-    "title": "tt-a1i/archify",
+    "title": "archify",
     "platform": "GitHub",
     "author": "tt-a1i",
     "url": "https://github.com/tt-a1i/archify",
     "repo_url": "https://github.com/tt-a1i/archify",
     "category": "concept",
-    "category_label": "แนวคิด / วางแผน",
+    "category_label": "แนวคิด/วางแผน",
     "score": 8.3,
     "stars": 102685,
     "likes": 102685,
@@ -1587,7 +2083,7 @@
     "install_command": "npx skills add tt-a1i/archify --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'tt-a1i/archify' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add tt-a1i/archify --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/tt-a1i/archify",
     "summary": "Archify ช่วยแปลงไอเดียหรือโค้ดเป็นแผนภาพอินเตอร์แอคทีฟหรือหน้าเว็บเดียวได้ 10 แบบของแผนภาพ รวมถึงวิเคราะห์สถาปัตยกรรมและสร้างวิดีโอสรุปได้อย่างง่ายดาย เหมาะกับนักพัฒนาที่ต้องการสื่อสารโครงสร้างระบบหรือแผนงานให้ชัดเจน และใช้เมื่อมีข้อมูลที่ต้องการอธิบายหรือทำความเข้าใจเร็ว",
-    "how_to_use": "1. ติดตั้งด้วยคำสั่ง `npx skills add tt-a1i/archify --all -g -y` 2. ส่งคำอธิบายหรือโค้ดไปยัง AI แล้วเลือกประเภทแผนภาพที่ต้องการ",
+    "how_to_use": "1. ติดตั้งด้วยคำสั่ง `npx skills add archify --all -g -y` 2. ส่งคำอธิบายหรือโค้ดไปยัง AI แล้วเลือกประเภทแผนภาพที่ต้องการ",
     "benefits": "โดยไม่ใช้ Archify การอธิบายระบบจะต้องใช้ข้อความหรือไฟล์ภาพที่ไม่สามารถแก้ไขได้ ทำให้สื่อสารช้าและผิดพลาดได้สูง ส่วนใช้ Archify จะได้แผนภาพที่แก้ไขได้ทันที เพิ่มความเข้าใจและลดเวลาการประชุม",
     "tags": [
       "แนวคิด",
@@ -1600,12 +2096,12 @@
       "when_to_use": "ใช้เมื่อเริ่มต้นโปรเจกต์เพื่อสร้างแผนภาพแนวคิด หรือเมื่อมีโค้ดฐานใหญ่ที่ต้องอธิบายให้ผู้ร่วมทีมเห็นภาพรวมได้อย่างชัดเจน",
       "without_vs_with": "ถ้าไม่มี Archify จะต้องเขียนเอกสารและวาดแผนภาพด้วยมือ ทำให้เสียเวลาและอาจเกิดความสับสน ขณะที่ใช้ Archify สร้างแผนภาพได้ทันทีและสามารถแก้ไขแบบอินเตอร์แอคทีฟ",
       "expected_results": "ได้ไฟล์ HTML หรือวิดีโอสรุปที่สามารถเปิดในเว็บเบราว์เซอร์ได้ทันที ผู้ใช้สามารถโต้ตอบกับแผนภาพ เพิ่มข้อความหรือเปลี่ยนรูปแบบได้ตามต้องการ ทำให้สื่อสารข้อมูลได้ชัดเจนและรวดเร็ว",
-      "step_by_step": "ติดตั้งสกิลด้วย `npx skills add tt-a1i/archify --all -g -y`,ส่งข้อความหรือโค้ดผ่าน AI เช่น \"สร้างแผนภาพ UML ของระบบจัดการสต็อก\",เลือกประเภทแผนภาพและตั้งค่าตัวเลือก (สี, ขนาด, สไตล์),ดาวน์โหลดหรือแชร์ลิงก์ HTML ให้ทีม"
+      "step_by_step": "ติดตั้งสกิลด้วย `npx skills add archify --all -g -y`,ส่งข้อความหรือโค้ดผ่าน AI เช่น \"สร้างแผนภาพ UML ของระบบจัดการสต็อก\",เลือกประเภทแผนภาพและตั้งค่าตัวเลือก (สี, ขนาด, สไตล์),ดาวน์โหลดหรือแชร์ลิงก์ HTML ให้ทีม"
     }
   },
   {
     "id": "5551190cc564c3d4243b427636a1f6e3",
-    "title": "Egonex-AI/Understand-Anything",
+    "title": "Understand-Anything",
     "platform": "GitHub",
     "author": "Egonex-AI",
     "url": "https://github.com/Egonex-AI/Understand-Anything",
@@ -1621,7 +2117,7 @@
     "install_command": "npx skills add Egonex-AI/Understand-Anything --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'Egonex-AI/Understand-Anything' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add Egonex-AI/Understand-Anything --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/Egonex-AI/Understand-Anything",
     "summary": "ใช้สร้างกราฟความรู้จากโค้ดฐานหรือเอกสาร ทำให้ค้นหาและถามตอบได้แบบอินเทอร์แอคทีฟ เหมาะกับโปรเจกต์ขนาดใหญ่หรือทีมใหม่ที่ต้องเข้าใจโค้ดเร็ว",
-    "how_to_use": "ติดตั้งด้วย npx skills add Egonex-AI/Understand-Anything --all -g -y แล้วเรียกใช้งานผ่าน Claude Code",
+    "how_to_use": "ติดตั้งด้วย npx skills add Understand-Anything --all -g -y แล้วเรียกใช้งานผ่าน Claude Code",
     "benefits": "ดีกว่าการอ่านไฟล์และค้นหาเอง ช่วยลดเวลาการเรียนรู้และเพิ่มประสิทธิภาพการทำงาน",
     "tags": [
       "AI",
@@ -1639,7 +2135,7 @@
   },
   {
     "id": "f24de54ab6910e8c321d85ea5e6f18e7",
-    "title": "code-yeongyu/oh-my-openagent",
+    "title": "oh-my-openagent",
     "platform": "GitHub",
     "author": "code-yeongyu",
     "url": "https://github.com/code-yeongyu/oh-my-openagent",
@@ -1673,13 +2169,13 @@
   },
   {
     "id": "7344796a1c663646d9808a413a08192c",
-    "title": "coreyhaines31/marketingskills",
+    "title": "marketingskills",
     "platform": "GitHub",
     "author": "coreyhaines31",
     "url": "https://github.com/coreyhaines31/marketingskills",
     "repo_url": "https://github.com/coreyhaines31/marketingskills",
     "category": "web",
-    "category_label": "ทำเว็บ & แอป",
+    "category_label": "ทำเว็บ",
     "score": 8.3,
     "stars": 64071,
     "likes": 64071,
@@ -1689,7 +2185,7 @@
     "install_command": "npx skills add coreyhaines31/marketingskills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'coreyhaines31/marketingskills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add coreyhaines31/marketingskills --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/coreyhaines31/marketingskills",
     "summary": "คลังสกิลการตลาดดิจิทัลสำหรับ AI ครอบคลุมการปรับอัตราการคลิก (CRO), เขียนคำโฆษณา, SEO, วิเคราะห์ข้อมูล และ Growth เหมาะกับงานทำเว็บประชาสัมพันธ์และเพจกิจกรรม ควรใช้เมื่ออยากปรับข้อความและหน้าเว็บให้น่าสนใจขึ้น",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add coreyhaines31/marketingskills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'coreyhaines31/marketingskills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add marketingskills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'marketingskills' กับงานของคุณ",
     "benefits": "ดีกว่าการให้ AI แต่งข้อความโฆษณาลอยๆ เพราะใช้กรอบคิดด้าน Conversion, SEO และการสื่อสารแบบนักการตลาดสายเทคนิคที่เน้นผลลัพธ์วัดได้จริง",
     "tags": [
       "ทำเว็บ",
@@ -1702,12 +2198,12 @@
       "when_to_use": "ควรใช้ตอนเขียนข้อความหน้าแรก ปรับหัวข้อให้คนคลิก หรือตรวจสอบจุดที่ผู้ชมอาจกดปิดเว็บหนี",
       "without_vs_with": "ตอนไม่ใช้: ข้อความยาวเยิ่นเย้อ ขาดจุดขายและไม่ติด SEO | เมื่อใช้สกิลนี้: ได้คำโปรยกระชับ ตรงจุด และติดค้นหาง่ายขึ้น",
       "expected_results": "หน้าเว็บและข้อความประชาสัมพันธ์สื่อสารทรงพลังขึ้น ช่วยเพิ่มคนสนใจและกดใช้งานจริง",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add coreyhaines31/marketingskills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'coreyhaines31/marketingskills'\n3. ส่งลิงก์หรือข้อความหน้าเว็บให้ AI ช่วยวิจารณ์และปรับปรุงด้วยกรอบการตลาดในคลังนี้"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add marketingskills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'marketingskills'\n3. ส่งลิงก์หรือข้อความหน้าเว็บให้ AI ช่วยวิจารณ์และปรับปรุงด้วยกรอบการตลาดในคลังนี้"
     }
   },
   {
     "id": "ee7d6f2f5cec7fb9144bf06168941bcb",
-    "title": "ayghri/i-have-adhd",
+    "title": "i-have-adhd",
     "platform": "GitHub",
     "author": "ayghri",
     "url": "https://github.com/ayghri/i-have-adhd",
@@ -1723,7 +2219,7 @@
     "install_command": "npx skills add ayghri/i-have-adhd --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'ayghri/i-have-adhd' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add ayghri/i-have-adhd --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/ayghri/i-have-adhd",
     "summary": "สกิลปรับสไตล์การตอบของ AI ให้สั้น กระชับ แบ่งขั้นชัดเจน อ่านแล้วไม่ท่วมสายตา (ออกแบบมาเพื่อคนสมาธิสั้นแต่ดีสำหรับทุกคน) เหมาะกับคนชอบคำตอบตรงประเด็น ควรใช้เมื่อเบื่อคำตอบยืดยาวอ่านไม่จบ",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add ayghri/i-have-adhd --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'ayghri/i-have-adhd' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add i-have-adhd --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'i-have-adhd' กับงานของคุณ",
     "benefits": "ช่วยตัดความน้ำท่วมทุ่งและกำแพงตัวอักษรขนาดใหญ่ของ AI ออกหมด ทำให้อ่านปุ๊บรู้ทันทีว่าต้องทำขั้นไหนก่อนโดยไม่ล้า",
     "tags": [
       "AI",
@@ -1736,12 +2232,12 @@
       "when_to_use": "ควรเปิดใช้เมื่อรู้สึกว่า AI ตอบยาวเกินไปจนจับใจความยากหรืองงลำดับการทำงาน",
       "without_vs_with": "ตอนไม่ใช้: AI อธิบายยาวเหยียดหลายย่อหน้าจนหมดสมาธิ | เมื่อใช้สกิลนี้: ได้สรุปเป็นข้อๆ สั้น คม และทำตามได้ทันที",
       "expected_results": "ทำงานร่วมกับ AI ได้เร็วขึ้น ไม่หลงประเด็น และลดอาการล้าจากการอ่านคำอธิบายยาวๆ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add ayghri/i-have-adhd --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'ayghri/i-have-adhd'\n3. ติดตั้งลง Global แล้วสั่งใช้งานเมื่อต้องการคำอธิบายและการเดินงานแบบสั้นกระชับ"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add i-have-adhd --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'i-have-adhd'\n3. ติดตั้งลง Global แล้วสั่งใช้งานเมื่อต้องการคำอธิบายและการเดินงานแบบสั้นกระชับ"
     }
   },
   {
     "id": "bf559441b24d3589098e6fff38c73cd7",
-    "title": "K-Dense-AI/scientific-agent-skills",
+    "title": "scientific-agent-skills",
     "platform": "GitHub",
     "author": "K-Dense-AI",
     "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
@@ -1757,7 +2253,7 @@
     "install_command": "npx skills add K-Dense-AI/scientific-agent-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'K-Dense-AI/scientific-agent-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add K-Dense-AI/scientific-agent-skills --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/K-Dense-AI/scientific-agent-skills",
     "summary": "คลังสกิลด้านวิทยาศาสตร์และงานวิจัยขนาดใหญ่ ครอบคลุมการสืบค้นเอกสารวิชาการ วิเคราะห์ข้อมูลสถิติ ชีวสารสนเทศ เคมี และเขียนเปเปอร์ เหมาะกับงานโครงงานวิทย์ฯ และวิจัย ควรใช้เมื่อต้องการให้ AI ช่วยวิเคราะห์ข้อมูลเชิงวิชาการอย่างเคร่งครัด",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add K-Dense-AI/scientific-agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'K-Dense-AI/scientific-agent-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add scientific-agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'scientific-agent-skills' กับงานของคุณ",
     "benefits": "ดีกว่าการใช้ AI ตอบวิทยาศาสตร์แบบทั่วไปซึ่งมักมั่วข้อมูลหรือสูตรคำนวณ สกิลนี้วางมาตรฐานการตรวจสอบแหล่งอ้างอิงและไลบรารีวิจัยเฉพาะทางให้แม่นยำ",
     "tags": [
       "AI",
@@ -1770,12 +2266,12 @@
       "when_to_use": "ควรใช้ตอนสืบค้นงานวิจัย วิเคราะห์ผลทดลอง หรือเตรียมเอกสารและกราฟเชิงวิชาการ",
       "without_vs_with": "ตอนไม่ใช้: เสี่ยงเจอข้อมูลอ้างอิงปลอมหรือการคำนวณที่ไม่ครบสมมติฐาน | เมื่อใช้สกิลนี้: ได้วิธีวิเคราะห์ตามระเบียบวิธีวิจัย",
       "expected_results": "ได้บทวิเคราะห์ข้อมูล กราฟ และสรุปงานวิจัยที่น่าเชื่อถือและนำไปอ้างอิงต่อได้",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add K-Dense-AI/scientific-agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'K-Dense-AI/scientific-agent-skills'\n3. ติดตั้งแล้วมอบไฟล์ข้อมูลทดลองหรือหัวข้องานวิจัยให้ AI ช่วยวิเคราะห์ทีละขั้น"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add scientific-agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'scientific-agent-skills'\n3. ติดตั้งแล้วมอบไฟล์ข้อมูลทดลองหรือหัวข้องานวิจัยให้ AI ช่วยวิเคราะห์ทีละขั้น"
     }
   },
   {
     "id": "1ae169fb23a902a770b4e06de446aaa5",
-    "title": "mattpocock/skills",
+    "title": "skills",
     "platform": "GitHub",
     "author": "mattpocock",
     "url": "https://github.com/mattpocock/skills",
@@ -1791,7 +2287,7 @@
     "install_command": "npx skills add mattpocock/skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'mattpocock/skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add mattpocock/skills --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/mattpocock/skills",
     "summary": "ชุดสกิลสำหรับวิศวกรจริงที่ช่วยอัตโนมัติขั้นตอนต่าง ๆ ในการพัฒนาแอปพลิเคชัน ใช้ได้กับทุกโมเดลและภาษาต่าง ๆ เหมาะกับนักพัฒนาที่ต้องการลดเวลาการทำงานซ้ำ ๆ และเพิ่มความแม่นยำในการทำงาน",
-    "how_to_use": "1. รันคำสั่งติดตั้ง `npx skills add mattpocock/skills --all -g -y` 2. แก้ไขไฟล์ที่คัดลอกเข้ามาในโปรเจกต์ตามต้องการ",
+    "how_to_use": "1. รันคำสั่งติดตั้ง `npx skills add skills --all -g -y` 2. แก้ไขไฟล์ที่คัดลอกเข้ามาในโปรเจกต์ตามต้องการ",
     "benefits": "เมื่อใช้สกิลนี้คุณจะได้โค้ดที่สั้นกว่าและทำงานได้เร็วขึ้น ไม่ต้องเขียนสคริปต์เองจากศูนย์ ทำให้ลดข้อผิดพลาดและเพิ่มประสิทธิภาพในการพัฒนา",
     "tags": [
       "AI",
@@ -1809,7 +2305,7 @@
   },
   {
     "id": "c3257d531a3c4d8943e81b60e8f94a95",
-    "title": "obra/superpowers",
+    "title": "superpowers",
     "platform": "GitHub",
     "author": "obra",
     "url": "https://github.com/obra/superpowers",
@@ -1825,7 +2321,7 @@
     "install_command": "npx skills add obra/superpowers --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'obra/superpowers' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add obra/superpowers --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/obra/superpowers",
     "summary": "ชุดสกิลพัฒนาซอฟต์แวร์ครบวงจรสำหรับเอเย่นต์ AI ตั้งแต่ระดมสมอง วางแผน ใช้ Git Worktrees เขียนแบบ TDD ไปจนถึงตรวจโค้ด เหมาะกับการทำโปรเจกต์จริงจัง ควรใช้เป็นระบบทำงานหลักของทีมและเอเย่นต์",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add obra/superpowers --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'obra/superpowers' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add superpowers --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'superpowers' กับงานของคุณ",
     "benefits": "ต่างจากตอนสั่ง AI ลุยโค้ดตรงๆ ที่มักขาดขั้นตอนตรวจสอบ สกิลชุดนี้วางเวิร์กโฟลว์มาตรฐานที่เชื่อมทุกขั้นเข้าด้วยกัน ช่วยให้ AI ทำงานมีวินัยเหมือนวิศวกรมืออาชีพ",
     "tags": [
       "AI",
@@ -1838,18 +2334,18 @@
       "when_to_use": "ควรใช้ตั้งแต่เริ่มต้นวางไอเดียโปรเจกต์ใหม่ไปจนถึงรอบตรวจแก้และส่งงาน",
       "without_vs_with": "ตอนไม่ใช้: AI อาจข้ามการวางแผน ข้ามเทสต์ และแก้โค้ดมั่วเมื่อเจอปัญหา | เมื่อใช้สกิลนี้: มีขั้นตอนบังคับตรวจสอบคุณภาพครบทุกจุด",
       "expected_results": "ได้งานพัฒนาที่นิ่ง มีแผน มีเทสต์ยืนยัน และลดความเสี่ยงพังเมื่อขึ้นโปรดักชัน",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add obra/superpowers --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'obra/superpowers'\n3. ติดตั้งแล้วเรียกใช้สกิลตามเฟสงาน เช่น brainstorming ก่อนเขียนแผน แล้วส่งต่อให้ executing-plans"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add superpowers --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'superpowers'\n3. ติดตั้งแล้วเรียกใช้สกิลตามเฟสงาน เช่น brainstorming ก่อนเขียนแผน แล้วส่งต่อให้ executing-plans"
     }
   },
   {
     "id": "a90d342e2181a92761dda9340af4081e",
-    "title": "affaan-m/ECC",
+    "title": "ECC",
     "platform": "GitHub",
     "author": "affaan-m",
     "url": "https://github.com/affaan-m/ECC",
     "repo_url": "https://github.com/affaan-m/ECC",
     "category": "concept",
-    "category_label": "แนวคิด / วางแผน",
+    "category_label": "แนวคิด/วางแผน",
     "score": 8.3,
     "stars": 315474,
     "likes": 315474,
@@ -1872,12 +2368,12 @@
       "when_to_use": "ควรใช้เมื่อต้องเริ่มโครงการใหม่หรือเมื่อต้องรีวิวและปรับปรุงแผนงานที่มีอยู่แล้ว เพื่อให้ทุกคนเห็นภาพรวมเดียวกัน",
       "without_vs_with": "ไม่มี ECC ทีมอาจทำงานแบบกระจัดกระจายและสื่อสารไม่ตรงกัน เมื่อใช้ ECC ทุกคนจะเห็นโครงสร้างเดียวกันและทำงานตามขั้นตอนที่กำหนด",
       "expected_results": "หลังใช้ ECC จะได้แผนงานที่เป็นระบบ, ความคืบหน้าติดตามง่าย, และการตัดสินใจที่เร็วขึ้น",
-      "step_by_step": "1. ติดตั้งด้วย npx skills add affaan-m/ECC --all -g -y 2. รันคำสั่ง setup เพื่อกำหนดโครงการ 3. เพิ่มไอเดียและกำหนดขั้นตอนในไฟล์ ECC"
+      "step_by_step": "1. ติดตั้งด้วย npx skills add ECC --all -g -y 2. รันคำสั่ง setup เพื่อกำหนดโครงการ 3. เพิ่มไอเดียและกำหนดขั้นตอนในไฟล์ ECC"
     }
   },
   {
     "id": "39ec5846ae4b961707f4689fd7b00195",
-    "title": "multica-ai/andrej-karpathy-skills",
+    "title": "andrej-karpathy-skills",
     "platform": "GitHub",
     "author": "multica-ai",
     "url": "https://github.com/multica-ai/andrej-karpathy-skills",
@@ -1893,7 +2389,7 @@
     "install_command": "npx skills add multica-ai/andrej-karpathy-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'multica-ai/andrej-karpathy-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add multica-ai/andrej-karpathy-skills --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/multica-ai/andrej-karpathy-skills",
     "summary": "ชุดกติกาแนวคิดวิศวกรรมสไตล์ Andrej Karpathy เพื่อคุม AI ให้คิดให้รอบคอบก่อนเขียน โค้ดเรียบง่าย แก้เฉพาะจุด และตรวจผลชัดเจน เหมาะกับการคุมคุณภาพโค้ดที่ AI สร้าง ควรใช้ในทุกโปรเจกต์ที่ไม่อยากให้โค้ดรก",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add multica-ai/andrej-karpathy-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'multica-ai/andrej-karpathy-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add andrej-karpathy-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'andrej-karpathy-skills' กับงานของคุณ",
     "benefits": "ช่วยแก้นิสัยยอดฮิตของ AI อย่างการเดาสุ่ม แก้ไฟล์เกินจำเป็น หรือสร้างโครงสร้างซับซ้อนเกินเหตุ ทำให้ได้โค้ดที่กระชับ สะอาด และไว้ใจได้มากขึ้น",
     "tags": [
       "AI",
@@ -1906,18 +2402,18 @@
       "when_to_use": "ควรติดตั้งติดเครื่องไว้ใช้งานตลอดเวลา โดยเฉพาะตอนแก้โค้ดเดิมหรือรีแฟกเตอร์",
       "without_vs_with": "ตอนไม่ใช้: AI มักแอบเปลี่ยนโค้ดส่วนอื่นที่ไม่เกี่ยวข้องหรือเพิ่มความซับซ้อน | เมื่อใช้สกิลนี้: AI จะถามย้ำเมื่อไม่แน่ใจและเขียนเท่าที่จำเป็นจริง",
       "expected_results": "Diff โค้ดสะอาด อ่านรีวิวง่าย ไม่สร้างขยะส่วนเกินในโปรเจกต์",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add multica-ai/andrej-karpathy-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'multica-ai/andrej-karpathy-skills'\n3. ติดตั้งลง Global แล้วให้ AI อ้างอิงหลักการก่อนลงมือแก้โค้ดใดๆ"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add andrej-karpathy-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'andrej-karpathy-skills'\n3. ติดตั้งลง Global แล้วให้ AI อ้างอิงหลักการก่อนลงมือแก้โค้ดใดๆ"
     }
   },
   {
     "id": "ab2a47c969d424c68727d6b7b0ad7da6",
-    "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "title": "ui-ux-pro-max-skill",
     "platform": "GitHub",
     "author": "nextlevelbuilder",
     "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
     "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
     "category": "web",
-    "category_label": "ทำเว็บ & แอป",
+    "category_label": "ทำเว็บ",
     "score": 8.3,
     "stars": 157801,
     "likes": 157801,
@@ -1927,7 +2423,7 @@
     "install_command": "npx skills add nextlevelbuilder/ui-ux-pro-max-skill --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'nextlevelbuilder/ui-ux-pro-max-skill' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
     "summary": "สกิลฐานความรู้ด้าน UI/UX ระดับโปร มีคลังสไตล์การออกแบบ คู่สี คู่ฟอนต์ กฎ UX และรูปแบบกราฟพร้อมใช้สำหรับเว็บและมือถือ เหมาะกับทุกงานออกแบบอินเทอร์เฟซ ควรใช้เมื่อต้องการความเนี้ยบทั้งความสวยงามและความอ่านง่าย",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'nextlevelbuilder/ui-ux-pro-max-skill' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add ui-ux-pro-max-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'ui-ux-pro-max-skill' กับงานของคุณ",
     "benefits": "ต่างจากตอนให้ AI เดาออกแบบเองตามใจชอบ สกิลนี้มีโปรไฟล์สี ฟอนต์ และแนวทาง Accessibility ที่ค้นหาได้แม่นยำ ทำให้ UI สวยลงตัวและถูกต้องตามหลักสากล",
     "tags": [
       "ทำเว็บ",
@@ -1940,18 +2436,18 @@
       "when_to_use": "ควรใช้ตอนวางระบบดีไซน์ เลือกโทนสี ฟอนต์ หรือปรับแก้หน้าจอที่ยังดูไม่เข้าที่",
       "without_vs_with": "ตอนไม่ใช้: สีเพี้ยน คอนทราสต์อ่านยาก และเลย์เอาต์ไม่สม่ำเสมอ | เมื่อใช้สกิลนี้: ได้คู่มือโทนสี สัดส่วน และองค์ประกอบ UI ที่สมดุลระดับมืออาชีพ",
       "expected_results": "ได้ระบบ UI/UX ที่ดูน่าเชื่อถือ อ่านง่าย รองรับมือถือ/เดสก์ท็อปครบถ้วน",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'nextlevelbuilder/ui-ux-pro-max-skill'\n3. พิมพ์ประเภทแอปหรือเว็บที่ทำแล้วสั่งให้ค้นหาสไตล์/คู่สีจาก ui-ux-pro-max ก่อนลงมือโค้ด"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add ui-ux-pro-max-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'ui-ux-pro-max-skill'\n3. พิมพ์ประเภทแอปหรือเว็บที่ทำแล้วสั่งให้ค้นหาสไตล์/คู่สีจาก ui-ux-pro-max ก่อนลงมือโค้ด"
     }
   },
   {
     "id": "68a6c284cff5d61970c1e601324f1c77",
-    "title": "Graphify-Labs/graphify",
+    "title": "graphify",
     "platform": "GitHub",
     "author": "Graphify-Labs",
     "url": "https://github.com/Graphify-Labs/graphify",
     "repo_url": "https://github.com/Graphify-Labs/graphify",
     "category": "concept",
-    "category_label": "แนวคิด / วางแผน",
+    "category_label": "แนวคิด/วางแผน",
     "score": 8.3,
     "stars": 156395,
     "likes": 156395,
@@ -1961,7 +2457,7 @@
     "install_command": "npx skills add Graphify-Labs/graphify --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'Graphify-Labs/graphify' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add Graphify-Labs/graphify --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/Graphify-Labs/graphify",
     "summary": "สกิลแปลงโค้ด เอกสาร Markdown รูปภาพ และวิดีโอทั้งโปรเจกต์ให้เป็นแผนภาพความรู้ (Knowledge Graph) ให้ AI ค้นเชื่อมโยงได้แม่นยำ เหมาะกับโปรเจกต์ใหญ่ข้อมูลเยอะ ควรใช้เมื่ออยากให้ AI เข้าใจภาพรวมทั้งคลังเอกสาร",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add Graphify-Labs/graphify --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'Graphify-Labs/graphify' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add graphify --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'graphify' กับงานของคุณ",
     "benefits": "ดีกว่าตอนปล่อยให้ AI นั่งค้นหาข้อความทีละไฟล์แบบสุ่ม สกิลนี้ช่วยสรุปความสัมพันธ์ระหว่างไฟล์และแนวคิดเป็นกราฟ ทำให้อ้างอิงข้ามไฟล์ได้ครบและแม่นยำขึ้น",
     "tags": [
       "แนวคิด",
@@ -1974,12 +2470,12 @@
       "when_to_use": "ควรใช้เมื่อเพิ่งเปิดโปรเจกต์ใหม่ที่ไฟล์เยอะ หรือก่อนถามคำถามที่ต้องเชื่อมหลายไฟล์เข้าด้วยกัน",
       "without_vs_with": "ตอนไม่ใช้: AI อาจอ่านไม่ครบแล้วพลาดความเชื่อมโยงสำคัญ | เมื่อใช้สกิลนี้: ค้นหาและตอบโดยอิงความสัมพันธ์ทั้งโปรเจกต์ได้ตรงจุด",
       "expected_results": "AI เข้าใจโครงสร้างความสัมพันธ์ของไฟล์และเอกสารทั้งหมด ช่วยวิเคราะห์และตอบคำถามได้ลึกขึ้น",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add Graphify-Labs/graphify --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'Graphify-Labs/graphify'\n3. ติดตั้งลงเครื่องแล้วเรียก /graphify บนโฟลเดอร์งานเพื่อสร้างกราฟความสัมพันธ์"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add graphify --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'graphify'\n3. ติดตั้งลงเครื่องแล้วเรียก /graphify บนโฟลเดอร์งานเพื่อสร้างกราฟความสัมพันธ์"
     }
   },
   {
     "id": "46405393d4f50fd78d58d44952eb2991",
-    "title": "Shubhamsaboo/awesome-llm-apps",
+    "title": "awesome-llm-apps",
     "platform": "GitHub",
     "author": "Shubhamsaboo",
     "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
@@ -1995,7 +2491,7 @@
     "install_command": "npx skills add Shubhamsaboo/awesome-llm-apps --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'Shubhamsaboo/awesome-llm-apps' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add Shubhamsaboo/awesome-llm-apps --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/Shubhamsaboo/awesome-llm-apps",
     "summary": "คลังรวมโปรเจกต์ AI Agents และแอป RAG โอเพนซอร์สกว่า 100 ตัวอย่างพร้อมโค้ดที่ทดสอบรันได้จริง รองรับทั้ง Claude, Gemini, GPT และโมเดล Local เหมาะกับคนที่อยากเห็นตัวอย่างการสร้างเอเย่นต์จริง ควรใช้ตอนหาไอเดียหรือโค้ดตั้งต้นสร้างระบบ AI",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add Shubhamsaboo/awesome-llm-apps --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'Shubhamsaboo/awesome-llm-apps' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add awesome-llm-apps --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'awesome-llm-apps' กับงานของคุณ",
     "benefits": "ประหยัดเวลาลองผิดลองถูกหลายสัปดาห์เมื่อเทียบกับการเริ่มจากศูนย์ เพราะมีสถาปัตยกรรม AI ยอดนิยมให้ศึกษาและนำโค้ดไปต่อยอดได้ฟรีทันที",
     "tags": [
       "AI",
@@ -2008,18 +2504,18 @@
       "when_to_use": "ควรใช้เมื่ออยากหาแม่แบบสถาปัตยกรรม AI ที่ทดสอบแล้วว่าทำงานได้จริงบนหลากหลายโมเดล",
       "without_vs_with": "ตอนไม่ใช้: ต้องค้นบทความกระจัดกระจายและเสี่ยงเจอโค้ดที่รันไม่ผ่าน | เมื่อใช้แหล่งนี้: ได้โค้ดตัวอย่างที่คัดมาแล้วพร้อมต่อยอดได้ไว",
       "expected_results": "เข้าใจวิธีประกอบร่างเอเย่นต์และ RAG หลากหลายรูปแบบ พร้อมตัวอย่างนำไปปรับใช้ได้ทันที",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add Shubhamsaboo/awesome-llm-apps --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'Shubhamsaboo/awesome-llm-apps'\n3. เปิดหน้าคลังตามหมวดหมู่ที่สนใจ หรือส่งลิงก์ให้ Chat AI ช่วยอธิบายโครงสร้างของแอปตัวอย่าง"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add awesome-llm-apps --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'awesome-llm-apps'\n3. เปิดหน้าคลังตามหมวดหมู่ที่สนใจ หรือส่งลิงก์ให้ Chat AI ช่วยอธิบายโครงสร้างของแอปตัวอย่าง"
     }
   },
   {
     "id": "643fdf78ac225bf9952f3be6088912ee",
-    "title": "Vincentwei1021/video-shotcraft",
+    "title": "video-shotcraft",
     "platform": "GitHub",
     "author": "Vincentwei1021",
     "url": "https://github.com/Vincentwei1021/video-shotcraft",
     "repo_url": "https://github.com/Vincentwei1021/video-shotcraft",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 8.3,
     "stars": 24380,
     "likes": 24380,
@@ -2029,7 +2525,7 @@
     "install_command": "npx skills add Vincentwei1021/video-shotcraft --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'Vincentwei1021/video-shotcraft' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add Vincentwei1021/video-shotcraft --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/Vincentwei1021/video-shotcraft",
     "summary": "สกิลสร้างวิดีโอโปรโมตสินค้าและหน้าเว็บระดับภาพยนตร์ด้วย Remotion โดยจับภาพหน้าเว็บจริงมาทำ Shot Cards เทมเพลต Ink Press พร้อมซิงก์จังหวะดนตรีและซาวด์เอฟเฟกต์ เหมาะกับคลิปเปิดตัวโปรเจกต์เว็บ ควรใช้เมื่ออยากเปลี่ยนเว็บให้เป็นวิดีโอโปรโมตสุดเท่",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add Vincentwei1021/video-shotcraft --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'Vincentwei1021/video-shotcraft' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add video-shotcraft --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'video-shotcraft' กับงานของคุณ",
     "benefits": "ไม่ต้องอัดหน้าจอแล้วมานั่งตัดต่อจัดจังหวะดนตรีเองทั้งวัน เพราะจับภาพหน้าเว็บจริงมาใส่เทมเพลตสวยๆ ซิงก์บีตเสียงให้เสร็จสรรพ",
     "tags": [
       "ตัดต่อ",
@@ -2042,18 +2538,18 @@
       "when_to_use": "ควรใช้เมื่อเว็บพร้อมโชว์แล้วต้องการคลิปโปรโมตลงโซเชียลหรือนำเสนอบนเวที",
       "without_vs_with": "ตอนไม่ใช้: คลิปอัดหน้าจอดูเรียบๆ ไม่มีลูกเล่น | เมื่อใช้สกิลนี้: ได้คลิปเปิดตัวมีจังหวะตัดต่อและเสียงประกอบระดับเอเจนซี",
       "expected_results": "ได้วิดีโอโปรโมตหน้าเว็บที่สวยเฉียบ ภาพคม และจังหวะเข้ากับเพลงประกอบ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add Vincentwei1021/video-shotcraft --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'Vincentwei1021/video-shotcraft'\n3. ส่ง URL หรือโฟลเดอร์โปรเจกต์หน้าเว็บ แล้วสั่งสร้างคลิปโปรโมตด้วย video-shotcraft"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add video-shotcraft --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'video-shotcraft'\n3. ส่ง URL หรือโฟลเดอร์โปรเจกต์หน้าเว็บ แล้วสั่งสร้างคลิปโปรโมตด้วย video-shotcraft"
     }
   },
   {
     "id": "f9c83e8edc52dc127913e64b227f61f5",
-    "title": "rehan-remade/universal-modder",
+    "title": "universal-modder",
     "platform": "GitHub",
     "author": "rehan-remade",
     "url": "https://github.com/rehan-remade/universal-modder",
     "repo_url": "https://github.com/rehan-remade/universal-modder",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 8.3,
     "stars": 10002,
     "likes": 10002,
@@ -2076,18 +2572,18 @@
       "when_to_use": "ใช้เมื่อมีเกมที่ต้องการม็อดและต้องการลดขั้นตอนการพัฒนา, หรือเมื่ออยากทดลองม็อดหลายเวอร์ชันอย่างรวดเร็ว",
       "without_vs_with": "โดยไม่มี skill ต้องทำ Reverse Engineering, เขียนโค้ด, สร้างกราฟิกและเสียงด้วยมือ ทำงานช้าและซับซ้อน 2) ด้วย skill AI ทำทุกขั้นตอนอัตโนมัติ, ลดข้อผิดพลาด, เพิ่มความสม่ำเสมอ",
       "expected_results": "ม็อดที่ทำงานได้จริงในเกม, ไฟล์กราฟิกและเสียงที่สร้างโดย AI, วิดีโอสาธิต, และฐานความรู้สำหรับม็อดรุ่นถัดไป",
-      "step_by_step": "ติดตั้ง skill ด้วยคำสั่ง npx skills add rehan-remade/universal-modder --all -g -y,เลือกเกมที่ต้องการม็อดผ่าน CLI ของ universal-modder,รอให้ AI วิเคราะห์ engine, สร้างโค้ด, สร้างกราฟิก/เสียง, ทดสอบ, และบันทึกผล,ตรวจสอบม็อดในเกมและทำการแก้ไขหรือปรับแต่งเพิ่มเติมถ้าจำเป็น"
+      "step_by_step": "ติดตั้ง skill ด้วยคำสั่ง npx skills add universal-modder --all -g -y,เลือกเกมที่ต้องการม็อดผ่าน CLI ของ universal-modder,รอให้ AI วิเคราะห์ engine, สร้างโค้ด, สร้างกราฟิก/เสียง, ทดสอบ, และบันทึกผล,ตรวจสอบม็อดในเกมและทำการแก้ไขหรือปรับแต่งเพิ่มเติมถ้าจำเป็น"
     }
   },
   {
     "id": "804ed14112ec78f79b36ac21c93ff63d",
-    "title": "kaomei/stickman-video-director",
+    "title": "stickman-video-director",
     "platform": "GitHub",
     "author": "kaomei",
     "url": "https://github.com/kaomei/stickman-video-director",
     "repo_url": "https://github.com/kaomei/stickman-video-director",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 8.3,
     "stars": 9654,
     "likes": 9654,
@@ -2110,18 +2606,18 @@
       "when_to_use": "ใช้เมื่อต้องการสร้างคลิปวิดีโอหลายๆ ชิ้นต่อวันโดยไม่ต้องเรียนรู้โปรแกรมตัดต่อขั้นสูง หรือเมื่อต้องการลดต้นทุนการจ้างนักออกแบบกราฟิก",
       "without_vs_with": "ไม่มีสกิลนี้ต้องทำการวาดและตัดต่อด้วยมือ ใช้เวลานานและอาจต้องซื้อซอฟต์แวร์ มีค่าใช้จ่ายสูง เมื่อใช้สกิลจะได้วิดีโอพร้อมใช้ในไม่กี่นาทีและไม่มีค่า SaaS รายเดือน",
       "expected_results": "ได้วิดีโอสติ๊กแมนคุณภาพพร้อมเสียงพากย์และคำบรรยายที่พร้อมอัปโหลดลงแพลตฟอร์มต่างๆ ลดขั้นตอนการผลิตลงเหลือขั้นตอนเดียว",
-      "step_by_step": "ติดตั้งสกิลด้วยคำสั่ง npx skills add kaomei/stickman-video-director --all -g -y,เปิดเทอร์มินัลและพิมพ์คำสั่งเรียก AI Agent พร้อมสคริปต์ที่ต้องการ,ตรวจสอบและยืนยันสคริปต์ที่ AI สร้างให้,รับไฟล์วิดีโอที่เสร็จสมบูรณ์และนำไปเผยแพร่"
+      "step_by_step": "ติดตั้งสกิลด้วยคำสั่ง npx skills add stickman-video-director --all -g -y,เปิดเทอร์มินัลและพิมพ์คำสั่งเรียก AI Agent พร้อมสคริปต์ที่ต้องการ,ตรวจสอบและยืนยันสคริปต์ที่ AI สร้างให้,รับไฟล์วิดีโอที่เสร็จสมบูรณ์และนำไปเผยแพร่"
     }
   },
   {
     "id": "04825c5302ca4521e3ed73f8b3f62a6f",
-    "title": "Vincentwei1021/anything2explainer",
+    "title": "anything2explainer",
     "platform": "GitHub",
     "author": "Vincentwei1021",
     "url": "https://github.com/Vincentwei1021/anything2explainer",
     "repo_url": "https://github.com/Vincentwei1021/anything2explainer",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 8.3,
     "stars": 3834,
     "likes": 3834,
@@ -2131,7 +2627,7 @@
     "install_command": "npx skills add Vincentwei1021/anything2explainer --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'Vincentwei1021/anything2explainer' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add Vincentwei1021/anything2explainer --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/Vincentwei1021/anything2explainer",
     "summary": "สกิลเปลี่ยนหัวข้อใดๆ ให้กลายเป็นคลิปวิดีโออธิบายความรู้สไตล์ Motion Graphics พื้นดำพร้อมเสียงพากย์ ซับไตเติล และแถบความคืบหน้าหัวข้อด้วย Remotion เหมาะกับงานสื่อการสอนและคลิปสรุปความรู้ ควรใช้เมื่อต้องการแปลงบทความยากๆ เป็นคลิปอธิบายยาว 3-5 นาที",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add Vincentwei1021/anything2explainer --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'Vincentwei1021/anything2explainer' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add anything2explainer --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'anything2explainer' กับงานของคุณ",
     "benefits": "ดีกว่าการมานั่งจัดซีน ตัดเสียง และวาดกราฟเองทีละนาที เพราะมีเทมเพลตคอมไพล์ได้จริง กติกาแอนิเมชัน และระบบ QC ตรวจสอบคุณภาพครบจบในตัว",
     "tags": [
       "ตัดต่อ",
@@ -2144,18 +2640,18 @@
       "when_to_use": "ควรใช้เมื่อมีหัวข้อที่ต้องอธิบายเป็นภาพเคลื่อนไหวพร้อมเสียงพากย์ความยาวประมาณ 3-5 นาที",
       "without_vs_with": "ตอนไม่ใช้: ใช้เวลาหลายวันในการวาดกราฟ ตัดซีน และเรียงซับ | เมื่อใช้สกิลนี้: ได้วิดีโอ Explainer คมชัดเป็นระบบเร็วขึ้นหลายเท่า",
       "expected_results": "ได้คลิปวิดีโออธิบายความรู้สไตล์ MG มีซับไตเติล แถบหัวข้อ และภาพเคลื่อนไหวครบสมบูรณ์",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add Vincentwei1021/anything2explainer --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'Vincentwei1021/anything2explainer'\n3. มอบหัวข้อหรือบทความให้ AI เพื่อเริ่มแบ่งสคริปต์และเรนเดอร์ด้วย anything2explainer"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add anything2explainer --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'anything2explainer'\n3. มอบหัวข้อหรือบทความให้ AI เพื่อเริ่มแบ่งสคริปต์และเรนเดอร์ด้วย anything2explainer"
     }
   },
   {
     "id": "b6d2904921117c3b02dee6cc9d1a6789",
-    "title": "bangtutorial/bang-motion",
+    "title": "bang-motion",
     "platform": "GitHub",
     "author": "bangtutorial",
     "url": "https://github.com/bangtutorial/bang-motion",
     "repo_url": "https://github.com/bangtutorial/bang-motion",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 8.3,
     "stars": 3444,
     "likes": 3444,
@@ -2165,7 +2661,7 @@
     "install_command": "npx skills add bangtutorial/bang-motion --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'bangtutorial/bang-motion' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add bangtutorial/bang-motion --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/bangtutorial/bang-motion",
     "summary": "สกิลสร้างโมชันกราฟิกระดับภาพยนตร์ในเบราว์เซอร์ (คลิปโปรโมต อินโทร ตัวอักษรวิ่ง คลิปอธิบาย 16:9 / 9:16) ด้วย HTML + CSS + GSAP (+ Three.js) เหมาะกับงานสื่อและโมชันบนเว็บ ควรใช้เมื่อต้องการโมชันกราฟิกลื่นไหลคุมง่ายด้วย GSAP",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add bangtutorial/bang-motion --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'bangtutorial/bang-motion' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add bang-motion --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'bang-motion' กับงานของคุณ",
     "benefits": "ให้จังหวะอนิเมชันแบบภาพยนตร์ที่สวยโดดเด่นกว่าการเลื่อน CSS พื้นฐาน รองรับทั้งแนวนอนและแนวตั้งสำหรับโซเชียล",
     "tags": [
       "ตัดต่อ",
@@ -2178,18 +2674,18 @@
       "when_to_use": "ควรใช้เมื่อต้องการไตเติลเปิดตัวหรือกราฟิกข้อความเคลื่อนไหวสไตล์ภาพยนตร์ 16:9 หรือ 9:16",
       "without_vs_with": "ตอนไม่ใช้: ภาพเคลื่อนไหวธรรมดาไม่เร้าอารมณ์ | เมื่อใช้สกิลนี้: ได้จังหวะเข้า-ออกที่โฉบเฉี่ยวระดับงานโปรดักชัน",
       "expected_results": "ได้ซีนโมชันกราฟิกพร้อมใช้เป็นเว็บหรือเรนเดอร์ส่งออกเป็นคลิปวิดีโอสวยๆ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add bangtutorial/bang-motion --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'bangtutorial/bang-motion'\n3. ระบุสัดส่วน (16:9 หรือ 9:16) และข้อความหลัก แล้วให้ AI สร้างด้วย bang-motion"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add bang-motion --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'bang-motion'\n3. ระบุสัดส่วน (16:9 หรือ 9:16) และข้อความหลัก แล้วให้ AI สร้างด้วย bang-motion"
     }
   },
   {
     "id": "6a3bfae2fce4ce04e560b2c65342d4fa",
-    "title": "nateherkai/herk-edit-kit",
+    "title": "herk-edit-kit",
     "platform": "GitHub",
     "author": "nateherkai",
     "url": "https://github.com/nateherkai/herk-edit-kit",
     "repo_url": "https://github.com/nateherkai/herk-edit-kit",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 8.3,
     "stars": 3338,
     "likes": 3338,
@@ -2199,7 +2695,7 @@
     "install_command": "npx skills add nateherkai/herk-edit-kit --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'nateherkai/herk-edit-kit' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add nateherkai/herk-edit-kit --all -g -y` หรือดึงไฟล์ SKILL.md จาก https://github.com/nateherkai/herk-edit-kit",
     "summary": "ชุดเครื่องมือช่วย AI ตัดต่อวิดีโอที่ถ่ายเอง (สร้างบน HyperFrames) ทั้งตัดช่วงเงียบ รีวิวจุดพลาด วางโครงเล่าเรื่อง และใส่โมชันกราฟิกด้วย GSAP เหมาะกับคลิป YouTube/คลิปกิจกรรม ควรใช้เมื่อมีฟุตเทจพูดหน้ากล้องที่ต้องตัดกระชับและใส่กราฟิก",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add nateherkai/herk-edit-kit --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'nateherkai/herk-edit-kit' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add herk-edit-kit --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'herk-edit-kit' กับงานของคุณ",
     "benefits": "ช่วยให้ AI ช่วยตัดช่วงเดดแอร์และเลือกจังหวะขึ้นกราฟิกให้ตรงเนื้อหา ลดงานคัดฟุตเทจด้วยมือทีละนาที",
     "tags": [
       "ตัดต่อ",
@@ -2212,18 +2708,18 @@
       "when_to_use": "ควรใช้เมื่อถ่ายฟุตเทจพูดมาแล้วต้องการตัดช่วงเงียบออกและเติมโมชันกราฟิกให้น่าดู",
       "without_vs_with": "ตอนไม่ใช้: ต้องนั่งตัดเสียงเงียบด้วยมือยาวนาน | เมื่อใช้สกิลนี้: ได้คลิปที่กระชับ มีกราฟิกประกอบสวยงามไวขึ้น",
       "expected_results": "ได้วิดีโอตัดต่อเสร็จสมบูรณ์ ดูลื่นไหล ไม่มีช่วงเงียบที่น่าเบื่อ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add nateherkai/herk-edit-kit --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'nateherkai/herk-edit-kit'\n3. นำฟุตเทจเข้าโปรเจกต์แล้วสั่งตัดช่วงเงียบและเติมกราฟิกด้วย herk-edit-kit"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add herk-edit-kit --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'herk-edit-kit'\n3. นำฟุตเทจเข้าโปรเจกต์แล้วสั่งตัดช่วงเงียบและเติมกราฟิกด้วย herk-edit-kit"
     }
   },
   {
     "id": "ab6ba9f8390682b23f196db4dc3c0af0",
-    "title": "Agentchengfeng/chengfeng-videocut-skills",
+    "title": "chengfeng-videocut-skills",
     "platform": "GitHub",
     "author": "Agentchengfeng",
     "url": "https://github.com/Agentchengfeng/chengfeng-videocut-skills",
     "repo_url": "https://github.com/Agentchengfeng/chengfeng-videocut-skills",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 8.3,
     "stars": 3292,
     "likes": 3292,
@@ -2246,7 +2742,7 @@
       "when_to_use": "ใช้เมื่อมีโครงการตัดต่อที่ซับซ้อน ต้องการตัดซ้ำ ๆ หรือจัดเรียงคลิปอย่างรวดเร็ว",
       "without_vs_with": "ถ้าไม่มี Plugin ต้องทำตัดมือทุกครั้งที่ใช้เวลานานและมีความผิดพลาดสูง เมื่อใช้ Plugin การตัดทำได้อัตโนมัติและแม่นยำ",
       "expected_results": "ได้วิดีโอที่ตัดเรียบร้อยตามคำสั่ง มีความต่อเนื่องและลดความซับซ้อนของไฟล์",
-      "step_by_step": "1. ติดตั้ง Plugin ด้วยคำสั่ง npx skills add Agentchengfeng/chengfeng-videocut-skills --all -g -y 2. เริ่ม Runtime ของ Chengfeng 3. ใช้ Workbench เพื่อทำการตัดต่อตามต้องการ"
+      "step_by_step": "1. ติดตั้ง Plugin ด้วยคำสั่ง npx skills add chengfeng-videocut-skills --all -g -y 2. เริ่ม Runtime ของ Chengfeng 3. ใช้ Workbench เพื่อทำการตัดต่อตามต้องการ"
     }
   },
   {
@@ -2291,7 +2787,7 @@
     "url": "https://dev.to/gde/pre-inference-guardrails-prompt-dlp-stopping-pii-secrets-prompt-injection-before-your-llm-8g9",
     "repo_url": "",
     "category": "web",
-    "category_label": "ทำเว็บ & แอป",
+    "category_label": "ทำเว็บ",
     "score": 7,
     "stars": 19,
     "likes": 19,
@@ -2325,7 +2821,7 @@
     "url": "https://dev.to/gde/turn-an-event-poster-into-a-reviewable-draft-with-chromes-prompt-api-27kk",
     "repo_url": "",
     "category": "media",
-    "category_label": "ตัดต่อ / โสตฯ / สื่อ",
+    "category_label": "ตัดต่อ/สื่อ",
     "score": 7,
     "stars": 3,
     "likes": 3,
@@ -2359,7 +2855,7 @@
     "url": "https://dev.to/gde/what-does-the-mcp-apps-21-webmcp-bridge-actually-expose-5aaa",
     "repo_url": "",
     "category": "web",
-    "category_label": "ทำเว็บ & แอป",
+    "category_label": "ทำเว็บ",
     "score": 7,
     "stars": 28,
     "likes": 28,
@@ -2393,7 +2889,7 @@
     "url": "https://dev.to/dumebii/rate-limiting-and-queuing-long-ai-jobs-in-nextjs-with-upstash-redis-and-qstash-4a8a",
     "repo_url": "",
     "category": "web",
-    "category_label": "ทำเว็บ & แอป",
+    "category_label": "ทำเว็บ",
     "score": 7,
     "stars": 5,
     "likes": 5,
@@ -2427,7 +2923,7 @@
     "url": "https://dev.to/techwithsam/november-flutterbytes-a-3d-game-in-flutter-and-flutter-350-3iak",
     "repo_url": "",
     "category": "web",
-    "category_label": "ทำเว็บ & แอป",
+    "category_label": "ทำเว็บ",
     "score": 7,
     "stars": 6,
     "likes": 6,
@@ -2461,7 +2957,7 @@
     "url": "https://dev.to/jack_song_638b02c614b3d97/how-we-dropped-real-user-mobile-cls-from-0326-to-0058-and-fixed-an-async-start-button-race-46n5",
     "repo_url": "",
     "category": "web",
-    "category_label": "ทำเว็บ & แอป",
+    "category_label": "ทำเว็บ",
     "score": 7,
     "stars": 0,
     "likes": 0,
@@ -2529,7 +3025,7 @@
     "url": "https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-architecture",
     "repo_url": "",
     "category": "web",
-    "category_label": "ทำเว็บ & แอป",
+    "category_label": "ทำเว็บ",
     "score": 7,
     "stars": 1,
     "likes": 1,
@@ -2557,7 +3053,7 @@
   },
   {
     "id": "c370747bca0ca40027d0a705173561e0",
-    "title": "maplibre/maplibre-agent-skills",
+    "title": "maplibre-agent-skills",
     "platform": "GitHub",
     "author": "maplibre",
     "url": "https://github.com/maplibre/maplibre-agent-skills",
@@ -2573,7 +3069,7 @@
     "install_command": "npx skills add maplibre/maplibre-agent-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'maplibre/maplibre-agent-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add maplibre/maplibre-agent-skills --all -g -y`",
     "summary": "สกิลรวมแนวทางปฏิบัติที่ดีที่สุดในการพัฒนาแอปแผนที่โอเพนซอร์สด้วย MapLibre ทั้งเรื่องความลื่นไหลและการจัดสไตลิ่งแผนที่ เหมาะกับงานทำเกมและเว็บแผนที่ ควรใช้เมื่อต้องใส่แผนที่อินเทอร์แอกทีฟลงในแอปหรือเกม",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add maplibre/maplibre-agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'maplibre/maplibre-agent-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add maplibre-agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'maplibre-agent-skills' กับงานของคุณ",
     "benefits": "ช่วยป้องกันปัญหาแผนที่โหลดช้า GPU หนัก หรือตั้งค่าเลเยอร์ผิดมาตรฐานเมื่อเทียบกับการเขียน MapLibre เองแบบลองผิดลองถูก",
     "tags": [
       "ทำเกม",
@@ -2586,12 +3082,12 @@
       "when_to_use": "ควรใช้เมื่อเริ่มต้นติดตั้ง MapLibre หรือปรับแต่งการแสดงผลแผนที่ให้ลื่นขึ้น",
       "without_vs_with": "ตอนไม่ใช้: AI อาจใช้แพทเทิร์นเก่าจาก Mapbox รุ่นเก่าที่รันไม่ผ่าน | เมื่อใช้สกิลนี้: ได้โค้ด MapLibre ยุคใหม่ที่เสถียร",
       "expected_results": "ได้ระบบแผนที่โอเพนซอร์สในเว็บ/เกมที่โหลดไวและแสดงผลถูกต้อง",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add maplibre/maplibre-agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'maplibre/maplibre-agent-skills'\n3. ติดตั้งแล้วระบุสิ่งที่อยากวาดบนแผนที่ MapLibre ให้ AI เขียนโค้ดตามสกิลนี้"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add maplibre-agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'maplibre-agent-skills'\n3. ติดตั้งแล้วระบุสิ่งที่อยากวาดบนแผนที่ MapLibre ให้ AI เขียนโค้ดตามสกิลนี้"
     }
   },
   {
     "id": "175dd05c252bf39aec6cc35e8878cf0f",
-    "title": "mapbox/mapbox-agent-skills",
+    "title": "mapbox-agent-skills",
     "platform": "GitHub",
     "author": "mapbox",
     "url": "https://github.com/mapbox/mapbox-agent-skills",
@@ -2607,7 +3103,7 @@
     "install_command": "npx skills add mapbox/mapbox-agent-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'mapbox/mapbox-agent-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add mapbox/mapbox-agent-skills --all -g -y`",
     "summary": "สกิลพัฒนาแอปแผนที่ Mapbox ให้เร็ว สวย และปลอดภัย ครอบคลุมทั้ง Web, iOS, Android และ Flutter เหมาะกับงานแผนที่เชิงพาณิชย์และโลเคชัน ควรใช้เมื่อพัฒนาฟีเจอร์แผนที่ Mapbox ข้ามแพลตฟอร์ม",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add mapbox/mapbox-agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'mapbox/mapbox-agent-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add mapbox-agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'mapbox-agent-skills' กับงานของคุณ",
     "benefits": "ครอบคลุมทั้งเทคนิคจัดสไตล์แผนที่ ความปลอดภัยของ Token และลดภาระเครื่องมือถือ ดีกว่าการถาม AI ทั่วไปซึ่งมักลืมแยกตั้งค่าข้ามแพลตฟอร์ม",
     "tags": [
       "AI",
@@ -2620,12 +3116,12 @@
       "when_to_use": "ควรใช้เมื่อนำ Mapbox เข้ามาใช้ในโปรเจกต์ Flutter, iOS, Android หรือเว็บ",
       "without_vs_with": "ตอนไม่ใช้: มักเจอปัญหา Token รั่ว หรือแผนที่กินแรมบนมือถือ | เมื่อใช้สกิลนี้: วางระบบแผนที่ได้ปลอดภัยและลื่นทุกจอ",
       "expected_results": "แอปมีแผนที่ Mapbox สวยงาม ป้องกันคีย์รั่ว และประหยัดแบตเตอรี่/เน็ตผู้ใช้",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add mapbox/mapbox-agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'mapbox/mapbox-agent-skills'\n3. ระบุแพลตฟอร์ม (เช่น Flutter หรือ Web) แล้วสั่งวางแผนที่ด้วย mapbox-agent-skills"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add mapbox-agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'mapbox-agent-skills'\n3. ระบุแพลตฟอร์ม (เช่น Flutter หรือ Web) แล้วสั่งวางแผนที่ด้วย mapbox-agent-skills"
     }
   },
   {
     "id": "2ca11fc74362ecd0597a2e2eee15c552",
-    "title": "EL4CTEO/blender-skills",
+    "title": "blender-skills",
     "platform": "GitHub",
     "author": "EL4CTEO",
     "url": "https://github.com/EL4CTEO/blender-skills",
@@ -2641,7 +3137,7 @@
     "install_command": "npx skills add EL4CTEO/blender-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'EL4CTEO/blender-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add EL4CTEO/blender-skills --all -g -y`",
     "summary": "คลัง 28 สกิลสำหรับงาน 3D บน Blender ครบทั้งปั้นโมเดล กาง UV เพนต์เท็กซ์เจอร์ Rig กระดูก ทำแอนิเมชัน เสื้อผ้า ผม และเรนเดอร์ เหมาะกับสาย 3D & Blender ควรใช้เมื่อสั่ง AI เขียนสคริปต์ Python คุม Blender",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add EL4CTEO/blender-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'EL4CTEO/blender-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add blender-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'blender-skills' กับงานของคุณ",
     "benefits": "ดีกว่าตอนให้ AI เดาคำสั่ง Blender API รุ่นเก่าจนพัง เพราะผ่านการทดสอบจริงครบทั้ง 28 ขั้นตอนการทำงาน 3D",
     "tags": [
       "3D",
@@ -2654,12 +3150,12 @@
       "when_to_use": "ควรใช้ทุกครั้งที่สร้างโมเดล จัดแสง เซต Rig หรือเขียนสคริปต์เร่งงานบน Blender",
       "without_vs_with": "ตอนไม่ใช้: สคริปต์ Python มักติด API deprecated หรือ UV/Rig พัง | เมื่อใช้สกิลนี้: ได้ขั้นตอนที่ทดสอบแล้วและทำงานบน Blender ได้จริง",
       "expected_results": "ได้โมเดล 3D และซีนเรนเดอร์คุณภาพดี ลดเวลาทำงานซ้ำซ้อนใน Blender",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add EL4CTEO/blender-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'EL4CTEO/blender-skills'\n3. ติดตั้งลงเครื่องแล้วสั่ง AI ช่วยปั้น จัด UV หรือสร้างซีน Blender ตามหมวดย่อยที่ต้องการ"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add blender-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'blender-skills'\n3. ติดตั้งลงเครื่องแล้วสั่ง AI ช่วยปั้น จัด UV หรือสร้างซีน Blender ตามหมวดย่อยที่ต้องการ"
     }
   },
   {
     "id": "8c3d9e3abf8e242cbc9d3ad326557357",
-    "title": "emalorenzo/three-agent-skills",
+    "title": "three-agent-skills",
     "platform": "GitHub",
     "author": "emalorenzo",
     "url": "https://github.com/emalorenzo/three-agent-skills",
@@ -2675,7 +3171,7 @@
     "install_command": "npx skills add emalorenzo/three-agent-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'emalorenzo/three-agent-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add emalorenzo/three-agent-skills --all -g -y`",
     "summary": "ชุดสกิลพัฒนาซีน 3D บนเว็บด้วย Three.js และ React Three Fiber ช่วยจัดโครงสร้างโมเดล แสง วัสดุ และลูปเรนเดอร์ให้ถูกต้อง เหมาะกับงาน 3D & Blender บนเว็บ ควรใช้เมื่อสร้างหน้าเว็บ 3D แบบโต้ตอบได้",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add emalorenzo/three-agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'emalorenzo/three-agent-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add three-agent-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'three-agent-skills' กับงานของคุณ",
     "benefits": "ช่วยป้องกันโค้ด Three.js รั่วหน่วยความจำ (Memory Leak) และอาการกระตุกเฟรมเรตตก เมื่อเทียบกับการสั่ง AI เขียนซีน 3D โดยไม่มีกติกาคุม",
     "tags": [
       "3D",
@@ -2688,12 +3184,12 @@
       "when_to_use": "ควรใช้ตั้งแต่เริ่มตั้งซีน 3D โหลดไฟล์ GLTF/GLB หรือปรับเฟรมเรตบนเว็บ",
       "without_vs_with": "ตอนไม่ใช้: ซีนกิน GPU หนักและมักเกิดปัญหาไม่เคลียร์ Geometry | เมื่อใช้สกิลนี้: ได้โค้ด 3D บนเว็บที่สะอาด ลื่น และเสถียร",
       "expected_results": "ได้ซีน 3D บนเบราว์เซอร์ที่แสดงผลสวยงามและลื่นไหลทั้งบนคอมและมือถือ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add emalorenzo/three-agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'emalorenzo/three-agent-skills'\n3. ติดตั้งลงเครื่องแล้วสั่งสร้างซีน 3D ด้วย React Three Fiber ผ่านสกิลนี้"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add three-agent-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'three-agent-skills'\n3. ติดตั้งลงเครื่องแล้วสั่งสร้างซีน 3D ด้วย React Three Fiber ผ่านสกิลนี้"
     }
   },
   {
     "id": "6274120067a5d4466a911f277078c070",
-    "title": "emiliodominguez/threejs-skills",
+    "title": "threejs-skills",
     "platform": "GitHub",
     "author": "emiliodominguez",
     "url": "https://github.com/emiliodominguez/threejs-skills",
@@ -2709,7 +3205,7 @@
     "install_command": "npx skills add emiliodominguez/threejs-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิล 'emiliodominguez/threejs-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรันคำสั่ง `npx skills add emiliodominguez/threejs-skills --all -g -y`",
     "summary": "ชุดสกิล 3D Workflow สำหรับ Three.js และ React Three Fiber เน้นงานจริงในการนำโมเดลขึ้นจอและคุมให้ถูกต้อง ทั้งสเกล แกน พิกัด และวัสดุ เหมาะกับงาน 3D & Blender บนเว็บ ควรใช้เมื่อต้องการนำโมเดล 3D มาแสดงบนเว็บอย่างถูกต้อง",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add emiliodominguez/threejs-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'emiliodominguez/threejs-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add threejs-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'threejs-skills' กับงานของคุณ",
     "benefits": "ช่วยแก้ปัญหาโลกแตกของคนทำเว็บ 3D อย่างโมเดลคว่ำ ขนาดเพี้ยน มองไม่เห็น หรือแสงพัง ได้ตรงจุดกว่าการสั่ง AI ทำแบบสุ่ม",
     "tags": [
       "3D",
@@ -2722,7 +3218,7 @@
       "when_to_use": "ควรใช้ตอนเริ่มนำไฟล์ GLB/3D จาก Blender เข้า Three.js หรือเมื่อซีนแสดงผลเพี้ยน",
       "without_vs_with": "ตอนไม่ใช้: โมเดลเล็กจิ๋ว มืดสนิท หรือค้างบนหน้าเว็บ | เมื่อใช้สกิลนี้: คุมสเกล แสง และพิกัดโมเดลเข้าจอได้เป๊ะตั้งแต่รอบแรก",
       "expected_results": "โมเดล 3D แสดงผลบนเว็บได้คมชัด ขนาดตรงจริง และพร้อมโต้ตอบกับผู้ใช้",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add emiliodominguez/threejs-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'emiliodominguez/threejs-skills'\n3. ติดตั้งลงเครื่องแล้วสั่งนำเข้า/จัดแสงโมเดล 3D ด้วยคำสั่งที่มีอยู่ใน threejs-skills"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add threejs-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'threejs-skills'\n3. ติดตั้งลงเครื่องแล้วสั่งนำเข้า/จัดแสงโมเดล 3D ด้วยคำสั่งที่มีอยู่ใน threejs-skills"
     }
   },
   {
@@ -5224,7 +5720,7 @@
   },
   {
     "id": "c8404eb8eb5e1c079ee7ee4661b71fed",
-    "title": "cq-dong/prompt-craft-skill",
+    "title": "prompt-craft-skill",
     "platform": "GitHub",
     "author": "cq-dong",
     "url": "https://github.com/cq-dong/prompt-craft-skill",
@@ -5240,7 +5736,7 @@
     "install_command": "npx skills add cq-dong/prompt-craft-skill --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'cq-dong/prompt-craft-skill' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add cq-dong/prompt-craft-skill --all -g -y`",
     "summary": "สกิลเปลี่ยนคำถามคลุมเครือหรือไอเดียครึ่งๆ กลางๆ ให้กลายเป็น Prompt และสเปกงานที่คมชัดพร้อมลงมือทำ โดยผสานการตรวจคำสั่ง ถามเจาะความต้องการ และล็อกการตัดสินใจ เหมาะกับงานวางแผน ควรใช้ก่อนส่งโจทย์ใหญ่ให้ AI ลงมือทำเพื่อไม่ให้ผลลัพธ์หลุดประเด็น",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add cq-dong/prompt-craft-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'cq-dong/prompt-craft-skill' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add prompt-craft-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'prompt-craft-skill' กับงานของคุณ",
     "benefits": "ดีกว่าตอนพิมพ์พรอมป์สั้นๆ แล้วได้งานไม่ตรงใจต้องนั่งแก้หลายรอบ เพราะช่วยเรียบเรียงโจทย์ ล็อกข้อตกลง และสร้างสเปกที่ AI ทำงานต่อได้ทันที",
     "tags": [
       "Skill",
@@ -5254,12 +5750,12 @@
       "when_to_use": "ควรใช้เมื่อมีไอเดียคร่าวๆ ในหัวแต่อธิบายเป็นสเปกให้ AI ลงมือทำยังไม่ชัดเจน",
       "without_vs_with": "ตอนไม่ใช้: โยนพรอมป์คลุมเครือแล้ว AI ตีความไปคนละทาง | เมื่อใช้สกิลนี้: ได้ Prompt/Spec แน่นๆ ที่ AI เดินตามได้แม่นยำ",
       "expected_results": "ได้สเปกและ Prompt คุณภาพสูงที่ทำให้ผลลัพธ์จาก AI ตรงความต้องการมากที่สุด",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add cq-dong/prompt-craft-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'cq-dong/prompt-craft-skill'\n3. พิมพ์ไอเดียแบบดิบๆ แล้วเรียก prompt-craft ช่วยซักและกลั่นกรองก่อนเริ่มสร้างงาน"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add prompt-craft-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'prompt-craft-skill'\n3. พิมพ์ไอเดียแบบดิบๆ แล้วเรียก prompt-craft ช่วยซักและกลั่นกรองก่อนเริ่มสร้างงาน"
     }
   },
   {
     "id": "8d9201ffa12762219aec364c4979b2e3",
-    "title": "runeditrun/agent-harness",
+    "title": "agent-harness",
     "platform": "GitHub",
     "author": "runeditrun",
     "url": "https://github.com/runeditrun/agent-harness",
@@ -5275,7 +5771,7 @@
     "install_command": "npx skills add runeditrun/agent-harness --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'runeditrun/agent-harness' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add runeditrun/agent-harness --all -g -y`",
     "summary": "ชุดคู่มือ บทบาท และสกิล (Agent Harness) สำหรับคุม Coding Agent ให้ตั้งค่าระบบโอเพนซอร์ส ปรับแต่งให้เข้ากับองค์กร และเปิดใช้งานขึ้นจริงบนโปรดักชัน เหมาะกับงานตัดต่อ/ปรับระบบใช้งาน ควรใช้เมื่อต้องการนำซอฟต์แวร์สำเร็จรูปมาดัดแปลงและรันใช้งานจริง",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add runeditrun/agent-harness --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'runeditrun/agent-harness' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add agent-harness --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'agent-harness' กับงานของคุณ",
     "benefits": "ช่วยให้ AI เดินงานปรับระบบโอเพนซอร์สได้เป็นขั้นเป็นตอน มีบทบาทตรวจสอบชัดเจน ไม่ใช่แค่โคลนโค้ดมาวางแล้วใช้งานต่อไม่ได้",
     "tags": [
       "Skill",
@@ -5288,12 +5784,12 @@
       "when_to_use": "ควรใช้เมื่อนำซอร์สโค้ดสำเร็จรูปมาตั้งค่า ปรับแบรนด์ และวางขึ้นระบบจริง",
       "without_vs_with": "ตอนไม่ใช้: ตั้งค่าค้างกลางทางและ Deploy ไม่ผ่าน | เมื่อใช้สกิลนี้: มีเช็กลิสต์บทบาทไล่ปรับตั้งแต่วางระบบจนพร้อมใช้งาน",
       "expected_results": "นำระบบโอเพนซอร์สมาปรับใช้กับองค์กร/ชมรมจนขึ้นระบบจริงได้เร็วและเป็นระเบียบ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add runeditrun/agent-harness --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'runeditrun/agent-harness'\n3. ติดตั้งหรือนำรูปแบบ Agent Harness ไปใช้คุมขั้นตอนปรับแก้ระบบโอเพนซอร์ส"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add agent-harness --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'agent-harness'\n3. ติดตั้งหรือนำรูปแบบ Agent Harness ไปใช้คุมขั้นตอนปรับแก้ระบบโอเพนซอร์ส"
     }
   },
   {
     "id": "04b045acea4b069b90196b27875a4e87",
-    "title": "cq-dong/wechat-sync-kit",
+    "title": "wechat-sync-kit",
     "platform": "GitHub",
     "author": "cq-dong",
     "url": "https://github.com/cq-dong/wechat-sync-kit",
@@ -5309,7 +5805,7 @@
     "install_command": "npx skills add cq-dong/wechat-sync-kit --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'cq-dong/wechat-sync-kit' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add cq-dong/wechat-sync-kit --all -g -y`",
     "summary": "ชุดเครื่องมือรันบนเครื่องเพื่อดึง ซิงก์ข้อความกลุ่ม WeChat สรุปความเสี่ยง/เดดไลน์งาน และเก็บไฟล์เสียงสื่อสารผ่าน MCP Server เหมาะกับงานประสานงานและรวบรวมข้อมูลสื่อสาร ควรใช้เมื่อต้องการให้ AI ช่วยสรุปงานจากห้องแชท WeChat บนเครื่องอัตโนมัติ",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add cq-dong/wechat-sync-kit --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'cq-dong/wechat-sync-kit' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add wechat-sync-kit --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'wechat-sync-kit' กับงานของคุณ",
     "benefits": "ช่วยดึงข้อความแชทกลุ่มยาวเหยียดมาจัดหมวดหมู่เป็นงานที่ต้องทำและจุดเสี่ยงได้อัตโนมัติ โดยเก็บข้อมูลไว้ในเครื่องปลอดภัยไม่ต้องส่งออกคลาวด์ภายนอก",
     "tags": [
       "Skill",
@@ -5323,12 +5819,12 @@
       "when_to_use": "ควรใช้เมื่อมีห้องแชทงานที่มีข้อความและไฟล์เสียงตกหล่นเยอะและต้องการสรุปรายวัน",
       "without_vs_with": "ตอนเลื่อนอ่านเอง: พลาดกำหนดส่งและลืมจุดสำคัญในแชทกลุ่ม | เมื่อใช้ชุดนี้: ดึงประเด็นและความเสี่ยงสรุปให้อัตโนมัติ",
       "expected_results": "ไม่พลาด Action Item และไฟล์เสียงสำคัญจากห้องแชท พร้อมสรุปเป็นระเบียบในเครื่อง",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add cq-dong/wechat-sync-kit --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'cq-dong/wechat-sync-kit'\n3. เชื่อมต่อตามคู่มือ im-mcp เพื่อตั้งเวลาซิงก์และสรุปรายการงาน"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add wechat-sync-kit --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'wechat-sync-kit'\n3. เชื่อมต่อตามคู่มือ im-mcp เพื่อตั้งเวลาซิงก์และสรุปรายการงาน"
     }
   },
   {
     "id": "ae657e54445783eaad4b2dc7a3bb9f18",
-    "title": "agooddayindc-coder/literature-document-parser",
+    "title": "literature-document-parser",
     "platform": "GitHub",
     "author": "agooddayindc-coder",
     "url": "https://github.com/agooddayindc-coder/literature-document-parser",
@@ -5344,7 +5840,7 @@
     "install_command": "npx skills add agooddayindc-coder/literature-document-parser --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'agooddayindc-coder/literature-document-parser' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add agooddayindc-coder/literature-document-parser --all -g -y`",
     "summary": "สกิลถอดโครงสร้างไฟล์ PDF งานวิจัยวิชาการให้กลายเป็นข้อมูลโครงสร้างครบตำแหน่งอ้างอิง ทั้งชื่อผู้เขียน บทคัดย่อ หัวข้อย่อย ตาราง สมการ และเชิงอรรถ เหมาะกับงานทำวิจัยและเว็บจัดการเอกสาร ควรใช้เมื่อต้องการแปลงเปเปอร์ PDF ซับซ้อนให้ AI อ่านวิเคราะห์ได้ตรงหน้าไม่ตกหล่น",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add agooddayindc-coder/literature-document-parser --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'agooddayindc-coder/literature-document-parser' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add literature-document-parser --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'literature-document-parser' กับงานของคุณ",
     "benefits": "ดีกว่าการก๊อปข้อความจาก PDF ตรงๆ ที่ตารางพัง สมการเละ และไม่รู้ว่าอยู่หน้าไหน สกิลนี้เก็บตำแหน่งต้นฉบับครบถ้วนพร้อมโครงสร้างหัวข้อ",
     "tags": [
       "Skill",
@@ -5358,12 +5854,12 @@
       "when_to_use": "ควรใช้เมื่อต้องการนำไฟล์ PDF เปเปอร์วิชาการที่มีตารางและสูตรซับซ้อนมาวิเคราะห์ด้วย AI",
       "without_vs_with": "ตอนแปลง PDF แบบทั่วไป: ตารางเพี้ยน สูตรหาย | เมื่อใช้สกิลนี้: ถอดโครงสร้างครบถ้วนตรงตำแหน่งหน้าเดิมในเอกสาร",
       "expected_results": "ได้ข้อมูลงานวิจัยเป็นโครงสร้างสะอาด อ้างอิงเลขหน้า ตาราง และสมการได้แม่นยำ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add agooddayindc-coder/literature-document-parser --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'agooddayindc-coder/literature-document-parser'\n3. ติดตั้งลงเครื่องแล้วชี้ไปที่ไฟล์ PDF วิชาการที่ต้องการถอดโครงสร้าง"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add literature-document-parser --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'literature-document-parser'\n3. ติดตั้งลงเครื่องแล้วชี้ไปที่ไฟล์ PDF วิชาการที่ต้องการถอดโครงสร้าง"
     }
   },
   {
     "id": "a0bbeb47dc9da03046d24d4927387e93",
-    "title": "vyomnagrani/aca-skills",
+    "title": "aca-skills",
     "platform": "GitHub",
     "author": "vyomnagrani",
     "url": "https://github.com/vyomnagrani/aca-skills",
@@ -5379,7 +5875,7 @@
     "install_command": "npx skills add vyomnagrani/aca-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'vyomnagrani/aca-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add vyomnagrani/aca-skills --all -g -y`",
     "summary": "ชุดสกิลเฉพาะทางสำหรับ Azure Container Apps (ACA) รวบรวม 19 เวิร์กโฟลว์และเอกสารอ้างอิงให้ AI ช่วยตั้งค่าและดีพลอยคอนเทนเนอร์บน Azure ได้ตรงจุด เหมาะกับงาน Automation และคลาวด์ ควรใช้เมื่อนำระบบขึ้นโฮสต์บน Azure Container Apps",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add vyomnagrani/aca-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'vyomnagrani/aca-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add aca-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'aca-skills' กับงานของคุณ",
     "benefits": "ช่วยป้องกันคำสั่ง Azure CLI หรือไฟล์ตั้งค่า YAML ผิดรูปแบบ ทำให้เปิดใช้งาน Auto-scale, Secret และ Ingress บน ACA ได้เร็วขึ้นมาก",
     "tags": [
       "Skill",
@@ -5393,12 +5889,12 @@
       "when_to_use": "ควรใช้เมื่อตั้งค่า ปรับแต่ง หรือดีบักคอนเทนเนอร์บน Azure Container Apps",
       "without_vs_with": "ตอนไม่ใช้: เสียเวลางมเอกสาร Azure ยาวๆ และตั้ง Networking พลาด | เมื่อใช้: มีขั้นตอนเฉพาะ ACA นำทางครบทุกส่วน",
       "expected_results": "ดีพลอยและบริหารบริการบน Azure Container Apps ได้ถูกต้องรวดเร็ว",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add vyomnagrani/aca-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'vyomnagrani/aca-skills'\n3. ติดตั้งปลั๊กอินแล้วระบุงาน ACA ที่ต้องการ (เช่น deploy, scale, ingress) ให้ AI ช่วยเดินงาน"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add aca-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'aca-skills'\n3. ติดตั้งปลั๊กอินแล้วระบุงาน ACA ที่ต้องการ (เช่น deploy, scale, ingress) ให้ AI ช่วยเดินงาน"
     }
   },
   {
     "id": "0bcafbf525e99f375aaecfc2809146a5",
-    "title": "matsuikentaro1/agy-review",
+    "title": "agy-review",
     "platform": "GitHub",
     "author": "matsuikentaro1",
     "url": "https://github.com/matsuikentaro1/agy-review",
@@ -5414,7 +5910,7 @@
     "install_command": "npx skills add matsuikentaro1/agy-review --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'matsuikentaro1/agy-review' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add matsuikentaro1/agy-review --all -g -y`",
     "summary": "สกิลสั่งให้ Google Antigravity CLI (agy / Gemini) เข้ามาช่วยรีวิวโค้ดตรวจสอบความถูกต้องในมุมมองที่สอง เปรียบเทียบ git diff หรือไฟล์ที่กำหนด เหมาะกับงานทำเว็บและตรวจสอบคุณภาพโค้ด ควรใช้ก่อนส่งโค้ดขึ้นระบบเพื่อได้ความเห็นเป็นกลางอีกมุม",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add matsuikentaro1/agy-review --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'matsuikentaro1/agy-review' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add agy-review --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'agy-review' กับงานของคุณ",
     "benefits": "ช่วยจับจุดพลาดที่ตาเราหรือโมเดลตัวหลักมองข้ามไปด้วยมุมมองของ Gemini ผ่าน agy CLI ทำให้โค้ดสะอาดและรอบคอบขึ้นก่อน Commit",
     "tags": [
       "Skill",
@@ -5428,12 +5924,12 @@
       "when_to_use": "ควรใช้หลังจากเขียนฟีเจอร์สำคัญเสร็จหรือก่อนเปิด Pull Request เพื่อตรวจหาบั๊กแฝง",
       "without_vs_with": "ตอนไม่รีวิวเพิ่ม: อาจหลุด Edge Case หรือช่องโหว่เล็กๆ | เมื่อใช้ agy-review: ได้รายการจุดตรวจสอบจากมุมมองที่สองทันที",
       "expected_results": "พบบั๊กและข้อบกพร่องก่อนขึ้นระบบจริง ช่วยยกระดับความมั่นใจในโค้ด",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add matsuikentaro1/agy-review --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'matsuikentaro1/agy-review'\n3. สั่งรัน /agy-review บน git diff ล่าสุดเพื่อรับคำแนะนำปรับปรุงโค้ด"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add agy-review --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'agy-review'\n3. สั่งรัน /agy-review บน git diff ล่าสุดเพื่อรับคำแนะนำปรับปรุงโค้ด"
     }
   },
   {
     "id": "de1008a9554b039213ae3e2b3388353f",
-    "title": "shagwich/skills",
+    "title": "skills",
     "platform": "GitHub",
     "author": "shagwich",
     "url": "https://github.com/shagwich/skills",
@@ -5449,7 +5945,7 @@
     "install_command": "npx skills add shagwich/skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'shagwich/skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add shagwich/skills --all -g -y`",
     "summary": "ชุด 5 สกิลสำหรับสร้างแอปด้วย AI โดยมีจุดเด่นคือโหมด kindergarden ที่คอยจับมือสอนตั้งค่าทีละก้าวเล็กๆ (เช่น หน้าคอนโซลโฮสติ้ง DNS คีย์ API) เหมือนเพิ่งใช้คอมครั้งแรก เหมาะกับมือใหม่และงาน Automation ควรใช้เมื่อเจอกำแพงการตั้งค่าหน้าเว็บคลาวด์ที่งงหรือไม่เคยทำมาก่อน",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add shagwich/skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'shagwich/skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'skills' กับงานของคุณ",
     "benefits": "ต่างจากคำแนะนำแบบวิศวกรที่พูดย่อข้ามขั้นตอนจนมือใหม่ทำไม่ถูก สกิลนี้พาคลิกทีละเมนูแบบละเอียดยิบไม่มีวันหลง",
     "tags": [
       "Skill",
@@ -5462,12 +5958,12 @@
       "when_to_use": "ควรใช้เมื่อกำลังตั้งค่าเว็บโดเมน, Cloudflare, API Key หรือระบบหลังบ้านเป็นครั้งแรก",
       "without_vs_with": "ตอนถามปกติ: AI อธิบายรวบรัดจนหาปุ่มไม่เจอ | เมื่อใช้สกิลนี้: นำทางชัดเจนทีละคลิกจนตั้งค่าสำเร็จ",
       "expected_results": "ตั้งค่าบริการคลาวด์ โดเมน และ API ต่างๆ สำเร็จได้ด้วยตัวเองอย่างมั่นใจ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add shagwich/skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'shagwich/skills'\n3. ติดตั้งลงเครื่องแล้วสั่งให้ AI ช่วยนำทางด้วย kindergarden ตอนติดหน้าตั้งค่าต่างๆ"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'skills'\n3. ติดตั้งลงเครื่องแล้วสั่งให้ AI ช่วยนำทางด้วย kindergarden ตอนติดหน้าตั้งค่าต่างๆ"
     }
   },
   {
     "id": "885dedd435e31906784bfb697441a030",
-    "title": "b55585wy/synrise-tfus-skill",
+    "title": "synrise-tfus-skill",
     "platform": "GitHub",
     "author": "b55585wy",
     "url": "https://github.com/b55585wy/synrise-tfus-skill",
@@ -5483,7 +5979,7 @@
     "install_command": "npx skills add b55585wy/synrise-tfus-skill --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'b55585wy/synrise-tfus-skill' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add b55585wy/synrise-tfus-skill --all -g -y`",
     "summary": "สกิลและ CLI น้ำหนักเบาแบบไฟล์เดียว (29 คำสั่งย่อย) สำหรับควบคุมและทดลองบนเครื่องจำลองคลินิกอัลตราซาวนด์ Synrise tFUS (v3.4+) ด้วยภาษาธรรมชาติ เหมาะกับงานวิจัยและอุปกรณ์เฉพาะทาง ควรใช้เมื่อต้องสั่งงานหรือจำลองค่าพารามิเตอร์บน Synrise tFUS",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add b55585wy/synrise-tfus-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'b55585wy/synrise-tfus-skill' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add synrise-tfus-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'synrise-tfus-skill' กับงานของคุณ",
     "benefits": "ช่วยให้ผู้วิจัยสั่งทดลองและตรวจสอบคำสั่งทั้ง 29 แบบได้ผ่านแชทภาษาธรรมชาติแทนการจำชื่อ flag ซับซ้อนของ CLI",
     "tags": [
       "Skill",
@@ -5497,12 +5993,12 @@
       "when_to_use": "ควรใช้เมื่อต้องการควบคุมการทำงานหรือรันซิมูเลชันบน Synrise tFUS v3.4 ขึ้นไป",
       "without_vs_with": "ตอนสั่งมือผ่าน CLI เอง: พิมพ์ผิดพารามิเตอร์ง่าย | เมื่อใช้สกิล: AI ช่วยตรวจรูปแบบคำสั่งและดำเนินงานได้รวดเร็ว",
       "expected_results": "สั่งการและรันชุดทดสอบบนเวิร์กเบนช์ Synrise tFUS ได้อย่างแม่นยำ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add b55585wy/synrise-tfus-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'b55585wy/synrise-tfus-skill'\n3. ดูคู่มือในคลังเพื่อติดตั้ง Python CLI และสกิลเข้ากับโปรเจกต์ Synrise ของคุณ"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add synrise-tfus-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'synrise-tfus-skill'\n3. ดูคู่มือในคลังเพื่อติดตั้ง Python CLI และสกิลเข้ากับโปรเจกต์ Synrise ของคุณ"
     }
   },
   {
     "id": "5cc22ea10b68420abea36b65da641b8a",
-    "title": "Lutsssss/SCconseil",
+    "title": "SCconseil",
     "platform": "GitHub",
     "author": "Lutsssss",
     "url": "https://github.com/Lutsssss/SCconseil",
@@ -5518,7 +6014,7 @@
     "install_command": "npx skills add Lutsssss/SCconseil --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'Lutsssss/SCconseil' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add Lutsssss/SCconseil --all -g -y`",
     "summary": "สกิลสภาวิพากษ์ (Conseil) ที่จะตั้งคณะกรรมการ AI หลายบทบาทที่เห็นต่างกันมาโต้แย้งและจับผิดไอเดีย แผน หรือทางแก้ของคุณแทนการเอาแต่เห็นด้วย เหมาะกับงานวางแผน ควรใช้เมื่อต้องการทดสอบจุดอ่อนของแผนงานหรือตัดสินใจทางเทคนิคสำคัญ",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add Lutsssss/SCconseil --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'Lutsssss/SCconseil' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add SCconseil --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'SCconseil' กับงานของคุณ",
     "benefits": "แก้ปัญหา AI มักประจบเห็นด้วยกับผู้ใช้ทุกอย่าง ช่วยชี้ให้เห็นมุมอับและความเสี่ยงที่มองไม่เห็นก่อนทุ่มเวลาลงมือทำจริง",
     "tags": [
       "Skill",
@@ -5531,12 +6027,12 @@
       "when_to_use": "ควรใช้ก่อนตัดสินใจเลือกสถาปัตยกรรมสำคัญ หรือก่อนเริ่มสร้างฟีเจอร์ใหญ่",
       "without_vs_with": "ตอนถาม AI ทั่วไป: AI มักชมว่าดีแล้ว | เมื่อใช้ Conseil: เจอข้อโต้แย้งจริงจังจากหลายมุมจนปิดจุดอ่อนได้หมด",
       "expected_results": "ได้เห็นข้อเสีย ความเสี่ยง และทางเลือกที่ดีกว่าก่อนลงทุนลงมือสร้างจริง",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add Lutsssss/SCconseil --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'Lutsssss/SCconseil'\n3. เสนอแผนหรือตัวเลือกของคุณแล้วเรียกสภา Conseil มาช่วยวิจารณ์จากทุกมุมมอง"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add SCconseil --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'SCconseil'\n3. เสนอแผนหรือตัวเลือกของคุณแล้วเรียกสภา Conseil มาช่วยวิจารณ์จากทุกมุมมอง"
     }
   },
   {
     "id": "ee1586b8319d2481cf2d7a87d2da8588",
-    "title": "lin113311221/savault-skills",
+    "title": "savault-skills",
     "platform": "GitHub",
     "author": "lin113311221",
     "url": "https://github.com/lin113311221/savault-skills",
@@ -5552,7 +6048,7 @@
     "install_command": "npx skills add lin113311221/savault-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'lin113311221/savault-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add lin113311221/savault-skills --all -g -y`",
     "summary": "สกิลจัดระเบียบรายการที่กดบันทึกไว้จาก Xiaohongshu หรือ Bilibili มาเก็บเป็นไฟล์ Markdown ในเครื่องอัตโนมัติในประโยคเดียว ไม่ต้องง้อแอปจดโน้ตเฉพาะ เหมาะกับสายเก็บคลังความรู้และเว็บ ควรใช้เมื่ออยากดึงบทความ/คลิปที่กดเซฟไว้กลับมาจัดหมวดหมู่ไว้อ่าน",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add lin113311221/savault-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'lin113311221/savault-skills' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add savault-skills --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'savault-skills' กับงานของคุณ",
     "benefits": "ช่วยให้คลังของที่กด Favorite ทิ้งไว้ไม่สูญเปล่าหรือกระจัดกระจาย สามารถเปิดอ่าน ค้นหา และนำไปต่อยอดด้วยโปรแกรม Markdown ทั่วไปได้ทันที",
     "tags": [
       "Skill",
@@ -5565,12 +6061,12 @@
       "when_to_use": "ควรใช้เมื่อกด Save เนื้อหาไว้เยอะแล้วอยากให้ AI ช่วยดึงมาเรียงเป็นคลังความรู้ส่วนตัว",
       "without_vs_with": "ตอนปล่อยทิ้งในแอป: ค้นยากหรือคลิปลบหาย | เมื่อซิงก์เป็น Markdown: เก็บค้นหาได้ตลอดและให้ AI ช่วยสรุปต่อได้",
       "expected_results": "ได้โฟลเดอร์คลังความรู้ส่วนตัวในรูป Markdown ที่ค้นหาและแชร์ต่อได้ง่าย",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add lin113311221/savault-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'lin113311221/savault-skills'\n3. สั่งใช้งาน Savault ตามคู่มือเพื่อเชื่อมดึงรายการโปรดมาเก็บในโฟลเดอร์เครื่อง"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add savault-skills --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'savault-skills'\n3. สั่งใช้งาน Savault ตามคู่มือเพื่อเชื่อมดึงรายการโปรดมาเก็บในโฟลเดอร์เครื่อง"
     }
   },
   {
     "id": "d18118ddc38d65bbc67ef494eb61c8e9",
-    "title": "mohan-n-swamy/agent-skills-public",
+    "title": "agent-skills-public",
     "platform": "GitHub",
     "author": "mohan-n-swamy",
     "url": "https://github.com/mohan-n-swamy/agent-skills-public",
@@ -5586,7 +6082,7 @@
     "install_command": "npx skills add mohan-n-swamy/agent-skills-public --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'mohan-n-swamy/agent-skills-public' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add mohan-n-swamy/agent-skills-public --all -g -y`",
     "summary": "คลัง 31 สกิลเวิร์กโฟลว์ใช้งานจริงระดับโปรดักชัน พร้อมหลักปฏิบัติวิศวกรรมและโปรดักต์ 9 ข้อ ใช้ได้กับ Antigravity, Claude Code, Codex และ Cursor เหมาะกับงานวางระบบอัตโนมัติ ควรใช้เมื่อต้องการชุดแนวทางที่ผ่านการใช้งานจริงหลายแพลตฟอร์ม",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add mohan-n-swamy/agent-skills-public --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'mohan-n-swamy/agent-skills-public' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add agent-skills-public --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'agent-skills-public' กับงานของคุณ",
     "benefits": "ไม่ต้องเสียเวลาลองสร้างเวิร์กโฟลว์ตรวจคุณภาพงานและการตัดสินใจเอง เพราะมีหลักปฏิบัติ (Doctrines) และ SKILL.md ครบชุดให้หยิบใช้ทันที",
     "tags": [
       "Skill",
@@ -5600,12 +6096,12 @@
       "when_to_use": "ควรใช้เมื่อต้องการวางมาตรฐานเวิร์กโฟลว์เดียวกันทั้งทีมบนหลายตัวช่วย AI",
       "without_vs_with": "ตอนไม่มีแนวทางกลาง: คุณภาพงานขึ้นลงตามคนสั่ง | เมื่อใช้คลังนี้: เดินงานมาตรฐานสม่ำเสมอครบทุกขั้นตอน",
       "expected_results": "ได้เวิร์กโฟลว์วิศวกรรมและโปรดักต์ที่เป็นระบบและนำไปใช้ข้ามโปรแกรมได้ทันที",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add mohan-n-swamy/agent-skills-public --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'mohan-n-swamy/agent-skills-public'\n3. ดูรายการ 31 สกิลในรีโปแล้วเลือกใช้งานส่วนที่ตรงกับขั้นตอนงานของคุณ"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add agent-skills-public --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'agent-skills-public'\n3. ดูรายการ 31 สกิลในรีโปแล้วเลือกใช้งานส่วนที่ตรงกับขั้นตอนงานของคุณ"
     }
   },
   {
     "id": "2c4c25cb90b2da7b293b8206dcd4ff46",
-    "title": "laolaoshiren/claude-code-skills-zh",
+    "title": "claude-code-skills-zh",
     "platform": "GitHub",
     "author": "laolaoshiren",
     "url": "https://github.com/laolaoshiren/claude-code-skills-zh",
@@ -5621,7 +6117,7 @@
     "install_command": "npx skills add laolaoshiren/claude-code-skills-zh --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'laolaoshiren/claude-code-skills-zh' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add laolaoshiren/claude-code-skills-zh --all -g -y`",
     "summary": "คลังสกิล Claude Code ภาษาไทยที่คัดสรร 456+ รายการพร้อมคำอธิบายการใช้งาน ช่วยให้นักพัฒนาจีนใช้ Claude, Codex, Cursor หรือ Gemini ผ่าน CLI ได้เร็วขึ้น เหมาะกับงานที่ต้องทำอัตโนมัติบนแพลตฟอร์มจีน เช่น WeChat, Feishu หรือ Bilibili ใช้เมื่อต้องการโค้ดอัตโนมัติและเชื่อมต่อกับบริการจีน",
-    "how_to_use": "รันคำสั่ง npx skills add laolaoshiren/claude-code-skills-zh --all -g -y แล้วเลือกสกิลที่ต้องการจากรายการที่แสดง",
+    "how_to_use": "รันคำสั่ง npx skills add claude-code-skills-zh --all -g -y แล้วเลือกสกิลที่ต้องการจากรายการที่แสดง",
     "benefits": "ใช้สกิลที่แปลและปรับให้เข้ากับภาษาจีน ทำให้ไม่ต้องอ่านเอกสารอังกฤษและลดความผิดพลาดในการตั้งค่า ผลลัพธ์คือโค้ดที่ทำงานตรงตามสภาพแวดล้อมจีนได้ทันที",
     "tags": [
       "Skill",
@@ -5635,12 +6131,12 @@
       "when_to_use": "ควรใช้เมื่อเริ่มโปรเจกต์ที่ต้องเชื่อมต่อกับ API ของจีน หรือเมื่อต้องการสร้างโค้ดอัตโนมัติที่รองรับภาษาจีนโดยไม่ต้องแปลเอกสารอังกฤษ",
       "without_vs_with": "หากไม่ใช้สกิลนี้ คุณต้องอ่านเอกสารอังกฤษและตั้งค่า API ทีละขั้นตอน ทำให้เสียเวลาและเสี่ยงข้อผิดพลาด เมื่อใช้สกิลนี้ ทุกขั้นตอนพร้อมคำอธิบายและติดตั้งอัตโนมัติ ทำงานเร็วและแม่นยำ",
       "expected_results": "คุณจะได้สกิลที่พร้อมติดตั้งและทำงานทันทีบน CLI สามารถสร้างโค้ดอัตโนมัติที่เชื่อมต่อกับบริการจีนได้โดยไม่มีอุปสรรคภาษา ผลลัพธ์คือโค้ดที่ทำงานได้ครบถ้วนและลดเวลาพัฒนา",
-      "step_by_step": "เปิดเทอร์มินัลและตรวจสอบว่ามี Node.js ติดตั้งอยู่,รันคำสั่ง npx skills add laolaoshiren/claude-code-skills-zh --all -g -y,เลือกสกิลที่ต้องการจากเมนูที่แสดง,เรียกใช้สกิลผ่าน CLI ตามตัวอย่างใน README"
+      "step_by_step": "เปิดเทอร์มินัลและตรวจสอบว่ามี Node.js ติดตั้งอยู่,รันคำสั่ง npx skills add claude-code-skills-zh --all -g -y,เลือกสกิลที่ต้องการจากเมนูที่แสดง,เรียกใช้สกิลผ่าน CLI ตามตัวอย่างใน README"
     }
   },
   {
     "id": "9b0a71e0b9b2742c8bda8044f26af5a3",
-    "title": "urlhearts/ui-skill",
+    "title": "ui-skill",
     "platform": "GitHub",
     "author": "urlhearts",
     "url": "https://github.com/urlhearts/ui-skill",
@@ -5656,7 +6152,7 @@
     "install_command": "npx skills add urlhearts/ui-skill --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'urlhearts/ui-skill' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add urlhearts/ui-skill --all -g -y`",
     "summary": "สกิลสร้างเว็บไซต์เต็มรูปแบบจากคำสั่งประโยคเดียว ได้ทั้งดีไซน์หลายหน้า (Multi-route) พร้อมระบบทดสอบผ่านเบราว์เซอร์จริง เหมาะกับสายทำเว็บ ควรใช้เมื่ออยากขึ้นโครงเว็บไซต์หลายหน้าครบชุดที่ลองกดเล่นได้จริงในเวลารวดเร็ว",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add urlhearts/ui-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'urlhearts/ui-skill' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add ui-skill --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'ui-skill' กับงานของคุณ",
     "benefits": "ต่างจากการสร้างเว็บทีละคอมโพเนนต์ที่ปะติดปะต่อไม่เข้ากัน สกิลนี้ขึ้นครบทั้งดีไซน์ หลายเส้นทางหน้าเว็บ และมีขั้นตอนเปิดเบราว์เซอร์เช็กความเรียบร้อยให้อัตโนมัติ",
     "tags": [
       "Skill",
@@ -5670,12 +6166,12 @@
       "when_to_use": "ควรใช้เมื่อต้องการขึ้นต้นแบบหรือเว็บไซต์จริงแบบ Multi-route ที่มีดีไซน์เข้าชุดกันทั้งเว็บ",
       "without_vs_with": "ตอนสั่ง AI สร้างทั่วไป: มักได้แค่หน้า Landing เดียวและไม่ได้เปิดเช็กเบราว์เซอร์ | เมื่อใช้สกิลนี้: ได้หลายหน้าและทดสอบผ่านเบราว์เซอร์จริง",
       "expected_results": "ได้เว็บไซต์หลายหน้าที่มีสไตล์ชัดเจนและทดสอบเบื้องต้นผ่านเบราว์เซอร์เรียบร้อย",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add urlhearts/ui-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'urlhearts/ui-skill'\n3. บรรยายประเภทเว็บ 1 ประโยคแล้วสั่งสร้างพร้อมทดสอบผ่านแนวทางของ ui-skill"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add ui-skill --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'ui-skill'\n3. บรรยายประเภทเว็บ 1 ประโยคแล้วสั่งสร้างพร้อมทดสอบผ่านแนวทางของ ui-skill"
     }
   },
   {
     "id": "b2fe64e66dbfffa7435387df30a1d144",
-    "title": "erkamyaman/unslop-anything",
+    "title": "unslop-anything",
     "platform": "GitHub",
     "author": "erkamyaman",
     "url": "https://github.com/erkamyaman/unslop-anything",
@@ -5691,7 +6187,7 @@
     "install_command": "npx skills add erkamyaman/unslop-anything --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'erkamyaman/unslop-anything' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add erkamyaman/unslop-anything --all -g -y`",
     "summary": "สกิลตรวจและขจัดความซ้ำซากสไตล์ \"งาน AI\" (AI-slop) ออกจากหน้าตาเว็บไซต์และแอปพลิเคชัน ให้กลับมามีเอกลักษณ์และสัมผัสงานฝีมือมากขึ้น เหมาะกับงานทำเว็บและปรับดีไซน์ ควรใช้เมื่อรู้สึกว่าหน้าตาเว็บที่ทำออกมาดูเหมือนเทมเพลต AI เกินไป",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add erkamyaman/unslop-anything --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'erkamyaman/unslop-anything' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add unslop-anything --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'unslop-anything' กับงานของคุณ",
     "benefits": "ช่วยชี้จุดจำเจ เช่น ไล่สีม่วงนีออน การ์ดซ้ำซาก คำโปรยแพทเทิร์นเดิมๆ แล้วปรับให้ดูมีรสนิยมเฉพาะตัวมากขึ้น",
     "tags": [
       "Skill",
@@ -5705,12 +6201,12 @@
       "when_to_use": "ควรใช้หลังสร้างหน้า UI แรกเสร็จ แล้วต้องการขัดเกลาหน้าตาและคำพูดให้โดดเด่นกว่าเว็บทั่วไป",
       "without_vs_with": "ตอนไม่ขัดเกลา: ผู้ใช้มองปุ๊บรู้ทันทีว่าเป็นหน้าเว็บ AI สำเร็จรูป | เมื่อใช้สกิลนี้: เว็บดูมีเรื่องราว เฉพาะตัว และน่าใช้งานขึ้น",
       "expected_results": "หน้าเว็บและแอปดูประณีต แตกต่าง และหลุดพ้นจากความจำเจของเทมเพลตทั่วไป",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add erkamyaman/unslop-anything --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'erkamyaman/unslop-anything'\n3. ส่งโค้ดหน้าเว็บให้ AI รีวิวและปรับโฉมด้วยแนวทางจาก unslop-anything"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add unslop-anything --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'unslop-anything'\n3. ส่งโค้ดหน้าเว็บให้ AI รีวิวและปรับโฉมด้วยแนวทางจาก unslop-anything"
     }
   },
   {
     "id": "9105327ab2e37a63bcf688535afd1274",
-    "title": "tianc011211-ops/china-ai-jobs",
+    "title": "china-ai-jobs",
     "platform": "GitHub",
     "author": "tianc011211-ops",
     "url": "https://github.com/tianc011211-ops/china-ai-jobs",
@@ -5726,7 +6222,7 @@
     "install_command": "npx skills add tianc011211-ops/china-ai-jobs --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'tianc011211-ops/china-ai-jobs' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add tianc011211-ops/china-ai-jobs --all -g -y`",
     "summary": "คลังรวมตำแหน่งงาน AI (พนักงานประจำ จบใหม่ และฝึกงาน) จาก 11 บริษัทเทคฯ ชั้นนำ พร้อมสกิล ai-job-fit ที่ช่วยนำเรซูเม่ของคุณไปเทียบหาตำแหน่งที่เหมาะสมที่สุดพร้อมชี้จุดเด่น เหมาะกับผู้เตรียมสมัครงานสาย AI ควรใช้เมื่อต้องการเทียบคุณสมบัติเรซูเม่กับประกาศรับสมัครจริง",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add tianc011211-ops/china-ai-jobs --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'tianc011211-ops/china-ai-jobs' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add china-ai-jobs --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'china-ai-jobs' กับงานของคุณ",
     "benefits": "ไม่ต้องเสียเวลาเปิดเช็กเว็บสมัครงานทีละบริษัทและเดาเอาเองว่าประสบการณ์ในเรซูเม่ตรงกับตำแหน่งไหน สกิลช่วยวิเคราะห์จุดแข็งเทียบตำแหน่งให้ชัดเจน",
     "tags": [
       "Skill",
@@ -5740,12 +6236,12 @@
       "when_to_use": "ควรใช้เมื่อเตรียมอัปเดตเรซูเม่หรือต้องการคัดกรองตำแหน่งงาน AI ที่ตรงกับประสบการณ์ที่มี",
       "without_vs_with": "ตอนสมัครหว่านเอง: ไม่รู้ว่าประสบการณ์ไหนตอบโจทย์บริษัท | เมื่อใช้ ai-job-fit: รู้ตำแหน่งที่ใช่และจุดเด่นที่ควรเน้นในเรซูเม่",
       "expected_results": "ได้ลิสต์ตำแหน่งงาน AI ที่เข้าเกณฑ์พร้อมเหตุผลประกอบจากประสบการณ์ในเรซูเม่ของคุณ",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add tianc011211-ops/china-ai-jobs --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'tianc011211-ops/china-ai-jobs'\n3. ส่งไฟล์เรซูเม่ให้ AI เทียบกับคลังข้อมูลในรีโปเพื่อคัดตำแหน่งที่เหมาะที่สุด"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add china-ai-jobs --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'china-ai-jobs'\n3. ส่งไฟล์เรซูเม่ให้ AI เทียบกับคลังข้อมูลในรีโปเพื่อคัดตำแหน่งที่เหมาะที่สุด"
     }
   },
   {
     "id": "8618ad32671efb3eacdc629b53070331",
-    "title": "u1in/Loom",
+    "title": "Loom",
     "platform": "GitHub",
     "author": "u1in",
     "url": "https://github.com/u1in/Loom",
@@ -5761,7 +6257,7 @@
     "install_command": "npx skills add u1in/Loom --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'u1in/Loom' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add u1in/Loom --all -g -y`",
     "summary": "เครื่องมือ Build & Package สำหรับสร้างไฟล์สกิล Agent (SKILL.md) จากโค้ด Markdown รองรับการนำเนื้อหากลับมาใช้ซ้ำ แทนค่าตัวแปร เสียบปลั๊กอิน และตรวจสอบความถูกต้องอัตโนมัติ เหมาะกับผู้พัฒนาสกิลขายหรือแจกในทีม ควรใช้เมื่อต้องสร้าง SKILL.md หลายตัวที่มีส่วนใช้ร่วมกัน",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add u1in/Loom --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'u1in/Loom' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add Loom --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'Loom' กับงานของคุณ",
     "benefits": "ไม่ต้องก๊อปกติกายาวๆ แปะซ้ำในหลายไฟล์ SKILL.md แล้วมานั่งแก้ทีละที่ ช่วยบิลด์และตรวจความถูกต้องได้สม่ำเสมอทุกไฟล์",
     "tags": [
       "Skill"
@@ -5773,12 +6269,12 @@
       "when_to_use": "ควรใช้เมื่อดูแลไฟล์ SKILL.md หลายสิบไฟล์ที่มีคำสั่งหรือคำอธิบายส่วนกลางใช้ร่วมกัน",
       "without_vs_with": "ตอนจัดการมือ: แก้คำสั่งเดียวต้องตามแก้ 20 ไฟล์ | เมื่อใช้ Loom: แทนตัวแปรและบิลด์เป็น SKILL.md สมบูรณ์ได้สม่ำเสมอทุกครั้ง",
       "expected_results": "จัดการคลังสกิลขนาดใหญ่ได้สะอาด แม่นยำ และลดข้อผิดพลาดตอนอัปเดตสกิล",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add u1in/Loom --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'u1in/Loom'\n3. ดูคู่มือในคลัง u1in/Loom เพื่อตั้งโปรเจกต์บิลด์ SKILL.md ด้วย npm"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add Loom --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'Loom'\n3. ดูคู่มือในคลัง Loom เพื่อตั้งโปรเจกต์บิลด์ SKILL.md ด้วย npm"
     }
   },
   {
     "id": "4f00faffa7ef0a1bca26cd2cf18a05fa",
-    "title": "daimonia-ai/STC-Simplified-Technical-Chinese",
+    "title": "STC-Simplified-Technical-Chinese",
     "platform": "GitHub",
     "author": "daimonia-ai",
     "url": "https://github.com/daimonia-ai/STC-Simplified-Technical-Chinese",
@@ -5794,7 +6290,7 @@
     "install_command": "npx skills add daimonia-ai/STC-Simplified-Technical-Chinese --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'daimonia-ai/STC-Simplified-Technical-Chinese' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add daimonia-ai/STC-Simplified-Technical-Chinese --all -g -y`",
     "summary": "สกิลกำหนดกฎการเขียน ตรวจ และเกลาข้อความภาษาจีนเชิงเทคนิคให้สั้น กระชับ ชัดเจน และเป็นมาตรฐานเดียวกัน เหมาะกับเอกสารคู่มือและระบบหลายภาษา ควรใช้เมื่อต้องการให้ AI แปลหรือสรุปงานเทคนิคเป็นภาษาจีนที่อ่านรู้เรื่องไม่เยิ่นเย้อ",
-    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add daimonia-ai/STC-Simplified-Technical-Chinese --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'daimonia-ai/STC-Simplified-Technical-Chinese' กับงานของคุณ",
+    "how_to_use": "1) กด 'ติดตั้งลง Global (Windows)' หรือรัน `npx skills add STC-Simplified-Technical-Chinese --all -g -y`\n2) เปิดแชท AI ใหม่แล้วเรียกใช้ 'STC-Simplified-Technical-Chinese' กับงานของคุณ",
     "benefits": "ช่วยตัดคำฟุ่มเฟือยและปรับคำศัพท์เทคนิคภาษาจีนให้เป็นมาตรฐานเดียวทั้งเอกสาร แทนการแปลตรงตัวจนอ่านยาก",
     "tags": [
       "Skill",
@@ -5807,12 +6303,12 @@
       "when_to_use": "ควรใช้เมื่อเขียน ตรวจทาน หรือย่อความเอกสารเทคนิคภาษาจีนในโปรเจกต์",
       "without_vs_with": "ตอนให้ AI แปลภาษาจีนทั่วไป: สำนวนเยิ่นเย้อและคำศัพท์ไม่ตรงกัน | เมื่อใช้สกิลนี้: ได้ภาษาจีนสายเทคนิคที่สั้นกระชับแม่นยำ",
       "expected_results": "เอกสารและคำตอบภาษาจีนเชิงเทคนิคอ่านง่าย กระชับ และใช้ศัพท์เทคนิคเป็นมาตรฐานเดียวกัน",
-      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add daimonia-ai/STC-Simplified-Technical-Chinese --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'daimonia-ai/STC-Simplified-Technical-Chinese'\n3. ติดตั้งลงโปรเจกต์เมื่อต้องให้ AI ผลิตหรือตรวจทานเอกสารภาษาจีนเชิงเทคนิค"
+      "step_by_step": "1. กดปุ่ม 'ติดตั้งลง Global (Windows)' หรือรันคำสั่ง `npx skills add STC-Simplified-Technical-Chinese --all -g -y`\n2. เปิดแชท AI ใหม่เพื่อให้ระบบโหลดคำสั่งของ 'STC-Simplified-Technical-Chinese'\n3. ติดตั้งลงโปรเจกต์เมื่อต้องให้ AI ผลิตหรือตรวจทานเอกสารภาษาจีนเชิงเทคนิค"
     }
   },
   {
     "id": "cfaab3b93cbde05469635cabb67302c4",
-    "title": "Metamorfiles/plugin",
+    "title": "plugin",
     "platform": "GitHub",
     "author": "Metamorfiles",
     "url": "https://github.com/Metamorfiles/plugin",
@@ -5828,7 +6324,7 @@
     "install_command": "npx skills add Metamorfiles/plugin --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'Metamorfiles/plugin' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add Metamorfiles/plugin --all -g -y`",
     "summary": "Metamorfiles Studio plugin ช่วยสร้างโพสต์และโฆษณาสังคมออนไลน์ที่ตรงกับแบรนด์ได้อัตโนมัติ โดยรองรับหลายแพลตฟอร์มและขนาดต่าง ๆ เหมาะสำหรับนักออกแบบและผู้จัดการสื่อสารออนไลน์ที่ต้องการทำงานเร็วและมีคุณภาพ ควรใช้เมื่อมีความต้องการสร้างเนื้อหาต่าง ๆ บนโซเชียลมีเดียอย่างต่อเนื่อง",
-    "how_to_use": "1. ติดตั้งด้วยคำสั่ง `npx skills add Metamorfiles/plugin --all -g -y` 2. ใส่คีย์ดาวน์โหลด Studio และเชื่อมกับแหล่งภาพ AI ของคุณ",
+    "how_to_use": "1. ติดตั้งด้วยคำสั่ง `npx skills add plugin --all -g -y` 2. ใส่คีย์ดาวน์โหลด Studio และเชื่อมกับแหล่งภาพ AI ของคุณ",
     "benefits": "ถ้าไม่ใช้ plugin จะต้องออกแบบและปรับขนาดเองหลายครั้ง ทำงานช้าและผิดพลาดได้ง่าย แต่ใช้ plugin จะได้โพสต์ที่สอดคล้องกับแบรนด์ทันที พร้อม A/B variants ที่ช่วยเพิ่มประสิทธิภาพการตลาด",
     "tags": [
       "Claude",
@@ -5842,12 +6338,12 @@
       "when_to_use": "ใช้เมื่อมีการวางแผนทำแคมเปญโซเชียลมีเดียหรือโฆษณาใหม่ ๆ ต้องการออกแบบหลายรูปแบบในเวลาอันสั้น และต้องการทดสอบ A/B เพื่อเลือกโพสต์ที่ดีที่สุด",
       "without_vs_with": "โดยไม่มี plugin คุณต้องออกแบบแต่ละโพสต์ด้วยมือและทำการปรับขนาดหลายครั้ง ซึ่งใช้เวลาและอาจเกิดความผิดพลาด แต่เมื่อใช้ plugin ระบบจะสร้างและปรับขนาดอัตโนมัติ ลดเวลาและเพิ่มความสม่ำเสมอของแบรนด์",
       "expected_results": "ได้โพสต์และโฆษณาที่มีคุณภาพสูง ตรงกับแบรนด์ในทุกแพลตฟอร์ม พร้อมตัวเลือก A/B variants ที่ช่วยเพิ่ม CTR และ engagement",
-      "step_by_step": "ติดตั้ง plugin ด้วยคำสั่ง `npx skills add Metamorfiles/plugin --all -g -y`,เปิด AI แอป (Claude, Codex, Cursor ฯลฯ) และพิมพ์คำสั่งติดตั้งหรือวาง URL ของ plugin,กรอกคีย์ดาวน์โหลด Studio ที่ได้จาก metamorfiles.com/pricing,เชื่อมต่อแหล่งภาพ AI (ChatGPT plan, OpenRouter หรือ provider key) แล้วสร้างโพสต์หรือโฆษณา"
+      "step_by_step": "ติดตั้ง plugin ด้วยคำสั่ง `npx skills add plugin --all -g -y`,เปิด AI แอป (Claude, Codex, Cursor ฯลฯ) และพิมพ์คำสั่งติดตั้งหรือวาง URL ของ plugin,กรอกคีย์ดาวน์โหลด Studio ที่ได้จาก metamorfiles.com/pricing,เชื่อมต่อแหล่งภาพ AI (ChatGPT plan, OpenRouter หรือ provider key) แล้วสร้างโพสต์หรือโฆษณา"
     }
   },
   {
     "id": "347586b9df3c17c6521ad5de4a19917e",
-    "title": "Agentlaunchkit/opsqa-skills",
+    "title": "opsqa-skills",
     "platform": "GitHub",
     "author": "Agentlaunchkit",
     "url": "https://github.com/Agentlaunchkit/opsqa-skills",
@@ -5863,7 +6359,7 @@
     "install_command": "npx skills add Agentlaunchkit/opsqa-skills --all -g -y",
     "install_prompt": "ช่วยติดตั้งสกิลจาก 'Agentlaunchkit/opsqa-skills' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `npx skills add Agentlaunchkit/opsqa-skills --all -g -y`",
     "summary": "Agentlaunchkit/opsqa-skills ช่วยตรวจสอบการปล่อย (release) ของโครงการบน GitHub ว่าเป็นไปตามมาตรฐานหรือไม่ พร้อมสร้างรายการตรวจสอบ (checklist) และรายงานข้อบกพร่องของการทดสอบ (test triage) อย่างอัตโนมัติ เหมาะกับทีมพัฒนาที่ใช้ CI/CD และต้องการความมั่นใจก่อนปล่อยเวอร์ชันใหม่ ใช้เมื่อเริ่มต้นโครงการหรือก่อน release ทุกครั้ง",
-    "how_to_use": "1. ติดตั้งด้วยคำสั่ง `npx skills add Agentlaunchkit/opsqa-skills --all -g -y` 2. รันสกิลตามต้องการ เช่น `skills release-checklist` หรือ `skills test-triage`",
+    "how_to_use": "1. ติดตั้งด้วยคำสั่ง `npx skills add opsqa-skills --all -g -y` 2. รันสกิลตามต้องการ เช่น `skills release-checklist` หรือ `skills test-triage`",
     "benefits": "โดยไม่ใช้สกิลนี้ทีมอาจพึ่งพาการตรวจสอบด้วยตนเอง ทำให้ผิดพลาดและเสียเวลาได้ แต่เมื่อใช้แล้วจะได้รายงานสรุปชัดเจนจาก API ของ GitHub ทำให้การตัดสินใจปล่อยเร็วและปลอดภัยขึ้น",
     "tags": [
       "Skill",
@@ -5877,7 +6373,7 @@
       "when_to_use": "ใช้เมื่อต้องการสรุปสถานะ release ก่อน push หรือเมื่อต้องการ triage ข้อบกพร่องของ test suite หลังจาก CI ล้มเหลว",
       "without_vs_with": "ถ้าไม่ใช้สกิลนี้ทีมต้องทำการตรวจสอบ release checklist ด้วยตนเองและอ่าน logs ทีละไฟล์ ซึ่งทำให้ลืมหรือผิดพลาดได้ แต่ใช้สกิลนี้จะได้ข้อมูลอัตโนมัติและครบถ้วนในไฟล์ CHECKLIST.md",
       "expected_results": "จะได้ไฟล์ CHECKLIST.md ที่บรรจุรายการ GO/NO-GO พร้อมข้อเสี่ยง และรายงานชื่อ test failures ที่ต้องแก้ไข รวมถึงการแสดงขั้นตอน CI ที่ล้มเหลว",
-      "step_by_step": "ติดตั้งสกิลด้วยคำสั่ง `npx skills add Agentlaunchkit/opsqa-skills --all -g -y`,รันสกิล `skills release-checklist` เพื่อสร้าง checklist ของ release ล่าสุด,รันสกิล `skills test-triage` เพื่อสร้างรายชื่อ test failures จาก CI logs,ตรวจสอบไฟล์ CHECKLIST.md และรายงานผลก่อนทำการ release"
+      "step_by_step": "ติดตั้งสกิลด้วยคำสั่ง `npx skills add opsqa-skills --all -g -y`,รันสกิล `skills release-checklist` เพื่อสร้าง checklist ของ release ล่าสุด,รันสกิล `skills test-triage` เพื่อสร้างรายชื่อ test failures จาก CI logs,ตรวจสอบไฟล์ CHECKLIST.md และรายงานผลก่อนทำการ release"
     }
   }
 ]

@@ -78,6 +78,9 @@ class SkillsRepository {
 
   Future<ScoutStatus> getScoutStatus(AppSettings settings) => _service.fetchScoutStatus(settings);
 
+  Future<List<SkillItem>> searchRemoteSkillsSh(String query) =>
+      _service.searchRemoteSkillsSh(query);
+
   Future<Set<String>> getBookmarks() async {
     final prefs = await SharedPreferences.getInstance();
     return (prefs.getStringList(_bookmarksKey) ?? []).toSet();

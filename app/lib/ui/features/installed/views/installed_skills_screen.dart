@@ -16,9 +16,21 @@ class InstalledSkillsScreen extends StatelessWidget {
 
   SkillItem? _matchFeedItem(InstalledSkillEntry entry) {
     final target = entry.folderName.toLowerCase();
+    final targetNorm = FeedViewModel.normalizeForSearch(target);
     for (final s in viewModel.allItems) {
       if (s.skillSlug.toLowerCase() == target || s.title.toLowerCase() == target) {
         return s;
+      }
+    }
+    if (targetNorm.length >= 6) {
+      for (final s in viewModel.allItems) {
+        final slugNorm = FeedViewModel.normalizeForSearch(s.skillSlug);
+        final titleNorm = FeedViewModel.normalizeForSearch(s.title);
+        if (slugNorm == targetNorm ||
+            titleNorm == targetNorm ||
+            (s.installCommand.contains('--all') && titleNorm.contains(targetNorm))) {
+          return s;
+        }
       }
     }
     return null;

@@ -1,8 +1,128 @@
 {
-  "last_run_at": "2026-12-03T07:02:10.691946+00:00",
+  "last_run_at": "2026-12-03T08:06:32.921Z",
   "next_run_at": "2026-12-03T08:00:00+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-03T08:06:32.921Z",
+      "status": "found",
+      "new_count": 14,
+      "checked_count": 186,
+      "new_skills": [
+        {
+          "id": "97c7574276adc0e689df5a83609d1738",
+          "title": "ui-ux-pro-max",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 9.7
+        },
+        {
+          "id": "09a6cf515439c6a28dec387ff306690c",
+          "title": "banner-design",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 9
+        },
+        {
+          "id": "abb834c7ca856bc573caa87f48835921",
+          "title": "systematic-debugging",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.5
+        },
+        {
+          "id": "5f6d229816bb0bea96cf064760f7bc63",
+          "title": "writing-plans",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.4
+        },
+        {
+          "id": "0009aa4fa923ab6596d944c32f32484c",
+          "title": "test-driven-development",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.3
+        },
+        {
+          "id": "7a4596da75578dd79798b831c92a0e3d",
+          "title": "using-superpowers",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 9.3
+        },
+        {
+          "id": "8747b98d914cfb6c3530ab5288f1c81f",
+          "title": "executing-plans",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "bccfff42ab8f9a1075f8e2de24aae449",
+          "title": "subagent-driven-development",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "988d861aa0a5d7ef12c5fb5eac173c72",
+          "title": "requesting-code-review",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.1
+        },
+        {
+          "id": "969f824a6215be419ec939ac7e361ea1",
+          "title": "verification-before-completion",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9.3
+        },
+        {
+          "id": "8ecc7c14a54e9b86a2e8eb664e7c2081",
+          "title": "flutter-apply-architecture-best-practices",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 9.1
+        },
+        {
+          "id": "18bd7ba967433494e98e6cb725a6ddd0",
+          "title": "flutter-build-responsive-layout",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 9
+        },
+        {
+          "id": "d37c15cd56b152b03beb98a393ee6261",
+          "title": "llm-council",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "skills.sh",
+          "score": 9
+        },
+        {
+          "id": "07b27e91606f37c39936135ad283ad76",
+          "title": "supabase",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 9.2
+        }
+      ]
+    },
     {
       "run_at": "2026-12-03T07:02:10.691946+00:00",
       "status": "no_new",
@@ -22,7 +142,7 @@
           "category": "web",
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
-          "score": 7.0
+          "score": 7
         },
         {
           "id": "4655ada87dffd31d71762e5e03193d35",
@@ -38,7 +158,7 @@
           "category": "web",
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
-          "score": 7.0
+          "score": 7
         },
         {
           "id": "8248e8a0f3013f55c3dd9965ff9b8ee8",
@@ -46,7 +166,7 @@
           "category": "web",
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
-          "score": 7.0
+          "score": 7
         }
       ]
     },

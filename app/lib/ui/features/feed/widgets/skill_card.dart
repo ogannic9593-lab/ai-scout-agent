@@ -128,6 +128,13 @@ class _SkillCardState extends State<SkillCard> {
                           bg: isDark ? const Color(0xFF123B26) : const Color(0xFFE6F4ED),
                           fg: isDark ? const Color(0xFF6EE7B7) : const Color(0xFF0A6C38),
                         ),
+                      if (item.isRemoteSearch)
+                        _chip(
+                          label: 'skills.sh ออนไลน์',
+                          icon: Icons.cloud_done_outlined,
+                          bg: isDark ? const Color(0xFF16324A) : const Color(0xFFE0F2FE),
+                          fg: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0369A1),
+                        ),
                     ],
                   ),
                 ),

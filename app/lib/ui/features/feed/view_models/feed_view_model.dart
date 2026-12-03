@@ -46,6 +46,9 @@ class FeedViewModel extends ChangeNotifier {
   bool _hasShownUpdatePopup = false;
 
   String _searchQuery = '';
+  List<SkillItem> _remoteSearchResults = [];
+  bool _isSearchingRemote = false;
+  Timer? _remoteSearchDebounce;
   String _selectedCategory = 'all';
   SortMode _sortMode = SortMode.installsDesc;
   bool _installableOnly = false;
@@ -132,6 +135,9 @@ class FeedViewModel extends ChangeNotifier {
 
   bool get isLoading => _isLoading;
   bool get isChatReplying => _isChatReplying;
+  bool get isSearchingRemote => _isSearchingRemote;
+  List<SkillItem> get remoteSearchResults => _remoteSearchResults;
+  String get searchQuery => _searchQuery;
   bool get isSampleData => _isSampleData;
   String get sourceLabel => _sourceLabel;
   String? get errorMessage => _errorMessage;
@@ -142,6 +148,9 @@ class FeedViewModel extends ChangeNotifier {
   bool get starterPackOnly => _starterPackOnly;
   bool get isInstallingStarterPack => _isInstallingStarterPack;
   int get unseenAlerts => _unseenAlerts;
+
+  static String normalizeForSearch(String raw) =>
+      raw.toLowerCase().replaceAll(RegExp(r'[\s/\-_.&+]+'), '');
 
   Map<String, int> get categoryCounts {
     final map = <String, int>{'all': _items.length};
@@ -177,8 +186,17 @@ class FeedViewModel extends ChangeNotifier {
     final slugLower = item.skillSlug.toLowerCase();
     final titleLower = item.title.toLowerCase();
     final cmdLower = item.installCommand.toLowerCase();
+    final slugNorm = normalizeForSearch(item.skillSlug);
+    final titleNorm = normalizeForSearch(item.title);
     for (final name in _installedSkills) {
       if (name == slugLower || name == titleLower || cmdLower.contains('--skill $name')) {
+        return true;
+      }
+      final nameNorm = normalizeForSearch(name);
+      if (nameNorm.length >= 6 &&
+          (nameNorm == slugNorm ||
+              nameNorm == titleNorm ||
+              (cmdLower.contains('--all') && titleNorm.contains(nameNorm)))) {
         return true;
       }
     }
@@ -187,6 +205,9 @@ class FeedViewModel extends ChangeNotifier {
 
   SkillItem? findSkillById(String id) {
     for (final item in _items) {
+      if (item.id == id) return item;
+    }
+    for (final item in _remoteSearchResults) {
       if (item.id == id) return item;
     }
     return null;
@@ -285,6 +306,7 @@ class FeedViewModel extends ChangeNotifier {
   void dispose() {
     _reminderTimer?.cancel();
     _countdownTimer?.cancel();
+    _remoteSearchDebounce?.cancel();
     super.dispose();
   }
 
@@ -404,7 +426,48 @@ class FeedViewModel extends ChangeNotifier {
 
   void setSearchQuery(String query) {
     _searchQuery = query;
+    _remoteSearchDebounce?.cancel();
+    final clean = query.trim();
+    if (clean.length < 2) {
+      _remoteSearchResults = [];
+      _isSearchingRemote = false;
+      notifyListeners();
+      return;
+    }
     notifyListeners();
+    if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+      _remoteSearchDebounce = Timer(const Duration(milliseconds: 500), () {
+        if (_searchQuery.trim() == clean) {
+          searchOnlineSkillsSh(clean);
+        }
+      });
+    }
+  }
+
+  Future<void> searchOnlineSkillsSh([String? overrideQuery]) async {
+    final clean = (overrideQuery ?? _searchQuery).trim();
+    if (clean.length < 2) return;
+    _isSearchingRemote = true;
+    notifyListeners();
+    try {
+      final fetched = await _repository.searchRemoteSkillsSh(clean);
+      if (_searchQuery.trim() != clean) return;
+      final localUrls = _items.map((e) => e.url.toLowerCase()).toSet();
+      final localCmds = _items
+          .where((e) => e.installCommand.isNotEmpty)
+          .map((e) => e.installCommand.toLowerCase().trim())
+          .toSet();
+      _remoteSearchResults = fetched.where((r) {
+        if (localUrls.contains(r.url.toLowerCase())) return false;
+        if (r.installCommand.isNotEmpty && localCmds.contains(r.installCommand.toLowerCase().trim())) {
+          return false;
+        }
+        return true;
+      }).toList();
+    } finally {
+      _isSearchingRemote = false;
+      notifyListeners();
+    }
   }
 
   void selectCategory(String category) {
@@ -770,23 +833,49 @@ class FeedViewModel extends ChangeNotifier {
     }
   }
 
+  bool _matchesQuery(SkillItem item, String rawQ, String compactQ, List<String> tokens) {
+    final rawHay =
+        '${item.title} ${item.summary} ${item.benefits} ${item.details.whatItDoes} ${item.details.suitableFor} ${item.author} ${item.categoryLabel} ${item.tags.join(' ')} ${item.installCommand} ${item.repoUrl}'
+            .toLowerCase();
+    if (rawHay.contains(rawQ)) return true;
+    final compactHay = normalizeForSearch(rawHay);
+    if (compactQ.isNotEmpty && compactHay.contains(compactQ)) return true;
+    if (tokens.length > 1) {
+      return tokens.every((t) {
+        final normT = normalizeForSearch(t);
+        return rawHay.contains(t) || (normT.isNotEmpty && compactHay.contains(normT));
+      });
+    }
+    return false;
+  }
+
+  bool _isTitleMatch(SkillItem item, String rawQ, String compactQ) {
+    final tLower = item.title.toLowerCase();
+    if (tLower.contains(rawQ)) return true;
+    final tNorm = normalizeForSearch(item.title);
+    return compactQ.isNotEmpty && tNorm.contains(compactQ);
+  }
+
   List<SkillItem> _filteredAndSortedItems() {
     final q = _searchQuery.trim().toLowerCase();
+    final compactQ = normalizeForSearch(q);
+    final tokens = q.split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
+
     final list = _items.where((item) {
       if (_selectedCategory != 'all' && item.category != _selectedCategory) return false;
       if (_installableOnly && !item.isInstallable) return false;
       if (_installedOnly && !isInstalledLocally(item)) return false;
       if (_starterPackOnly && !item.isStarterPack) return false;
-      if (q.isNotEmpty) {
-        final hay =
-            '${item.title} ${item.summary} ${item.benefits} ${item.details.whatItDoes} ${item.details.suitableFor} ${item.author} ${item.categoryLabel} ${item.tags.join(' ')} ${item.installCommand}'
-                .toLowerCase();
-        if (!hay.contains(q)) return false;
-      }
+      if (q.isNotEmpty && !_matchesQuery(item, q, compactQ, tokens)) return false;
       return true;
     }).toList();
 
     list.sort((a, b) {
+      if (q.isNotEmpty) {
+        final am = _isTitleMatch(a, q, compactQ) ? 0 : 1;
+        final bm = _isTitleMatch(b, q, compactQ) ? 0 : 1;
+        if (am != bm) return am.compareTo(bm);
+      }
       switch (_sortMode) {
         case SortMode.installsDesc:
           final c = b.installs.compareTo(a.installs);

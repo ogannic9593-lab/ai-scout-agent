@@ -91,6 +91,7 @@ class SkillItem {
   final int installs;
   final bool isOfficial;
   final bool isInstallable;
+  final bool isRemoteSearch;
   final String installCommand;
   final String installPrompt;
   final String summary;
@@ -115,6 +116,7 @@ class SkillItem {
     this.installs = 0,
     this.isOfficial = false,
     this.isInstallable = false,
+    this.isRemoteSearch = false,
     this.installCommand = '',
     this.installPrompt = '',
     required this.summary,
@@ -156,7 +158,16 @@ class SkillItem {
   factory SkillItem.fromJson(Map<String, dynamic> json) {
     final cmd = json['install_command']?.toString() ?? '';
     final url = json['url']?.toString() ?? '';
-    final title = json['title']?.toString() ?? 'Untitled';
+    final author = json['author']?.toString() ?? 'Unknown';
+    var title = json['title']?.toString() ?? 'Untitled';
+    if (!title.startsWith('http') && !title.contains(' ') && title.contains('/')) {
+      final parts = title.split('/');
+      if (parts.length == 2 &&
+          (parts[0].toLowerCase() == author.toLowerCase() ||
+              (json['repo_url']?.toString().toLowerCase().contains(title.toLowerCase()) ?? false))) {
+        title = parts[1];
+      }
+    }
     final platform = json['platform']?.toString() ?? 'Web';
     final categoryLabel = json['category_label']?.toString() ?? 'อื่นๆ';
     final isInst = json['is_installable'] == true || cmd.isNotEmpty;
@@ -171,7 +182,7 @@ class SkillItem {
       id: json['id']?.toString() ?? '',
       title: title,
       platform: platform,
-      author: json['author']?.toString() ?? 'Unknown',
+      author: author,
       url: url,
       repoUrl: json['repo_url']?.toString() ?? '',
       category: json['category']?.toString() ?? 'other',

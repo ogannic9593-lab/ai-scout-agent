@@ -222,14 +222,20 @@ def fetch_skillssh_leaderboard():
 
         selected = []
         seen_ids = set()
-        for s in skills_list[:35]:
+        for s in skills_list[:100]:
             key = f"{s.get('source')}/{s.get('skillId')}"
             if key not in seen_ids:
                 seen_ids.add(key)
                 selected.append(s)
 
-        interesting_kws = ["three", "blender", "game", "video", "ffmpeg", "audio", "slide", "design", "figma", "grill", "brainstorm", "flutter", "react", "canvas", "banner", "motion", "pptx", "remotion"]
-        for s in skills_list[35:]:
+        interesting_kws = [
+            "three", "blender", "game", "video", "ffmpeg", "audio", "slide", "design",
+            "figma", "grill", "brainstorm", "flutter", "react", "canvas", "banner", "motion",
+            "pptx", "remotion", "ui", "ux", "promax", "pro-max", "tailwind", "supabase",
+            "brand", "council", "debug", "plan", "test", "review", "workflow", "mcp",
+            "browser", "nextjs", "agent", "seo", "shader",
+        ]
+        for s in skills_list[100:]:
             sid = (s.get("skillId") or "").lower()
             src = (s.get("source") or "").lower()
             if any(k in sid or k in src for k in interesting_kws):
@@ -237,8 +243,25 @@ def fetch_skillssh_leaderboard():
                 if key not in seen_ids:
                     seen_ids.add(key)
                     selected.append(s)
-                    if len(selected) >= 75:
+                    if len(selected) >= 180:
                         break
+
+        # Supplemental live queries on skills.sh/api/search for popular dev/media/club skills
+        for q in ["ui-ux-pro-max", "flutter", "banner-design", "llm-council", "ui-styling", "tailwind", "supabase", "blender", "threejs"]:
+            try:
+                sr = requests.get(
+                    f"https://skills.sh/api/search?q={requests.utils.quote(q)}&limit=10",
+                    headers={"User-Agent": "AI-Scout-Club/2.2"},
+                    timeout=8,
+                )
+                if sr.status_code == 200:
+                    for s in sr.json().get("skills", []):
+                        key = f"{s.get('source')}/{s.get('skillId')}"
+                        if key not in seen_ids and s.get("source") and s.get("skillId"):
+                            seen_ids.add(key)
+                            selected.append(s)
+            except Exception:
+                pass
 
         unique_sources = list({s.get("source") for s in selected if s.get("source")})[:40]
         for src in unique_sources:
@@ -307,11 +330,12 @@ def fetch_github_skills():
             if r.status_code == 200:
                 for item in r.json().get("items", []):
                     full_name = item.get("full_name") or item.get("name")
+                    clean_title = item.get("name") or (full_name.split("/")[-1] if "/" in str(full_name) else full_name)
                     stars = int(item.get("stargazers_count") or 0)
                     desc = _clean_text(item.get("description") or "Agent skills repository")
                     results.append({
                         "platform": "GitHub",
-                        "title": full_name,
+                        "title": clean_title,
                         "raw_content": desc,
                         "url": item.get("html_url"),
                         "repo_url": item.get("html_url"),
@@ -770,7 +794,7 @@ def load_existing_feed():
 
 
 def save_feeds(feed_list):
-    feed_list = feed_list[:250]
+    feed_list = feed_list[:450]
     with open(LOCAL_FEED_FILE, "w", encoding="utf-8") as f:
         json.dump(feed_list, f, ensure_ascii=False, indent=2)
     print(f"[Feed] Saved {len(feed_list)} total items to backend/data/skills_feed.json.")

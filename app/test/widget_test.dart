@@ -37,6 +37,30 @@ class _FakeSkillsService extends SkillsService {
   }
 
   @override
+  Future<List<SkillItem>> searchRemoteSkillsSh(String query) async {
+    return [
+      SkillItem(
+        id: 'remote:test/banner-design',
+        title: 'banner-design',
+        platform: 'skills.sh',
+        author: 'nextlevelbuilder',
+        url: 'https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/banner-design',
+        repoUrl: 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
+        category: 'other',
+        categoryLabel: 'ค้นหาออนไลน์',
+        score: 8.6,
+        installs: 12000,
+        isInstallable: true,
+        isRemoteSearch: true,
+        installCommand: 'npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill banner-design -g -y',
+        summary: 'ออนไลน์สกิลออกแบบแบนเนอร์',
+        tags: const ['skills.sh'],
+        createdAt: DateTime(2026, 12, 3),
+      ),
+    ];
+  }
+
+  @override
   Future<FeedResult> fetchFeedItems(AppSettings settings) async {
     return FeedResult(
       items: [
@@ -59,6 +83,23 @@ class _FakeSkillsService extends SkillsService {
           tags: ['ทำเว็บ'],
           createdAt: DateTime(2026, 12, 1),
         ),
+        SkillItem.fromJson({
+          'id': 'test-2',
+          'title': 'nextlevelbuilder/ui-ux-pro-max-skill',
+          'platform': 'GitHub',
+          'author': 'nextlevelbuilder',
+          'url': 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
+          'repo_url': 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
+          'category': 'web',
+          'category_label': 'ทำเว็บ',
+          'score': 8.3,
+          'stars': 157801,
+          'installs': 0,
+          'is_installable': true,
+          'install_command': 'npx skills add nextlevelbuilder/ui-ux-pro-max-skill --all -g -y',
+          'summary': 'สกิลฐานความรู้ด้าน UI/UX',
+          'tags': ['ทำเว็บ'],
+        }),
       ],
       sourceLabel: 'Test',
       isSampleData: false,
@@ -113,6 +154,7 @@ void main() {
 
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Sample AI Skill'), findsOneWidget);
+    expect(viewModel.allItems[1].title, 'ui-ux-pro-max-skill');
     expect(find.text('ติดตั้งเยอะสุด'), findsOneWidget);
     expect(find.text('ดาวเยอะสุด'), findsOneWidget);
     expect(find.text('เพิ่งเพิ่มล่าสุด'), findsOneWidget);
@@ -120,8 +162,19 @@ void main() {
     expect(viewModel.settings.ntfyTopic.startsWith('aiscout-'), true);
     expect(viewModel.settings.ntfyTopic != 'aiscout-club-general', true);
 
+    // Normalized search handles UI/UX Promax -> ui-ux-pro-max-skill
+    viewModel.setSearchQuery('UI/UX Promax');
+    await tester.pump();
+    expect(viewModel.items.length, 1);
+    expect(viewModel.items.first.title, 'ui-ux-pro-max-skill');
+    await viewModel.searchOnlineSkillsSh('banner-design');
+    await tester.pump();
+    expect(viewModel.remoteSearchResults.isNotEmpty, true);
+    viewModel.setSearchQuery('');
+    await tester.pump();
+
     // Scroll slightly to bring card bottom actions into view and open in-app detail dialog
-    final detailBtn = find.text('ดูรายละเอียดเชิงลึก');
+    final detailBtn = find.text('ดูรายละเอียดเชิงลึก').first;
     await tester.ensureVisible(detailBtn);
     await tester.pump();
     expect(detailBtn, findsOneWidget);
