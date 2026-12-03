@@ -176,8 +176,10 @@ class FeedScreen extends StatelessWidget {
                 ),
               ],
             ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
@@ -198,8 +200,7 @@ class FeedScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (onOpenScoutLog != null) ...[
-                  const SizedBox(width: 8),
+                if (onOpenScoutLog != null)
                   Badge(
                     isLabelVisible: unseen > 0,
                     label: Text('$unseen'),
@@ -209,7 +210,6 @@ class FeedScreen extends StatelessWidget {
                       label: const Text('ประวัติค้นหา 24 ชม.', style: TextStyle(fontSize: 12)),
                     ),
                   ),
-                ],
               ],
             ),
           ],

@@ -164,6 +164,7 @@ class _HomeShellState extends State<HomeShell> {
                 isLabelVisible: vm.unseenScoutCycles > 0,
                 label: Text('${vm.unseenScoutCycles}'),
                 child: IconButton(
+                  visualDensity: VisualDensity.compact,
                   icon: const Icon(Icons.notifications_none_rounded),
                   tooltip: 'บันทึกสอดแนมสกิล 24 ชม. (แจ้งเตือนรวมในโปรแกรม)',
                   onPressed: _openScoutLog,
@@ -172,29 +173,33 @@ class _HomeShellState extends State<HomeShell> {
               Stack(
                 children: [
                   IconButton(
+                    visualDensity: VisualDensity.compact,
                     icon: const Icon(Icons.campaign_rounded),
                     tooltip: 'ประกาศอัปเดต / ตรวจเวอร์ชันใหม่',
                     onPressed: _openUpdateDialog,
                   ),
                   if (vm.hasUpdate)
                     const Positioned(
-                      right: 8,
-                      top: 8,
-                      child: CircleAvatar(radius: 5, backgroundColor: AppTheme.liveGreen),
+                      right: 6,
+                      top: 6,
+                      child: CircleAvatar(radius: 4.5, backgroundColor: AppTheme.liveGreen),
                     ),
                 ],
               ),
               IconButton(
+                visualDensity: VisualDensity.compact,
                 icon: Icon(isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
                 tooltip: isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด',
                 onPressed: vm.toggleDarkMode,
               ),
               IconButton(
+                visualDensity: VisualDensity.compact,
                 icon: const Icon(Icons.tune_rounded),
                 tooltip: 'ตั้งค่าระบบ',
                 onPressed: _openSettings,
               ),
               IconButton(
+                visualDensity: VisualDensity.compact,
                 icon: const Icon(Icons.refresh_rounded),
                 tooltip: 'รีเฟรชข้อมูล',
                 onPressed: vm.loadData,
@@ -220,9 +225,13 @@ class _HomeShellState extends State<HomeShell> {
                         Expanded(
                           child: Row(
                             children: [
-                              Text(
-                                titles[_currentIndex],
-                                style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+                              Flexible(
+                                child: Text(
+                                  titles[_currentIndex],
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+                                ),
                               ),
                               const SizedBox(width: 10),
                               Container(
@@ -243,6 +252,7 @@ class _HomeShellState extends State<HomeShell> {
                             ],
                           ),
                         ),
+                        const SizedBox(width: 8),
                         ...actionButtons,
                       ],
                     ),

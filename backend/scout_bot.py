@@ -474,7 +474,7 @@ def _parse_json_object(text):
 
 
 def _build_eval_prompt(item, upstream_md):
-    extra = f"\n- เนื้อหาต้นทาง (SKILL.md / README / บทความ):\n{upstream_md[:2400]}" if upstream_md else ""
+    extra = f"\n- เนื้อหาต้นทาง (SKILL.md / README / บทความ):\n{upstream_md[:1200]}" if upstream_md else ""
     return f"""คุณเป็นผู้เชี่ยวชาญ AI Agent Skills ชมรมโสตทัศนศึกษา วิเคราะห์ข้อมูลต้นทางรายการนี้และตอบเป็นภาษาไทยทั้งหมดที่อ่านเข้าใจง่ายทันที (ห้ามคัดลอกภาษาอังกฤษดิบๆ มาแปะแทนคำอธิบาย):
 - ชื่อ: {item['title']}
 - แหล่งที่มา: {item['platform']} ({item.get('repo_slug') or item['url']})
@@ -902,13 +902,17 @@ def run_scout_cycle():
                 except Exception:
                     pass
 
-    # Backfill existing cards that still use fallback/half-English summaries using CI GitHub Models / AI
+    # Backfill existing cards that still use fallback/half-English summaries, highest-impact skills first
     backfilled = 0
-    for old in existing_feed:
-        if backfilled >= 130 or (time.time() - start_ts) >= 620:
+    consecutive_misses = 0
+    backfill_candidates = sorted(
+        [old for old in existing_feed if _needs_thai_enrichment(old)],
+        key=lambda o: (o.get("installs", 0) + o.get("stars", 0) * 50),
+        reverse=True,
+    )
+    for old in backfill_candidates:
+        if backfilled >= 130 or consecutive_misses >= 6 or (time.time() - start_ts) >= 580:
             break
-        if not _needs_thai_enrichment(old):
-            continue
         cmd = old.get("install_command") or ""
         m = re.search(r"npx\s+skills\s+add\s+([^\s]+)(?:.*?--skill\s+([^\s]+))?", cmd)
         probe = {
@@ -934,9 +938,12 @@ def run_scout_cycle():
             old["details"] = eval_res.get("details", {})
             updated_existing = True
             backfilled += 1
+            consecutive_misses = 0
             if backfilled % 15 == 0:
                 save_feeds(new_records + existing_feed)
                 print(f"[Backfill] Upgraded {backfilled} existing cards so far...")
+        else:
+            consecutive_misses += 1
         time.sleep(1.5)
 
     if new_records or updated_existing:

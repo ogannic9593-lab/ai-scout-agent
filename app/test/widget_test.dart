@@ -95,6 +95,10 @@ class _FakeUpdateService extends UpdateService {
 
 void main() {
   testWidgets('AIScoutApp V2.2 renders feed item, sort chips, detail modal, and countdown', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 860);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
     SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
     final repository = SkillsRepository(_FakeSkillsService());
     final viewModel = FeedViewModel(
@@ -105,37 +109,56 @@ void main() {
 
     await tester.pumpWidget(AIScoutApp(viewModel: viewModel));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 150));
+    await tester.pump(const Duration(milliseconds: 250));
 
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Sample AI Skill'), findsOneWidget);
-    expect(find.text('ดูรายละเอียดเชิงลึก'), findsOneWidget);
     expect(find.text('ติดตั้งเยอะสุด'), findsOneWidget);
+    expect(find.text('ดาวเยอะสุด'), findsOneWidget);
+    expect(find.text('เพิ่งเพิ่มล่าสุด'), findsOneWidget);
     expect(find.text('v$kCurrentAppVersion'), findsWidgets);
     expect(viewModel.settings.ntfyTopic.startsWith('aiscout-'), true);
     expect(viewModel.settings.ntfyTopic != 'aiscout-club-general', true);
 
-    // Open in-app detail dialog from card
+    // Scroll slightly to bring card bottom actions into view and open in-app detail dialog
     final detailBtn = find.text('ดูรายละเอียดเชิงลึก');
     await tester.ensureVisible(detailBtn);
+    await tester.pump();
+    expect(detailBtn, findsOneWidget);
     await tester.tap(detailBtn);
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('สกิลนี้ใช้ทำอะไร & ทำงานอย่างไร'), findsOneWidget);
+
     await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.byIcon(Icons.close_rounded)));
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+
+    // Open public 24/7 scout log dialog
+    await tester.tap(find.text('ประวัติค้นหา 24 ชม.'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('บันทึกการสอดแนมสกิล 24 ชม. (แจ้งเตือนรวมทุกคน)'), findsOneWidget);
+    await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.byIcon(Icons.close_rounded)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
 
     // Navigate to Chat AI tab and verify Quick Prompt Pills are removed
     await tester.tap(find.text('Chat AI').last);
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('📅 เตือนวันที่ 2 ธันวา'), findsNothing);
 
     await viewModel.createNewChat();
+    await tester.pump(const Duration(milliseconds: 200));
     expect(viewModel.chatSessions.length, 2);
     final createdId = viewModel.activeSessionId;
     await viewModel.deleteChat(createdId);
+    await tester.pump(const Duration(milliseconds: 200));
     expect(viewModel.chatSessions.length, 1);
 
     await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
     viewModel.dispose();
   });
 

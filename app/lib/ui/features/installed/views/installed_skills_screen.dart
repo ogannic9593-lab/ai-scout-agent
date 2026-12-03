@@ -105,9 +105,13 @@ class InstalledSkillsScreen extends StatelessWidget {
                       children: [
                         Icon(Icons.folder_special_rounded, color: cs.primary, size: 22),
                         const SizedBox(width: 8),
-                        Text(
-                          'สกิลที่ติดตั้งในเครื่องฉัน (${entries.length})',
-                          style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800),
+                        Flexible(
+                          child: Text(
+                            'สกิลที่ติดตั้งในเครื่องฉัน (${entries.length})',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800),
+                          ),
                         ),
                       ],
                     ),

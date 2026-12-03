@@ -166,29 +166,54 @@ class SkillDetailDialog extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
 
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: _detailSection(
-                            context,
-                            icon: Icons.work_outline_rounded,
-                            title: 'เหมาะกับงานแบบไหน',
-                            body: d.suitableFor,
-                            accent: const Color(0xFF0EA5E9),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _detailSection(
-                            context,
-                            icon: Icons.schedule_rounded,
-                            title: 'ควรใช้ตอนไหน',
-                            body: d.whenToUse,
-                            accent: const Color(0xFF8B5CF6),
-                          ),
-                        ),
-                      ],
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        if (constraints.maxWidth >= 520) {
+                          return Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: _detailSection(
+                                  context,
+                                  icon: Icons.work_outline_rounded,
+                                  title: 'เหมาะกับงานแบบไหน',
+                                  body: d.suitableFor,
+                                  accent: const Color(0xFF0EA5E9),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: _detailSection(
+                                  context,
+                                  icon: Icons.schedule_rounded,
+                                  title: 'ควรใช้ตอนไหน',
+                                  body: d.whenToUse,
+                                  accent: const Color(0xFF8B5CF6),
+                                ),
+                              ),
+                            ],
+                          );
+                        }
+                        return Column(
+                          children: [
+                            _detailSection(
+                              context,
+                              icon: Icons.work_outline_rounded,
+                              title: 'เหมาะกับงานแบบไหน',
+                              body: d.suitableFor,
+                              accent: const Color(0xFF0EA5E9),
+                            ),
+                            const SizedBox(height: 12),
+                            _detailSection(
+                              context,
+                              icon: Icons.schedule_rounded,
+                              title: 'ควรใช้ตอนไหน',
+                              body: d.whenToUse,
+                              accent: const Color(0xFF8B5CF6),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                     const SizedBox(height: 12),
 

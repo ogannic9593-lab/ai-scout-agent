@@ -243,7 +243,10 @@ class _SettingsDialogState extends State<SettingsDialog> {
               ),
               if (widget.onTestGroq != null) ...[
                 const SizedBox(height: 6),
-                Row(
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     OutlinedButton.icon(
                       onPressed: _testingGroq ? null : _handleTestGroq,
@@ -252,10 +255,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
                           : const Icon(Icons.bolt_rounded, size: 16),
                       label: Text(_testingGroq ? 'กำลังทดสอบ...' : 'ทดสอบการเชื่อมต่อ AI', style: const TextStyle(fontSize: 12)),
                     ),
-                    const SizedBox(width: 8),
-                    const Expanded(
-                      child: Text('เช็ก Key ส่วนตัว หรือทดสอบ Club Cloud AI ฟรีได้เลย', style: TextStyle(fontSize: 11, color: Colors.grey)),
-                    ),
+                    const Text('เช็ก Key ส่วนตัว หรือทดสอบ Club Cloud AI ฟรีได้เลย', style: TextStyle(fontSize: 11, color: Colors.grey)),
                   ],
                 ),
                 if (_groqTestStatus != null) ...[
