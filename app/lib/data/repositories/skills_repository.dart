@@ -5,6 +5,7 @@ import '../models/app_settings.dart';
 import '../models/chat_models.dart';
 import '../models/feed_result.dart';
 import '../models/scout_status.dart';
+import '../models/skill_item.dart';
 import '../services/skills_service.dart';
 
 class SkillsRepository {

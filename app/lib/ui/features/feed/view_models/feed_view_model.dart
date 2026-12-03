@@ -49,6 +49,7 @@ class FeedViewModel extends ChangeNotifier {
   List<SkillItem> _remoteSearchResults = [];
   bool _isSearchingRemote = false;
   Timer? _remoteSearchDebounce;
+  int _remoteSearchSeq = 0;
   String _selectedCategory = 'all';
   SortMode _sortMode = SortMode.installsDesc;
   bool _installableOnly = false;
@@ -426,6 +427,7 @@ class FeedViewModel extends ChangeNotifier {
 
   void setSearchQuery(String query) {
     _searchQuery = query;
+    _remoteSearchSeq++;
     _remoteSearchDebounce?.cancel();
     final clean = query.trim();
     if (clean.length < 2) {
@@ -447,11 +449,12 @@ class FeedViewModel extends ChangeNotifier {
   Future<void> searchOnlineSkillsSh([String? overrideQuery]) async {
     final clean = (overrideQuery ?? _searchQuery).trim();
     if (clean.length < 2) return;
+    final reqSeq = ++_remoteSearchSeq;
     _isSearchingRemote = true;
     notifyListeners();
     try {
       final fetched = await _repository.searchRemoteSkillsSh(clean);
-      if (_searchQuery.trim() != clean) return;
+      if (reqSeq != _remoteSearchSeq) return;
       final localUrls = _items.map((e) => e.url.toLowerCase()).toSet();
       final localCmds = _items
           .where((e) => e.installCommand.isNotEmpty)
@@ -465,8 +468,10 @@ class FeedViewModel extends ChangeNotifier {
         return true;
       }).toList();
     } finally {
-      _isSearchingRemote = false;
-      notifyListeners();
+      if (reqSeq == _remoteSearchSeq) {
+        _isSearchingRemote = false;
+        notifyListeners();
+      }
     }
   }
 
