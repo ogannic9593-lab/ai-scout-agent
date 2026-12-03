@@ -46,6 +46,7 @@ class FeedViewModel extends ChangeNotifier {
   bool _isRefreshingFromCountdown = false;
   bool _hasShownUpdatePopup = false;
   bool _isCheckingWhatsNew = false;
+  bool _disposed = false;
 
   String _searchQuery = '';
   List<SkillItem> _remoteSearchResults = [];
@@ -236,8 +237,11 @@ class FeedViewModel extends ChangeNotifier {
     _updateCountdown(triggerCycleRefresh: false);
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) => _onCountdownTick());
     await loadData();
+    if (_disposed) return;
     await checkUpdates();
+    if (_disposed) return;
     await _ensureDesktopShortcutOnce();
+    if (_disposed) return;
     _reminderTimer = Timer.periodic(const Duration(seconds: 30), (_) => _checkDueReminders());
   }
 
@@ -322,7 +326,15 @@ class FeedViewModel extends ChangeNotifier {
   }
 
   @override
+  void notifyListeners() {
+    if (!_disposed) {
+      super.notifyListeners();
+    }
+  }
+
+  @override
   void dispose() {
+    _disposed = true;
     _reminderTimer?.cancel();
     _countdownTimer?.cancel();
     _remoteSearchDebounce?.cancel();

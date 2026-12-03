@@ -125,6 +125,9 @@ class _FakeUpdateService extends UpdateService {
   Future<String?> ensureDesktopShortcut({String? targetExePath}) async => null;
 
   @override
+  Future<String?> fetchLatestChangelog(AppSettings settings) async => null;
+
+  @override
   Future<ReleaseInfo?> checkLatestRelease(AppSettings settings) async {
     return const ReleaseInfo(
       version: kCurrentAppVersion,

@@ -123,6 +123,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       title: const Row(
         children: [
           Icon(Icons.tune_rounded, color: AppTheme.accent),
