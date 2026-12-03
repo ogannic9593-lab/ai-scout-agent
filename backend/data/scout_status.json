@@ -1,8 +1,48 @@
 {
-  "last_run_at": "2026-12-03T06:00:00.000Z",
-  "next_run_at": "2026-12-03T08:00:00.000Z",
+  "last_run_at": "2026-12-03T06:29:12.412411+00:00",
+  "next_run_at": "2026-12-03T08:00:00+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-03T06:29:12.412411+00:00",
+      "status": "found",
+      "new_count": 4,
+      "checked_count": 123,
+      "new_skills": [
+        {
+          "id": "5fe0e541d33a749f36c5dfec65811862",
+          "title": "My read-only AI agent found 3 AWS root causes in seconds. Then I learned why it was never wrong.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "4655ada87dffd31d71762e5e03193d35",
+          "title": "Pip the Robot Who Forgot Everything: A Storybook Guide to AI Agent Memory",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "272af45eac1ec8709c700cda1f9a9900",
+          "title": "🛠️🐈 Catbot's Job Hunting Tool",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "8248e8a0f3013f55c3dd9965ff9b8ee8",
+          "title": "How to Build a Privacy-First Image Editor (No Uploads) – APIC Studio",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        }
+      ]
+    },
     {
       "run_at": "2026-12-03T06:00:00.000Z",
       "status": "no_new",
