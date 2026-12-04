@@ -166,8 +166,8 @@ jobs:
           i = 0
           while i < len(lines):
             if "[E]" in lines[i]:
-              out.extend(lines[i:i+6])
-              i += 6
+              out.extend(lines[max(0, i-20):i+5])
+              i += 5
               continue
             i += 1
           if not out:
@@ -251,8 +251,16 @@ jobs:
         run: |
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) {
+            $cmd = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+            if ($cmd) { $iscc = $cmd.Source }
+          }
+          if (-not (Test-Path $iscc)) {
             choco install innosetup -y --no-progress
             $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+            if (-not (Test-Path $iscc)) {
+              $cmd = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+              if ($cmd) { $iscc = $cmd.Source }
+            }
           }
           $pub = Get-Content "app\pubspec.yaml" -Raw
           $ver = "2.4.0"

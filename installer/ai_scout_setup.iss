@@ -19,8 +19,6 @@ OutputBaseFilename=ai-scout-agent-setup
 Compression=lzma2/normal
 SolidCompression=yes
 WizardStyle=modern
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"

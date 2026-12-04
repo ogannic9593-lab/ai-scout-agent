@@ -953,7 +953,7 @@ void main() {
 
     expect(fresh.groqApiKey, isEmpty);
     expect(fresh.githubToken, isEmpty);
-    expect(fresh.ntfyTopic, startsWith('ai-scout-'));
+    expect(fresh.ntfyTopic, startsWith('aiscout-'));
     expect(fresh.ntfyTopic == 'old-shared-topic', false);
     expect(vm.bookmarkedIds, isEmpty);
     expect(vm.reminders, isEmpty);
