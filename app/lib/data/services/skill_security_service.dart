@@ -90,6 +90,10 @@ class _SecurityRule {
 /// Scans skill metadata, upstream Markdown/script files, and local skill directories
 /// for malicious commands, prompt injection, secret exfiltration, and unsafe binaries.
 class SkillSecurityService {
+  final http.Client _httpClient;
+
+  SkillSecurityService({http.Client? httpClient}) : _httpClient = httpClient ?? http.Client();
+
   static final List<_SecurityRule> _rules = [
     _SecurityRule(
       severity: SecurityLevel.blocked,
@@ -261,10 +265,11 @@ class SkillSecurityService {
     return SecurityLevel.safe;
   }
 
-  /// Gate 2: Live pre-install security check before running npx on Windows.
+  /// Gate 2: Live pre-install security check before running npx or Direct Installer on Windows.
   Future<SecurityReport> scanRemoteBeforeInstall({
     required SkillItem item,
     String githubToken = '',
+    String workerUrl = '',
   }) async {
     final findings = <SecurityFinding>[];
     final checkedSources = <String>[];
@@ -315,31 +320,14 @@ class SkillSecurityService {
     final isGithubSlug = target.contains('/') && !target.split('/').first.contains('.');
 
     if (isGithubSlug) {
-      final headers = <String, String>{
-        'User-Agent': 'AI-Scout-Security/2.3',
-        'Accept': 'application/vnd.github+json',
-        if (githubToken.trim().isNotEmpty) 'Authorization': 'Bearer ${githubToken.trim()}',
-      };
-
-      // Enumerate repo files (via Git Trees API) to find scripts, binaries, and targeted SKILL.md
-      List<String> repoPaths = [];
-      try {
-        final treeRes = await http
-            .get(Uri.parse('https://api.github.com/repos/$target/git/trees/HEAD?recursive=1'), headers: headers)
-            .timeout(const Duration(seconds: 9));
-        if (treeRes.statusCode == 200) {
-          final treeJson = json.decode(utf8.decode(treeRes.bodyBytes));
-          if (treeJson is Map<String, dynamic>) {
-            final treeList = treeJson['tree'] as List<dynamic>? ?? const [];
-            for (final node in treeList) {
-              if (node is Map<String, dynamic> && node['type'] == 'blob') {
-                final p = (node['path'] ?? '').toString();
-                if (p.isNotEmpty) repoPaths.add(p);
-              }
-            }
-          }
-        }
-      } catch (_) {}
+      // Enumerate repo files (via Worker edge cache / Git Trees API) to find scripts, binaries, and targeted SKILL.md
+      final repoPaths = await LocalInstallerService.fetchGithubTreePaths(
+        repoSlug: target,
+        githubToken: githubToken,
+        workerUrl: workerUrl,
+        client: _httpClient,
+        timeout: const Duration(seconds: 9),
+      );
 
       // Scope checks to skill subfolder if --skill <name> is present and matches paths
       List<String> relevantPaths = repoPaths;
@@ -407,8 +395,8 @@ class SkillSecurityService {
         for (final branch in branchesToTry) {
           try {
             final rawUrl = 'https://raw.githubusercontent.com/$target/$branch/$relPath';
-            final res = await http
-                .get(Uri.parse(rawUrl), headers: {'User-Agent': 'AI-Scout-Security/2.3'})
+            final res = await _httpClient
+                .get(Uri.parse(rawUrl), headers: {'User-Agent': 'AI-Scout-Security/2.4'})
                 .timeout(const Duration(seconds: 6));
             if (res.statusCode == 200) {
               scannedCount++;

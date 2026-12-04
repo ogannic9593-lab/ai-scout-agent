@@ -1,11 +1,13 @@
-name = "ai-scout-worker"
+name = "ai-scout-club"
 main = "worker.js"
-compatibility_date = "2026-01-01"
+compatibility_date = "2024-12-01"
 
 [triggers]
-crons = ["*/15 * * * *"]
+crons = ["23 * * * *"]
 
-# Add KV namespace ID after creating with: npx wrangler kv namespace create SCOUT_KV
+# Optional: Bind a KV Namespace to enable >3-day cross-month ntfy reminders
+# 1) npx wrangler kv namespace create SCOUT_KV
+# 2) Uncomment below and paste your KV id:
 # [[kv_namespaces]]
 # binding = "SCOUT_KV"
-# id = "YOUR_KV_ID"
+# id = "YOUR_KV_NAMESPACE_ID"

@@ -224,12 +224,78 @@ class LocalInstallerService {
     }
   }
 
+  /// Shared GitHub tree fetcher: prefers Cloudflare Worker edge cache when no personal token
+  /// is supplied so shared school Wi-Fi clubs do not exhaust GitHub's 60 req/hr IP quota.
+  static Future<List<String>> fetchGithubTreePaths({
+    required String repoSlug,
+    String githubToken = '',
+    String workerUrl = '',
+    http.Client? client,
+    Duration timeout = const Duration(seconds: 10),
+  }) async {
+    final cleanSlug = repoSlug.trim();
+    final parts = cleanSlug.split('/');
+    if (parts.length != 2 ||
+        !_isSafeSegment(parts[0]) ||
+        !_isSafeSegment(parts[1]) ||
+        parts[0].contains('.')) {
+      return [];
+    }
+
+    final httpClient = client ?? http.Client();
+    final ownsClient = client == null;
+    try {
+      final cleanToken = githubToken.trim();
+      final workerBase = workerUrl.trim().replaceAll(RegExp(r'/$'), '');
+      final uris = <({Uri uri, Map<String, String> headers})>[
+        if (cleanToken.isEmpty && workerBase.isNotEmpty)
+          (
+            uri: Uri.parse('$workerBase/github-tree?repo=${Uri.encodeQueryComponent(cleanSlug)}'),
+            headers: const {'User-Agent': 'AI-Scout-Installer/2.4', 'Accept': 'application/json'},
+          ),
+        (
+          uri: Uri.parse('https://api.github.com/repos/$cleanSlug/git/trees/HEAD?recursive=1'),
+          headers: <String, String>{
+            'User-Agent': 'AI-Scout-Installer/2.4',
+            'Accept': 'application/vnd.github+json',
+            if (cleanToken.isNotEmpty) 'Authorization': 'Bearer $cleanToken',
+          },
+        ),
+      ];
+
+      for (final target in uris) {
+        try {
+          final treeRes = await httpClient.get(target.uri, headers: target.headers).timeout(timeout);
+          if (treeRes.statusCode == 200) {
+            final treeJson = json.decode(utf8.decode(treeRes.bodyBytes));
+            if (treeJson is Map<String, dynamic>) {
+              final paths = <String>[];
+              for (final node in (treeJson['tree'] as List<dynamic>? ?? const [])) {
+                if (node is Map<String, dynamic> && node['type'] == 'blob') {
+                  final p = (node['path'] ?? '').toString();
+                  if (p.isNotEmpty) paths.add(p);
+                }
+              }
+              if (paths.isNotEmpty) return paths;
+            }
+          }
+        } catch (_) {}
+      }
+      return [];
+    } finally {
+      if (ownsClient) {
+        httpClient.close();
+      }
+    }
+  }
+
   /// Installs a skill directly from GitHub via HTTPS without requiring Node.js / npx.
   /// Validates paths against traversal and scans every downloaded file before writing to disk.
   Future<InstallResult> installFromGithubDirect({
     required String repoSlug,
     String skillName = '',
     String githubToken = '',
+    String workerUrl = '',
   }) async {
     final cleanSlug = repoSlug.trim();
     final slugParts = cleanSlug.split('/');
@@ -243,32 +309,16 @@ class LocalInstallerService {
       return const InstallResult(ok: false, message: 'ชื่อสกิลไม่ถูกต้อง (ป้องกัน path traversal)');
     }
 
-    final headers = <String, String>{
-      'User-Agent': 'AI-Scout-Installer/2.4',
-      'Accept': 'application/vnd.github+json',
-      if (githubToken.trim().isNotEmpty) 'Authorization': 'Bearer ${githubToken.trim()}',
-    };
-
     // Map<folderName, Map<relativeFilePath, fileBytes>>
     final stagedFolders = <String, Map<String, List<int>>>{};
 
-    List<String> repoPaths = [];
-    try {
-      final treeRes = await _httpClient
-          .get(Uri.parse('https://api.github.com/repos/$cleanSlug/git/trees/HEAD?recursive=1'), headers: headers)
-          .timeout(const Duration(seconds: 12));
-      if (treeRes.statusCode == 200) {
-        final treeJson = json.decode(utf8.decode(treeRes.bodyBytes));
-        if (treeJson is Map<String, dynamic>) {
-          for (final node in (treeJson['tree'] as List<dynamic>? ?? const [])) {
-            if (node is Map<String, dynamic> && node['type'] == 'blob') {
-              final p = (node['path'] ?? '').toString();
-              if (p.isNotEmpty) repoPaths.add(p);
-            }
-          }
-        }
-      }
-    } catch (_) {}
+    final repoPaths = await fetchGithubTreePaths(
+      repoSlug: cleanSlug,
+      githubToken: githubToken,
+      workerUrl: workerUrl,
+      client: _httpClient,
+      timeout: const Duration(seconds: 12),
+    );
 
     final wantedLower = skillName.toLowerCase();
     final repoFolderFallback = slugParts[1];
@@ -443,6 +493,7 @@ class LocalInstallerService {
     required String installCommand,
     required String repoUrl,
     String githubToken = '',
+    String workerUrl = '',
   }) async {
     if (!isSupported) {
       return const InstallResult(
@@ -465,6 +516,7 @@ class LocalInstallerService {
           repoSlug: repoSlug,
           skillName: skillName,
           githubToken: githubToken,
+          workerUrl: workerUrl,
         );
       }
       return InstallResult(
@@ -502,6 +554,7 @@ class LocalInstallerService {
           repoSlug: repoSlug,
           skillName: skillName,
           githubToken: githubToken,
+          workerUrl: workerUrl,
         );
         if (directRes.ok) return directRes;
       }

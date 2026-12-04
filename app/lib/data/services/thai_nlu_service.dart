@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:http/http.dart' as http;
 import '../models/app_settings.dart';
 import '../models/chat_models.dart';
@@ -581,7 +582,7 @@ $topSkills
         .toList();
 
     String? lastError;
-    for (final model in const ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
+    for (final model in const ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite']) {
       final payload = <String, dynamic>{
         'contents': turns,
         'generationConfig': {'temperature': 0.6, 'maxOutputTokens': maxTokens},
@@ -821,34 +822,40 @@ $topSkills
 
       // 2. Club Cloudflare Worker (default zero-setup engine for all club members & backup if personal key fails)
       if (workerUrl.isNotEmpty) {
-        try {
-          final base = workerUrl.replaceAll(RegExp(r'/$'), '');
-          final res = await http
-              .post(
-                Uri.parse('$base/chat'),
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json',
-                  'User-Agent': 'AI-Scout-Club/${appVersion.isEmpty ? '2.2' : appVersion}',
-                },
-                body: json.encode({'messages': apiMessages, 'message': userText}),
-              )
-              .timeout(const Duration(seconds: 28));
-          if (res.statusCode == 200) {
-            final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-            final reply = data['reply']?.toString().trim();
-            if (reply != null && reply.isNotEmpty) {
-              final cleanReply = sanitizeAiReply(reply);
-              if (personalKeyError != null && personalKeyError.isNotEmpty) {
-                return '$cleanReply\n\n—\n💡 คีย์ส่วนตัวมีปัญหา ($personalKeyError) ระบบจึงสลับมาใช้ Club Worker AI ให้แทนอัตโนมัติครับ';
+        final base = workerUrl.replaceAll(RegExp(r'/$'), '');
+        for (int attempt = 0; attempt < 2; attempt++) {
+          try {
+            final res = await http
+                .post(
+                  Uri.parse('$base/chat'),
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'User-Agent': 'AI-Scout-Club/${appVersion.isEmpty ? '2.4' : appVersion}',
+                  },
+                  body: json.encode({'messages': apiMessages, 'message': userText}),
+                )
+                .timeout(const Duration(seconds: 28));
+            if (res.statusCode == 200) {
+              final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+              final reply = data['reply']?.toString().trim();
+              if (reply != null && reply.isNotEmpty) {
+                final cleanReply = sanitizeAiReply(reply);
+                if (personalKeyError != null && personalKeyError.isNotEmpty) {
+                  return '$cleanReply\n\n—\n💡 คีย์ส่วนตัวมีปัญหา ($personalKeyError) ระบบจึงสลับมาใช้ Club Worker AI ให้แทนอัตโนมัติครับ';
+                }
+                return cleanReply;
               }
-              return cleanReply;
             }
-          } else {
             workerError = 'Club Worker HTTP ${res.statusCode}: ${_extractApiError(res)}';
+            final isTransient = res.statusCode == 429 || res.statusCode == 502 || res.statusCode == 503 || res.statusCode == 504;
+            if (!isTransient || attempt == 1) break;
+          } catch (e) {
+            workerError = 'Club Worker เชื่อมต่อชั่วคราวไม่สำเร็จ ($e)';
+            if (attempt == 1) break;
           }
-        } catch (e) {
-          workerError = 'Club Worker เชื่อมต่อชั่วคราวไม่สำเร็จ ($e)';
+          // Brief jittered backoff lets Worker shuffleKeys pick a fresh provider key when spikes hit.
+          await Future.delayed(Duration(milliseconds: 650 + Random().nextInt(550)));
         }
       }
 

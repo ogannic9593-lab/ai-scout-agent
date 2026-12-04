@@ -309,7 +309,9 @@ jobs:
           GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           TAG_NAME: "${{ github.ref_name }}"
         run: |
-          cp CHANGELOG.md release-notes.txt || echo "Release $TAG_NAME" > release-notes.txt
+          (cd release-assets && sha256sum ai-scout-agent-setup.exe ai-scout-agent-windows.zip app-release.apk > SHA256SUMS.txt)
+          printf '%s\n\n' '> **วิธีติดตั้งบน Windows ครั้งแรก (SmartScreen):** หาก Windows แสดงหน้าต่างสีฟ้า *"Windows protected your PC"* (เนื่องจากไฟล์ยังไม่มี Commercial Code Signing Certificate) ให้กด **More info** → **Run anyway** (ตรวจสอบค่า Hash ได้ในไฟล์ SHA256SUMS.txt ด้านล่าง)' > release-notes.txt
+          cat CHANGELOG.md >> release-notes.txt || echo "Release $TAG_NAME" >> release-notes.txt
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
             gh release upload "$TAG_NAME" release-assets/* --clobber
             gh release edit "$TAG_NAME" --notes-file release-notes.txt

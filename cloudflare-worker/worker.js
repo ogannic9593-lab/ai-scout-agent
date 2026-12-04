@@ -103,14 +103,106 @@ export default {
       );
     }
 
-    // 3. Health check
+    // 3. Shared Edge-Cached GitHub Tree proxy (prevents 60/hr shared-Wi-Fi IP exhaustion)
+    if (request.method === 'GET' && url.pathname === '/github-tree') {
+      const repo = String(url.searchParams.get('repo') || '').trim();
+      if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || repo.includes('..')) {
+        return jsonResp({ error: 'Invalid GitHub repo slug (expected owner/repo)' }, 400);
+      }
+      const cache = typeof caches !== 'undefined' ? caches.default : null;
+      const cacheKey = new Request(url.toString(), { method: 'GET' });
+      if (cache) {
+        const hit = await cache.match(cacheKey);
+        if (hit) return hit;
+      }
+      const ghHeaders = {
+        'User-Agent': 'ai-scout-worker/2.4',
+        'Accept': 'application/vnd.github+json',
+      };
+      const ghToken = String(env.GITHUB_TOKEN || env.GH_DISPATCH_TOKEN || '').trim();
+      if (ghToken) ghHeaders['Authorization'] = `Bearer ${ghToken}`;
+
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${repo}/git/trees/HEAD?recursive=1`,
+          { headers: ghHeaders }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const out = new Response(JSON.stringify(data), {
+            status: 200,
+            headers: {
+              ...cors,
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=900',
+            },
+          });
+          if (cache) await cache.put(cacheKey, out.clone());
+          return out;
+        }
+        return jsonResp({ error: `GitHub tree HTTP ${res.status}` }, res.status);
+      } catch (e) {
+        return jsonResp({ error: String(e) }, 502);
+      }
+    }
+
+    // 4. Shared Edge-Cached Release check (uses github.com JSON redirect, zero API rate limit)
+    if (request.method === 'GET' && url.pathname === '/latest-release') {
+      const repo = String(url.searchParams.get('repo') || 'ogannic9593-lab/ai-scout-agent').trim();
+      if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || repo.includes('..')) {
+        return jsonResp({ error: 'Invalid GitHub repo slug' }, 400);
+      }
+      const cache = typeof caches !== 'undefined' ? caches.default : null;
+      const cacheKey = new Request(url.toString(), { method: 'GET' });
+      if (cache) {
+        const hit = await cache.match(cacheKey);
+        if (hit) return hit;
+      }
+      try {
+        const res = await fetch(`https://github.com/${repo}/releases/latest`, {
+          headers: { 'Accept': 'application/json', 'User-Agent': 'ai-scout-worker/2.4' },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const tag = String(data?.tag_name || '').trim();
+          if (tag) {
+            const out = new Response(
+              JSON.stringify({
+                tag_name: tag,
+                html_url: `https://github.com/${repo}/releases/tag/${tag}`,
+                windows_zip_url: `https://github.com/${repo}/releases/download/${tag}/ai-scout-agent-windows.zip`,
+                windows_setup_url: `https://github.com/${repo}/releases/download/${tag}/ai-scout-agent-setup.exe`,
+                android_apk_url: `https://github.com/${repo}/releases/download/${tag}/app-release.apk`,
+              }),
+              {
+                status: 200,
+                headers: {
+                  ...cors,
+                  'Content-Type': 'application/json; charset=utf-8',
+                  'Cache-Control': 'public, max-age=300',
+                },
+              }
+            );
+            if (cache) await cache.put(cacheKey, out.clone());
+            return out;
+          }
+        }
+        return jsonResp({ error: `Release check HTTP ${res.status}` }, res.status === 404 ? 404 : 502);
+      } catch (e) {
+        return jsonResp({ error: String(e) }, 502);
+      }
+    }
+
+    // 5. Health check
     return jsonResp({
       ok: true,
       service: 'ai-scout-worker',
+      version: '2.4.1',
       geminiConfigured: parseKeys(env.GEMINI_API_KEY).length > 0,
       groqConfigured: parseKeys(env.GROQ_API_KEY).length > 0,
       openRouterConfigured: parseKeys(env.OPENROUTER_API_KEY).length > 0,
       kvConfigured: Boolean(env.SCOUT_KV),
+      githubTokenConfigured: Boolean(String(env.GITHUB_TOKEN || env.GH_DISPATCH_TOKEN || '').trim()),
       githubDispatchConfigured: Boolean(String(env.GH_DISPATCH_TOKEN || '').trim()),
     });
   },
@@ -229,7 +321,7 @@ async function callGemini(apiKey, messages) {
   }
 
   let lastErr = '';
-  for (const model of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
+  for (const model of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite']) {
     const payload = {
       contents,
       generationConfig: { temperature: 0.6, maxOutputTokens: 1600 },

@@ -5,11 +5,15 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/app_settings.dart';
 import '../models/release_info.dart';
 
-const String kCurrentAppVersion = '2.4.0';
+const String kCurrentAppVersion = '2.4.1';
 
 typedef UpdateProgressCallback = void Function(double? progress, String statusText);
 
 class UpdateService {
+  final http.Client _httpClient;
+
+  UpdateService({http.Client? httpClient}) : _httpClient = httpClient ?? http.Client();
+
   bool isNewerVersion(String latestTag, String currentVersion) {
     final cleanLatest = latestTag.replaceFirst(RegExp(r'^v'), '').split('+').first.split('-').first;
     final cleanCurr = currentVersion.replaceFirst(RegExp(r'^v'), '').split('+').first.split('-').first;
@@ -28,16 +32,62 @@ class UpdateService {
     final repo = settings.githubRepo.trim();
     if (repo.isEmpty) return null;
 
-    final headers = <String, String>{
-      'User-Agent': 'AI-Scout-Club/2.0',
-      'Accept': 'application/vnd.github+json',
-    };
-    if (settings.githubToken.trim().isNotEmpty) {
-      headers['Authorization'] = 'Bearer ${settings.githubToken.trim()}';
+    final token = settings.githubToken.trim();
+    final workerBase = settings.workerUrl.trim().replaceAll(RegExp(r'/$'), '');
+    final changelogFuture = fetchLatestChangelog(settings);
+
+    // 1. Prefer zero-API-limit release endpoints when no personal PAT is configured
+    //    (prevents 60/hr shared-Wi-Fi exhaustion across club laptops/phones).
+    if (token.isEmpty) {
+      final nonApiCandidates = <Uri>[
+        Uri.parse('https://github.com/$repo/releases/latest'),
+        if (workerBase.isNotEmpty)
+          Uri.parse('$workerBase/latest-release?repo=${Uri.encodeQueryComponent(repo)}'),
+      ];
+      for (final uri in nonApiCandidates) {
+        try {
+          final res = await _httpClient.get(
+            uri,
+            headers: const {'User-Agent': 'AI-Scout-Club/$kCurrentAppVersion', 'Accept': 'application/json'},
+          ).timeout(const Duration(seconds: 9));
+          if (res.statusCode == 200) {
+            final decoded = json.decode(utf8.decode(res.bodyBytes));
+            if (decoded is Map<String, dynamic>) {
+              final tag = (decoded['tag_name'] ?? '').toString().trim();
+              if (tag.isNotEmpty) {
+                final changelog = await changelogFuture;
+                final winUrl = (decoded['windows_zip_url'] ?? '').toString().trim();
+                final apkUrl = (decoded['android_apk_url'] ?? '').toString().trim();
+                return ReleaseInfo(
+                  version: tag.replaceFirst(RegExp(r'^v'), ''),
+                  tagName: tag,
+                  notes: (changelog != null && changelog.trim().isNotEmpty)
+                      ? changelog.trim()
+                      : 'อัปเดตเวอร์ชัน $tag จาก AI Scout Club',
+                  htmlUrl: (decoded['html_url'] ?? 'https://github.com/$repo/releases/tag/$tag').toString(),
+                  windowsZipUrl: winUrl.isNotEmpty
+                      ? winUrl
+                      : 'https://github.com/$repo/releases/download/$tag/ai-scout-agent-windows.zip',
+                  androidApkUrl: apkUrl.isNotEmpty
+                      ? apkUrl
+                      : 'https://github.com/$repo/releases/download/$tag/app-release.apk',
+                  hasUpdate: isNewerVersion(tag, kCurrentAppVersion),
+                );
+              }
+            }
+          }
+        } catch (_) {}
+      }
     }
 
+    final headers = <String, String>{
+      'User-Agent': 'AI-Scout-Club/$kCurrentAppVersion',
+      'Accept': 'application/vnd.github+json',
+      if (token.isNotEmpty) 'Authorization': 'Bearer $token',
+    };
+
     try {
-      final res = await http
+      final res = await _httpClient
           .get(Uri.parse('https://api.github.com/repos/$repo/releases/latest'), headers: headers)
           .timeout(const Duration(seconds: 10));
 
@@ -69,12 +119,10 @@ class UpdateService {
       }
     } catch (_) {}
 
-    // Fallback: Read CHANGELOG.md directly from main branch so What's New always works
+    // Fallback: reuse CHANGELOG.md from main branch so What's New always works
     try {
-      final clUrl = Uri.parse('https://raw.githubusercontent.com/$repo/main/CHANGELOG.md');
-      final res = await http.get(clUrl, headers: headers).timeout(const Duration(seconds: 8));
-      if (res.statusCode == 200) {
-        final text = utf8.decode(res.bodyBytes);
+      final text = await changelogFuture;
+      if (text != null && text.isNotEmpty) {
         return ReleaseInfo(
           version: kCurrentAppVersion,
           tagName: 'v$kCurrentAppVersion',
@@ -102,7 +150,7 @@ class UpdateService {
       headers['Authorization'] = 'Bearer ${settings.githubToken.trim()}';
     }
     try {
-      final res = await http
+      final res = await _httpClient
           .get(Uri.parse('https://raw.githubusercontent.com/$repo/main/CHANGELOG.md'), headers: headers)
           .timeout(const Duration(seconds: 8));
       if (res.statusCode == 200) {

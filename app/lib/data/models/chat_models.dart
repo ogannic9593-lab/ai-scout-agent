@@ -76,12 +76,14 @@ class ReminderRule {
   final String message;
   final DateTime dueAt;
   bool fired;
+  bool ntfyScheduled;
 
   ReminderRule({
     required this.id,
     required this.message,
     required this.dueAt,
     this.fired = false,
+    this.ntfyScheduled = false,
   });
 
   Map<String, dynamic> toJson() => {
@@ -89,6 +91,7 @@ class ReminderRule {
         'message': message,
         'dueAt': dueAt.toIso8601String(),
         'fired': fired,
+        'ntfyScheduled': ntfyScheduled,
       };
 
   factory ReminderRule.fromJson(Map<String, dynamic> json) => ReminderRule(
@@ -96,6 +99,7 @@ class ReminderRule {
         message: json['message']?.toString() ?? '',
         dueAt: DateTime.tryParse(json['dueAt']?.toString() ?? '') ?? DateTime.now(),
         fired: json['fired'] == true,
+        ntfyScheduled: json['ntfyScheduled'] == true,
       );
 }
 

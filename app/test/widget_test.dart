@@ -963,6 +963,157 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
     vm.dispose();
   });
+
+  test('UpdateService.checkLatestRelease avoids api.github.com and resolves release metadata from github.com', () async {
+    int apiHits = 0;
+    final mockHttp = _MockHttpClient((req) async {
+      final url = req.url.toString();
+      if (url.contains('api.github.com')) {
+        apiHits++;
+        return http.Response('rate limited', 403);
+      }
+      if (url == 'https://github.com/club/app/releases/latest') {
+        return http.Response(json.encode({'tag_name': 'v2.5.0'}), 200);
+      }
+      if (url == 'https://raw.githubusercontent.com/club/app/main/CHANGELOG.md') {
+        return http.Response('## v2.5.0\n- New club release', 200);
+      }
+      return http.Response('Not found', 404);
+    });
+
+    final updater = UpdateService(httpClient: mockHttp);
+    final info = await updater.checkLatestRelease(
+      const AppSettings(githubRepo: 'club/app', workerUrl: 'https://worker.example.dev'),
+    );
+
+    expect(apiHits, 0);
+    expect(info, isNotNull);
+    expect(info!.tagName, 'v2.5.0');
+    expect(info.hasUpdate, true);
+    expect(info.windowsZipUrl, 'https://github.com/club/app/releases/download/v2.5.0/ai-scout-agent-windows.zip');
+    expect(info.notes.contains('New club release'), true);
+  });
+
+  test('Worker cached /github-tree avoids api.github.com quota for both Security Gate and Direct Installer', () async {
+    int apiHits = 0;
+    int workerHits = 0;
+    final tempRoot = await Directory.systemTemp.createTemp('ai_scout_worker_tree_');
+    addTearDown(() {
+      if (tempRoot.existsSync()) tempRoot.deleteSync(recursive: true);
+    });
+
+    final mockHttp = _MockHttpClient((req) async {
+      final url = req.url.toString();
+      if (url.contains('api.github.com')) {
+        apiHits++;
+        return http.Response('Forbidden rate limit', 403);
+      }
+      if (url == 'https://worker.example.dev/github-tree?repo=club%2Fshared-pack') {
+        workerHits++;
+        return http.Response(
+          json.encode({
+            'tree': [
+              {'path': 'skills/club-ui/SKILL.md', 'type': 'blob'},
+            ],
+          }),
+          200,
+        );
+      }
+      if (url == 'https://raw.githubusercontent.com/club/shared-pack/HEAD/skills/club-ui/SKILL.md') {
+        return http.Response('# Club UI\nSafe styling conventions.', 200);
+      }
+      return http.Response('Not found', 404);
+    });
+
+    final sec = SkillSecurityService(httpClient: mockHttp);
+    final item = SkillItem(
+      id: 's1',
+      title: 'club-ui',
+      platform: 'GitHub',
+      author: 'club',
+      url: 'https://github.com/club/shared-pack',
+      repoUrl: 'https://github.com/club/shared-pack',
+      category: 'web',
+      categoryLabel: 'ทำเว็บ',
+      score: 9.0,
+      stars: 100,
+      installs: 50,
+      isInstallable: true,
+      installCommand: 'npx skills add club/shared-pack --skill club-ui -g -y',
+      summary: 'UI helper',
+      howToUse: 'Use in frontend',
+      benefits: 'Fast UI',
+      tags: ['web'],
+      createdAt: DateTime(2026, 12, 4),
+    );
+
+    final gateReport = await sec.scanRemoteBeforeInstall(
+      item: item,
+      workerUrl: 'https://worker.example.dev',
+    );
+    expect(gateReport.level, SecurityLevel.safe);
+
+    final installer = LocalInstallerService(
+      httpClient: mockHttp,
+      overrideSkillDirs: [tempRoot.path],
+    );
+    final res = await installer.installSkill(
+      installCommand: item.installCommand,
+      repoUrl: item.repoUrl,
+      workerUrl: 'https://worker.example.dev',
+    );
+
+    expect(res.ok, true);
+    expect(apiHits, 0);
+    expect(workerHits, 2);
+  });
+
+  test('FeedViewModel.syncUpcomingRemindersToNtfy schedules >3-day local reminders when entering 71h window', () async {
+    final now = DateTime(2026, 12, 4, 10, 0);
+    SharedPreferences.setMockInitialValues({
+      'v2_last_seen_version': kCurrentAppVersion,
+      'cfg_ntfy_topic': 'aiscout-club99',
+      'v2_reminders': json.encode([
+        {
+          'id': 'near-1',
+          'message': 'เตรียมงานโสต',
+          'dueAt': now.add(const Duration(hours: 24)).toIso8601String(),
+          'fired': false,
+          'ntfyScheduled': false,
+        },
+        {
+          'id': 'far-1',
+          'message': 'ประชุมเดือนหน้า',
+          'dueAt': now.add(const Duration(days: 10)).toIso8601String(),
+          'fired': false,
+          'ntfyScheduled': false,
+        },
+      ]),
+    });
+
+    final recNlu = _RecordingNluService();
+    final vm = FeedViewModel(
+      SkillsRepository(_FakeSkillsService()),
+      nluService: recNlu,
+      installerService: _FakeLocalInstallerService(),
+      updateService: _FakeUpdateService(),
+    );
+    await _waitFeedReady(vm);
+
+    final synced1 = await vm.syncUpcomingRemindersToNtfy(nowOverride: now);
+    expect(synced1, 1);
+    expect(recNlu.pushedMessages.length, 1);
+    expect(recNlu.pushedMessages.first.contains('เตรียมงานโสต'), true);
+
+    // Repeating immediately must not duplicate ntfy pushes
+    final synced2 = await vm.syncUpcomingRemindersToNtfy(nowOverride: now);
+    expect(synced2, 0);
+    expect(recNlu.pushedMessages.length, 1);
+    expect(vm.reminders.firstWhere((r) => r.id == 'near-1').ntfyScheduled, true);
+    expect(vm.reminders.firstWhere((r) => r.id == 'far-1').ntfyScheduled, false);
+
+    vm.dispose();
+  });
 }
 
 class _FailingRemoteSearchSkillsService extends _FakeSkillsService {
@@ -1032,6 +1183,7 @@ class _MutableFakeInstaller extends LocalInstallerService {
     required String installCommand,
     required String repoUrl,
     String githubToken = '',
+    String workerUrl = '',
   }) async {
     installCalls++;
     final parsed = LocalInstallerService.parseInstallTarget(installCommand: installCommand, repoUrl: repoUrl);
@@ -1062,12 +1214,29 @@ class _MockSecurityService extends SkillSecurityService {
   Future<SecurityReport> scanRemoteBeforeInstall({
     required SkillItem item,
     String githubToken = '',
+    String workerUrl = '',
   }) async =>
       remoteReport;
 
   @override
   Future<SecurityReport> scanLocalDirectory(Directory rootDir) async =>
       localReport ?? SecurityReport(level: SecurityLevel.safe, scannedFileCount: 1);
+}
+
+class _RecordingNluService extends ThaiNluService {
+  final List<String> pushedMessages = [];
+
+  @override
+  Future<String> sendNtfyPush({
+    required String topic,
+    required String title,
+    required String message,
+    DateTime? atDate,
+    String clickUrl = '',
+  }) async {
+    pushedMessages.add('$topic:$message');
+    return 'ok';
+  }
 }
 
 class _MockHttpClient extends http.BaseClient {

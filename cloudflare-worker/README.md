@@ -19,6 +19,9 @@
 2. กด **Add** → เลือก Type เป็น **Secret**:
    - Name: `GEMINI_API_KEY` | Value: วางคีย์ `AIza...` → กด **Deploy**
    - *(ไม่บังคับ)* กด Add อีกอัน: Name: `GROQ_API_KEY` | Value: วางคีย์ `gsk_...` → กด **Deploy**
+   - *(ไม่บังคับ)* เพิ่มชั้นสำรองที่ 3 ด้วย `OPENROUTER_API_KEY` (จาก https://openrouter.ai/keys คั่นหลายคีย์ด้วย `,` ได้เหมือนกัน)
+   - *(ไม่บังคับ — ขยายเพดาน GitHub เป็น 5,000 ครั้ง/ชม. สำหรับ Wi-Fi โรงเรียน)* ใส่ `GITHUB_TOKEN` (Read-only Public Repositories) เพื่อให้จุดพัก `/github-tree` แคชไฟล์สกิลให้ทั้งชมรมโดยไม่ติดโควตา 60 ครั้ง/ชม.
+   - *(ไม่บังคับ — สำหรับแจ้งเตือน ntfy ข้ามเดือนแม้ปิดเครื่อง)* ในหน้า Worker → **Settings → Bindings → Add → KV Namespace** ตั้งชื่อ Variable name ว่า `SCOUT_KV` (หมายเหตุ: ถ้าไม่ได้ผูกไว้ แอปก็ยังบันทึกเตือนในเครื่องและตั้งคิวเข้ามือถือให้อัตโนมัติทันทีที่เปิดแอปภายใน 3 วันก่อนถึงกำหนดครับ)
    - *(ไม่บังคับ — แนะนำสำหรับปลุกบอท 24 ชม. ตรงเวลาเป๊ะทุก 2 ชม.)* ใส่ `GH_DISPATCH_TOKEN` (GitHub PAT ที่มีสิทธิ์ `Actions: Read & Write` บน repo นี้) แล้วไปที่ **Settings → Triggers → Cron Triggers** เพิ่ม `*/15 * * * *` Worker จะช่วยปลุก GitHub Actions `scout-24-7.yml` ให้ตรงเวลาแม้ช่วง GitHub คิวแน่นครับ
 
 ## ขั้นตอนที่ 4: ทดสอบและนำไปใช้

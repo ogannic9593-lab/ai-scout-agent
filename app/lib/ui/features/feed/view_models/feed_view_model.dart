@@ -407,6 +407,9 @@ class FeedViewModel extends ChangeNotifier {
         !Platform.environment.containsKey('FLUTTER_TEST')) {
       unawaited(scanAllInstalledSkills());
     }
+    if (!_disposed && !Platform.environment.containsKey('FLUTTER_TEST')) {
+      unawaited(syncUpcomingRemindersToNtfy());
+    }
   }
 
   Future<void> createNewChat() async {
@@ -625,6 +628,7 @@ class FeedViewModel extends ChangeNotifier {
     return await _securityService.scanRemoteBeforeInstall(
       item: item,
       githubToken: _settings.githubToken,
+      workerUrl: _settings.workerUrl,
     );
   }
 
@@ -663,6 +667,7 @@ class FeedViewModel extends ChangeNotifier {
       installCommand: item.installCommand,
       repoUrl: item.repoUrl.isNotEmpty ? item.repoUrl : item.url,
       githubToken: _settings.githubToken,
+      workerUrl: _settings.workerUrl,
     );
     if (res.ok) {
       _installedSkills = await _installerService.listInstalledSkills();
@@ -812,6 +817,8 @@ class FeedViewModel extends ChangeNotifier {
             atDate: rem.dueAt,
           );
           if (r == 'ok') {
+            rem.ntfyScheduled = true;
+            await _repository.saveReminders(_reminders);
             pushStatus = 'ตั้งเวลาส่งเข้ามือถือผ่าน ntfy (${_settings.ntfyTopic}) แล้ว!';
           } else if (r == 'exceeds_3_days') {
             final workerOk = await _nluService.postWorkerReminder(
@@ -821,9 +828,14 @@ class FeedViewModel extends ChangeNotifier {
               dueAt: rem.dueAt,
               ntfyTopic: _settings.ntfyTopic,
             );
-            pushStatus = workerOk
-                ? 'บันทึกในโปรแกรม + ฝากคิวแจ้งเตือนข้ามเดือนบน Club Worker แล้ว!'
-                : 'บันทึกในโปรแกรมแล้ว (วันนัดเกิน 3 วัน: ntfy โดยตรงตั้งล่วงหน้าได้ 3 วัน)';
+            if (workerOk) {
+              rem.ntfyScheduled = true;
+              await _repository.saveReminders(_reminders);
+              pushStatus = 'บันทึกในโปรแกรม + ฝากคิวแจ้งเตือนข้ามเดือนบน Club Worker แล้ว!';
+            } else {
+              pushStatus =
+                  'บันทึกในโปรแกรมแล้ว (วันนัดเกิน 3 วัน: ระบบจะส่งคิวเข้ามือถือ ntfy ให้อัตโนมัติเมื่อเปิดแอปภายใน 3 วันก่อนถึงกำหนด)';
+            }
           } else {
             pushStatus = 'บันทึกในโปรแกรมแล้ว (ส่งเข้ามือถือไม่สำเร็จ: $r)';
           }
@@ -1052,6 +1064,38 @@ class FeedViewModel extends ChangeNotifier {
       _repository.saveReminders(_reminders);
       notifyListeners();
     }
+    if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+      unawaited(syncUpcomingRemindersToNtfy());
+    }
+  }
+
+  /// Auto-schedules >3-day local reminders to ntfy once they enter ntfy's 72-hour window,
+  /// ensuring mobile push works seamlessly even without Cloudflare KV bound.
+  Future<int> syncUpcomingRemindersToNtfy({DateTime? nowOverride}) async {
+    final topic = _settings.ntfyTopic.trim();
+    if (topic.isEmpty || _reminders.isEmpty) return 0;
+    final now = nowOverride ?? DateTime.now();
+    int syncedCount = 0;
+    for (final rem in _reminders) {
+      if (rem.fired || rem.ntfyScheduled) continue;
+      final diff = rem.dueAt.difference(now);
+      if (diff.inSeconds >= 30 && diff <= const Duration(hours: 71)) {
+        final res = await _nluService.sendNtfyPush(
+          topic: topic,
+          title: 'AI Scout Reminder',
+          message: '⏰ ${rem.message}',
+          atDate: rem.dueAt,
+        );
+        if (res == 'ok') {
+          rem.ntfyScheduled = true;
+          syncedCount++;
+        }
+      }
+    }
+    if (syncedCount > 0) {
+      await _repository.saveReminders(_reminders);
+    }
+    return syncedCount;
   }
 
   bool _matchesQuery(SkillItem item, String rawQ, String compactQ, List<String> tokens) {

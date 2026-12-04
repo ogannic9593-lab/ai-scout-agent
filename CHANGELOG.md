@@ -1,5 +1,15 @@
 # 📢 ประกาศอัปเดต — AI Scout Club
 
+## v2.4.1 (2026-12-04)
+- **🌐 ปลดล็อกโควตา GitHub บน Wi-Fi โรงเรียน (Shared Wi-Fi Zero-Limit):**
+  - ระบบตรวจอัปเดต (`UpdateService`) ใช้งานปลายทาง `github.com/.../releases/latest` และ Cloudflare Worker Edge Cache แทนการยิง `api.github.com` ทำให้เปิดพร้อมกันทั้งชมรมได้โดยไม่ติดลิมิต 60 ครั้ง/ชั่วโมง/IP
+  - ระบบสแกนปลอดภัยก่อนโหลดและตัวติดตั้งตรง (Direct GitHub Installer) แคชไฟล์ Git Tree ผ่าน Cloudflare Worker (`/github-tree`) ใช้ร่วมกันทั้งชมรมได้ทันที
+- **⏰ แจ้งเตือนข้ามหลายวัน (ไม่ต้องง้อ KV ก็ใช้งานได้):**
+  - ปรับระบบนัดหมายให้จำสถานะ `ntfyScheduled` และส่งเข้ามือถือ (`ntfy.sh`) ให้อัตโนมัติทันทีที่เปิดแอปเข้าสู่ช่วง 3 วันก่อนถึงกำหนด (แม้ไม่ได้ผูก Cloudflare KV) และยังคงรองรับ KV Cron เมื่อผูก `SCOUT_KV`
+- **🤖 Chat AI เสถียรขึ้นเมื่อกดพร้อมกัน:**
+  - เพิ่มการลองใหม่แบบหน่วงเวลาอัตโนมัติ 1 ครั้งเมื่อ Worker ตอบ 429/502/503 ชั่วคราว เพื่อให้ `shuffleKeys` สลับคีย์ว่างได้ทันท่วงที และเปลี่ยนโมเดล Gemini สำรองเป็น `gemini-2.0-flash-lite`
+- **🛡️ โปร่งใสเรื่องติดตั้งบน Windows:** เพิ่มข้อมูล Publisher Metadata ใน `ai-scout-agent-setup.exe`, ออกไฟล์ `SHA256SUMS.txt` ทุกรุ่น และแนบวิธีเปิดผ่าน SmartScreen ครั้งแรกใน Release
+
 ## v2.4.0 (2026-12-04)
 - **📦 ติดตั้งสกิลได้ทันทีโดยไม่ต้องลง Node.js:** เพิ่มระบบ Hybrid Direct GitHub Installer โหลดไฟล์สกิลผ่าน HTTPS พร้อมตรวจความปลอดภัยก่อนเขียนลงเครื่องอัตโนมัติเมื่อเครื่องไม่มี `npx`
 - **🖥️ ตัวติดตั้ง Windows แบบ 1 คลิก (`ai-scout-agent-setup.exe`):** เพิ่ม Setup Installer (ไม่ต้องใช้สิทธิ์ Admin) สร้างไอคอนบน Desktop และ Start Menu ให้อัตโนมัติ (ยังคงไฟล์ `.zip` สำหรับระบบ Auto-Update ไว้ครบ)
