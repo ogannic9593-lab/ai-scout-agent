@@ -139,7 +139,14 @@ class _FakeUpdateService extends UpdateService {
   }
 }
 
+Future<void> _waitFeedReady(FeedViewModel vm) async {
+  for (var i = 0; i < 200 && vm.isLoading; i++) {
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+}
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('AIScoutApp V2.2 renders feed item, sort chips, detail modal, and countdown', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1280, 860);
     tester.view.devicePixelRatio = 1.0;
@@ -372,7 +379,7 @@ void main() {
     expect(await repo.getBookmarkedRemoteItems(), isEmpty);
   });
 
-  testWidgets('FeedViewModel uninstallSkillForItem resolves normalized pack folder and keeps remote bookmarks', (WidgetTester tester) async {
+  test('FeedViewModel uninstallSkillForItem resolves normalized pack folder and keeps remote bookmarks', () async {
     SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
     final fakeInstaller = _MutableFakeInstaller({'ui-ux-pro-max'});
     final repo = SkillsRepository(_FakeSkillsService());
@@ -381,22 +388,18 @@ void main() {
       installerService: fakeInstaller,
       updateService: _FakeUpdateService(),
     );
-    await tester.runAsync(() async {
-      while (vm.isLoading) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-      }
-    });
+    await _waitFeedReady(vm);
 
     final uiUxCard = vm.allItems[1]; // ui-ux-pro-max-skill (--all)
     expect(vm.isInstalledLocally(uiUxCard), true);
-    final res = await tester.runAsync(() => vm.uninstallSkillForItem(uiUxCard));
-    expect(res?.ok, true);
+    final res = await vm.uninstallSkillForItem(uiUxCard);
+    expect(res.ok, true);
     expect(fakeInstaller.folders, isEmpty);
 
-    await tester.runAsync(() => vm.searchOnlineSkillsSh('banner-design'));
+    await vm.searchOnlineSkillsSh('banner-design');
     expect(vm.remoteSearchResults.length, 1);
     final remoteId = vm.remoteSearchResults.first.id;
-    await tester.runAsync(() => vm.toggleBookmark(remoteId));
+    await vm.toggleBookmark(remoteId);
     vm.setSearchQuery('');
     expect(vm.bookmarkedItems.any((e) => e.id == remoteId), true);
     vm.dispose();
@@ -442,7 +445,7 @@ void main() {
     expect(testedWorker, 'https://custom-worker.example.dev');
   });
 
-  testWidgets('FeedViewModel.sendChatMessage writes async reply to originating session even after switching chats', (WidgetTester tester) async {
+  test('FeedViewModel.sendChatMessage writes async reply to originating session even after switching chats', () async {
     SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
     final completer = Completer<String?>();
     final vm = FeedViewModel(
@@ -451,25 +454,19 @@ void main() {
       installerService: _FakeLocalInstallerService(),
       updateService: _FakeUpdateService(),
     );
-    await tester.runAsync(() async {
-      while (vm.isLoading) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-      }
-    });
+    await _waitFeedReady(vm);
 
     final firstSession = vm.activeSession;
-    await tester.runAsync(() async {
-      final sendFuture = vm.sendChatMessage('สวัสดีช่วยอธิบายหน่อย');
-      await vm.createNewChat();
-      final secondSession = vm.activeSession;
-      expect(secondSession.id != firstSession.id, true);
+    final sendFuture = vm.sendChatMessage('สวัสดีช่วยอธิบายหน่อย');
+    await vm.createNewChat();
+    final secondSession = vm.activeSession;
+    expect(secondSession.id != firstSession.id, true);
 
-      completer.complete('คำตอบของห้องแรกครับ');
-      await sendFuture;
+    completer.complete('คำตอบของห้องแรกครับ');
+    await sendFuture;
 
-      expect(firstSession.messages.last.text, 'คำตอบของห้องแรกครับ');
-      expect(secondSession.messages.length, 1); // Only welcome message in room 2
-    });
+    expect(firstSession.messages.last.text, 'คำตอบของห้องแรกครับ');
+    expect(secondSession.messages.length, 1); // Only welcome message in room 2
     vm.dispose();
   });
 
@@ -533,11 +530,12 @@ void main() {
       updateService: _FakeUpdateService(),
     );
     await tester.pumpWidget(AIScoutApp(viewModel: vm));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
+    for (var i = 0; i < 10 && vm.isLoading; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
 
     vm.setSearchQuery('unknown-skill-xyz');
-    await tester.runAsync(() => vm.searchOnlineSkillsSh('unknown-skill-xyz'));
+    await vm.searchOnlineSkillsSh('unknown-skill-xyz');
     await tester.pump();
 
     expect(vm.remoteSearchResults, isEmpty);
@@ -549,7 +547,7 @@ void main() {
     vm.dispose();
   });
 
-  testWidgets('Negative: Chat offline/LLM failure resets isChatReplying and appends built-in fallback', (WidgetTester tester) async {
+  test('Negative: Chat offline/LLM failure resets isChatReplying and appends built-in fallback', () async {
     SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
     final vm = FeedViewModel(
       SkillsRepository(_FakeSkillsService()),
@@ -557,22 +555,16 @@ void main() {
       installerService: _MutableFakeInstaller({'existing-skill'}),
       updateService: _FakeUpdateService(),
     );
-    await tester.runAsync(() async {
-      while (vm.isLoading) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-      }
-    });
+    await _waitFeedReady(vm);
 
-    await tester.runAsync(() async {
-      await vm.sendChatMessage('สวัสดี');
-      expect(vm.isChatReplying, false);
-      expect(vm.chatMessages.last.text.contains('โหมดสำรองในเครื่อง'), true);
+    await vm.sendChatMessage('สวัสดี');
+    expect(vm.isChatReplying, false);
+    expect(vm.chatMessages.last.text.contains('โหมดสำรองในเครื่อง'), true);
 
-      // Missing uninstall folder returns ok=false cleanly without deleting existing skills
-      final missingRes = await vm.uninstallLocalSkill('non-existent-skill-folder');
-      expect(missingRes.ok, false);
-      expect(vm.installedSkills.contains('existing-skill'), true);
-    });
+    // Missing uninstall folder returns ok=false cleanly without deleting existing skills
+    final missingRes = await vm.uninstallLocalSkill('non-existent-skill-folder');
+    expect(missingRes.ok, false);
+    expect(vm.installedSkills.contains('existing-skill'), true);
     vm.dispose();
   });
 }

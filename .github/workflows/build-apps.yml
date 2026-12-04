@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: "build-${{ github.ref }}"
+  cancel-in-progress: true
+
 jobs:
   build-android:
     name: "Build Android APK"
@@ -137,7 +141,7 @@ jobs:
 
       - name: "Run widget & NLU tests"
         working-directory: app
-        run: flutter test
+        run: flutter test --timeout 60s
 
       - name: "Build Android APK"
         working-directory: app
@@ -188,7 +192,7 @@ jobs:
 
       - name: "Run widget & NLU tests"
         working-directory: app
-        run: flutter test
+        run: flutter test --timeout 60s
 
       - name: "Build Windows Release"
         working-directory: app

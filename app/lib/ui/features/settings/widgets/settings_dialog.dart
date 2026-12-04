@@ -202,18 +202,22 @@ class _SettingsDialogState extends State<SettingsDialog> {
                       SnackBar(content: Text('คัดลอกลิงก์ https://ntfy.sh/$topic แล้ว')),
                     );
                   },
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.copy_rounded, size: 15),
-                      SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          'คัดลอกลิงก์รับแจ้งเตือนสำหรับแอป ntfy บนมือถือ',
+                  child: const Text.rich(
+                    TextSpan(
+                      children: [
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Padding(
+                            padding: EdgeInsets.only(right: 6),
+                            child: Icon(Icons.copy_rounded, size: 15),
+                          ),
+                        ),
+                        TextSpan(
+                          text: 'คัดลอกลิงก์รับแจ้งเตือนสำหรับแอป ntfy บนมือถือ',
                           style: TextStyle(fontSize: 12),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -277,11 +281,9 @@ class _SettingsDialogState extends State<SettingsDialog> {
                           else
                             const Icon(Icons.bolt_rounded, size: 16),
                           const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              _testingGroq ? 'กำลังทดสอบ...' : 'ทดสอบการเชื่อมต่อ AI',
-                              style: const TextStyle(fontSize: 12),
-                            ),
+                          Text(
+                            _testingGroq ? 'กำลังทดสอบ...' : 'ทดสอบการเชื่อมต่อ AI',
+                            style: const TextStyle(fontSize: 12),
                           ),
                         ],
                       ),
@@ -334,9 +336,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
                       else
                         const Icon(Icons.desktop_windows_rounded, size: 18),
                       const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(_creatingShortcut ? 'กำลังสร้างทางลัด...' : 'สร้างไอคอนบนหน้า Desktop'),
-                      ),
+                      Text(_creatingShortcut ? 'กำลังสร้างทางลัด...' : 'สร้างไอคอนบนหน้า Desktop'),
                     ],
                   ),
                 ),
@@ -370,7 +370,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
               else
                 const Icon(Icons.save_rounded, size: 18),
               const SizedBox(width: 6),
-              const Flexible(child: Text('บันทึกและรีเฟรช')),
+              const Text('บันทึกและรีเฟรช'),
             ],
           ),
         ),
