@@ -1,8 +1,56 @@
 {
-  "last_run_at": "2026-12-04T13:56:10.259020+00:00",
-  "next_run_at": "2026-12-04T15:56:10.259020+00:00",
+  "last_run_at": "2026-12-04T22:05:35.626698+00:00",
+  "next_run_at": "2026-12-05T00:05:35.626698+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-04T22:05:35.626698+00:00",
+      "status": "found",
+      "new_count": 5,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "88b67ce46c31080f43792ab3b3b27269",
+          "title": "Has an AI Agent Ever Deleted Your Data? Tell Us What Happened",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "afba4a0bc3e19ee966e2e8101e99efa3",
+          "title": "Long Contexts on Constrained Deployments: Gemma 4 E2B on a 4 GB GTX 1650 Ti",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "8e9ba7d3f1009ce3b51359ae2073be0d",
+          "title": "Do I need a laptop with a lot of RAM in 2026?",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "2fab332e53c6291898611fa07b762d95",
+          "title": "The Café Replaced Its Espresso Machine. Then Nobody Could Find Their Coffee",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 8.0
+        },
+        {
+          "id": "9ea3f35f4da739d0deb9b1b2dd726c59",
+          "title": "Before AI, we made our slop by hand: a brief museum tour",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-04T13:56:10.259020+00:00",
       "status": "found",
