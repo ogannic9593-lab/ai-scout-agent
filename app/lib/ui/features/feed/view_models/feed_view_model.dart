@@ -47,6 +47,7 @@ class FeedViewModel extends ChangeNotifier {
   bool _hasShownUpdatePopup = false;
   bool _isCheckingWhatsNew = false;
   bool _disposed = false;
+  int _sessionSeq = 0;
 
   String _searchQuery = '';
   List<SkillItem> _remoteSearchResults = [];
@@ -180,8 +181,9 @@ class FeedViewModel extends ChangeNotifier {
 
   ChatSession _newWelcomeSession() {
     final now = DateTime.now();
+    _sessionSeq++;
     return ChatSession(
-      id: now.microsecondsSinceEpoch.toString(),
+      id: '${now.microsecondsSinceEpoch}-$_sessionSeq',
       title: 'แชทใหม่',
       createdAt: now,
       updatedAt: now,

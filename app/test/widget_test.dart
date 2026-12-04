@@ -372,7 +372,7 @@ void main() {
     expect(await repo.getBookmarkedRemoteItems(), isEmpty);
   });
 
-  test('FeedViewModel uninstallSkillForItem resolves normalized pack folder and keeps remote bookmarks', () async {
+  testWidgets('FeedViewModel uninstallSkillForItem resolves normalized pack folder and keeps remote bookmarks', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
     final fakeInstaller = _MutableFakeInstaller({'ui-ux-pro-max'});
     final repo = SkillsRepository(_FakeSkillsService());
@@ -381,9 +381,8 @@ void main() {
       installerService: fakeInstaller,
       updateService: _FakeUpdateService(),
     );
-    while (vm.isLoading) {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-    }
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
 
     final uiUxCard = vm.allItems[1]; // ui-ux-pro-max-skill (--all)
     expect(vm.isInstalledLocally(uiUxCard), true);
@@ -429,15 +428,18 @@ void main() {
     await tester.pump();
     await tester.enterText(workerField, 'https://custom-worker.example.dev');
     await tester.pump();
-    final testBtn = find.text('ทดสอบการเชื่อมต่อ AI');
+    final testBtn = find.ancestor(
+      of: find.text('ทดสอบการเชื่อมต่อ AI'),
+      matching: find.byType(OutlinedButton),
+    );
     await tester.ensureVisible(testBtn);
-    await tester.pump();
+    await tester.pumpAndSettle();
     await tester.tap(testBtn);
     await tester.pump(const Duration(milliseconds: 50));
     expect(testedWorker, 'https://custom-worker.example.dev');
   });
 
-  test('FeedViewModel.sendChatMessage writes async reply to originating session even after switching chats', () async {
+  testWidgets('FeedViewModel.sendChatMessage writes async reply to originating session even after switching chats', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
     final completer = Completer<String?>();
     final vm = FeedViewModel(
@@ -446,9 +448,8 @@ void main() {
       installerService: _FakeLocalInstallerService(),
       updateService: _FakeUpdateService(),
     );
-    while (vm.isLoading) {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-    }
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
 
     final firstSession = vm.activeSession;
     final sendFuture = vm.sendChatMessage('สวัสดีช่วยอธิบายหน่อย');
