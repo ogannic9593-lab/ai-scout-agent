@@ -1139,6 +1139,26 @@ void main() {
       );
     }
   });
+
+  test('ThaiNluService.buildSystemPrompt embeds strict UI Truth Map and anti-hallucination guardrails', () {
+    final nlu = ThaiNluService();
+    final prompt = nlu.buildSystemPrompt(
+      feedContext: const [],
+      settings: const AppSettings(ntfyTopic: 'aiscout-verify'),
+      appVersion: '2.4.3',
+      installedSkills: {'ui-ux-pro-max', 'banner-design', 'slides'},
+    );
+
+    expect(prompt.contains('แท็บ "คลังสกิล"'), true);
+    expect(prompt.contains('แท็บ "ในเครื่องฉัน"'), true);
+    expect(prompt.contains('แท็บ "Chat AI"'), true);
+    expect(prompt.contains('แท็บ "บันทึกไว้"'), true);
+    expect(prompt.contains('สกิลที่ติดตั้งไว้แล้วบนเครื่องนี้มีจำนวนทั้งหมด 3 รายการ'), true);
+    expect(prompt.contains('ui-ux-pro-max'), true);
+    expect(prompt.contains('ไม่รองรับคำสั่ง CLI'), true);
+    expect(prompt.contains('Show system skills'), true);
+    expect(prompt.contains('ขั้นสูง (Advanced)'), true);
+  });
 }
 
 class _FailingRemoteSearchSkillsService extends _FakeSkillsService {

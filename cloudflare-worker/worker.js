@@ -69,7 +69,7 @@ export default {
       const incomingMessages = Array.isArray(body.messages) && body.messages.length > 0
         ? body.messages
         : [
-            { role: 'system', content: 'คุณคือ AI Scout Club Assistant ผู้ช่วยชมรมโสตทัศนศึกษา ตอบภาษาไทยสุภาพ ชัดเจน และเป็นธรรมชาติเหมือน ChatGPT' },
+            { role: 'system', content: 'คุณคือ AI Scout Club Assistant ผู้ช่วยชมรมโสตทัศนศึกษา ตอบภาษาไทยสุภาพด้วยคำลงท้ายครับ ห้ามแทรกอักษรจีน/ญี่ปุ่น และห้ามสมมติชื่อเมนูหรือคำสั่งที่ไม่มีในข้อมูลโปรแกรม' },
             { role: 'user', content: String(body.message || 'สวัสดี') },
           ];
 
@@ -197,7 +197,7 @@ export default {
     return jsonResp({
       ok: true,
       service: 'ai-scout-worker',
-      version: '2.4.1',
+      version: '2.4.3',
       geminiConfigured: parseKeys(env.GEMINI_API_KEY).length > 0,
       groqConfigured: parseKeys(env.GROQ_API_KEY).length > 0,
       openRouterConfigured: parseKeys(env.OPENROUTER_API_KEY).length > 0,
@@ -324,7 +324,7 @@ async function callGemini(apiKey, messages) {
   for (const model of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite']) {
     const payload = {
       contents,
-      generationConfig: { temperature: 0.6, maxOutputTokens: 1600 },
+      generationConfig: { temperature: 0.35, maxOutputTokens: 1600 },
     };
     if (sysText) {
       payload.systemInstruction = { parts: [{ text: sysText }] };
@@ -390,7 +390,7 @@ async function callGroqAuto(apiKey, messages) {
       body: JSON.stringify({
         model,
         messages,
-        temperature: 0.6,
+        temperature: 0.35,
         max_tokens: 1600,
       }),
     });
@@ -455,7 +455,7 @@ async function callOpenRouter(apiKey, messages) {
       body: JSON.stringify({
         model: 'meta-llama/llama-3.3-70b-instruct:free',
         messages,
-        temperature: 0.6,
+        temperature: 0.35,
         max_tokens: 1600,
       }),
     });
