@@ -1,8 +1,24 @@
 {
-  "last_run_at": "2026-12-04T02:10:07.895795+00:00",
-  "next_run_at": "2026-12-04T04:00:00+00:00",
+  "last_run_at": "2026-12-04T03:41:36.708494+00:00",
+  "next_run_at": "2026-12-04T05:41:36.708494+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-04T03:41:36.708494+00:00",
+      "status": "found",
+      "new_count": 1,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "af288853911b5c95b96436650491a75a",
+          "title": "I Shipped a Production E-commerce Store Between Two Coffees — Here's the Whole Stack",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        }
+      ]
+    },
     {
       "run_at": "2026-12-04T02:10:07.895795+00:00",
       "status": "found",
