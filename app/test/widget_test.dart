@@ -389,6 +389,8 @@ void main() {
       updateService: _FakeUpdateService(),
     );
     await _waitFeedReady(vm);
+    expect(vm.errorMessage, isNull);
+    expect(vm.allItems.length, 2);
 
     final uiUxCard = vm.allItems[1]; // ui-ux-pro-max-skill (--all)
     expect(vm.isInstalledLocally(uiUxCard), true);
@@ -531,10 +533,11 @@ void main() {
     );
     await tester.pumpWidget(AIScoutApp(viewModel: vm));
     await tester.pump();
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump(const Duration(milliseconds: 250));
     for (var i = 0; i < 10 && vm.isLoading; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
+    expect(vm.errorMessage, isNull);
     expect(vm.isLoading, false);
     expect(vm.allItems.length, 2);
 

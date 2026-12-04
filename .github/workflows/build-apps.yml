@@ -153,13 +153,13 @@ jobs:
           i = 0
           while i < len(lines):
             if "[E]" in lines[i]:
-              out.extend(lines[i:i+9])
-              i += 9
+              out.extend(lines[i:i+6])
+              i += 6
               continue
             i += 1
           if not out:
             out = lines[-25:]
-          for l in out[:30]:
+          for l in out[:40]:
             print("::error::" + l)
           PYEOF
             exit $rc

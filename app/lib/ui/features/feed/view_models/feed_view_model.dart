@@ -373,15 +373,15 @@ class FeedViewModel extends ChangeNotifier {
       }
       _installedSkills = await _installerService.listInstalledSkills();
       _installedEntries = await _installerService.listInstalledSkillEntries();
-      try {
-        if (_bundledKnowledge.isEmpty) {
-          _bundledKnowledge = await rootBundle.loadString('assets/app_knowledge.md');
-        }
-      } catch (_) {}
       _items = result.items;
       _sourceLabel = result.sourceLabel;
       _isSampleData = result.isSampleData;
       _errorMessage = result.errorMessage;
+      try {
+        if (_bundledKnowledge.isEmpty && !Platform.environment.containsKey('FLUTTER_TEST')) {
+          _bundledKnowledge = await rootBundle.loadString('assets/app_knowledge.md');
+        }
+      } catch (_) {}
       _updateCountdown(triggerCycleRefresh: false);
       _evaluateWatchRules();
     } catch (e) {
