@@ -1,8 +1,96 @@
 {
-  "last_run_at": "2026-12-03T13:10:19.785018+00:00",
-  "next_run_at": "2026-12-03T14:00:00+00:00",
+  "last_run_at": "2026-12-04T00:37:56.744904+00:00",
+  "next_run_at": "2026-12-04T02:00:00+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-04T00:37:56.744904+00:00",
+      "status": "found",
+      "new_count": 10,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "0dd8f16bab27d788a3554f3c17ca7b20",
+          "title": "How I Turned Gemini Neon Into a Full Video Production Pipeline",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "4346973da02eb680782d369c5f69ece9",
+          "title": "Do Better WebMCP Descriptions Improve Tool Selection? Build a Controlled Evaluation",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "7c63cfe4b9d9762cd5856d3861a388fe",
+          "title": "Building AI Better and Building Better AI, One Cyberdeck at a Time",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "51f83e44856285f30178b9989398e2c1",
+          "title": "Catbot Skin Update and Performance Optimization 🪞",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "c20df4b69be7be9457b3d4027bc00209",
+          "title": "System Colors in CSS",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "5ba536013d41f402d2e3a8e3dc168e48",
+          "title": "Falling sand on a 60x80 byte grid: the two functions behind Sift Stack",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "e628683d6761b4d0870c1b8e6ab09dd0",
+          "title": "What changes when every snake in a Slither clone is worth real money",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "e49eff264bd66ef7f04e2afc4e2f77d9",
+          "title": "5 things I learned making a Worms-like that runs in a browser tab",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "50bff020aadb5954daae90957c9f0882",
+          "title": "Radial vs axial deadzones in JavaScript: a small tested function",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "57ae08f6285f07651c3a9c84241a5349",
+          "title": "Why a browser can show stick drift but not your controller's real polling rate",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        }
+      ]
+    },
     {
       "run_at": "2026-12-03T13:10:19.785018+00:00",
       "status": "found",
