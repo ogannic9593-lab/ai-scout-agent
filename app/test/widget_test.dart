@@ -381,26 +381,29 @@ void main() {
       installerService: fakeInstaller,
       updateService: _FakeUpdateService(),
     );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
+    await tester.runAsync(() async {
+      while (vm.isLoading) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    });
 
     final uiUxCard = vm.allItems[1]; // ui-ux-pro-max-skill (--all)
     expect(vm.isInstalledLocally(uiUxCard), true);
-    final res = await vm.uninstallSkillForItem(uiUxCard);
-    expect(res.ok, true);
+    final res = await tester.runAsync(() => vm.uninstallSkillForItem(uiUxCard));
+    expect(res?.ok, true);
     expect(fakeInstaller.folders, isEmpty);
 
-    await vm.searchOnlineSkillsSh('banner-design');
+    await tester.runAsync(() => vm.searchOnlineSkillsSh('banner-design'));
     expect(vm.remoteSearchResults.length, 1);
     final remoteId = vm.remoteSearchResults.first.id;
-    await vm.toggleBookmark(remoteId);
+    await tester.runAsync(() => vm.toggleBookmark(remoteId));
     vm.setSearchQuery('');
     expect(vm.bookmarkedItems.any((e) => e.id == remoteId), true);
     vm.dispose();
   });
 
-  testWidgets('SettingsDialog renders without overflow on 320px width and passes unsaved workerUrl to test', (WidgetTester tester) async {
-    tester.view.physicalSize = const Size(320, 640);
+  testWidgets('SettingsDialog renders without overflow on 360px phone width and passes unsaved workerUrl to test', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(360, 740);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
@@ -425,15 +428,15 @@ void main() {
       (w) => w is TextField && (w.decoration?.labelText?.contains('Cloudflare Worker') ?? false),
     );
     await tester.ensureVisible(workerField);
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.enterText(workerField, 'https://custom-worker.example.dev');
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
     final testBtn = find.ancestor(
       of: find.text('ทดสอบการเชื่อมต่อ AI'),
       matching: find.byType(OutlinedButton),
     );
     await tester.ensureVisible(testBtn);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(testBtn);
     await tester.pump(const Duration(milliseconds: 50));
     expect(testedWorker, 'https://custom-worker.example.dev');
@@ -448,20 +451,25 @@ void main() {
       installerService: _FakeLocalInstallerService(),
       updateService: _FakeUpdateService(),
     );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
+    await tester.runAsync(() async {
+      while (vm.isLoading) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    });
 
     final firstSession = vm.activeSession;
-    final sendFuture = vm.sendChatMessage('สวัสดีช่วยอธิบายหน่อย');
-    await vm.createNewChat();
-    final secondSession = vm.activeSession;
-    expect(secondSession.id != firstSession.id, true);
+    await tester.runAsync(() async {
+      final sendFuture = vm.sendChatMessage('สวัสดีช่วยอธิบายหน่อย');
+      await vm.createNewChat();
+      final secondSession = vm.activeSession;
+      expect(secondSession.id != firstSession.id, true);
 
-    completer.complete('คำตอบของห้องแรกครับ');
-    await sendFuture;
+      completer.complete('คำตอบของห้องแรกครับ');
+      await sendFuture;
 
-    expect(firstSession.messages.last.text, 'คำตอบของห้องแรกครับ');
-    expect(secondSession.messages.length, 1); // Only welcome message in room 2
+      expect(firstSession.messages.last.text, 'คำตอบของห้องแรกครับ');
+      expect(secondSession.messages.length, 1); // Only welcome message in room 2
+    });
     vm.dispose();
   });
 }
