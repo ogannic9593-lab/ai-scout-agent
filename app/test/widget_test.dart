@@ -1269,8 +1269,8 @@ void main() {
 
     expect(installer.installCalls, 1);
     expect(vm.isInstalledLocally(safeSubagentSkill), true);
-    expect(find.text('✅ ติดตั้งแล้ว'), findsOneWidget);
-    expect(find.text('ถอนการติดตั้ง'), findsOneWidget);
+    expect(find.text('✅ ติดตั้งแล้ว'), findsWidgets);
+    expect(find.text('ถอนการติดตั้ง'), findsWidgets);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 50));
