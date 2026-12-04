@@ -834,9 +834,31 @@ def save_feeds(feed_list):
 
 
 def compute_next_cron_run(now_utc):
-    base = now_utc.replace(minute=0, second=0, microsecond=0)
-    hours_ahead = 2 - (now_utc.hour % 2)
-    return base + timedelta(hours=hours_ahead)
+    return now_utc + timedelta(hours=2)
+
+
+def should_skip_scheduled_run(now_utc):
+    if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+        return False
+    if not os.path.exists(STATUS_FILE):
+        return False
+    try:
+        with open(STATUS_FILE, "r", encoding="utf-8") as f:
+            old = json.load(f)
+        last_raw = (old or {}).get("last_run_at") if isinstance(old, dict) else None
+        if not last_raw:
+            return False
+        last_dt = datetime.fromisoformat(str(last_raw).replace("Z", "+00:00"))
+        if last_dt.tzinfo is None:
+            last_dt = last_dt.replace(tzinfo=timezone.utc)
+        elapsed_sec = (now_utc - last_dt).total_seconds()
+        if 0 <= elapsed_sec < 6000:
+            mins = int(elapsed_sec // 60)
+            print(f"[Scout] Skipped hourly cron trigger: last run was {mins}m ago (< 100m cooldown).")
+            return True
+    except Exception:
+        pass
+    return False
 
 
 def update_scout_status(run_at_utc, new_records, checked_count):
@@ -883,6 +905,8 @@ def update_scout_status(run_at_utc, new_records, checked_count):
 def run_scout_cycle():
     start_ts = time.time()
     run_started = datetime.now(timezone.utc)
+    if should_skip_scheduled_run(run_started):
+        return
     seen_order = load_seen_cache()
     seen = set(seen_order)
     existing_feed = load_existing_feed()

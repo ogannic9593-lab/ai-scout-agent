@@ -111,10 +111,13 @@ export default {
       groqConfigured: parseKeys(env.GROQ_API_KEY).length > 0,
       openRouterConfigured: parseKeys(env.OPENROUTER_API_KEY).length > 0,
       kvConfigured: Boolean(env.SCOUT_KV),
+      githubDispatchConfigured: Boolean(String(env.GH_DISPATCH_TOKEN || '').trim()),
     });
   },
 
   async scheduled(_event, env) {
+    await dispatchScoutIfDue(env);
+
     if (!env.SCOUT_KV) return;
     const list = await env.SCOUT_KV.list({ prefix: 'rem:' });
     const now = Date.now();
@@ -139,6 +142,56 @@ export default {
     }
   },
 };
+
+async function dispatchScoutIfDue(env) {
+  const token = String(env.GH_DISPATCH_TOKEN || '').trim();
+  if (!token) return false;
+
+  const nowMs = Date.now();
+  const nowDate = new Date(nowMs);
+  const cooldownMs = 105 * 60 * 1000;
+  const kvKey = 'meta:last_scout_dispatch_ms';
+
+  if (env.SCOUT_KV) {
+    try {
+      const lastRaw = await env.SCOUT_KV.get(kvKey);
+      const lastMs = Number(lastRaw || 0);
+      if (Number.isFinite(lastMs) && lastMs > 0 && nowMs - lastMs < cooldownMs) {
+        return false;
+      }
+    } catch {}
+  } else {
+    if (nowDate.getUTCHours() % 2 !== 0 || nowDate.getUTCMinutes() >= 15) {
+      return false;
+    }
+  }
+
+  const repo = String(env.GH_REPO || 'ogannic9593-lab/ai-scout-agent').trim();
+  const workflowFile = String(env.GH_WORKFLOW_FILE || 'scout-24-7.yml').trim();
+  const ref = String(env.GH_REF || 'main').trim();
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${repo}/actions/workflows/${workflowFile}/dispatches`,
+      {
+        method: 'POST',
+        headers: {
+          'User-Agent': 'ai-scout-worker',
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ref }),
+      }
+    );
+    if (res.ok) {
+      if (env.SCOUT_KV) {
+        await env.SCOUT_KV.put(kvKey, String(nowMs), { expirationTtl: 86400 * 7 });
+      }
+      return true;
+    }
+  } catch {}
+  return false;
+}
 
 function parseKeys(raw) {
   if (!raw || typeof raw !== 'string') return [];

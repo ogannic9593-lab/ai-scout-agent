@@ -2,15 +2,20 @@ name: "24/7 AI Scout Automation"
 
 on:
   schedule:
-    # Run every 2 hours continuously (UTC time)
-    - cron: '0 */2 * * *'
+    # Run hourly at an off-peak minute (:23) to avoid top-of-hour (:00) GitHub drops;
+    # scout_bot.py enforces a ~2h (100-min) cooldown on scheduled runs so it runs every 2 hours cleanly.
+    - cron: '23 * * * *'
   push:
     branches:
       - main
     paths:
       - 'backend/scout_bot.py'
       - '.github/workflows/scout-24-7.yml'
-  workflow_dispatch: # Allows manual trigger from GitHub UI anytime
+  workflow_dispatch: # Allows manual or Cloudflare Worker trigger anytime
+
+concurrency:
+  group: "scout-24-7"
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -40,6 +45,7 @@ jobs:
 
       - name: "Run Scout Bot"
         env:
+          GITHUB_EVENT_NAME: "${{ github.event_name }}"
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
           GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}"

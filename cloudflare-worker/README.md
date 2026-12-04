@@ -19,6 +19,7 @@
 2. กด **Add** → เลือก Type เป็น **Secret**:
    - Name: `GEMINI_API_KEY` | Value: วางคีย์ `AIza...` → กด **Deploy**
    - *(ไม่บังคับ)* กด Add อีกอัน: Name: `GROQ_API_KEY` | Value: วางคีย์ `gsk_...` → กด **Deploy**
+   - *(ไม่บังคับ — แนะนำสำหรับปลุกบอท 24 ชม. ตรงเวลาเป๊ะทุก 2 ชม.)* ใส่ `GH_DISPATCH_TOKEN` (GitHub PAT ที่มีสิทธิ์ `Actions: Read & Write` บน repo นี้) แล้วไปที่ **Settings → Triggers → Cron Triggers** เพิ่ม `*/15 * * * *` Worker จะช่วยปลุก GitHub Actions `scout-24-7.yml` ให้ตรงเวลาแม้ช่วง GitHub คิวแน่นครับ
 
 ## ขั้นตอนที่ 4: ทดสอบและนำไปใช้
 1. เปิด URL ของ Worker (เช่น `https://ai-scout-club.<your-name>.workers.dev`) ในเบราว์เซอร์
