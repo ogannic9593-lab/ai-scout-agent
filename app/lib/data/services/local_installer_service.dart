@@ -41,7 +41,8 @@ class LocalInstallerService {
       (!Platform.environment.containsKey('FLUTTER_TEST') && Platform.isWindows);
 
   List<String> _skillDirs() {
-    if (_overrideSkillDirs != null) return _overrideSkillDirs!;
+    final overrides = _overrideSkillDirs;
+    if (overrides != null) return overrides;
     if (!isSupported) return [];
     final home = Platform.environment['USERPROFILE'] ?? '';
     if (home.isEmpty) return [];
@@ -52,8 +53,9 @@ class LocalInstallerService {
   }
 
   String get primaryGlobalDir {
-    if (_overrideSkillDirs != null && _overrideSkillDirs!.isNotEmpty) {
-      return _overrideSkillDirs!.first;
+    final overrides = _overrideSkillDirs;
+    if (overrides != null && overrides.isNotEmpty) {
+      return overrides.first;
     }
     final home = Platform.environment['USERPROFILE'] ?? '~';
     return '$home\\.gemini\\config\\skills';
