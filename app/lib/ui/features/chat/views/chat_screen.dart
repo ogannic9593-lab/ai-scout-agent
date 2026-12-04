@@ -5,15 +5,18 @@ import 'package:flutter/services.dart';
 import '../../../../data/models/skill_item.dart';
 import '../../../core/app_theme.dart';
 import '../../feed/view_models/feed_view_model.dart';
+import '../../feed/widgets/skill_security_dialog.dart';
 
 class ChatScreen extends StatefulWidget {
   final FeedViewModel viewModel;
   final VoidCallback? onOpenSettings;
+  final void Function(SkillItem item)? onOpenSkillDetail;
 
   const ChatScreen({
     super.key,
     required this.viewModel,
     this.onOpenSettings,
+    this.onOpenSkillDetail,
   });
 
   @override
@@ -465,18 +468,58 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Widget _buildAttachedSkillTile(FeedViewModel vm, SkillItem skill, bool isDark) {
+    final isInstalled = vm.isInstalledLocally(skill);
+    final cs = Theme.of(context).colorScheme;
     return Container(
       margin: const EdgeInsets.only(top: 10),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF111317) : const Color(0xFFF4F4F0),
         borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: isInstalled
+              ? AppTheme.liveGreen.withOpacity(0.45)
+              : cs.primary.withOpacity(0.18),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('${skill.title} [${skill.categoryLabel}] • ⭐ ${skill.stars} | 🎯 ${skill.score}',
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+          Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                '${skill.title} [${skill.categoryLabel}] • ⭐ ${skill.stars} | 🎯 ${skill.score}',
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+              ),
+              if (skill.isRemoteSearch)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: cs.primary.withOpacity(0.14),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    'skills.sh ออนไลน์',
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: cs.primary),
+                  ),
+                ),
+              if (isInstalled)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: AppTheme.liveGreen.withOpacity(0.16),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: const Text(
+                    '✅ ติดตั้งแล้ว',
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppTheme.liveGreen),
+                  ),
+                ),
+            ],
+          ),
           const SizedBox(height: 4),
           Text(skill.summary, style: const TextStyle(fontSize: 12)),
           const SizedBox(height: 8),
@@ -484,17 +527,36 @@ class _ChatScreenState extends State<ChatScreen> {
             spacing: 6,
             runSpacing: 6,
             children: [
-              if (skill.isInstallable && vm.canAutoInstallOnDevice)
+              if (skill.isInstallable && vm.canAutoInstallOnDevice && !isInstalled)
                 FilledButton.icon(
+                  onPressed: () => installSkillWithSecurityGate(context, vm, skill),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppTheme.liveGreen,
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  ),
+                  icon: const Icon(Icons.bolt_rounded, size: 16),
+                  label: const Text('ติดตั้งลง Global', style: TextStyle(fontSize: 12)),
+                ),
+              if (isInstalled)
+                OutlinedButton.icon(
                   onPressed: () async {
-                    final res = await vm.installSkillLocally(skill);
+                    final res = await vm.uninstallSkillForItem(skill);
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
                     }
                   },
-                  style: FilledButton.styleFrom(backgroundColor: AppTheme.liveGreen, padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
-                  icon: const Icon(Icons.bolt_rounded, size: 16),
-                  label: const Text('ติดตั้งลง Global', style: TextStyle(fontSize: 12)),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.redAccent,
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  ),
+                  icon: const Icon(Icons.delete_outline_rounded, size: 15),
+                  label: const Text('ถอนการติดตั้ง', style: TextStyle(fontSize: 12)),
+                ),
+              if (widget.onOpenSkillDetail != null)
+                OutlinedButton.icon(
+                  onPressed: () => widget.onOpenSkillDetail!(skill),
+                  icon: const Icon(Icons.info_outline_rounded, size: 15),
+                  label: const Text('ดูรายละเอียด', style: TextStyle(fontSize: 12)),
                 ),
               OutlinedButton.icon(
                 onPressed: () {

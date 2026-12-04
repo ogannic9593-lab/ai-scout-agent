@@ -303,14 +303,180 @@ class ThaiNluService {
         return ParsedIntent(type: 'install', query: installMatch.group(1)!.trim());
       }
 
-      // Strict search/recommendation phrasing only
-      if (RegExp(r'^(?:แนะนำสกิล|หาสกิล|ขอสกิล|ค้นหาสกิล)').hasMatch(lower)) {
+      // Strict search/recommendation phrasing
+      if (isSkillRecommendationRequest(clean)) {
         final cat = detectCategory(clean) ?? 'all';
         return ParsedIntent(type: 'search', query: clean, category: cat, categoryLabel: categoryLabelFor(cat));
       }
     }
 
     return ParsedIntent(type: 'chat', query: clean);
+  }
+
+  static final List<({RegExp pattern, List<String> terms, String remoteHint})> _conceptExpansions = [
+    (
+      pattern: RegExp(r'sub[\s-]*agent|ซับเอเจน|เอเจนต์ย่อย', caseSensitive: false),
+      terms: const ['subagent', 'parallel', 'dispatch', 'orchestrat', 'superpowers'],
+      remoteHint: 'subagent',
+    ),
+    (
+      pattern: RegExp(r'แจกจ่ายงาน|แบ่งงาน|มอบหมาย|กระจายงาน|dispatch|orchestrat|parallel', caseSensitive: false),
+      terms: const ['dispatch', 'parallel', 'orchestrat', 'workflow', 'subagent', 'delegate'],
+      remoteHint: 'parallel',
+    ),
+    (
+      pattern: RegExp(r'ทำงานเป็นทีม|เป็นทีม|ทีมงาน|ร่วมกัน|\bteam\b|swarm|multi[\s-]*agent|council', caseSensitive: false),
+      terms: const ['team', 'swarm', 'multi-agent', 'council', 'parallel', 'collaborat', 'subagent'],
+      remoteHint: 'multi-agent',
+    ),
+    (
+      pattern: RegExp(r'\bagents?\b|เอเจนต|บอท|automation|อัตโนมัติ', caseSensitive: false),
+      terms: const ['agent', 'agents', 'automation', 'workflow', 'mcp', 'autonomous'],
+      remoteHint: 'agent',
+    ),
+    (
+      pattern: RegExp(r'ทำเว็บ|เว็บ|website|\bweb\b|frontend|react|next|flutter|\bui\b|\bux\b|ออกแบบ', caseSensitive: false),
+      terms: const ['web', 'ui', 'ux', 'frontend', 'react', 'next', 'tailwind', 'design'],
+      remoteHint: 'ui-ux',
+    ),
+    (
+      pattern: RegExp(r'ตัดต่อ|โสต|วิดีโอ|video|media|ภาพ|รูป|สไลด์|แบนเนอร์|banner|slide', caseSensitive: false),
+      terms: const ['video', 'media', 'hyperframes', 'slides', 'banner', 'design', 'image'],
+      remoteHint: 'video',
+    ),
+    (
+      pattern: RegExp(r'ทำเกม|เกม|game|\b3d\b|three|blender|shader|unity|godot', caseSensitive: false),
+      terms: const ['game', '3d', 'three', 'blender', 'shader', 'godot'],
+      remoteHint: '3d',
+    ),
+    (
+      pattern: RegExp(r'วางแผน|แผนงาน|ไอเดีย|คิด|brainstorm|\bplan\b', caseSensitive: false),
+      terms: const ['plan', 'brainstorm', 'grill', 'council', 'workflow'],
+      remoteHint: 'planning',
+    ),
+    (
+      pattern: RegExp(r'ปลอดภัย|security|ตรวจโค้ด|รีวิว|review|ทดสอบ|\btest\b', caseSensitive: false),
+      terms: const ['security', 'review', 'verification', 'audit', 'test', 'tdd'],
+      remoteHint: 'security',
+    ),
+  ];
+
+  static bool isSkillRecommendationRequest(String text) {
+    final lower = text.trim().toLowerCase();
+    if (lower.isEmpty) return false;
+    final mentionsSkill = RegExp(r'(skill|สกิล)').hasMatch(lower);
+    if (!mentionsSkill) return false;
+    if (RegExp(r'(เมื่อเจอ|เจอ.*แจ้งเตือน|เฝ้าดู|เฝ้าสกิล)').hasMatch(lower)) return false;
+    return RegExp(
+      r'(ลิส|ลิสต์|list|แนะนำ|หา|ค้นหา|อยากได้|ขอ|คัด|รวบรวม|ที่เหมาะ|ช่วยเลือก|ตัวไหนดี|มีอะไรบ้าง)',
+      caseSensitive: false,
+    ).hasMatch(lower);
+  }
+
+  static List<String> extractSkillSearchTerms(String query) {
+    const stopWords = {
+      'skill',
+      'skills',
+      'list',
+      'help',
+      'find',
+      'want',
+      'need',
+      'best',
+      'for',
+      'with',
+      'and',
+      'the',
+      'that',
+      'this',
+      'can',
+      'work',
+    };
+    final out = <String>{};
+    for (final m in RegExp(r'[a-z0-9][a-z0-9_-]{1,}').allMatches(query.toLowerCase())) {
+      final tok = m.group(0)!;
+      if (!stopWords.contains(tok)) out.add(tok);
+    }
+    for (final rule in _conceptExpansions) {
+      if (rule.pattern.hasMatch(query)) {
+        out.addAll(rule.terms);
+      }
+    }
+    return out.toList();
+  }
+
+  static List<String> buildRemoteSearchQueries(String query) {
+    final hints = <String>{};
+    for (final rule in _conceptExpansions) {
+      if (rule.pattern.hasMatch(query)) {
+        hints.add(rule.remoteHint);
+      }
+    }
+    if (hints.isEmpty) {
+      final rawTokens = extractSkillSearchTerms(query).take(2).toList();
+      if (rawTokens.isNotEmpty) hints.add(rawTokens.join(' '));
+    }
+    return hints.take(2).toList();
+  }
+
+  List<SkillItem> findMatchingSkillsForQuery(
+    String query,
+    List<SkillItem> feed, {
+    int limit = 8,
+  }) {
+    final terms = extractSkillSearchTerms(query);
+    final detectedCat = detectCategory(query);
+    final scored = <({SkillItem item, double score})>[];
+
+    for (final item in feed) {
+      if (item.securityLevel == 'blocked') continue;
+      final titleHay = '${item.title} ${item.skillSlug}'.toLowerCase();
+      final bodyHay =
+          '${item.summary} ${item.benefits} ${item.howToUse} ${item.categoryLabel} ${item.tags.join(' ')} ${item.details.whatItDoes} ${item.details.suitableFor} ${item.repoUrl}'
+              .toLowerCase();
+
+      int matchedCount = 0;
+      double s = 0;
+      for (final t in terms) {
+        final inTitle = titleHay.contains(t);
+        final inBody = bodyHay.contains(t);
+        if (inTitle || inBody) {
+          matchedCount++;
+          if (inTitle) s += 14.0;
+          if (inBody) s += 5.0;
+        }
+      }
+      final catMatch = detectedCat != null && item.category == detectedCat;
+      if (matchedCount == 0 && !catMatch) continue;
+      if (catMatch) s += 3.0;
+      s += matchedCount * 4.0;
+      if (item.isInstallable) s += 2.0;
+      s += (item.score * 0.25) + (log(max(1, item.installs + 1)) / ln10) * 0.6;
+      scored.add((item: item, score: s));
+    }
+
+    scored.sort((a, b) => b.score.compareTo(a.score));
+    if (scored.isEmpty && detectedCat == null) {
+      final fallback = feed.where((e) => e.securityLevel != 'blocked').toList()
+        ..sort((a, b) => b.installs.compareTo(a.installs));
+      return fallback.take(min(4, limit)).toList();
+    }
+    return scored.take(limit).map((e) => e.item).toList();
+  }
+
+  String formatOfflineSkillRecommendations(String query, List<SkillItem> candidates) {
+    if (candidates.isEmpty) {
+      return 'ยังไม่พบสกิลที่ตรงกับ "$query" ในคลังตอนนี้ ลองพิมพ์คำค้นหาในช่องค้นหาหน้า "คลังสกิล" เพื่อดึงจาก skills.sh ออนไลน์เพิ่มเติมได้เลยครับ!';
+    }
+    final buf = StringBuffer(
+      '🔎 คัดสกิลที่ตรงกับความต้องการของคุณมาให้ ${candidates.length} ตัวครับ (กดปุ่ม **"ติดตั้งลง Global"** หรือ **"ดูรายละเอียด"** จากการ์ดด้านล่างได้ทันที):\n\n',
+    );
+    for (int i = 0; i < candidates.length; i++) {
+      final s = candidates[i];
+      final tag = s.isRemoteSearch ? 'skills.sh ออนไลน์' : s.categoryLabel;
+      buf.writeln('${i + 1}. **${s.title}** [$tag • คะแนน ${s.score}] — ${s.summary}');
+    }
+    return buf.toString().trim();
   }
 
   String buildSystemPrompt({
@@ -322,6 +488,7 @@ class ThaiNluService {
     Set<String> installedSkills = const {},
     List<WatchRule> watchRules = const [],
     List<ReminderRule> reminders = const [],
+    List<SkillItem> matchedSkills = const [],
     String platformLabel = 'Desktop/Mobile',
   }) {
     final counts = <String, int>{};
@@ -330,9 +497,22 @@ class ThaiNluService {
     }
     final catSummary = counts.entries.map((e) => '${e.key}: ${e.value}').join(', ');
     final topSkills = feedContext
-        .take(12)
+        .take(10)
         .map((s) => '- ${s.title} [${s.categoryLabel}] (ติดตั้ง ${s.installs}, ดาว ${s.stars}, คะแนน ${s.score}): ${s.summary}')
         .join('\n');
+
+    final matchedSection = matchedSkills.isEmpty
+        ? ''
+        : '\nสกิลที่ค้นพบตรงกับความต้องการของผู้ใช้ตอนนี้ (${matchedSkills.length} รายการ — กดติดตั้งจากการ์ดในแชทได้จริง):\n'
+            '${matchedSkills.map((s) {
+              final slug = s.skillSlug.toLowerCase();
+              final installedFlag = installedSkills.contains(slug) || installedSkills.contains(s.title.toLowerCase())
+                  ? ' [ติดตั้งแล้วในเครื่อง]'
+                  : '';
+              final remoteFlag = s.isRemoteSearch ? ' [จาก skills.sh ออนไลน์]' : '';
+              return '- ${s.title} (${s.categoryLabel} | ติดตั้ง ${s.installs} | ดาว ${s.stars} | คะแนน ${s.score})$remoteFlag$installedFlag: ${s.summary} (ประโยชน์: ${s.benefits})';
+            }).join('\n')}\n'
+            'คำแนะนำพิเศษสำหรับคำถามนี้: ให้คัดเลือกและสรุปสกิลเฉพาะจากรายชื่อ "สกิลที่ค้นพบตรงกับความต้องการ" ด้านบนนี้เป็นข้อๆ พร้อมจุดเด่นและเหตุผลว่าเหมาะกับงานอย่างไร ห้ามแต่งชื่อสกิลที่ไม่อยู่ในรายการ และแจ้งผู้ใช้ว่าสามารถกดปุ่ม "ติดตั้งลง Global" (มี Security สแกนให้ก่อนลง) หรือ "ดูรายละเอียด" จากการ์ดสกิลที่แนบไว้ด้านล่างข้อความนี้ได้ทันที!';
 
     final installedList = installedSkills.isEmpty
         ? 'ยังไม่มีข้อมูลหรือยังไม่พบในเครื่องนี้'
@@ -383,7 +563,7 @@ ${syncedDocs.isEmpty ? 'AI Scout Club $verText พร้อมใช้งาน
 
 รายการสกิลเด่นในระบบตอนนี้:
 $topSkills
-
+$matchedSection
 สไตล์และรูปแบบการตอบ:
 - ตอบภาษาไทยสุภาพ ชัดเจน ใช้คำลงท้าย "ครับ" สม่ำเสมอ (ห้ามใช้ "ครับ/ค่ะ" และห้ามแทรกตัวอักษรจีน/ญี่ปุ่นอย่าง 実行 ปนในคำอธิบายภาษาไทย เว้นแต่ผู้ใช้ขอให้แปลภาษาโดยตรง)
 - แบ่งย่อหน้าให้อ่านง่าย ห้ามสร้างตาราง Markdown (`|---|---|`) และห้ามใส่แท็ก HTML (`<br>`)''';
@@ -764,6 +944,7 @@ $topSkills
     Set<String> installedSkills = const {},
     List<WatchRule> watchRules = const [],
     List<ReminderRule> reminders = const [],
+    List<SkillItem> matchedSkills = const [],
     String platformLabel = 'Desktop/Mobile',
   }) async {
     final workerUrl = settings.workerUrl.trim();
@@ -778,6 +959,7 @@ $topSkills
       installedSkills: installedSkills,
       watchRules: watchRules,
       reminders: reminders,
+      matchedSkills: matchedSkills,
       platformLabel: platformLabel,
     );
 

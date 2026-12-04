@@ -22,6 +22,8 @@ class ChatMessage {
         'isUser': isUser,
         'text': text,
         'isAlert': isAlert,
+        if (attachedSkills.isNotEmpty)
+          'attachedSkills': attachedSkills.take(6).map((s) => s.toJson()).toList(),
         'timestamp': timestamp.toIso8601String(),
       };
 
@@ -30,6 +32,10 @@ class ChatMessage {
         isUser: json['isUser'] == true,
         text: json['text']?.toString() ?? '',
         isAlert: json['isAlert'] == true,
+        attachedSkills: (json['attachedSkills'] as List<dynamic>? ?? const [])
+            .whereType<Map<String, dynamic>>()
+            .map(SkillItem.fromJson)
+            .toList(),
         timestamp: DateTime.tryParse(json['timestamp']?.toString() ?? '') ?? DateTime.now(),
       );
 }

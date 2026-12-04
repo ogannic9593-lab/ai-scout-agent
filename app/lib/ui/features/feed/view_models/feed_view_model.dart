@@ -909,21 +909,10 @@ class FeedViewModel extends ChangeNotifier {
         return;
       }
 
-      if (intent.type == 'search') {
-        final matches = _items
-            .where((s) => intent.category == 'all' || s.category == intent.category)
-            .toList()
-          ..sort((a, b) => b.installs.compareTo(a.installs));
-        final top = matches.take(3).toList();
-        _appendBotMessage(
-          top.isNotEmpty
-              ? '🔎 คัดสกิลยอดนิยมหมวด "${intent.categoryLabel}" มาให้ ${top.length} ตัวครับ:'
-              : 'ยังไม่พบสกิลในหมวด "${intent.categoryLabel}" ลองดูหมวดอื่นในคลังสกิลนะครับ',
-          attachedSkills: top,
-          targetSession: targetSession,
-        );
-        return;
-      }
+      final isSkillRequest =
+          intent.type == 'search' || ThaiNluService.isSkillRecommendationRequest(clean);
+      final List<SkillItem> candidates =
+          isSkillRequest ? await _collectRecommendedSkills(clean) : const [];
 
       // Open-ended / ChatGPT-style conversation with full history + always-synced AI Scout Club knowledge
       final llmReply = await _nluService.askRemoteLlm(
@@ -937,10 +926,25 @@ class FeedViewModel extends ChangeNotifier {
         installedSkills: _installedSkills,
         watchRules: _watchRules,
         reminders: _reminders,
+        matchedSkills: candidates,
         platformLabel: Platform.isWindows ? 'Windows' : 'Android',
       );
       if (llmReply != null && llmReply.trim().isNotEmpty) {
-        _appendBotMessage(llmReply.trim(), targetSession: targetSession);
+        final attached = _selectAttachedSkillsForReply(llmReply, candidates);
+        _appendBotMessage(
+          llmReply.trim(),
+          attachedSkills: attached,
+          targetSession: targetSession,
+        );
+        return;
+      }
+
+      if (isSkillRequest) {
+        _appendBotMessage(
+          _nluService.formatOfflineSkillRecommendations(clean, candidates),
+          attachedSkills: candidates.take(6).toList(),
+          targetSession: targetSession,
+        );
         return;
       }
 
@@ -952,6 +956,62 @@ class FeedViewModel extends ChangeNotifier {
       _isChatReplying = false;
       notifyListeners();
     }
+  }
+
+  Future<List<SkillItem>> _collectRecommendedSkills(String query) async {
+    final localMatches = _nluService.findMatchingSkillsForQuery(query, _items, limit: 8);
+    if (Platform.environment.containsKey('FLUTTER_TEST') || localMatches.length >= 6) {
+      return localMatches;
+    }
+
+    final merged = <SkillItem>[...localMatches];
+    final seenKeys = <String>{
+      for (final s in merged) ...[
+        s.id.toLowerCase(),
+        if (s.skillSlug.isNotEmpty) s.skillSlug.toLowerCase(),
+        s.title.toLowerCase(),
+      ],
+    };
+
+    for (final rq in ThaiNluService.buildRemoteSearchQueries(query)) {
+      try {
+        final remote = await _repository
+            .searchRemoteSkillsSh(rq)
+            .timeout(const Duration(seconds: 5));
+        for (final r in remote) {
+          if (r.securityLevel == 'blocked') continue;
+          final slugKey = r.skillSlug.toLowerCase();
+          final titleKey = r.title.toLowerCase();
+          if (seenKeys.contains(r.id.toLowerCase()) ||
+              (slugKey.isNotEmpty && seenKeys.contains(slugKey)) ||
+              seenKeys.contains(titleKey)) {
+            continue;
+          }
+          seenKeys.add(r.id.toLowerCase());
+          if (slugKey.isNotEmpty) seenKeys.add(slugKey);
+          seenKeys.add(titleKey);
+          merged.add(r);
+        }
+      } catch (_) {}
+    }
+
+    return _nluService.findMatchingSkillsForQuery(query, merged, limit: 8);
+  }
+
+  List<SkillItem> _selectAttachedSkillsForReply(String reply, List<SkillItem> candidates) {
+    if (candidates.isEmpty) return const [];
+    final lower = reply.toLowerCase();
+    final mentioned = <SkillItem>[];
+    for (final s in candidates) {
+      final t = s.title.toLowerCase();
+      final slug = s.skillSlug.toLowerCase();
+      if ((t.length >= 3 && lower.contains(t)) || (slug.length >= 3 && lower.contains(slug))) {
+        mentioned.add(s);
+      }
+      if (mentioned.length >= 6) break;
+    }
+    if (mentioned.length >= 2) return mentioned;
+    return candidates.take(6).toList();
   }
 
   Future<void> deleteWatchRule(String id) async {

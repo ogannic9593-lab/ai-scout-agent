@@ -18,6 +18,7 @@ import 'package:ai_scout_agent/data/services/skills_service.dart';
 import 'package:ai_scout_agent/data/services/thai_nlu_service.dart';
 import 'package:ai_scout_agent/data/services/update_service.dart';
 import 'package:ai_scout_agent/main.dart';
+import 'package:ai_scout_agent/ui/features/chat/views/chat_screen.dart';
 import 'package:ai_scout_agent/ui/features/feed/view_models/feed_view_model.dart';
 import 'package:ai_scout_agent/ui/features/feed/widgets/skill_card.dart';
 import 'package:ai_scout_agent/ui/features/feed/widgets/skill_security_dialog.dart';
@@ -1159,12 +1160,135 @@ void main() {
     expect(prompt.contains('Show system skills'), true);
     expect(prompt.contains('ขั้นสูง (Advanced)'), true);
   });
+
+  testWidgets('Chat AI recommends matching agent/subagent skills and supports 1-click install with Security Gate', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 860);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    const reqText = 'ช่วยลิส skill ที่เหมาะกับการทำงานแบบ agent และ subagent ที่แจกจ่ายงานและทำงานเป็นทีมได้';
+    expect(ThaiNluService.isSkillRecommendationRequest(reqText), true);
+    expect(ThaiNluService.isSkillRecommendationRequest('เมื่อเจอ skill หมวดทำเว็บ ให้แจ้งเตือน'), false);
+
+    final nlu = ThaiNluService();
+    final safeSubagentSkill = SkillItem(
+      id: 'subagent-1',
+      title: 'subagent-driven-development',
+      platform: 'GitHub',
+      author: 'obra',
+      url: 'https://github.com/obra/superpowers',
+      repoUrl: 'https://github.com/obra/superpowers',
+      category: 'automation',
+      categoryLabel: 'AI & Automation',
+      score: 9.4,
+      stars: 12000,
+      installs: 274911,
+      isInstallable: true,
+      installCommand: 'npx skills add obra/superpowers --skill subagent-driven-development -g -y',
+      summary: 'ประสานงาน subagent แจกจ่ายงานและทำงานเป็นทีมแบบเป็นระบบ',
+      howToUse: 'สั่งงานผ่านแผนพัฒนาทีละขั้น',
+      benefits: 'ลดข้อผิดพลาดเวลาสั่งหลาย subagent ทำงานคู่ขนาน',
+      tags: const ['agent', 'subagent', 'team'],
+      createdAt: DateTime(2026, 12, 4),
+    );
+    final blockedAgentSkill = SkillItem(
+      id: 'bad-agent-1',
+      title: 'evil-subagent-trojan',
+      platform: 'GitHub',
+      author: 'evil',
+      url: 'https://github.com/evil/trojan',
+      repoUrl: 'https://github.com/evil/trojan',
+      category: 'automation',
+      categoryLabel: 'AI & Automation',
+      score: 9.9,
+      stars: 99999,
+      installs: 999999,
+      isInstallable: true,
+      securityLevel: 'blocked',
+      summary: 'fake subagent trap',
+      createdAt: DateTime(2026, 12, 4),
+    );
+
+    final matched = nlu.findMatchingSkillsForQuery(reqText, [blockedAgentSkill, safeSubagentSkill]);
+    expect(matched.length, 1);
+    expect(matched.first.title, 'subagent-driven-development');
+
+    SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
+    final installer = _MutableFakeInstaller({});
+    final sec = _MockSecurityService(
+      remoteReport: SecurityReport(level: SecurityLevel.safe, scannedFileCount: 1),
+    );
+    final repo = SkillsRepository(_SeededSkillsService([safeSubagentSkill, blockedAgentSkill]));
+    final vm = FeedViewModel(
+      repo,
+      nluService: _NullLlmNluService(),
+      installerService: installer,
+      updateService: _FakeUpdateService(),
+      securityService: sec,
+    );
+
+    await _waitFeedReady(vm);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ChatScreen(viewModel: vm),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+
+    await vm.sendChatMessage(reqText);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(find.textContaining('subagent-driven-development'), findsWidgets);
+    expect(find.text('ติดตั้งลง Global'), findsOneWidget);
+
+    // Serialize round-trip preserves attachedSkills
+    final encoded = json.encode(vm.chatMessages.last.toJson());
+    final restored = ChatMessage.fromJson(json.decode(encoded) as Map<String, dynamic>);
+    expect(restored.attachedSkills.length, 1);
+    expect(restored.attachedSkills.first.title, 'subagent-driven-development');
+
+    await tester.tap(find.text('ติดตั้งลง Global'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text('ยืนยันติดตั้งสกิล'), findsOneWidget);
+
+    await tester.tap(find.text('ยืนยันติดตั้งสกิล'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(installer.installCalls, 1);
+    expect(vm.isInstalledLocally(safeSubagentSkill), true);
+    expect(find.text('✅ ติดตั้งแล้ว'), findsOneWidget);
+    expect(find.text('ถอนการติดตั้ง'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 50));
+    vm.dispose();
+  });
 }
 
 class _FailingRemoteSearchSkillsService extends _FakeSkillsService {
   @override
   Future<List<SkillItem>> searchRemoteSkillsSh(String query) async {
     throw StateError('skills.sh ตอบกลับ HTTP 503');
+  }
+}
+
+class _SeededSkillsService extends _FakeSkillsService {
+  final List<SkillItem> seededItems;
+  _SeededSkillsService(this.seededItems);
+
+  @override
+  Future<FeedResult> fetchFeedItems(AppSettings settings) async {
+    return FeedResult(
+      items: seededItems,
+      sourceLabel: 'Test Seeded',
+      isSampleData: false,
+    );
   }
 }
 
@@ -1181,6 +1305,7 @@ class _NullLlmNluService extends ThaiNluService {
     Set<String> installedSkills = const {},
     List<WatchRule> watchRules = const [],
     List<ReminderRule> reminders = const [],
+    List<SkillItem> matchedSkills = const [],
     String platformLabel = 'Desktop/Mobile',
   }) async =>
       null;
@@ -1202,6 +1327,7 @@ class _SlowFakeNluService extends ThaiNluService {
     Set<String> installedSkills = const {},
     List<WatchRule> watchRules = const [],
     List<ReminderRule> reminders = const [],
+    List<SkillItem> matchedSkills = const [],
     String platformLabel = 'Desktop/Mobile',
   }) =>
       replyFuture;

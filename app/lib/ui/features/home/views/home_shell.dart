@@ -152,7 +152,11 @@ class _HomeShellState extends State<HomeShell> {
                 viewModel: vm,
                 onOpenSkillDetail: _openSkillDetail,
               ),
-              ChatScreen(viewModel: vm, onOpenSettings: _openSettings),
+              ChatScreen(
+                viewModel: vm,
+                onOpenSettings: _openSettings,
+                onOpenSkillDetail: _openSkillDetail,
+              ),
               BookmarksScreen(
                 viewModel: vm,
                 onOpenSkillDetail: _openSkillDetail,
