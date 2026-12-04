@@ -166,8 +166,10 @@ jobs:
           i = 0
           while i < len(lines):
             if "[E]" in lines[i]:
-              out.extend(lines[max(0, i-20):i+5])
-              i += 5
+              out.append(lines[i])
+              out.extend(lines[max(0, i-6):i])
+              out.extend(lines[i+1:i+6])
+              i += 6
               continue
             i += 1
           if not out:

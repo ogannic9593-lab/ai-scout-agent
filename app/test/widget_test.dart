@@ -1228,7 +1228,6 @@ void main() {
       securityService: sec,
     );
 
-    await _waitFeedReady(vm);
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -1237,14 +1236,19 @@ void main() {
       ),
     );
     await tester.pump();
+    for (var i = 0; i < 15 && vm.isLoading; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
     expect(tester.takeException(), isNull);
+    expect(vm.isLoading, false);
 
     await vm.sendChatMessage(reqText);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 350));
 
     expect(find.textContaining('subagent-driven-development'), findsWidgets);
-    expect(find.text('ติดตั้งลง Global'), findsOneWidget);
+    final installBtn = find.text('ติดตั้งลง Global');
+    expect(installBtn, findsOneWidget);
 
     // Serialize round-trip preserves attachedSkills
     final encoded = json.encode(vm.chatMessages.last.toJson());
@@ -1252,14 +1256,16 @@ void main() {
     expect(restored.attachedSkills.length, 1);
     expect(restored.attachedSkills.first.title, 'subagent-driven-development');
 
-    await tester.tap(find.text('ติดตั้งลง Global'));
+    await tester.ensureVisible(installBtn);
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(installBtn);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('ยืนยันติดตั้งสกิล'), findsOneWidget);
 
     await tester.tap(find.text('ยืนยันติดตั้งสกิล'));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 150));
 
     expect(installer.installCalls, 1);
     expect(vm.isInstalledLocally(safeSubagentSkill), true);
