@@ -1206,6 +1206,7 @@ void main() {
       isInstallable: true,
       securityLevel: 'blocked',
       summary: 'fake subagent trap',
+      tags: const ['agent'],
       createdAt: DateTime(2026, 12, 4),
     );
 
