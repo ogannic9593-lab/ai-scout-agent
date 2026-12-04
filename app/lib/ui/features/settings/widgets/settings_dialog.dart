@@ -124,6 +124,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       title: const Row(
         children: [
           Icon(Icons.tune_rounded, color: AppTheme.accent),
@@ -273,14 +274,15 @@ class _SettingsDialogState extends State<SettingsDialog> {
                   children: [
                     OutlinedButton(
                       onPressed: _testingGroq ? null : _handleTestGroq,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+                      child: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 6,
+                        runSpacing: 2,
                         children: [
                           if (_testingGroq)
                             const SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2))
                           else
                             const Icon(Icons.bolt_rounded, size: 16),
-                          const SizedBox(width: 6),
                           Text(
                             _testingGroq ? 'กำลังทดสอบ...' : 'ทดสอบการเชื่อมต่อ AI',
                             style: const TextStyle(fontSize: 12),
@@ -328,14 +330,15 @@ class _SettingsDialogState extends State<SettingsDialog> {
                 const SizedBox(height: 8),
                 OutlinedButton(
                   onPressed: _creatingShortcut ? null : _handleCreateShortcut,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 6,
+                    runSpacing: 2,
                     children: [
                       if (_creatingShortcut)
                         const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
                       else
                         const Icon(Icons.desktop_windows_rounded, size: 18),
-                      const SizedBox(width: 6),
                       Text(_creatingShortcut ? 'กำลังสร้างทางลัด...' : 'สร้างไอคอนบนหน้า Desktop'),
                     ],
                   ),
@@ -362,14 +365,15 @@ class _SettingsDialogState extends State<SettingsDialog> {
         ),
         FilledButton(
           onPressed: _saving ? null : _handleSave,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 6,
+            runSpacing: 2,
             children: [
               if (_saving)
                 const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
               else
                 const Icon(Icons.save_rounded, size: 18),
-              const SizedBox(width: 6),
               const Text('บันทึกและรีเฟรช'),
             ],
           ),

@@ -530,13 +530,18 @@ void main() {
       updateService: _FakeUpdateService(),
     );
     await tester.pumpWidget(AIScoutApp(viewModel: vm));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     for (var i = 0; i < 10 && vm.isLoading; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
+    expect(vm.isLoading, false);
+    expect(vm.allItems.length, 2);
 
     vm.setSearchQuery('unknown-skill-xyz');
     await vm.searchOnlineSkillsSh('unknown-skill-xyz');
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
 
     expect(vm.remoteSearchResults, isEmpty);
     expect(vm.remoteSearchError?.contains('HTTP 503'), true);

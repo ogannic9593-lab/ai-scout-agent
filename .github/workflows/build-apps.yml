@@ -149,8 +149,17 @@ jobs:
             python3 - <<'PYEOF'
           with open("test_out.log", encoding="utf-8", errors="replace") as f:
             lines = f.read().splitlines()
-          fails = [l for l in lines if "[E]" in l or "EXCEPTION" in l or "Expected:" in l or "Actual:" in l or "Failed" in l]
-          for l in fails[:25]:
+          out = []
+          i = 0
+          while i < len(lines):
+            if "[E]" in lines[i]:
+              out.extend(lines[i:i+9])
+              i += 9
+              continue
+            i += 1
+          if not out:
+            out = lines[-25:]
+          for l in out[:30]:
             print("::error::" + l)
           PYEOF
             exit $rc
