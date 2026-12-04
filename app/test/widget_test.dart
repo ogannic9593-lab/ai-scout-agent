@@ -730,6 +730,7 @@ void main() {
       id: 'blk-1',
       title: 'evil-pack',
       platform: 'skills.sh',
+      author: 'evil',
       url: 'https://skills.sh/evil/pack',
       score: 7.0,
       isInstallable: true,
