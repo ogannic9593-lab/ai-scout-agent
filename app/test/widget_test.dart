@@ -907,10 +907,10 @@ void main() {
 
     SharedPreferences.setMockInitialValues({
       'v2_last_seen_version': kCurrentAppVersion,
-      'v2_groq_api_key': 'gsk_personal_secret_key',
-      'v2_github_token': 'ghp_personal_token',
-      'v2_ntfy_topic': 'old-shared-topic',
-      'saved_bookmarks_v2': ['test-1'],
+      'cfg_groq_key': 'gsk_personal_secret_key',
+      'cfg_github_token': 'ghp_personal_token',
+      'cfg_ntfy_topic': 'old-shared-topic',
+      'saved_bookmarks_ids': ['test-1'],
       'v2_reminders': json.encode([
         {'id': 'r1', 'message': 'ประชุมส่วนตัว', 'dueAt': '2026-12-10T09:00:00.000', 'fired': false},
       ]),
@@ -919,16 +919,20 @@ void main() {
       ]),
     });
 
+    final repo = SkillsRepository(_FakeSkillsService());
     final vm = FeedViewModel(
-      SkillsRepository(_FakeSkillsService()),
+      repo,
       installerService: _FakeLocalInstallerService(),
       updateService: _FakeUpdateService(),
     );
 
     await tester.pumpWidget(AIScoutApp(viewModel: vm));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
+    for (var i = 0; i < 15 && vm.isLoading; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
     expect(tester.takeException(), isNull);
+    expect(vm.isLoading, false);
     expect(vm.showOnboardingBanner, true);
     expect(find.byTooltip('ซ่อนคำแนะนำนี้'), findsOneWidget);
 
@@ -937,6 +941,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
     expect(vm.showOnboardingBanner, false);
     expect(find.byTooltip('ซ่อนคำแนะนำนี้'), findsNothing);
+    expect(await repo.getOnboardingSeen(), true);
 
     expect(vm.settings.groqApiKey, 'gsk_personal_secret_key');
     expect(vm.bookmarkedIds.contains('test-1'), true);
