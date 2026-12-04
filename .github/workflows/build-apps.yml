@@ -234,20 +234,46 @@ jobs:
         run: flutter build windows --release
 
       - name: "Zip Windows Build"
+        shell: pwsh
         run: |
+          $relDir = ""
           if (Test-Path "app\build\windows\x64\runner\Release") {
-            Compress-Archive -Path "app\build\windows\x64\runner\Release\*" -DestinationPath "ai-scout-agent-windows.zip" -Force
+            $relDir = "app\build\windows\x64\runner\Release"
           } elseif (Test-Path "app\build\windows\runner\Release") {
-            Compress-Archive -Path "app\build\windows\runner\Release\*" -DestinationPath "ai-scout-agent-windows.zip" -Force
+            $relDir = "app\build\windows\runner\Release"
           } else {
             throw "Windows Release output directory not found."
+          }
+          Compress-Archive -Path "$relDir\*" -DestinationPath "ai-scout-agent-windows.zip" -Force
+
+      - name: "Build Windows Setup Installer (.exe)"
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          $pub = Get-Content "app\pubspec.yaml" -Raw
+          $ver = "2.4.0"
+          if ($pub -match 'version:\s*([0-9]+\.[0-9]+\.[0-9]+)') { $ver = $Matches[1] }
+          $relPath = if (Test-Path "app\build\windows\x64\runner\Release") {
+            (Resolve-Path "app\build\windows\x64\runner\Release").Path
+          } else {
+            (Resolve-Path "app\build\windows\runner\Release").Path
+          }
+          & $iscc "/DMyAppVersion=$ver" "/DReleaseDir=$relPath" "installer\ai_scout_setup.iss"
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path "ai-scout-agent-setup.exe")) {
+            throw "Inno Setup failed to produce ai-scout-agent-setup.exe"
           }
 
       - name: "Upload Windows Artifact"
         uses: actions/upload-artifact@v4
         with:
           name: "ai-scout-agent-windows-zip"
-          path: "ai-scout-agent-windows.zip"
+          path: |
+            ai-scout-agent-windows.zip
+            ai-scout-agent-setup.exe
 
   publish-release:
     name: "Publish GitHub Release"

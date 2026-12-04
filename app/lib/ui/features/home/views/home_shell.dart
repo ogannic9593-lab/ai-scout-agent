@@ -57,6 +57,7 @@ class _HomeShellState extends State<HomeShell> {
         onSave: widget.viewModel.saveSettings,
         onCreateShortcut: widget.viewModel.isWindowsPlatform ? widget.viewModel.createDesktopShortcut : null,
         onTestGroq: widget.viewModel.testGroqConnection,
+        onResetPersonalData: widget.viewModel.resetPersonalData,
       ),
     );
   }

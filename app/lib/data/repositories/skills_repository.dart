@@ -30,6 +30,7 @@ class SkillsRepository {
   static const String _lastSeenVerKey = 'v2_last_seen_version';
   static const String _lastSeenScoutRunKey = 'v2_last_seen_scout_run';
   static const String _shortcutExeKey = 'v2_shortcut_exe_path';
+  static const String _onboardingSeenKey = 'v2_seen_onboarding';
 
   SkillsRepository(this._service);
 
@@ -256,5 +257,35 @@ class SkillsRepository {
   Future<void> setLastSeenScoutRun(String runAtIso) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_lastSeenScoutRunKey, runAtIso);
+  }
+
+  Future<bool> getOnboardingSeen() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_onboardingSeenKey) ?? false;
+  }
+
+  Future<void> setOnboardingSeen(bool seen) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_onboardingSeenKey, seen);
+  }
+
+  /// Clears personal user state on shared club machines and rotates private ntfy topic.
+  Future<AppSettings> resetPersonalData() async {
+    final prefs = await SharedPreferences.getInstance();
+    for (final k in [
+      _bookmarksKey,
+      _bookmarkedRemoteKey,
+      _remindersKey,
+      _watchRulesKey,
+      _chatKey,
+      _chatSessionsKey,
+      _notifiedKey,
+      _groqKey,
+      _ntfyKey,
+      _githubTokenKey,
+    ]) {
+      await prefs.remove(k);
+    }
+    return await getSettings();
   }
 }

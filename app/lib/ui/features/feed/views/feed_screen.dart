@@ -124,6 +124,8 @@ class _FeedScreenState extends State<FeedScreen> {
           children: [
             _buildScoutCountdownStrip(context),
             _buildFilterHeader(context, counts),
+            if (vm.showOnboardingBanner && vm.searchQuery.trim().isEmpty)
+              _buildOnboardingBanner(context),
             if (vm.isSampleData || vm.errorMessage != null)
               _buildStatusBanner(context),
             Expanded(
@@ -151,6 +153,40 @@ class _FeedScreenState extends State<FeedScreen> {
           ],
         );
       },
+    );
+  }
+
+  Widget _buildOnboardingBanner(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF14213D) : const Color(0xFFEFF6FF),
+        border: Border(
+          bottom: BorderSide(color: cs.primary.withOpacity(0.18)),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(Icons.rocket_launch_rounded, size: 18, color: cs.primary),
+          const SizedBox(width: 10),
+          const Expanded(
+            child: Text(
+              'เริ่มใช้ใน 3 ขั้น: 1) เลือกสกิลหรือพิมพ์ค้นหา  2) กด "ติดตั้งลง Global" (มี Security สแกนให้ก่อนลง • ไม่ต้องมี Node.js ก็ลงได้!)  3) คุยถามวิธีใช้ใน Chat AI ได้ทันที',
+              style: TextStyle(fontSize: 12.2, fontWeight: FontWeight.w600, height: 1.35),
+            ),
+          ),
+          IconButton(
+            tooltip: 'ซ่อนคำแนะนำนี้',
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.close_rounded, size: 17),
+            onPressed: widget.viewModel.dismissOnboarding,
+          ),
+        ],
+      ),
     );
   }
 

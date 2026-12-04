@@ -69,6 +69,7 @@ class FeedViewModel extends ChangeNotifier {
   bool _isSampleData = false;
   bool _isLoading = false;
   bool _isChatReplying = false;
+  bool _showOnboardingBanner = false;
   String? _errorMessage;
   String _bundledKnowledge = '';
   String _liveChangelog = '';
@@ -163,6 +164,7 @@ class FeedViewModel extends ChangeNotifier {
 
   bool get isLoading => _isLoading;
   bool get isChatReplying => _isChatReplying;
+  bool get showOnboardingBanner => _showOnboardingBanner;
   bool get isSearchingRemote => _isSearchingRemote;
   String? get remoteSearchError => _remoteSearchError;
   List<SkillItem> get remoteSearchResults => _remoteSearchResults;
@@ -392,6 +394,7 @@ class FeedViewModel extends ChangeNotifier {
       } catch (_) {}
       _updateCountdown(triggerCycleRefresh: false);
       _evaluateWatchRules();
+      _showOnboardingBanner = !(await _repository.getOnboardingSeen());
     } catch (e) {
       _errorMessage = 'โหลดข้อมูลไม่สำเร็จ: $e';
     } finally {
@@ -463,6 +466,28 @@ class FeedViewModel extends ChangeNotifier {
   Future<String?> applyUpdate({UpdateProgressCallback? onProgress}) async {
     if (_latestRelease == null) return 'ยังไม่มีข้อมูลเวอร์ชันล่าสุด';
     return await _updateService.applyUpdate(_latestRelease!, onProgress: onProgress);
+  }
+
+  Future<void> dismissOnboarding() async {
+    if (!_showOnboardingBanner) return;
+    _showOnboardingBanner = false;
+    notifyListeners();
+    await _repository.setOnboardingSeen(true);
+  }
+
+  Future<AppSettings> resetPersonalData() async {
+    final fresh = await _repository.resetPersonalData();
+    _settings = fresh;
+    _bookmarkedIds = {};
+    _bookmarkedRemoteItems = {};
+    _reminders = [];
+    _watchRules = [];
+    _notifiedIds = {};
+    _unseenAlerts = 0;
+    _chatSessions = [_newWelcomeSession()];
+    _activeSessionId = _chatSessions.first.id;
+    notifyListeners();
+    return fresh;
   }
 
   Future<void> saveSettings(AppSettings newSettings) async {
@@ -637,6 +662,7 @@ class FeedViewModel extends ChangeNotifier {
     final res = await _installerService.installSkill(
       installCommand: item.installCommand,
       repoUrl: item.repoUrl.isNotEmpty ? item.repoUrl : item.url,
+      githubToken: _settings.githubToken,
     );
     if (res.ok) {
       _installedSkills = await _installerService.listInstalledSkills();

@@ -56,9 +56,9 @@ export default {
         return jsonResp({ error: 'JSON object body required' }, 400);
       }
 
-      const geminiKeys = parseKeys(env.GEMINI_API_KEY);
-      const groqKeys = parseKeys(env.GROQ_API_KEY);
-      const openRouterKeys = parseKeys(env.OPENROUTER_API_KEY);
+      const geminiKeys = shuffleKeys(parseKeys(env.GEMINI_API_KEY));
+      const groqKeys = shuffleKeys(parseKeys(env.GROQ_API_KEY));
+      const openRouterKeys = shuffleKeys(parseKeys(env.OPENROUTER_API_KEY));
 
       if (geminiKeys.length === 0 && groqKeys.length === 0 && openRouterKeys.length === 0) {
         return jsonResp({
@@ -199,6 +199,15 @@ function parseKeys(raw) {
     .split(/[\s,;]+/)
     .map((k) => k.replace(/['"]/g, '').trim())
     .filter(Boolean);
+}
+
+function shuffleKeys(keys) {
+  const arr = [...keys];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
 }
 
 async function callGemini(apiKey, messages) {

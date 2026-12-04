@@ -11,6 +11,7 @@ class SettingsDialog extends StatefulWidget {
   final Future<void> Function(AppSettings) onSave;
   final Future<String?> Function()? onCreateShortcut;
   final Future<String> Function(String rawKey, {String? workerUrl})? onTestGroq;
+  final Future<AppSettings> Function()? onResetPersonalData;
 
   const SettingsDialog({
     super.key,
@@ -18,6 +19,7 @@ class SettingsDialog extends StatefulWidget {
     required this.onSave,
     this.onCreateShortcut,
     this.onTestGroq,
+    this.onResetPersonalData,
   });
 
   @override
@@ -41,6 +43,8 @@ class _SettingsDialogState extends State<SettingsDialog> {
   bool _creatingShortcut = false;
   String? _shortcutStatus;
   bool _shortcutSuccess = false;
+  bool _resettingData = false;
+  String? _resetStatus;
 
   @override
   void initState() {
@@ -117,6 +121,42 @@ class _SettingsDialogState extends State<SettingsDialog> {
       _creatingShortcut = false;
       _shortcutSuccess = err == null;
       _shortcutStatus = err ?? 'สร้างไอคอน AI Scout Club บนหน้าจอ Desktop เรียบร้อยแล้ว!';
+    });
+  }
+
+  Future<void> _handleResetPersonalData() async {
+    if (widget.onResetPersonalData == null) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('ล้างข้อมูลส่วนตัวในเครื่อง?', style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700)),
+        content: const Text(
+          'จะล้างประวัติแชท AI, บุ๊กมาร์ก, กฎเตือน, API Key และสุ่มช่อง ntfy.sh ใหม่ (เหมาะสำหรับคอมส่วนกลางของชมรม)\n*ไม่ลบสกิลที่ติดตั้งไว้แล้ว',
+          style: TextStyle(fontSize: 13),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('ยกเลิก')),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.redAccent),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('ล้างข้อมูลส่วนตัว'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    setState(() {
+      _resettingData = true;
+      _resetStatus = null;
+    });
+    final fresh = await widget.onResetPersonalData!();
+    if (!mounted) return;
+    setState(() {
+      _resettingData = false;
+      _groqCtrl.clear();
+      _tokenCtrl.clear();
+      _ntfyCtrl.text = fresh.ntfyTopic;
+      _resetStatus = 'ล้างข้อมูลส่วนตัวและสร้าง Topic แจ้งเตือนใหม่ (${fresh.ntfyTopic}) แล้ว!';
     });
   }
 
@@ -351,6 +391,32 @@ class _SettingsDialogState extends State<SettingsDialog> {
                       fontSize: 12,
                       color: _shortcutSuccess ? AppTheme.liveGreen : Colors.red,
                     ),
+                  ),
+                ],
+              ],
+              if (widget.onResetPersonalData != null) ...[
+                const SizedBox(height: 16),
+                const Divider(),
+                const Text('ความเป็นส่วนตัว (คอมส่วนกลางชมรม)', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  onPressed: _resettingData ? null : _handleResetPersonalData,
+                  style: OutlinedButton.styleFrom(foregroundColor: Colors.redAccent),
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 6,
+                    runSpacing: 2,
+                    children: [
+                      const Icon(Icons.cleaning_services_rounded, size: 17),
+                      Text(_resettingData ? 'กำลังล้างข้อมูล...' : 'ล้างข้อมูลส่วนตัว & สุ่ม Topic ใหม่'),
+                    ],
+                  ),
+                ),
+                if (_resetStatus != null) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    _resetStatus!,
+                    style: const TextStyle(fontSize: 12, color: AppTheme.liveGreen, fontWeight: FontWeight.w600),
                   ),
                 ],
               ],

@@ -210,6 +210,7 @@ class SkillSecurityService {
   static const Set<String> _scannableTextExts = {
     '.md',
     '.txt',
+    '.csv',
     '.yaml',
     '.yml',
     '.json',
@@ -221,6 +222,10 @@ class SkillSecurityService {
     final dot = name.lastIndexOf('.');
     return dot >= 0 ? name.substring(dot) : '';
   }
+
+  static bool isBlockedBinaryPath(String path) => _blockedBinaryExts.contains(_ext(path));
+
+  static bool isScannableTextPath(String path) => _scannableTextExts.contains(_ext(path));
 
   /// Scans arbitrary text (Markdown, scripts, commands) against security rules.
   static List<SecurityFinding> scanText(String content, {String fileHint = 'SKILL.md'}) {

@@ -1,4 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
+import 'package:http/http.dart' as http;
+import 'skill_security_service.dart';
 
 class InstallResult {
   final bool ok;
@@ -24,10 +27,21 @@ class InstalledSkillEntry {
 }
 
 class LocalInstallerService {
+  final http.Client _httpClient;
+  final List<String>? _overrideSkillDirs;
+
+  LocalInstallerService({
+    http.Client? httpClient,
+    List<String>? overrideSkillDirs,
+  })  : _httpClient = httpClient ?? http.Client(),
+        _overrideSkillDirs = overrideSkillDirs;
+
   bool get isSupported =>
-      !Platform.environment.containsKey('FLUTTER_TEST') && Platform.isWindows;
+      _overrideSkillDirs != null ||
+      (!Platform.environment.containsKey('FLUTTER_TEST') && Platform.isWindows);
 
   List<String> _skillDirs() {
+    if (_overrideSkillDirs != null) return _overrideSkillDirs!;
     if (!isSupported) return [];
     final home = Platform.environment['USERPROFILE'] ?? '';
     if (home.isEmpty) return [];
@@ -38,6 +52,9 @@ class LocalInstallerService {
   }
 
   String get primaryGlobalDir {
+    if (_overrideSkillDirs != null && _overrideSkillDirs!.isNotEmpty) {
+      return _overrideSkillDirs!.first;
+    }
     final home = Platform.environment['USERPROFILE'] ?? '~';
     return '$home\\.gemini\\config\\skills';
   }
@@ -114,12 +131,7 @@ class LocalInstallerService {
     }
 
     final cleanTarget = skillOrFolderName.trim().toLowerCase();
-    if (cleanTarget.isEmpty ||
-        cleanTarget == '.' ||
-        cleanTarget.contains('..') ||
-        cleanTarget.contains(':') ||
-        cleanTarget.contains('/') ||
-        cleanTarget.contains('\\')) {
+    if (!_isSafeSegment(cleanTarget)) {
       return const InstallResult(ok: false, message: 'ชื่อโฟลเดอร์สกิลไม่ถูกต้อง');
     }
 
@@ -148,6 +160,22 @@ class LocalInstallerService {
       ok: true,
       message: 'ถอนการติดตั้ง "$skillOrFolderName" ออกเรียบร้อยแล้ว ($removedCount ตำแหน่ง)',
     );
+  }
+
+  static bool _isSafeSegment(String seg) {
+    final s = seg.trim();
+    if (s.isEmpty || s == '.' || s == '..') return false;
+    if (s.contains('..') || s.contains(':') || s.contains('/') || s.contains('\\') || s.contains('\u0000')) {
+      return false;
+    }
+    return RegExp(r'^[A-Za-z0-9_.-]+$').hasMatch(s);
+  }
+
+  static bool _isSafeRelPath(String rel) {
+    final normalized = rel.replaceAll('\\', '/').trim();
+    if (normalized.isEmpty || normalized.startsWith('/')) return false;
+    final parts = normalized.split('/');
+    return parts.every(_isSafeSegment);
   }
 
   static ({String target, String skillName})? parseInstallTarget({
@@ -184,11 +212,237 @@ class LocalInstallerService {
     return null;
   }
 
+  Future<bool> hasNpxCommand() async {
+    if (!Platform.isWindows || Platform.environment.containsKey('FLUTTER_TEST')) return false;
+    try {
+      final npxCheck = await Process.run('where', ['npx.cmd']);
+      return npxCheck.exitCode == 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Installs a skill directly from GitHub via HTTPS without requiring Node.js / npx.
+  /// Validates paths against traversal and scans every downloaded file before writing to disk.
+  Future<InstallResult> installFromGithubDirect({
+    required String repoSlug,
+    String skillName = '',
+    String githubToken = '',
+  }) async {
+    final cleanSlug = repoSlug.trim();
+    final slugParts = cleanSlug.split('/');
+    if (slugParts.length != 2 ||
+        !_isSafeSegment(slugParts[0]) ||
+        !_isSafeSegment(slugParts[1]) ||
+        slugParts[0].contains('.')) {
+      return const InstallResult(ok: false, message: 'รูปแบบ GitHub Repository ไม่ถูกต้อง');
+    }
+    if (skillName.isNotEmpty && !_isSafeSegment(skillName)) {
+      return const InstallResult(ok: false, message: 'ชื่อสกิลไม่ถูกต้อง (ป้องกัน path traversal)');
+    }
+
+    final headers = <String, String>{
+      'User-Agent': 'AI-Scout-Installer/2.4',
+      'Accept': 'application/vnd.github+json',
+      if (githubToken.trim().isNotEmpty) 'Authorization': 'Bearer ${githubToken.trim()}',
+    };
+
+    // Map<folderName, Map<relativeFilePath, fileBytes>>
+    final stagedFolders = <String, Map<String, List<int>>>{};
+
+    List<String> repoPaths = [];
+    try {
+      final treeRes = await _httpClient
+          .get(Uri.parse('https://api.github.com/repos/$cleanSlug/git/trees/HEAD?recursive=1'), headers: headers)
+          .timeout(const Duration(seconds: 12));
+      if (treeRes.statusCode == 200) {
+        final treeJson = json.decode(utf8.decode(treeRes.bodyBytes));
+        if (treeJson is Map<String, dynamic>) {
+          for (final node in (treeJson['tree'] as List<dynamic>? ?? const [])) {
+            if (node is Map<String, dynamic> && node['type'] == 'blob') {
+              final p = (node['path'] ?? '').toString();
+              if (p.isNotEmpty) repoPaths.add(p);
+            }
+          }
+        }
+      }
+    } catch (_) {}
+
+    final wantedLower = skillName.toLowerCase();
+    final repoFolderFallback = slugParts[1];
+    final installPlans = <({String folderName, String repoPrefix, List<String> paths})>[];
+
+    if (repoPaths.isNotEmpty) {
+      final skillMdPaths = repoPaths.where((p) => p.toLowerCase() == 'skill.md' || p.toLowerCase().endsWith('/skill.md')).toList();
+      if (wantedLower.isNotEmpty) {
+        String? matchedPrefix;
+        for (final md in skillMdPaths) {
+          final lower = md.toLowerCase();
+          if (lower == '$wantedLower/skill.md' || lower.endsWith('/$wantedLower/skill.md')) {
+            matchedPrefix = md.substring(0, md.length - 'skill.md'.length);
+            break;
+          }
+        }
+        if (matchedPrefix != null) {
+          final files = repoPaths
+              .where((p) => p.startsWith(matchedPrefix!) && SkillSecurityService.isScannableTextPath(p))
+              .take(30)
+              .toList();
+          // Reject if any blocked binary exists in this skill folder
+          final binaries = repoPaths.where((p) => p.startsWith(matchedPrefix!) && SkillSecurityService.isBlockedBinaryPath(p));
+          if (binaries.isNotEmpty) {
+            return InstallResult(ok: false, message: '🚫 พบไฟล์ปฏิบัติการอันตราย (${binaries.first}) ในสกิล จึงยกเลิกการติดตั้ง');
+          }
+          if (files.isNotEmpty) {
+            installPlans.add((folderName: skillName, repoPrefix: matchedPrefix, paths: files));
+          }
+        } else if (skillMdPaths.contains('SKILL.md') || repoPaths.contains('SKILL.md')) {
+          final files = repoPaths.where((p) => !p.contains('/') && SkillSecurityService.isScannableTextPath(p)).take(10).toList();
+          if (files.isNotEmpty) {
+            installPlans.add((folderName: skillName, repoPrefix: '', paths: files));
+          }
+        }
+      } else {
+        // Install all SKILL.md packs (or root SKILL.md under repo name)
+        for (final md in skillMdPaths.take(12)) {
+          final prefix = md.length > 'skill.md'.length ? md.substring(0, md.length - 'skill.md'.length) : '';
+          final dirSeg = prefix.isEmpty
+              ? repoFolderFallback
+              : prefix.split('/').where((s) => s.isNotEmpty).last;
+          if (!_isSafeSegment(dirSeg)) continue;
+          final binaries = repoPaths.where((p) =>
+              (prefix.isEmpty ? !p.contains('/') : p.startsWith(prefix)) && SkillSecurityService.isBlockedBinaryPath(p));
+          if (binaries.isNotEmpty) {
+            return InstallResult(ok: false, message: '🚫 พบไฟล์ปฏิบัติการอันตราย (${binaries.first}) จึงยกเลิกการติดตั้ง');
+          }
+          final files = repoPaths
+              .where((p) => (prefix.isEmpty ? !p.contains('/') : p.startsWith(prefix)) && SkillSecurityService.isScannableTextPath(p))
+              .take(15)
+              .toList();
+          if (files.isNotEmpty) {
+            installPlans.add((folderName: dirSeg, repoPrefix: prefix, paths: files));
+          }
+        }
+      }
+    }
+
+    // Download plan files OR fallback raw SKILL.md probes if tree API unavailable/rate-limited
+    if (installPlans.isNotEmpty) {
+      for (final plan in installPlans) {
+        final fileMap = <String, List<int>>{};
+        for (final repoPath in plan.paths) {
+          final relPath = plan.repoPrefix.isEmpty
+              ? repoPath
+              : repoPath.substring(plan.repoPrefix.length);
+          if (!_isSafeRelPath(relPath)) continue;
+          try {
+            final res = await _httpClient
+                .get(Uri.parse('https://raw.githubusercontent.com/$cleanSlug/HEAD/$repoPath'),
+                    headers: {'User-Agent': 'AI-Scout-Installer/2.4'})
+                .timeout(const Duration(seconds: 10));
+            if (res.statusCode == 200 && res.bodyBytes.length <= 262144) {
+              final text = utf8.decode(res.bodyBytes, allowMalformed: true);
+              final findings = SkillSecurityService.scanText(text, fileHint: relPath);
+              if (findings.any((f) => f.severity == SecurityLevel.blocked)) {
+                return InstallResult(
+                  ok: false,
+                  message: '🚫 บล็อกระหว่างดาวน์โหลด: พบคำสั่งอันตรายใน $relPath',
+                );
+              }
+              fileMap[relPath] = res.bodyBytes;
+            }
+          } catch (_) {}
+        }
+        if (fileMap.isNotEmpty) {
+          stagedFolders[plan.folderName] = fileMap;
+        }
+      }
+    } else {
+      final probePaths = <String>[
+        if (skillName.isNotEmpty) ...[
+          'skills/$skillName/SKILL.md',
+          '.agents/skills/$skillName/SKILL.md',
+          '.gemini/config/skills/$skillName/SKILL.md',
+          '$skillName/SKILL.md',
+        ],
+        'SKILL.md',
+      ];
+      final targetFolder = skillName.isNotEmpty ? skillName : repoFolderFallback;
+      if (_isSafeSegment(targetFolder)) {
+        outer:
+        for (final branch in ['main', 'master']) {
+          for (final p in probePaths) {
+            try {
+              final res = await _httpClient
+                  .get(Uri.parse('https://raw.githubusercontent.com/$cleanSlug/$branch/$p'),
+                      headers: {'User-Agent': 'AI-Scout-Installer/2.4'})
+                  .timeout(const Duration(seconds: 8));
+              if (res.statusCode == 200 && res.bodyBytes.length > 20 && res.bodyBytes.length <= 262144) {
+                final text = utf8.decode(res.bodyBytes, allowMalformed: true);
+                final findings = SkillSecurityService.scanText(text, fileHint: p);
+                if (findings.any((f) => f.severity == SecurityLevel.blocked)) {
+                  return InstallResult(
+                    ok: false,
+                    message: '🚫 บล็อกระหว่างดาวน์โหลด: พบคำสั่งอันตรายใน $p',
+                  );
+                }
+                stagedFolders[targetFolder] = {'SKILL.md': res.bodyBytes};
+                break outer;
+              }
+            } catch (_) {}
+          }
+        }
+      }
+    }
+
+    if (stagedFolders.isEmpty) {
+      return InstallResult(
+        ok: false,
+        message: 'ไม่พบไฟล์ SKILL.md ที่ปลอดภัยใน $cleanSlug (หากสกิลซับซ้อน ลองติดตั้ง Node.js หรือใช้ปุ่มคัดลอก Prompt แทนครับ)',
+      );
+    }
+
+    // Write staged verified files atomically to every target skills root
+    final createdDirs = <Directory>[];
+    try {
+      for (final rootPath in _skillDirs()) {
+        for (final entry in stagedFolders.entries) {
+          if (!_isSafeSegment(entry.key)) continue;
+          final skillDir = Directory('$rootPath${Platform.pathSeparator}${entry.key}');
+          await skillDir.create(recursive: true);
+          createdDirs.add(skillDir);
+          for (final fEntry in entry.value.entries) {
+            if (!_isSafeRelPath(fEntry.key)) continue;
+            final outFile = File(
+              '${skillDir.path}${Platform.pathSeparator}${fEntry.key.replaceAll('/', Platform.pathSeparator)}',
+            );
+            await outFile.parent.create(recursive: true);
+            await outFile.writeAsBytes(fEntry.value, flush: true);
+          }
+        }
+      }
+    } catch (e) {
+      for (final d in createdDirs) {
+        try {
+          if (await d.exists()) await d.delete(recursive: true);
+        } catch (_) {}
+      }
+      return InstallResult(ok: false, message: 'เขียนไฟล์สกิลลงเครื่องไม่สำเร็จ: $e');
+    }
+
+    return InstallResult(
+      ok: true,
+      message: 'ติดตั้งสกิลจาก $cleanSlug ลงเครื่องสำเร็จแล้ว (${stagedFolders.length} โฟลเดอร์ • โหมดติดตั้งตรง ไม่ต้องใช้ Node.js)!',
+      targetPath: primaryGlobalDir,
+    );
+  }
+
   Future<InstallResult> installSkill({
     required String installCommand,
     required String repoUrl,
+    String githubToken = '',
   }) async {
-    if (!Platform.isWindows) {
+    if (!isSupported) {
       return const InstallResult(
         ok: false,
         message: 'การติดตั้งลงโฟลเดอร์ Global อัตโนมัติรองรับเฉพาะโปรแกรมบน Windows ครับ (บนมือถือให้กดคัดลอก Prompt แทน)',
@@ -201,17 +455,21 @@ class LocalInstallerService {
     }
     final repoSlug = parsed.target;
     final skillName = parsed.skillName;
+    final isGithubSlug = repoSlug.contains('/') && !repoSlug.split('/').first.contains('.');
 
-    // Check if npx exists
-    try {
-      final npxCheck = await Process.run('where', ['npx.cmd']);
-      if (npxCheck.exitCode != 0) {
-        return const InstallResult(
-          ok: false,
-          message: 'เครื่องนี้ยังไม่ได้ติดตั้ง Node.js (ไม่พบ npx) กรุณากด "คัดลอก Prompt" ไปวางให้ AI แทนครับ',
+    if (!await hasNpxCommand()) {
+      if (isGithubSlug) {
+        return installFromGithubDirect(
+          repoSlug: repoSlug,
+          skillName: skillName,
+          githubToken: githubToken,
         );
       }
-    } catch (_) {}
+      return InstallResult(
+        ok: false,
+        message: 'สกิลจากโดเมน $repoSlug ต้องใช้ Node.js (npx) — ติดตั้ง Node.js ได้ที่ https://nodejs.org/ หรือกด "คัดลอก Prompt" ให้ AI แทนครับ',
+      );
+    }
 
     final npxArgs = <String>[
       'skills',
@@ -235,6 +493,15 @@ class LocalInstallerService {
           message: 'ติดตั้งสกิลจาก $repoSlug ลงโฟลเดอร์ Global สำเร็จแล้ว!',
           targetPath: primaryGlobalDir,
         );
+      }
+      if (isGithubSlug) {
+        // Fallback smoothly to Direct GitHub Installer if npx failed on network/registry quirks
+        final directRes = await installFromGithubDirect(
+          repoSlug: repoSlug,
+          skillName: skillName,
+          githubToken: githubToken,
+        );
+        if (directRes.ok) return directRes;
       }
       final errText = (result.stderr.toString().isNotEmpty ? result.stderr : result.stdout).toString().trim();
       return InstallResult(
