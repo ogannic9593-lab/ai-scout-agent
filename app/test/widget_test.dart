@@ -198,7 +198,7 @@ void main() {
     // Live bookmark toggle updates icon inside open SkillDetailDialog
     final dialogBookmarkBtn = find.descendant(
       of: find.byType(Dialog),
-      matching: find.byIcon(Icons.bookmark_border_rounded),
+      matching: find.byIcon(Icons.bookmark_outline_rounded),
     );
     expect(dialogBookmarkBtn, findsOneWidget);
     await tester.tap(dialogBookmarkBtn);

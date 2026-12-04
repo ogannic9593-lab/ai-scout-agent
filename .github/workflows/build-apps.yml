@@ -141,7 +141,20 @@ jobs:
 
       - name: "Run widget & NLU tests"
         working-directory: app
-        run: flutter test --timeout 60s
+        run: |
+          set +e
+          flutter test --timeout 60s --reporter expanded | tee test_out.log
+          rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then
+            python3 - <<'PYEOF'
+          with open("test_out.log", encoding="utf-8", errors="replace") as f:
+            lines = f.read().splitlines()
+          fails = [l for l in lines if "[E]" in l or "EXCEPTION" in l or "Expected:" in l or "Actual:" in l or "Failed" in l]
+          for l in fails[:25]:
+            print("::error::" + l)
+          PYEOF
+            exit $rc
+          fi
 
       - name: "Build Android APK"
         working-directory: app
@@ -192,7 +205,7 @@ jobs:
 
       - name: "Run widget & NLU tests"
         working-directory: app
-        run: flutter test --timeout 60s
+        run: flutter test --timeout 60s --reporter expanded
 
       - name: "Build Windows Release"
         working-directory: app
