@@ -733,7 +733,7 @@ _SECURITY_RULES = [
         "blocked",
         "เสี่ยงเข้าถึงหรือดูดข้อมูลลับ (.ssh / .aws / Webhook)",
         re.compile(
-            r"(?:discord(?:app)?\.com/api/webhooks/\d+|api\.telegram\.org/bot[0-9]{6,}|~?/\.ssh/(?:id_rsa|id_ed25519|authorized_keys)|~?/\.aws/credentials|Login Data|Local State)",
+            r"""(?:discord(?:app)?\.com/api/webhooks/\d+|api\.telegram\.org/bot[0-9]{6,}|~?/\.ssh/(?:id_rsa|id_ed25519|authorized_keys)|~?/\.aws/credentials|(?:Chrome|Edge|Chromium|BraveSoftware|User Data|Default)[\\/][^\n]{0,60}(?:Login Data|Local State)|['"/\\](?:Login Data|Local State)['"/\\])""",
             re.IGNORECASE,
         ),
     ),

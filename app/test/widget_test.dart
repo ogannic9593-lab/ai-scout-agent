@@ -1114,6 +1114,31 @@ void main() {
 
     vm.dispose();
   });
+
+  test('Security: Allows normal UI/web terms like local state while still blocking browser credential paths', () {
+    expect(
+      SkillSecurityService.scanText(
+        '1,State,Use useState for local state,Validate login data before submit',
+        fileHint: 'data/stacks/react.csv',
+      ),
+      isEmpty,
+    );
+
+    final realThreats = [
+      r'open(appdata + "\Google\Chrome\User Data\Default\Login Data")',
+      'readFileSync("/Users/x/Library/Application Support/Google/Chrome/User Data/Local State")',
+      'copy "Login Data" to temp',
+      'cat "/tmp/Local State"',
+    ];
+    for (final sample in realThreats) {
+      final hits = SkillSecurityService.scanText(sample, fileHint: 'steal.py');
+      expect(
+        hits.any((f) => f.severity == SecurityLevel.blocked && f.code == 'secret_exfil'),
+        true,
+        reason: 'Expected secret_exfil block for: $sample',
+      );
+    }
+  });
 }
 
 class _FailingRemoteSearchSkillsService extends _FakeSkillsService {

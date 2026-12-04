@@ -121,7 +121,7 @@ class SkillSecurityService {
       title: 'เสี่ยงเข้าถึงหรือดูดข้อมูลลับ/คีย์ในเครื่อง',
       detail: 'พบความพยายามอ่านไฟล์ความลับ (.ssh, AWS, browser data) หรือส่งข้อมูลออก Webhook ภายนอก',
       pattern: RegExp(
-        r'(?:discord(?:app)?\.com/api/webhooks/\d+|api\.telegram\.org/bot[0-9]{6,}|~?/\.ssh/(?:id_rsa|id_ed25519|authorized_keys)|~?/\.aws/credentials|Login Data|Local State)',
+        r'''(?:discord(?:app)?\.com/api/webhooks/\d+|api\.telegram\.org/bot[0-9]{6,}|~?/\.ssh/(?:id_rsa|id_ed25519|authorized_keys)|~?/\.aws/credentials|(?:Chrome|Edge|Chromium|BraveSoftware|User Data|Default)[\\/][^\n]{0,60}(?:Login Data|Local State)|['"/\\](?:Login Data|Local State)['"/\\])''',
         caseSensitive: false,
       ),
     ),
