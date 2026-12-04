@@ -1,8 +1,64 @@
 {
-  "last_run_at": "2026-12-04T09:39:24.410196+00:00",
-  "next_run_at": "2026-12-04T11:39:24.410196+00:00",
+  "last_run_at": "2026-12-04T13:56:10.259020+00:00",
+  "next_run_at": "2026-12-04T15:56:10.259020+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-04T13:56:10.259020+00:00",
+      "status": "found",
+      "new_count": 6,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "f6b608b9f1ade3a709e7ccaab4578555",
+          "title": "I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "8d193105129b5fe1b62bad42cfd6d830",
+          "title": "A multiplayer drawing game on shared hosting: one SQLite file per room, on a network disk",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "166082c60fbfff5d9c54e4783e531c66",
+          "title": "Graveyard Shift, A Haunted Arcade",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "850dcffd653ff2258455b968ac2a6341",
+          "title": "Teaching Kiro to write PS3 homebrew without inventing APIs",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "4e01f8c57785fa147e58fe6baea49b1e",
+          "title": "Three ways to destroy a web page and put it back exactly",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "2bcf8900c5b31f8e2f9863fe46f1cafa",
+          "title": "How We Cut Initial 3D Load by 34% and Killed 18ms Frame Spikes in a 534-Model Three.js Game",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-04T09:39:24.410196+00:00",
       "status": "found",
