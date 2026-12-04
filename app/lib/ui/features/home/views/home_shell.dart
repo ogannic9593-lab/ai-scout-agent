@@ -6,6 +6,7 @@ import '../../chat/views/chat_screen.dart';
 import '../../feed/view_models/feed_view_model.dart';
 import '../../feed/views/feed_screen.dart';
 import '../../feed/widgets/skill_detail_dialog.dart';
+import '../../feed/widgets/skill_security_dialog.dart';
 import '../../installed/views/installed_skills_screen.dart';
 import '../../settings/widgets/settings_dialog.dart';
 import '../../updates/widgets/scout_log_dialog.dart';
@@ -105,12 +106,7 @@ class _HomeShellState extends State<HomeShell> {
           isInstalled: vm.isInstalledLocally(item),
           canAutoInstall: vm.canAutoInstallOnDevice,
           onToggleBookmark: () => vm.toggleBookmark(item.id),
-          onInstallLocally: () async {
-            final res = await vm.installSkillLocally(item);
-            if (mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
-            }
-          },
+          onInstallLocally: () => installSkillWithSecurityGate(context, vm, item),
           onUninstallLocally: () async {
             final res = await vm.uninstallSkillForItem(item);
             if (mounted) {

@@ -101,6 +101,8 @@ class SkillItem {
   final bool isOfficial;
   final bool isInstallable;
   final bool isRemoteSearch;
+  final String securityLevel; // 'safe' | 'caution' | 'blocked' | 'unscanned'
+  final List<String> securityNotes;
   final String installCommand;
   final String installPrompt;
   final String summary;
@@ -126,6 +128,8 @@ class SkillItem {
     this.isOfficial = false,
     this.isInstallable = false,
     this.isRemoteSearch = false,
+    this.securityLevel = 'unscanned',
+    this.securityNotes = const [],
     this.installCommand = '',
     this.installPrompt = '',
     required this.summary,
@@ -198,6 +202,12 @@ class SkillItem {
         ? json['details'] as Map<String, dynamic>
         : null;
 
+    final rawNotes = json['security_notes'];
+    final notesList = (rawNotes is List)
+        ? rawNotes.map((e) => e.toString()).where((s) => s.trim().isNotEmpty).toList()
+        : const <String>[];
+    final secLvl = (json['security_level'] ?? 'unscanned').toString().trim().toLowerCase();
+
     return SkillItem(
       id: json['id']?.toString() ?? '',
       title: title,
@@ -214,6 +224,8 @@ class SkillItem {
       isOfficial: json['is_official'] == true,
       isInstallable: isInst,
       isRemoteSearch: json['is_remote_search'] == true,
+      securityLevel: (secLvl == 'safe' || secLvl == 'caution' || secLvl == 'blocked') ? secLvl : 'unscanned',
+      securityNotes: notesList,
       installCommand: cmd,
       installPrompt: json['install_prompt']?.toString() ??
           (cmd.isNotEmpty
@@ -258,6 +270,8 @@ class SkillItem {
         'is_official': isOfficial,
         'is_installable': isInstallable,
         'is_remote_search': isRemoteSearch,
+        'security_level': securityLevel,
+        'security_notes': securityNotes,
         'install_command': installCommand,
         'install_prompt': installPrompt,
         'summary': summary,

@@ -4,6 +4,7 @@ import '../../../../data/services/thai_nlu_service.dart';
 import '../../../core/app_theme.dart';
 import '../view_models/feed_view_model.dart';
 import '../widgets/skill_card.dart';
+import '../widgets/skill_security_dialog.dart';
 
 class FeedScreen extends StatefulWidget {
   final FeedViewModel viewModel;
@@ -91,14 +92,7 @@ class _FeedScreenState extends State<FeedScreen> {
       canDirectInstall: vm.canAutoInstallOnDevice,
       onBookmarkToggle: () => vm.toggleBookmark(item.id),
       onOpenDetail: widget.onOpenSkillDetail != null ? () => widget.onOpenSkillDetail!(item) : null,
-      onDirectInstall: () async {
-        final res = await vm.installSkillLocally(item);
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(res.message)),
-          );
-        }
-      },
+      onDirectInstall: () => installSkillWithSecurityGate(context, vm, item),
       onUninstall: () async {
         final res = await vm.uninstallSkillForItem(item);
         if (context.mounted) {

@@ -10,6 +10,7 @@ import '../../../../data/models/skill_item.dart';
 import '../../../../data/repositories/skills_repository.dart';
 import '../../../../data/services/desktop_notify_service.dart';
 import '../../../../data/services/local_installer_service.dart';
+import '../../../../data/services/skill_security_service.dart';
 import '../../../../data/services/thai_nlu_service.dart';
 import '../../../../data/services/update_service.dart';
 
@@ -25,6 +26,7 @@ class FeedViewModel extends ChangeNotifier {
   final SkillsRepository _repository;
   final ThaiNluService _nluService;
   final LocalInstallerService _installerService;
+  final SkillSecurityService _securityService;
   final UpdateService _updateService;
   final DesktopNotifyService _desktopNotifyService;
 
@@ -33,6 +35,8 @@ class FeedViewModel extends ChangeNotifier {
   Map<String, SkillItem> _bookmarkedRemoteItems = {};
   Set<String> _installedSkills = {};
   List<InstalledSkillEntry> _installedEntries = [];
+  Map<String, SecurityReport> _installedSecurityReports = {};
+  bool _isScanningInstalledSecurity = false;
   Set<String> _notifiedIds = {};
   List<ChatSession> _chatSessions = [];
   String _activeSessionId = '';
@@ -76,10 +80,12 @@ class FeedViewModel extends ChangeNotifier {
     this._repository, {
     ThaiNluService? nluService,
     LocalInstallerService? installerService,
+    SkillSecurityService? securityService,
     UpdateService? updateService,
     DesktopNotifyService? desktopNotifyService,
   })  : _nluService = nluService ?? ThaiNluService(),
         _installerService = installerService ?? LocalInstallerService(),
+        _securityService = securityService ?? SkillSecurityService(),
         _updateService = updateService ?? UpdateService(),
         _desktopNotifyService = desktopNotifyService ?? DesktopNotifyService() {
     _init();
@@ -106,6 +112,8 @@ class FeedViewModel extends ChangeNotifier {
   Set<String> get bookmarkedIds => _bookmarkedIds;
   Set<String> get installedSkills => _installedSkills;
   List<InstalledSkillEntry> get installedEntries => _installedEntries;
+  Map<String, SecurityReport> get installedSecurityReports => _installedSecurityReports;
+  bool get isScanningInstalledSecurity => _isScanningInstalledSecurity;
   List<SkillItem> get starterPackItems =>
       _items.where((s) => s.isStarterPack && s.isInstallable).toList();
   List<ChatSession> get chatSessions => _chatSessions;
@@ -390,6 +398,12 @@ class FeedViewModel extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+    if (!_disposed &&
+        _installerService.isSupported &&
+        _installedEntries.isNotEmpty &&
+        !Platform.environment.containsKey('FLUTTER_TEST')) {
+      scanAllInstalledSkills();
+    }
   }
 
   Future<void> createNewChat() async {
@@ -582,7 +596,44 @@ class FeedViewModel extends ChangeNotifier {
     await _repository.saveBookmarkedRemoteItems(_bookmarkedRemoteItems);
   }
 
-  Future<InstallResult> installSkillLocally(SkillItem item) async {
+  Future<SecurityReport> scanSkillBeforeInstall(SkillItem item) async {
+    return await _securityService.scanRemoteBeforeInstall(
+      item: item,
+      githubToken: _settings.githubToken,
+    );
+  }
+
+  Future<Map<String, SecurityReport>> scanAllInstalledSkills() async {
+    if (_isScanningInstalledSecurity) return _installedSecurityReports;
+    _isScanningInstalledSecurity = true;
+    notifyListeners();
+    try {
+      final results = <String, SecurityReport>{};
+      for (final entry in _installedEntries) {
+        final report = await _securityService.scanLocalDirectory(Directory(entry.fullPath));
+        results[entry.folderName.toLowerCase()] = report;
+      }
+      _installedSecurityReports = results;
+      return results;
+    } finally {
+      _isScanningInstalledSecurity = false;
+      notifyListeners();
+    }
+  }
+
+  Future<InstallResult> installSkillLocally(
+    SkillItem item, {
+    SecurityReport? preScanReport,
+  }) async {
+    final gateReport = preScanReport ??
+        (_installerService.isSupported ? await scanSkillBeforeInstall(item) : null);
+    if (gateReport != null && gateReport.isBlocked) {
+      return InstallResult(
+        ok: false,
+        message: '🚫 บล็อกการติดตั้งเพื่อความปลอดภัย: ${gateReport.summaryThai}',
+      );
+    }
+
     final res = await _installerService.installSkill(
       installCommand: item.installCommand,
       repoUrl: item.repoUrl.isNotEmpty ? item.repoUrl : item.url,
@@ -590,6 +641,29 @@ class FeedViewModel extends ChangeNotifier {
     if (res.ok) {
       _installedSkills = await _installerService.listInstalledSkills();
       _installedEntries = await _installerService.listInstalledSkillEntries();
+
+      final folderName = resolveInstalledFolderName(item);
+      if (folderName != null) {
+        final entry = _installedEntries.where((e) => e.folderName.toLowerCase() == folderName).firstOrNull;
+        if (entry != null) {
+          final postReport = await _securityService.scanLocalDirectory(Directory(entry.fullPath));
+          if (postReport.isBlocked) {
+            await _installerService.uninstallSkill(entry.folderName);
+            _installedSkills = await _installerService.listInstalledSkills();
+            _installedEntries = await _installerService.listInstalledSkillEntries();
+            notifyListeners();
+            return InstallResult(
+              ok: false,
+              message: '🚫 ตรวจพบไฟล์อันตรายหลังดาวน์โหลด (${postReport.summaryThai}) — ระบบถอนการติดตั้งออกอัตโนมัติแล้ว!',
+            );
+          }
+          _installedSecurityReports = {
+            ..._installedSecurityReports,
+            entry.folderName.toLowerCase(): postReport,
+          };
+        }
+      }
+
       _appendBotMessage(
         '✅ ติดตั้งสกิล "${item.title}" ลงโฟลเดอร์ Global (${res.targetPath}) เรียบร้อยแล้ว!',
         isAlert: true,
@@ -621,6 +695,10 @@ class FeedViewModel extends ChangeNotifier {
     if (res.ok) {
       _installedSkills = await _installerService.listInstalledSkills();
       _installedEntries = await _installerService.listInstalledSkillEntries();
+      final activeKeys = _installedEntries.map((e) => e.folderName.toLowerCase()).toSet();
+      _installedSecurityReports = Map.fromEntries(
+        _installedSecurityReports.entries.where((e) => activeKeys.contains(e.key)),
+      );
     }
     notifyListeners();
     return res;
@@ -640,10 +718,12 @@ class FeedViewModel extends ChangeNotifier {
     int failCount = 0;
     try {
       for (final item in targets) {
-        final res = await _installerService.installSkill(
-          installCommand: item.installCommand,
-          repoUrl: item.repoUrl.isNotEmpty ? item.repoUrl : item.url,
-        );
+        final report = await scanSkillBeforeInstall(item);
+        if (report.isBlocked) {
+          failCount++;
+          continue;
+        }
+        final res = await installSkillLocally(item, preScanReport: report);
         if (res.ok) {
           okCount++;
         } else {

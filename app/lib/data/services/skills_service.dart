@@ -4,6 +4,8 @@ import '../models/app_settings.dart';
 import '../models/feed_result.dart';
 import '../models/scout_status.dart';
 import '../models/skill_item.dart';
+import 'local_installer_service.dart';
+import 'skill_security_service.dart';
 
 class SkillsService {
   Future<FeedResult> fetchFeedItems(AppSettings settings) async {
@@ -264,6 +266,13 @@ class SkillsService {
         final cmd = 'npx skills add $source --skill $skillId -g -y';
         final url = 'https://skills.sh/$source/$skillId';
         final repoUrl = isGithubSource ? 'https://github.com/$source' : 'https://$source';
+        final textFindings = SkillSecurityService.scanText('$name $source $skillId $cmd $repoUrl', fileHint: 'skills.sh');
+        final parsedTarget = LocalInstallerService.parseInstallTarget(installCommand: cmd, repoUrl: repoUrl);
+        final hasCritical = parsedTarget == null || textFindings.any((f) => f.severity == SecurityLevel.blocked);
+        final secLevel = hasCritical ? 'blocked' : 'caution';
+        final secNotes = hasCritical
+            ? textFindings.map((f) => f.title).toList()
+            : <String>['ผลค้นหาสดจาก skills.sh — ระบบจะสแกนไฟล์ต้นฉบับซ้ำอัตโนมัติก่อนติดตั้ง'];
 
         items.add(
           SkillItem(
@@ -279,8 +288,10 @@ class SkillsService {
                 ? 9.2
                 : (installs >= 10000 ? 8.6 : (installs >= 1000 ? 8.0 : 7.5)),
             installs: installs,
-            isInstallable: true,
+            isInstallable: !hasCritical,
             isRemoteSearch: true,
+            securityLevel: secLevel,
+            securityNotes: secNotes,
             installCommand: cmd,
             installPrompt:
                 "ช่วยติดตั้งสกิล '$name' ลงในโฟลเดอร์ Global ของเครื่องให้หน่อย โดยรัน `$cmd` หรือดึงไฟล์ SKILL.md จาก $repoUrl",

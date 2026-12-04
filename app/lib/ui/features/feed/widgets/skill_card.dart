@@ -135,6 +135,27 @@ class _SkillCardState extends State<SkillCard> {
                           bg: isDark ? const Color(0xFF16324A) : const Color(0xFFE0F2FE),
                           fg: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0369A1),
                         ),
+                      if (item.securityLevel == 'safe')
+                        _chip(
+                          label: 'สแกนปลอดภัย',
+                          icon: Icons.verified_user_outlined,
+                          bg: isDark ? const Color(0xFF123B26) : const Color(0xFFE6F4ED),
+                          fg: isDark ? const Color(0xFF6EE7B7) : const Color(0xFF0A6C38),
+                        )
+                      else if (item.securityLevel == 'caution')
+                        _chip(
+                          label: 'ควรตรวจก่อนติดตั้ง',
+                          icon: Icons.gpp_maybe_rounded,
+                          bg: isDark ? const Color(0xFF3A290D) : const Color(0xFFFEF3C7),
+                          fg: isDark ? const Color(0xFFFCD34D) : const Color(0xFF92400E),
+                        )
+                      else if (item.securityLevel == 'blocked')
+                        _chip(
+                          label: 'บล็อก: อันตราย',
+                          icon: Icons.gpp_bad_rounded,
+                          bg: isDark ? const Color(0xFF3B1519) : const Color(0xFFFEE2E2),
+                          fg: isDark ? const Color(0xFFFCA5A5) : const Color(0xFFB91C1C),
+                        ),
                     ],
                   ),
                 ),
@@ -247,7 +268,13 @@ class _SkillCardState extends State<SkillCard> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                if (item.isInstallable && widget.canDirectInstall)
+                if (item.securityLevel == 'blocked' && widget.canDirectInstall)
+                  OutlinedButton.icon(
+                    onPressed: null,
+                    icon: const Icon(Icons.gpp_bad_rounded, size: 17, color: Colors.redAccent),
+                    label: const Text('บล็อกเพื่อความปลอดภัย', style: TextStyle(color: Colors.redAccent)),
+                  )
+                else if (item.isInstallable && widget.canDirectInstall)
                   FilledButton.icon(
                     onPressed: _installing ? null : _handleInstall,
                     style: FilledButton.styleFrom(

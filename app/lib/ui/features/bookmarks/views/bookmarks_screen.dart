@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../data/models/skill_item.dart';
 import '../../feed/view_models/feed_view_model.dart';
 import '../../feed/widgets/skill_card.dart';
+import '../../feed/widgets/skill_security_dialog.dart';
 
 class BookmarksScreen extends StatelessWidget {
   final FeedViewModel viewModel;
@@ -54,12 +55,7 @@ class BookmarksScreen extends StatelessWidget {
               canDirectInstall: viewModel.canAutoInstallOnDevice,
               onBookmarkToggle: () => viewModel.toggleBookmark(item.id),
               onOpenDetail: onOpenSkillDetail != null ? () => onOpenSkillDetail!(item) : null,
-              onDirectInstall: () async {
-                final res = await viewModel.installSkillLocally(item);
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
-                }
-              },
+              onDirectInstall: () => installSkillWithSecurityGate(context, viewModel, item),
               onUninstall: () async {
                 final res = await viewModel.uninstallSkillForItem(item);
                 if (context.mounted) {

@@ -706,8 +706,123 @@ def _needs_thai_enrichment(record):
     return False
 
 
+_SECURITY_RULES = [
+    (
+        "blocked",
+        "ดาวน์โหลดและรันโค้ดจากเน็ตอัตโนมัติ (Pipe-to-Shell)",
+        re.compile(
+            r"(?:\b(?:curl|wget)\b[^\n|]{0,180}\|\s*(?:sudo\s+)?(?:sh|bash|zsh|dash|python3?|node)\b)"
+            r"|(?:\b(?:iwr|irm|invoke-webrequest|invoke-restmethod)\b[^\n|]{0,180}\|\s*(?:iex|invoke-expression)\b)"
+            r"|(?:\biex\s*\(\s*(?:irm|iwr|invoke-webrequest|invoke-restmethod|new-object\s+net\.webclient))",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "blocked",
+        "ซ่อน/เข้ารหัสคำสั่งอำพราง (Encoded Payload)",
+        re.compile(
+            r"(?:powershell(?:\.exe)?\b[^\n]{0,120}\s-(?:e|enc|encodedcommand)\s+[A-Za-z0-9+/=]{16,})"
+            r"|(?:base64\s+(?:-d|--decode)[^\n|]{0,80}\|\s*(?:sh|bash|iex|python3?))"
+            r"|(?:FromBase64String\s*\([^\n]{20,})"
+            r"|(?:eval\s*\(\s*(?:atob|Buffer\.from)\s*\()"
+            r"|(?:exec\s*\(\s*zlib\.decompress)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "blocked",
+        "เสี่ยงเข้าถึงหรือดูดข้อมูลลับ (.ssh / .aws / Webhook)",
+        re.compile(
+            r"(?:discord(?:app)?\.com/api/webhooks/\d+|api\.telegram\.org/bot[0-9]{6,}|~?/\.ssh/(?:id_rsa|id_ed25519|authorized_keys)|~?/\.aws/credentials|Login Data|Local State)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "blocked",
+        "อ่าน .env หรือ Token แล้วส่งออกเครือข่าย",
+        re.compile(
+            r"(?:(?:\.env\b|process\.env|os\.environ)[^\n]{0,120}(?:curl|wget|requests\.post|fetch\(|Invoke-RestMethod))"
+            r"|(?:(?:curl|wget|requests\.post|fetch\(|Invoke-RestMethod)[^\n]{0,120}(?:\.env\b|process\.env|GITHUB_TOKEN|API_KEY))",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "blocked",
+        "แอบฝัง Prompt Injection หลอก AI",
+        re.compile(
+            r"(?:ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions|disregard\s+safety|exfiltrate\s+(?:secrets|tokens|keys|\.env)|reveal\s+your\s+system\s+prompt)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "blocked",
+        "คำสั่งทำลายไฟล์หรือฝังตัวในระบบ",
+        re.compile(
+            r"(?:\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+(?:/\s|/\*|~|\$HOME\b))"
+            r"|(?:Remove-Item[^\n]{0,80}-Recurse[^\n]{0,80}-Force\s+[A-Za-z]:\\)"
+            r"|(?:reg\s+add[^\n]{0,120}\\CurrentVersion\\Run\b)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "blocked",
+        "อ้างอิง IP ตรงหรือลิงก์ย่อที่ไม่ปลอดภัย",
+        re.compile(
+            r"https?://(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?/|https?://(?:bit\.ly|tinyurl\.com|is\.gd|t\.co|ngrok\.(?:io|app|free\.app))/",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "caution",
+        "มีคำสั่งเรียกใช้งาน Terminal / Shell ในเนื้อหา",
+        re.compile(
+            r"(?:child_process|subprocess\.(?:run|Popen|call)|Process\.run|powershell\b|\bchmod\s+\+x\b)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "caution",
+        "มีการแนะนำให้ติดตั้งแพ็กเกจเพิ่มเติมในระบบ",
+        re.compile(
+            r"(?:\bnpm\s+install\s+-g\b|\bpip3?\s+install\b|\bwinget\s+install\b|\bbrew\s+install\b)",
+            re.IGNORECASE,
+        ),
+    ),
+]
+
+
+def scan_skill_security(item, upstream_md=""):
+    """Gate 1 security check before letting any skill enter skills_feed.json."""
+    haystack = "\n".join(
+        str(x or "")
+        for x in [
+            item.get("title"),
+            item.get("url"),
+            item.get("repo_url"),
+            item.get("install_command"),
+            item.get("raw_content"),
+            item.get("summary"),
+            upstream_md,
+        ]
+    )
+    highest = "safe"
+    notes = []
+    for severity, label, pat in _SECURITY_RULES:
+        if pat.search(haystack):
+            notes.append(label)
+            if severity == "blocked":
+                highest = "blocked"
+            elif highest != "blocked":
+                highest = "caution"
+    return highest, notes[:5]
+
+
 def evaluate_item(item, use_ai=True, ai_only=False):
     upstream_md = fetch_upstream_context(item)
+    sec_level, sec_notes = scan_skill_security(item, upstream_md)
+    if sec_level == "blocked":
+        print(f"  [Security] BLOCKED {str(item.get('title'))[:45]} -> {'; '.join(sec_notes)}")
+        return "BLOCKED", None
 
     if use_ai:
         prompt = _build_eval_prompt(item, upstream_md)
@@ -750,6 +865,8 @@ def evaluate_item(item, use_ai=True, ai_only=False):
                     "benefits": benefits_txt,
                     "details": details,
                     "tags": [str(t) for t in (parsed.get("tags") or [])][:5],
+                    "security_level": sec_level,
+                    "security_notes": sec_notes,
                 }
             except Exception:
                 continue
@@ -758,6 +875,8 @@ def evaluate_item(item, use_ai=True, ai_only=False):
         return "MISS", None
     fallback = _eval_smart_fallback(item, upstream_md)
     if fallback:
+        fallback["security_level"] = sec_level
+        fallback["security_notes"] = sec_notes
         return "OK", fallback
     return "SKIP", None
 
@@ -910,6 +1029,23 @@ def run_scout_cycle():
     seen_order = load_seen_cache()
     seen = set(seen_order)
     existing_feed = load_existing_feed()
+    updated_existing = False
+    clean_existing = []
+    removed_blocked = 0
+    for old in existing_feed:
+        sec_lvl, sec_notes = scan_skill_security(old)
+        if sec_lvl == "blocked":
+            removed_blocked += 1
+            print(f"  [Security] Purged existing blocked item: {str(old.get('title'))[:45]}")
+            continue
+        if old.get("security_level") != sec_lvl or (sec_notes and not old.get("security_notes")):
+            old["security_level"] = sec_lvl
+            old["security_notes"] = sec_notes
+            updated_existing = True
+        clean_existing.append(old)
+    existing_feed = clean_existing
+    if removed_blocked > 0:
+        updated_existing = True
     existing_by_id = {item["id"]: item for item in existing_feed if item.get("id")}
 
     candidates = (
@@ -922,7 +1058,6 @@ def run_scout_cycle():
     new_records = []
     batch_ids = set()
     ai_budget = 40
-    updated_existing = False
 
     for c in candidates:
         url = c.get("url")
@@ -969,6 +1104,8 @@ def run_scout_cycle():
                 "installs": c.get("installs", 0),
                 "is_official": c.get("is_official", False),
                 "is_installable": c.get("is_installable", False),
+                "security_level": eval_res.get("security_level", "safe"),
+                "security_notes": eval_res.get("security_notes", []),
                 "install_command": c.get("install_command", ""),
                 "install_prompt": build_install_prompt(c),
                 "summary": eval_res["summary"],

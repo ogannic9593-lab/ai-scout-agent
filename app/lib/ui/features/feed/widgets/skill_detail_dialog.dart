@@ -95,6 +95,24 @@ class SkillDetailDialog extends StatelessWidget {
                                 bg: AppTheme.liveGreen.withOpacity(0.18),
                                 fg: isDark ? const Color(0xFF7BE8A6) : const Color(0xFF0A6C38),
                               ),
+                            if (item.securityLevel == 'safe')
+                              _badge(
+                                label: '🛡️ สแกนปลอดภัย',
+                                bg: AppTheme.liveGreen.withOpacity(0.15),
+                                fg: isDark ? const Color(0xFF7BE8A6) : const Color(0xFF0A6C38),
+                              )
+                            else if (item.securityLevel == 'caution')
+                              _badge(
+                                label: '⚠️ ตรวจพบสคริปต์/ควรระวัง',
+                                bg: const Color(0xFFF59E0B).withOpacity(0.16),
+                                fg: isDark ? const Color(0xFFFCD34D) : const Color(0xFF92400E),
+                              )
+                            else if (item.securityLevel == 'blocked')
+                              _badge(
+                                label: '🚫 บล็อกเพื่อความปลอดภัย',
+                                bg: Colors.redAccent.withOpacity(0.18),
+                                fg: isDark ? const Color(0xFFFCA5A5) : const Color(0xFFB91C1C),
+                              ),
                           ],
                         ),
                         const SizedBox(height: 10),
@@ -302,7 +320,7 @@ class SkillDetailDialog extends StatelessWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      if (canAutoInstall && item.isInstallable && onInstallLocally != null)
+                      if (canAutoInstall && item.isInstallable && item.securityLevel != 'blocked' && onInstallLocally != null)
                         FilledButton.icon(
                           onPressed: () async {
                             Navigator.of(context).pop();
