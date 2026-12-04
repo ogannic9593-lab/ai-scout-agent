@@ -1,8 +1,48 @@
 {
-  "last_run_at": "2026-12-04T00:37:56.744904+00:00",
-  "next_run_at": "2026-12-04T02:00:00+00:00",
+  "last_run_at": "2026-12-04T02:10:07.895795+00:00",
+  "next_run_at": "2026-12-04T04:00:00+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-04T02:10:07.895795+00:00",
+      "status": "found",
+      "new_count": 4,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "89ef619050e07baacf8d046bd9c5c721",
+          "title": "Netcode for a browser Worms-like: seed, inputs and one player pacing the turn",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "da8cc69537c3c6c4b3951799c426b45f",
+          "title": "How the bot in my browser Worms-like picks a shot: fork the match, score, repeat",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "3fec03081de2e25e4a81681f6080f603",
+          "title": "How I Built a Tank Bot for battle.training: Fixed-Point Math, BFS Flow Fields, and 100 Ranked Sets",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "6777e2a2844366e8531af4bce31ed081",
+          "title": "Modeling Unfolded Cube Nets and Standard Die Adjacency in Pure JavaScript",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-04T00:37:56.744904+00:00",
       "status": "found",
