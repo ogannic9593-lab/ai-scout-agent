@@ -974,10 +974,10 @@ void main() {
         return http.Response('rate limited', 403);
       }
       if (url == 'https://github.com/club/app/releases/latest') {
-        return http.Response(json.encode({'tag_name': 'v2.5.0'}), 200);
+        return http.Response(json.encode({'tag_name': 'v9.9.0'}), 200);
       }
       if (url == 'https://raw.githubusercontent.com/club/app/main/CHANGELOG.md') {
-        return http.Response('## v2.5.0\n- New club release', 200);
+        return http.Response('## v9.9.0\n- New club release', 200);
       }
       return http.Response('Not found', 404);
     });
@@ -989,9 +989,9 @@ void main() {
 
     expect(apiHits, 0);
     expect(info, isNotNull);
-    expect(info!.tagName, 'v2.5.0');
+    expect(info!.tagName, 'v9.9.0');
     expect(info.hasUpdate, true);
-    expect(info.windowsZipUrl, 'https://github.com/club/app/releases/download/v2.5.0/ai-scout-agent-windows.zip');
+    expect(info.windowsZipUrl, 'https://github.com/club/app/releases/download/v9.9.0/ai-scout-agent-windows.zip');
     expect(info.notes.contains('New club release'), true);
   });
 
