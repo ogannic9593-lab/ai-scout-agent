@@ -137,7 +137,20 @@ jobs:
 
       - name: "Analyze Dart code"
         working-directory: app
-        run: flutter analyze --no-fatal-infos
+        run: |
+          set +e
+          flutter analyze --no-fatal-infos > analyze_out.log 2>&1
+          rc=$?
+          cat analyze_out.log
+          if [ $rc -ne 0 ]; then
+            python3 - <<'PYEOF'
+          with open("analyze_out.log", encoding="utf-8", errors="replace") as f:
+            for l in f.read().splitlines()[:25]:
+              if l.strip():
+                print("::error::" + l)
+          PYEOF
+            exit $rc
+          fi
 
       - name: "Run widget & NLU tests"
         working-directory: app

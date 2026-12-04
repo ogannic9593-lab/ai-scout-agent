@@ -402,7 +402,7 @@ class FeedViewModel extends ChangeNotifier {
         _installerService.isSupported &&
         _installedEntries.isNotEmpty &&
         !Platform.environment.containsKey('FLUTTER_TEST')) {
-      scanAllInstalledSkills();
+      unawaited(scanAllInstalledSkills());
     }
   }
 
@@ -644,8 +644,10 @@ class FeedViewModel extends ChangeNotifier {
 
       final folderName = resolveInstalledFolderName(item);
       if (folderName != null) {
-        final entry = _installedEntries.where((e) => e.folderName.toLowerCase() == folderName).firstOrNull;
-        if (entry != null) {
+        final matchedEntries =
+            _installedEntries.where((e) => e.folderName.toLowerCase() == folderName).toList();
+        if (matchedEntries.isNotEmpty) {
+          final entry = matchedEntries.first;
           final postReport = await _securityService.scanLocalDirectory(Directory(entry.fullPath));
           if (postReport.isBlocked) {
             await _installerService.uninstallSkill(entry.folderName);
