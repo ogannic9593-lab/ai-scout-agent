@@ -25,6 +25,9 @@ export default {
       } catch {
         return jsonResp({ error: 'Invalid JSON body' }, 400);
       }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        return jsonResp({ error: 'JSON object body required' }, 400);
+      }
       const message = String(body.message || '').trim();
       const dueMs = new Date(body.dueAt || '').getTime();
       if (!message || !Number.isFinite(dueMs)) {
@@ -48,6 +51,9 @@ export default {
         body = await request.json();
       } catch {
         return jsonResp({ error: 'Invalid JSON body' }, 400);
+      }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        return jsonResp({ error: 'JSON object body required' }, 400);
       }
 
       const geminiKeys = parseKeys(env.GEMINI_API_KEY);
@@ -117,6 +123,7 @@ export default {
       if (!raw) continue;
       try {
         const rem = JSON.parse(raw);
+        if (!rem || !rem.ntfyTopic || !rem.message) continue;
         if (!rem.fired && new Date(rem.dueAt).getTime() <= now) {
           const res = await fetch(`https://ntfy.sh/${encodeURIComponent(rem.ntfyTopic)}`, {
             method: 'POST',

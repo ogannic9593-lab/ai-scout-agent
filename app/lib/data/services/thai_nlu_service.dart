@@ -135,11 +135,12 @@ class ThaiNluService {
 
     final rel = RegExp(r'อีก\s*(\d+)\s*(นาที|ชั่วโมง|ชม\.?|วัน)').firstMatch(lower);
     if (rel != null) {
-      final val = int.parse(rel.group(1)!);
+      final rawVal = int.tryParse(rel.group(1)!);
+      if (rawVal == null || rawVal <= 0) return null;
       final unit = rel.group(2)!;
-      if (unit.startsWith('นาที')) return ref.add(Duration(minutes: val));
-      if (unit.startsWith('ช') || unit.startsWith('ชม')) return ref.add(Duration(hours: val));
-      return ref.add(Duration(days: val));
+      if (unit.startsWith('นาที')) return ref.add(Duration(minutes: rawVal.clamp(1, 525600)));
+      if (unit.startsWith('ช') || unit.startsWith('ชม')) return ref.add(Duration(hours: rawVal.clamp(1, 8760)));
+      return ref.add(Duration(days: rawVal.clamp(1, 36500)));
     }
 
     if (lower.contains('พรุ่งนี้')) {
@@ -491,32 +492,39 @@ $topSkills
     ];
 
     http.Response? lastRes;
+    String? lastNetworkErr;
     bool triedDiscovery = false;
     final tried = <String>{};
 
     Future<String?> tryModelList(List<String> list) async {
       for (final model in list) {
         if (!tried.add(model)) continue;
-        final res = await _postOpenAiCompatible(
-          'https://api.groq.com/openai/v1/chat/completions',
-          apiKey,
-          model,
-          messages,
-          maxTokens: maxTokens,
-        );
-        lastRes = res;
-        if (res.statusCode == 200) {
-          final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-          final content = data['choices']?[0]?['message']?['content']?.toString().trim();
-          if (content != null && content.isNotEmpty) {
-            _cachedGroqKey = apiKey;
-            _cachedGroqModel = model;
-            return content;
+        try {
+          final res = await _postOpenAiCompatible(
+            'https://api.groq.com/openai/v1/chat/completions',
+            apiKey,
+            model,
+            messages,
+            maxTokens: maxTokens,
+          );
+          lastRes = res;
+          if (res.statusCode == 200) {
+            final data = json.decode(utf8.decode(res.bodyBytes));
+            if (data is Map<String, dynamic>) {
+              final content = data['choices']?[0]?['message']?['content']?.toString().trim();
+              if (content != null && content.isNotEmpty) {
+                _cachedGroqKey = apiKey;
+                _cachedGroqModel = model;
+                return content;
+              }
+            }
           }
-        }
-        // Auth / quota error won't be solved by trying other models
-        if (res.statusCode == 401 || res.statusCode == 429) {
-          return null;
+          // Auth / quota error won't be solved by trying other models
+          if (res.statusCode == 401 || res.statusCode == 429) {
+            return null;
+          }
+        } catch (e) {
+          lastNetworkErr = e.toString();
         }
       }
       return null;
@@ -546,7 +554,11 @@ $topSkills
     }
 
     if (lastRes == null) {
-      return (content: null, error: 'ไม่สามารถเชื่อมต่อ api.groq.com ได้', usedModel: null);
+      return (
+        content: null,
+        error: lastNetworkErr ?? 'ไม่สามารถเชื่อมต่อ api.groq.com ได้',
+        usedModel: null,
+      );
     }
     final err = _extractApiError(lastRes!);
     return (content: null, error: 'HTTP ${lastRes!.statusCode}: $err', usedModel: null);
@@ -593,24 +605,34 @@ $topSkills
       ];
 
       for (final ep in endpoints) {
-        final res = await http
-            .post(
-              Uri.parse(ep.url),
-              headers: ep.headers,
-              body: json.encode(payload),
-            )
-            .timeout(const Duration(seconds: 28));
-        if (res.statusCode == 200) {
-          final data = json.decode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-          final parts = data['candidates']?[0]?['content']?['parts'] as List<dynamic>?;
-          final text = parts?.map((p) => (p as Map<String, dynamic>)['text']?.toString() ?? '').join().trim();
-          if (text != null && text.isNotEmpty) {
-            return (content: text, error: null, usedModel: model);
+        try {
+          final res = await http
+              .post(
+                Uri.parse(ep.url),
+                headers: ep.headers,
+                body: json.encode(payload),
+              )
+              .timeout(const Duration(seconds: 28));
+          if (res.statusCode == 200) {
+            final data = json.decode(utf8.decode(res.bodyBytes));
+            if (data is Map<String, dynamic>) {
+              final parts = data['candidates']?[0]?['content']?['parts'] as List<dynamic>?;
+              final text = parts
+                  ?.whereType<Map<String, dynamic>>()
+                  .map((p) => p['text']?.toString() ?? '')
+                  .join()
+                  .trim();
+              if (text != null && text.isNotEmpty) {
+                return (content: text, error: null, usedModel: model);
+              }
+            }
           }
-        }
-        lastError = 'Gemini HTTP ${res.statusCode}: ${_extractApiError(res)}';
-        if (res.statusCode == 401 || res.statusCode == 403) {
-          return (content: null, error: lastError, usedModel: null);
+          lastError = 'Gemini HTTP ${res.statusCode}: ${_extractApiError(res)}';
+          if (res.statusCode == 401 || res.statusCode == 403) {
+            return (content: null, error: lastError, usedModel: null);
+          }
+        } catch (e) {
+          lastError = 'Gemini connection error ($model): $e';
         }
       }
     }

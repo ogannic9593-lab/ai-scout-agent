@@ -15,6 +15,17 @@ class ScoutFoundSkillRef {
     required this.score,
   });
 
+  static int _asInt(dynamic v, [int fallback = 0]) {
+    if (v is num && v.isFinite) return v.toInt();
+    return int.tryParse(v?.toString() ?? '') ?? fallback;
+  }
+
+  static double _asDouble(dynamic v, [double fallback = 7.5]) {
+    if (v is num && v.isFinite) return v.toDouble();
+    final parsed = double.tryParse(v?.toString() ?? '');
+    return (parsed != null && parsed.isFinite) ? parsed : fallback;
+  }
+
   factory ScoutFoundSkillRef.fromJson(Map<String, dynamic> json) {
     return ScoutFoundSkillRef(
       id: (json['id'] ?? '').toString(),
@@ -22,7 +33,7 @@ class ScoutFoundSkillRef {
       category: (json['category'] ?? 'other').toString(),
       categoryLabel: (json['category_label'] ?? 'อื่นๆ').toString(),
       platform: (json['platform'] ?? '').toString(),
-      score: ((json['score'] ?? 7.5) as num).toDouble(),
+      score: _asDouble(json['score'], 7.5),
     );
   }
 }
@@ -49,8 +60,8 @@ class ScoutCycleLog {
     return ScoutCycleLog(
       runAt: DateTime.tryParse((json['run_at'] ?? '').toString()) ?? DateTime.now().toUtc(),
       status: (json['status'] ?? 'no_new').toString(),
-      newCount: ((json['new_count'] ?? 0) as num).toInt(),
-      checkedCount: ((json['checked_count'] ?? 0) as num).toInt(),
+      newCount: ScoutFoundSkillRef._asInt(json['new_count']),
+      checkedCount: ScoutFoundSkillRef._asInt(json['checked_count']),
       newSkills: rawSkills
           .whereType<Map<String, dynamic>>()
           .map(ScoutFoundSkillRef.fromJson)
@@ -104,7 +115,7 @@ class ScoutStatus {
     return ScoutStatus(
       lastRunAt: last,
       nextRunAt: next,
-      cycleSeconds: ((json['cycle_seconds'] ?? 7200) as num).toInt(),
+      cycleSeconds: ScoutFoundSkillRef._asInt(json['cycle_seconds'], 7200),
       cycles: rawCycles
           .whereType<Map<String, dynamic>>()
           .map(ScoutCycleLog.fromJson)

@@ -164,6 +164,17 @@ class SkillItem {
     return title.trim();
   }
 
+  static int _asInt(dynamic v, [int fallback = 0]) {
+    if (v is num && v.isFinite) return v.toInt();
+    return int.tryParse(v?.toString() ?? '') ?? fallback;
+  }
+
+  static double _asDouble(dynamic v, [double fallback = 7.5]) {
+    if (v is num && v.isFinite) return v.toDouble();
+    final parsed = double.tryParse(v?.toString() ?? '');
+    return (parsed != null && parsed.isFinite) ? parsed : fallback;
+  }
+
   factory SkillItem.fromJson(Map<String, dynamic> json) {
     final cmd = json['install_command']?.toString() ?? '';
     final url = json['url']?.toString() ?? '';
@@ -196,10 +207,10 @@ class SkillItem {
       repoUrl: json['repo_url']?.toString() ?? '',
       category: json['category']?.toString() ?? 'other',
       categoryLabel: categoryLabel,
-      score: (json['score'] as num?)?.toDouble() ?? 7.5,
-      stars: (json['stars'] as num?)?.toInt() ?? 0,
-      likes: (json['likes'] as num?)?.toInt() ?? 0,
-      installs: (json['installs'] as num?)?.toInt() ?? 0,
+      score: _asDouble(json['score'], 7.5),
+      stars: _asInt(json['stars']),
+      likes: _asInt(json['likes']),
+      installs: _asInt(json['installs']),
       isOfficial: json['is_official'] == true,
       isInstallable: isInst,
       isRemoteSearch: json['is_remote_search'] == true,
@@ -222,7 +233,9 @@ class SkillItem {
         isInstallable: isInst,
         installCommand: cmd,
       ),
-      tags: (json['tags'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? [],
+      tags: (json['tags'] is List)
+          ? (json['tags'] as List<dynamic>).map((e) => e.toString()).toList()
+          : const [],
       createdAt: json['created_at'] != null
           ? DateTime.tryParse(json['created_at'].toString()) ?? DateTime.now()
           : DateTime.now(),

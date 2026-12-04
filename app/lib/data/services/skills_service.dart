@@ -79,13 +79,19 @@ class SkillsService {
 
         final res = await http.get(url, headers: headers).timeout(const Duration(seconds: 15));
         if (res.statusCode == 200) {
-          final List<dynamic> list = json.decode(utf8.decode(res.bodyBytes)) as List<dynamic>;
-          final items = list.map((e) => SkillItem.fromJson(e as Map<String, dynamic>)).toList();
-          return FeedResult(
-            items: items,
-            sourceLabel: 'Live: GitHub ($repo)',
-            isSampleData: false,
-          );
+          final decoded = json.decode(utf8.decode(res.bodyBytes));
+          if (decoded is List<dynamic>) {
+            final items = decoded
+                .whereType<Map<String, dynamic>>()
+                .map(SkillItem.fromJson)
+                .toList();
+            return FeedResult(
+              items: items,
+              sourceLabel: 'Live: GitHub ($repo)',
+              isSampleData: false,
+            );
+          }
+          lastError = 'ข้อมูลฟีดจาก GitHub ไม่ใช่รูปแบบรายการ (JSON List)';
         } else if (res.statusCode == 404) {
           lastError = token.isEmpty
               ? 'หาก Repo ยังเป็น Private กรุณาเปิด Repo เป็น Public ใน GitHub หรือใส่ Token ในตั้งค่า'
@@ -104,15 +110,22 @@ class SkillsService {
       try {
         final res = await http.get(Uri.parse(customUrl)).timeout(const Duration(seconds: 12));
         if (res.statusCode == 200) {
-          final List<dynamic> list = json.decode(utf8.decode(res.bodyBytes)) as List<dynamic>;
-          final items = list.map((e) => SkillItem.fromJson(e as Map<String, dynamic>)).toList();
-          return FeedResult(
-            items: items,
-            sourceLabel: 'Live: Custom URL',
-            isSampleData: false,
-          );
+          final decoded = json.decode(utf8.decode(res.bodyBytes));
+          if (decoded is List<dynamic>) {
+            final items = decoded
+                .whereType<Map<String, dynamic>>()
+                .map(SkillItem.fromJson)
+                .toList();
+            return FeedResult(
+              items: items,
+              sourceLabel: 'Live: Custom URL',
+              isSampleData: false,
+            );
+          }
+          lastError = 'ข้อมูล Custom URL ไม่ใช่ JSON List';
+        } else {
+          lastError = 'Custom URL HTTP ${res.statusCode}';
         }
-        lastError = 'Custom URL HTTP ${res.statusCode}';
       } catch (e) {
         lastError = 'Custom URL error: $e';
       }
@@ -225,7 +238,9 @@ class SkillsService {
         uri,
         headers: {'User-Agent': 'AI-Scout-Club/2.2'},
       ).timeout(const Duration(seconds: 9));
-      if (res.statusCode != 200) return const [];
+      if (res.statusCode != 200) {
+        throw StateError('skills.sh ตอบกลับ HTTP ${res.statusCode}');
+      }
 
       final decoded = json.decode(utf8.decode(res.bodyBytes));
       final rawList = (decoded is Map<String, dynamic>)
@@ -238,7 +253,10 @@ class SkillsService {
         final source = (entry['source'] ?? '').toString().trim();
         final skillId = (entry['skillId'] ?? '').toString().trim();
         final name = (entry['name'] ?? skillId).toString().trim();
-        final installs = ((entry['installs'] ?? 0) as num).toInt();
+        final rawInstalls = entry['installs'];
+        final installs = rawInstalls is num
+            ? rawInstalls.toInt()
+            : (int.tryParse(rawInstalls?.toString() ?? '') ?? 0);
         if (source.isEmpty || skillId.isEmpty) continue;
 
         final isGithubSource = source.contains('/') && !source.split('/').first.contains('.');
@@ -278,8 +296,8 @@ class SkillsService {
         );
       }
       return items;
-    } catch (_) {
-      return const [];
+    } catch (e) {
+      throw StateError(e is StateError ? e.message : 'เชื่อมต่อ skills.sh ไม่สำเร็จ: $e');
     }
   }
 }

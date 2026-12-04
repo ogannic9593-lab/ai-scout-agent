@@ -3,6 +3,7 @@ import re
 import json
 import html
 import hashlib
+import math
 import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse, parse_qs, unquote
@@ -726,7 +727,8 @@ def evaluate_item(item, use_ai=True, ai_only=False):
                 else:
                     cat_label = CATEGORIES[cat_id]["label"]
                 try:
-                    score = max(1.0, min(10.0, float(parsed.get("score") or 7.5)))
+                    score_val = float(parsed.get("score") or 7.5)
+                    score = max(1.0, min(10.0, score_val)) if math.isfinite(score_val) else 7.5
                 except (TypeError, ValueError):
                     score = 7.5
                 summary_txt = str(parsed.get("summary") or "").strip().replace("**", "")

@@ -472,6 +472,134 @@ void main() {
     });
     vm.dispose();
   });
+
+  test('Negative: SkillItem and ScoutStatus survive malformed types, NaN, and bad JSON shapes', () {
+    final item = SkillItem.fromJson({
+      'id': 'dirty-1',
+      'title': 'dirty-skill',
+      'score': '8.7',
+      'stars': 'NaN',
+      'installs': 'not-a-number',
+      'tags': 'web-only',
+      'created_at': 'invalid-date',
+    });
+    expect(item.score, 8.7);
+    expect(item.stars, 0);
+    expect(item.installs, 0);
+    expect(item.tags, isEmpty);
+
+    final status = ScoutStatus.fromJson({
+      'cycle_seconds': 'bad',
+      'cycles': ['not-a-map', {'run_at': 'invalid', 'new_count': 'abc'}],
+    });
+    expect(status.cycleSeconds, 7200);
+    expect(status.cycles.length, 1);
+    expect(status.cycles.first.newCount, 0);
+  });
+
+  test('Negative: ThaiNluService.parseThaiDateTime & UpdateService.isNewerVersion reject malformed inputs', () {
+    final nlu = ThaiNluService();
+    final ref = DateTime(2026, 12, 1, 10, 0);
+
+    expect(nlu.parseThaiDateTime('', now: ref), isNull);
+    expect(nlu.parseThaiDateTime('อีก 99999999999999999999 วัน', now: ref), isNull);
+    expect(nlu.parseThaiDateTime('99/99/9999 เตือน', now: ref), isNull);
+    expect(nlu.parseThaiDateTime('วันที่ 31 เมษายน เตือน', now: ref), isNull);
+    expect(nlu.parseThaiDateTime('29 กุมภาพันธ์ 2026 เตือน', now: ref), isNull);
+
+    final badClock = nlu.parseThaiDateTime('พรุ่งนี้ เตือน 25:99', now: ref);
+    expect(badClock?.hour, 9);
+    expect(badClock?.minute, 0);
+
+    expect(LocalInstallerService.parseInstallTarget(installCommand: 'npx skills add foo;calc.exe', repoUrl: ''), isNull);
+    expect(LocalInstallerService.parseInstallTarget(installCommand: '', repoUrl: 'https://github.com/../secret'), isNull);
+
+    final updater = UpdateService();
+    expect(updater.isNewerVersion('', '2.2.2'), false);
+    expect(updater.isNewerVersion('invalid-tag', '2.2.2'), false);
+    expect(updater.isNewerVersion('v2.2.2-beta', '2.2.2'), false);
+    expect(updater.isNewerVersion('v2.3.0', '2.2.2'), true);
+  });
+
+  testWidgets('Negative: Remote search HTTP error surfaces cloud_off error banner without hiding local items', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 860);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
+    final vm = FeedViewModel(
+      SkillsRepository(_FailingRemoteSearchSkillsService()),
+      installerService: _FakeLocalInstallerService(),
+      updateService: _FakeUpdateService(),
+    );
+    await tester.pumpWidget(AIScoutApp(viewModel: vm));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+
+    vm.setSearchQuery('unknown-skill-xyz');
+    await tester.runAsync(() => vm.searchOnlineSkillsSh('unknown-skill-xyz'));
+    await tester.pump();
+
+    expect(vm.remoteSearchResults, isEmpty);
+    expect(vm.remoteSearchError?.contains('HTTP 503'), true);
+    expect(find.byIcon(Icons.cloud_off_rounded), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
+    vm.dispose();
+  });
+
+  testWidgets('Negative: Chat offline/LLM failure resets isChatReplying and appends built-in fallback', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'v2_last_seen_version': kCurrentAppVersion});
+    final vm = FeedViewModel(
+      SkillsRepository(_FakeSkillsService()),
+      nluService: _NullLlmNluService(),
+      installerService: _MutableFakeInstaller({'existing-skill'}),
+      updateService: _FakeUpdateService(),
+    );
+    await tester.runAsync(() async {
+      while (vm.isLoading) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    });
+
+    await tester.runAsync(() async {
+      await vm.sendChatMessage('สวัสดี');
+      expect(vm.isChatReplying, false);
+      expect(vm.chatMessages.last.text.contains('โหมดสำรองในเครื่อง'), true);
+
+      // Missing uninstall folder returns ok=false cleanly without deleting existing skills
+      final missingRes = await vm.uninstallLocalSkill('non-existent-skill-folder');
+      expect(missingRes.ok, false);
+      expect(vm.installedSkills.contains('existing-skill'), true);
+    });
+    vm.dispose();
+  });
+}
+
+class _FailingRemoteSearchSkillsService extends _FakeSkillsService {
+  @override
+  Future<List<SkillItem>> searchRemoteSkillsSh(String query) async {
+    throw StateError('skills.sh ตอบกลับ HTTP 503');
+  }
+}
+
+class _NullLlmNluService extends ThaiNluService {
+  @override
+  Future<String?> askRemoteLlm(
+    String userText,
+    List<ChatMessage> history,
+    AppSettings settings,
+    List<SkillItem> feedContext, {
+    String appVersion = '',
+    String bundledKnowledge = '',
+    String liveChangelog = '',
+    Set<String> installedSkills = const {},
+    List<WatchRule> watchRules = const [],
+    List<ReminderRule> reminders = const [],
+    String platformLabel = 'Desktop/Mobile',
+  }) async =>
+      null;
 }
 
 class _SlowFakeNluService extends ThaiNluService {

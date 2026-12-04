@@ -52,6 +52,7 @@ class FeedViewModel extends ChangeNotifier {
   String _searchQuery = '';
   List<SkillItem> _remoteSearchResults = [];
   bool _isSearchingRemote = false;
+  String? _remoteSearchError;
   Timer? _remoteSearchDebounce;
   int _remoteSearchSeq = 0;
   String _selectedCategory = 'all';
@@ -155,6 +156,7 @@ class FeedViewModel extends ChangeNotifier {
   bool get isLoading => _isLoading;
   bool get isChatReplying => _isChatReplying;
   bool get isSearchingRemote => _isSearchingRemote;
+  String? get remoteSearchError => _remoteSearchError;
   List<SkillItem> get remoteSearchResults => _remoteSearchResults;
   String get searchQuery => _searchQuery;
   bool get isSampleData => _isSampleData;
@@ -471,9 +473,11 @@ class FeedViewModel extends ChangeNotifier {
     if (clean.length < 2) {
       _remoteSearchResults = [];
       _isSearchingRemote = false;
+      _remoteSearchError = null;
       notifyListeners();
       return;
     }
+    _remoteSearchError = null;
     notifyListeners();
     if (!Platform.environment.containsKey('FLUTTER_TEST')) {
       _remoteSearchDebounce = Timer(const Duration(milliseconds: 500), () {
@@ -489,6 +493,7 @@ class FeedViewModel extends ChangeNotifier {
     if (clean.length < 2) return;
     final reqSeq = ++_remoteSearchSeq;
     _isSearchingRemote = true;
+    _remoteSearchError = null;
     notifyListeners();
     try {
       final fetched = await _repository.searchRemoteSkillsSh(clean);
@@ -505,6 +510,11 @@ class FeedViewModel extends ChangeNotifier {
         }
         return true;
       }).toList();
+    } catch (e) {
+      if (reqSeq == _remoteSearchSeq) {
+        _remoteSearchResults = [];
+        _remoteSearchError = e is StateError ? e.message : 'ค้นหาออนไลน์จาก skills.sh ไม่สำเร็จชั่วคราว ($e)';
+      }
     } finally {
       if (reqSeq == _remoteSearchSeq) {
         _isSearchingRemote = false;
@@ -706,6 +716,8 @@ class FeedViewModel extends ChangeNotifier {
             pushStatus = workerOk
                 ? 'บันทึกในโปรแกรม + ฝากคิวแจ้งเตือนข้ามเดือนบน Club Worker แล้ว!'
                 : 'บันทึกในโปรแกรมแล้ว (วันนัดเกิน 3 วัน: ntfy โดยตรงตั้งล่วงหน้าได้ 3 วัน)';
+          } else {
+            pushStatus = 'บันทึกในโปรแกรมแล้ว (ส่งเข้ามือถือไม่สำเร็จ: $r)';
           }
         }
 

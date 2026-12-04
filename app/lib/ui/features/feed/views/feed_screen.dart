@@ -123,7 +123,8 @@ class _FeedScreenState extends State<FeedScreen> {
         final items = vm.items;
         final remoteItems = vm.remoteSearchResults;
         final counts = vm.categoryCounts;
-        final hasRemoteSection = vm.searchQuery.trim().length >= 2 && (vm.isSearchingRemote || remoteItems.isNotEmpty);
+        final hasRemoteSection = vm.searchQuery.trim().length >= 2 &&
+            (vm.isSearchingRemote || remoteItems.isNotEmpty || vm.remoteSearchError != null);
 
         return Column(
           children: [
@@ -163,26 +164,38 @@ class _FeedScreenState extends State<FeedScreen> {
     final vm = widget.viewModel;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cs = Theme.of(context).colorScheme;
+    final err = vm.remoteSearchError;
+    final isErr = !vm.isSearchingRemote && err != null;
     return Container(
       margin: const EdgeInsets.only(top: 4, bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF132238) : const Color(0xFFE0F2FE),
+        color: isErr
+            ? (isDark ? const Color(0xFF3A1D1D) : const Color(0xFFFEF2F2))
+            : (isDark ? const Color(0xFF132238) : const Color(0xFFE0F2FE)),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: cs.primary.withOpacity(0.25)),
+        border: Border.all(
+          color: isErr ? Colors.redAccent.withOpacity(0.45) : cs.primary.withOpacity(0.25),
+        ),
       ),
       child: Row(
         children: [
           if (vm.isSearchingRemote)
             const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
           else
-            Icon(Icons.public_rounded, size: 18, color: cs.primary),
+            Icon(
+              isErr ? Icons.cloud_off_rounded : Icons.public_rounded,
+              size: 18,
+              color: isErr ? Colors.redAccent : cs.primary,
+            ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               vm.isSearchingRemote
                   ? 'กำลังค้นหาเพิ่มเติมจากคลังออนไลน์ skills.sh...'
-                  : 'พบเพิ่มเติมจากคลังออนไลน์ skills.sh (${vm.remoteSearchResults.length} รายการ) — ติดตั้งฟรีได้ทันที',
+                  : (isErr
+                      ? err
+                      : 'พบเพิ่มเติมจากคลังออนไลน์ skills.sh (${vm.remoteSearchResults.length} รายการ) — ติดตั้งฟรีได้ทันที'),
               style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
             ),
           ),

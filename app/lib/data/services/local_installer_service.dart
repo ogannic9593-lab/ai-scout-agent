@@ -114,7 +114,12 @@ class LocalInstallerService {
     }
 
     final cleanTarget = skillOrFolderName.trim().toLowerCase();
-    if (cleanTarget.isEmpty || cleanTarget.contains('..') || cleanTarget.contains('/') || cleanTarget.contains('\\')) {
+    if (cleanTarget.isEmpty ||
+        cleanTarget == '.' ||
+        cleanTarget.contains('..') ||
+        cleanTarget.contains(':') ||
+        cleanTarget.contains('/') ||
+        cleanTarget.contains('\\')) {
       return const InstallResult(ok: false, message: 'ชื่อโฟลเดอร์สกิลไม่ถูกต้อง');
     }
 
