@@ -1,8 +1,64 @@
 {
-  "last_run_at": "2026-12-05T13:33:37.919460+00:00",
-  "next_run_at": "2026-12-05T15:33:37.919460+00:00",
+  "last_run_at": "2026-12-05T21:57:39.396416+00:00",
+  "next_run_at": "2026-12-05T23:57:39.396416+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-05T21:57:39.396416+00:00",
+      "status": "found",
+      "new_count": 6,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "e534ca13e5c4d2854ecce3372dea2967",
+          "title": "I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "884fb492061d86124b9e6a7a3445f97b",
+          "title": "Keep Concurrent AI Requests Separate in NestJS with AsyncLocalStorage",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "a72706e06ec14c9e75cf0258fe89b2fc",
+          "title": "Monuments of India, Part 5: 24 Courts and Colleges, an Anatomy View and Camera Angles for Every Monument",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "1fa000c77ebc21732a309560c8d9e013",
+          "title": "Frontend observability for an SDK that runs on other people's pages",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "e111644066c20c8baa91680228df55f2",
+          "title": "Designing an embeddable SDK when every customer runs a different version mix",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "9ca62c4a8ff5e475dbd6d8ece8596999",
+          "title": "Running only the Jest specs a commit can affect",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-05T13:33:37.919460+00:00",
       "status": "found",
