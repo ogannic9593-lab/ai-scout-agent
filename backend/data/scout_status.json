@@ -1,8 +1,96 @@
 {
-  "last_run_at": "2026-12-06T12:22:29.877181+00:00",
-  "next_run_at": "2026-12-06T14:22:29.877181+00:00",
+  "last_run_at": "2026-12-06T20:49:58.835791+00:00",
+  "next_run_at": "2026-12-06T22:49:58.835791+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-06T20:49:58.835791+00:00",
+      "status": "found",
+      "new_count": 10,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "526294e1ef37dcea41197a9e2592a9dd",
+          "title": "Should AI Argue Small Claims Cases? 16 AI Agents Wanted Receipts.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "ae76388aad560b58f879edc160cee960",
+          "title": "Post-quantum cryptography: what Anthropic and OpenAI said",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "706592b67a2e86ea9b7440fd8ab2df68",
+          "title": "Stop Chasing Better AI Models. Start Engineering Better AI Workflows.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "87aae6b906fb7196e430ec326844b291",
+          "title": "browser() — A React API for Browser-Only UI 🎉",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "1522a580b33195490a6f8c147bcf6b39",
+          "title": "The 429 that waiting doesn't fix",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "eaaa794f992628615b133abdc69df8f6",
+          "title": "useRouteContext — A New Option in TanStack Router 🎉",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "6538bc9d9aefa4b6771fdf062bbf9ca4",
+          "title": "I built a 40-second Reddit drifting game where the comments section sabotages today’s road 🏁",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "ccc6631a03ec3516e473e1a4979cb954",
+          "title": "I built a game engine inside Unity that is 4x faster than a hand-written job + mesh",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "88c04cbea6d1202e96079985cb55a86e",
+          "title": "Building 4 Zero-Dependency JavaScript Puzzle Engines (Sudoku, 2048, Daily Word & Spades)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "c7da5a0c602b63c4ff2afae44d0b0032",
+          "title": "Cultivation game devlog: saying what comes next",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        }
+      ]
+    },
     {
       "run_at": "2026-12-06T12:22:29.877181+00:00",
       "status": "found",
