@@ -1,8 +1,24 @@
 {
-  "last_run_at": "2026-12-05T21:57:39.396416+00:00",
-  "next_run_at": "2026-12-05T23:57:39.396416+00:00",
+  "last_run_at": "2026-12-06T03:21:39.969109+00:00",
+  "next_run_at": "2026-12-06T05:21:39.969109+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-06T03:21:39.969109+00:00",
+      "status": "found",
+      "new_count": 1,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "2381cac675caa4e0acdb6f8b6cc7e858",
+          "title": "Why Your AGENTS.md Rots: The 9.87% Reflex Ceiling, the D < N * C Law, and Keeping Agent Guardrails Fresh After Compaction",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-05T21:57:39.396416+00:00",
       "status": "found",
