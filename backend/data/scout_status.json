@@ -1,8 +1,48 @@
 {
-  "last_run_at": "2026-12-06T03:21:39.969109+00:00",
-  "next_run_at": "2026-12-06T05:21:39.969109+00:00",
+  "last_run_at": "2026-12-06T12:22:29.877181+00:00",
+  "next_run_at": "2026-12-06T14:22:29.877181+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-06T12:22:29.877181+00:00",
+      "status": "found",
+      "new_count": 4,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "b92190bc686e88862c7afe43371b4824",
+          "title": "How I keep AI coding agents reviewable on an open-source library",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "da322e9b99e2adc152067320c7a3f4f5",
+          "title": "How to Pet Cats? Building Sub-2ms Optimistic Petting & a Zero-DB Leaderboard in React",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "dd5c58aa86d36a82d5b49d452757c8a8",
+          "title": "Next.js 16 `unstable_rootParams` in 2026: Accessing Layout Params Deep in the Tree Without Prop Drilling",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 9.0
+        },
+        {
+          "id": "e684c2621c18d7b6a3bfcceec059a4e6",
+          "title": "Measuring Real Audio Output Latency in the Browser with Web Audio getOutputTimestamp() and Loopback Correlation",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-06T03:21:39.969109+00:00",
       "status": "found",
