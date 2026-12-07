@@ -1,8 +1,56 @@
 {
-  "last_run_at": "2026-12-06T20:49:58.835791+00:00",
-  "next_run_at": "2026-12-06T22:49:58.835791+00:00",
+  "last_run_at": "2026-12-07T02:43:48.942945+00:00",
+  "next_run_at": "2026-12-07T04:43:48.942945+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-07T02:43:48.942945+00:00",
+      "status": "found",
+      "new_count": 5,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "5015eb6586cc0142dac670e55d20c9f2",
+          "title": "Steer Your Coding Agents, Don't Babysit Them",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "fefd9a0b00516c5ef0ba6e483359e8e4",
+          "title": "Assume the Injection Succeeds: Two Doors Out of Your Agent",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "db9bbdbc1f9f3761e43ed58150920e24",
+          "title": "How I made saved YouTube videos searchable by what was said",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "a4019403ed66a304b78155966909acc5",
+          "title": "How Static Astro + llms.txt + IndexNow Drove 21% of Our Week-1 Human Traffic from ChatGPT Search",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "0b3a9f6fc42fa8a6886e99b25fc4cd57",
+          "title": "I Picked Firestore for One SaaS and Supabase for the Other. I Use Neither as a BaaS.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        }
+      ]
+    },
     {
       "run_at": "2026-12-06T20:49:58.835791+00:00",
       "status": "found",
