@@ -1,8 +1,112 @@
 {
-  "last_run_at": "2026-12-07T02:43:48.942945+00:00",
-  "next_run_at": "2026-12-07T04:43:48.942945+00:00",
+  "last_run_at": "2026-12-07T13:55:10.843542+00:00",
+  "next_run_at": "2026-12-07T15:55:10.843542+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-07T13:55:10.843542+00:00",
+      "status": "found",
+      "new_count": 12,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "70a21a8bafc25599a4050ff5ac326950",
+          "title": "From Self-Sustaining Agents to \"Binge Building\": Are We Entering Software’s Avatar Era?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "2cf70e3b916a2007d6bcaacf12ba4202",
+          "title": "I Just Wanted to Experiment With AI... But Somehow Ended Up Releasing NinjaDuel V2💀 (Part 2)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "9d6d27d7c4680224951298bb898372d9",
+          "title": "Testing bug reports that never touched a SQLite database",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "29e512d9e5921149b56f9490dc6ba50a",
+          "title": "APIC v2 vs APIC Studio: Offline Photo Editor vs Browser Photo Editor (10-Round Honest Comparison)",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "c80bdc61047177d0a149bcb93458627b",
+          "title": "9 Best LLM Gateways",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "db825ce29902e305659edc7eedf8211d",
+          "title": "How to Test a WhatsApp Bot Before Launch",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "590b49420128090afbb2aac9f3ebcee3",
+          "title": "Show DEV: I'm building ForxFuel - Tip any creator in crypto! (Sneak-Peek Preview)",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "4be51fe71d92d9bd17c84607e1d8a35b",
+          "title": "I Made a Speed Reader You Can Drive With a Game Controller",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "310fa59f77805e4e71cc75a877f83170",
+          "title": "How I Built an Interactive 3D Ice-Age Sea-Level Explorer with WebGL",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "fa62e8f1212ed8dbdda9fc1e8c1374f9",
+          "title": "Building a 197-Country Clickable SVG World Map With 8x Pinch-Zoom & Microstate Touch Hitboxes in Vanilla JS",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "96df97adce4a184174b6835342400455",
+          "title": "Why We Ripped Every 2D Shop Modal Out of Our Three.js + Rapier3D Browser Roguelike",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "a73ccd8bca8f9f2ffb1507ccbd03c458",
+          "title": "Clickable 2D World Map Markers in Godot 4: Place, Name & Save Pins (Free Project)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-07T02:43:48.942945+00:00",
       "status": "found",
