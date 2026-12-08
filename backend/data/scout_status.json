@@ -1,8 +1,104 @@
 {
-  "last_run_at": "2026-12-08T03:40:58.395234+00:00",
-  "next_run_at": "2026-12-08T05:40:58.395234+00:00",
+  "last_run_at": "2026-12-08T15:44:59.609839+00:00",
+  "next_run_at": "2026-12-08T17:44:59.609839+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-08T15:44:59.609839+00:00",
+      "status": "found",
+      "new_count": 11,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "8c5a5eb23503ce4c8ce270896a04a43c",
+          "title": "Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First)",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "c0f555a632c9f274b0c599ccb0ea2fd7",
+          "title": "The Third Cup: 30 Seconds to Write, 3 Hours to Debug",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "a45cf9095c18c583e0dc0ea635ebbcc4",
+          "title": "Amazon Ergo Review: Fast, Open and Cheap for Coding Agents",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "b7e287702c2fd8e7b78d7be6adad976c",
+          "title": "Show DEV: Building Forxé Cozy Cabin — A Zero-Asset Interactive Christmas-special Holiday Web App (PART 1) 🎄☕🔥",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "5c2c11747ee00a1f33b7517c75b9925c",
+          "title": "One WebMCP Test Made Two Tool Calls. What Should the Report Count?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "94e625b753309d561eb8fc08ff7e0db9",
+          "title": "Build or buy your SaaS notification system",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "8430abb09c50fa7e0ccf3db396bb048d",
+          "title": "Salesforce Client-Level Data Models for Human Services: 6 Design Rules",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "4486590eb660163812081a6e6a61cc3b",
+          "title": "Build a GTA-Style Browser Game With Claude Code and Nexus Auto",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "aa50c1d843a53f0e350d23a225823170",
+          "title": "I Gave an AI Agent a Map of San Francisco and $100 to Build GTA",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "ae6e86748125ad7b263d5adb5ec5a09b",
+          "title": "How my son and I built a 3D combat racer that runs in a browser tab",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "72d392141ee734da55e1700b18dcb00e",
+          "title": "I built a quiz that guesses your age from the games you've played",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        }
+      ]
+    },
     {
       "run_at": "2026-12-08T03:40:58.395234+00:00",
       "status": "found",
