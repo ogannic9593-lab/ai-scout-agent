@@ -1,8 +1,88 @@
 {
-  "last_run_at": "2026-12-07T13:55:10.843542+00:00",
-  "next_run_at": "2026-12-07T15:55:10.843542+00:00",
+  "last_run_at": "2026-12-08T03:40:58.395234+00:00",
+  "next_run_at": "2026-12-08T05:40:58.395234+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-08T03:40:58.395234+00:00",
+      "status": "found",
+      "new_count": 9,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "08778dc8457422245310f36ce85bc35f",
+          "title": "Rebuilding Amplify for a World Where Everybody Builds",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.0
+        },
+        {
+          "id": "edf4ebb2b2d6c943e302aee05ce02cdb",
+          "title": "Who Tests the Tests? Building an Open Source Test Quality Analyzer",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "782dc965da859c7a9a0f44f6f5c9f9e5",
+          "title": "Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "a505653e76fdd581d3bd795dd632858e",
+          "title": "Clara Denari and the Case of the Counterfeit Countdown - a New Mystery Adventure",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "3526f95251a203a6960936c41ca8dc71",
+          "title": "Why AI-Coded Games Still Feel Broken: 3 Missing Physics & Combat Rules (With Live 60fps Labs)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "bee81187c8f896cfab5779122c329e2e",
+          "title": "I generated 560 NPC voice lines with TTS, then transcribed every one back. Short lines failed twice as often.",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.2
+        },
+        {
+          "id": "6a4d99cbc76190b077f9b650812780b0",
+          "title": "Live-Previewing and Generating VALORANT Crosshair Codes in the Browser",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "6df90568bfee9ff7c218f253f3e1011d",
+          "title": "Designing a 3.5-Minute Daily Estimation Browser Game (No Sign-Up Required)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "80d7f5eca7ebbde4b5afa7f9edf05c33",
+          "title": "Building a Client-Side 50+5 Deck Legality Checker & Card Database for Digimon Alysion",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-07T13:55:10.843542+00:00",
       "status": "found",
