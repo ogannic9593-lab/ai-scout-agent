@@ -1,8 +1,48 @@
 {
-  "last_run_at": "2026-12-08T15:44:59.609839+00:00",
-  "next_run_at": "2026-12-08T17:44:59.609839+00:00",
+  "last_run_at": "2026-12-09T01:58:00.918060+00:00",
+  "next_run_at": "2026-12-09T03:58:00.918060+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-09T01:58:00.918060+00:00",
+      "status": "found",
+      "new_count": 4,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "4f830fa234197a5a4f07b9a8b41ad6ae",
+          "title": "Nano Banana is back, with everything you asked for and even more!",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "0e2074f5e199e1df85fc7159fb944804",
+          "title": "Why Your Date Formatter Will Silently Print 2026 in January 2027",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "38ab9376c840d7176fec04f6be62c75b",
+          "title": "Show DEV: Forxé Cozy Cabin (PART 2) — Realistic River-Stone Fireplace & Layered Christmas Tree 🎄🔥",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "3d191e63e371a9a1dbab89e2890b01d1",
+          "title": "BeeEngine & BeeLadybug now speak English, got a new look, and are looking for contributors 🐝🐞",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        }
+      ]
+    },
     {
       "run_at": "2026-12-08T15:44:59.609839+00:00",
       "status": "found",
