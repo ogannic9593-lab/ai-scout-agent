@@ -1,8 +1,96 @@
 {
-  "last_run_at": "2026-12-09T01:58:00.918060+00:00",
-  "next_run_at": "2026-12-09T03:58:00.918060+00:00",
+  "last_run_at": "2026-12-09T15:10:02.727449+00:00",
+  "next_run_at": "2026-12-09T17:10:02.727449+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-09T15:10:02.727449+00:00",
+      "status": "found",
+      "new_count": 10,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "80d0acbb383b0af8a854a2ff8e52146d",
+          "title": "What's the One Thing You Never Let AI Touch in Your Codebase?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "0f16519f2ddd2d43c30a88a462f23d52",
+          "title": "Join the Presage SmartSpectra SDK Challenge: Round Two! $3,000 in Prizes Across 10 Winners",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "5d72045a11f334964311df0e58159623",
+          "title": "What Actually Determines AI Agent Runtime",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "afd31df4ccd8ac3f50d47880fda4657c",
+          "title": "Write Human Feedback to an MLflow Trace from TypeScript and Read It Back",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "a976c32ef3935c2738d10f8c94a05bd4",
+          "title": "What do you do when you open code you wrote six months ago and don't recognize it?",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "33791820e1a280e22594d28c6f0fdce2",
+          "title": "I blamed my ISP for a slow site. 40% of my Cloudflare cache misses were stalling.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "0a656dbbe21d31a3d7d74801c2a58aa0",
+          "title": "Godot 4 spell effects tutorial: a 2D fireball projectile, hit effects that play once, and a pool for AnimatedSprite2D",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "4a813f0e9a8314ca50d58054c4d7be5f",
+          "title": "Godot 4 audio bus tutorial: a hull loop under the floor and a sonar ping that stays on top",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "9fe243a4eb1a002ef7a97273b2f4dcec",
+          "title": "Your Brain Runs Netcode: Prediction, Interpolation and the 100 ms You Never Notice",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "01640c9baedbc1a220c88fdb20f93600",
+          "title": "Twelve testers, fourteen days, and a six-day silence",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-09T01:58:00.918060+00:00",
       "status": "found",
