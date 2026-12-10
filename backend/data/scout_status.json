@@ -1,8 +1,80 @@
 {
-  "last_run_at": "2026-12-10T05:51:14.749226+00:00",
-  "next_run_at": "2026-12-10T07:51:14.749226+00:00",
+  "last_run_at": "2026-12-10T23:14:47.368550+00:00",
+  "next_run_at": "2026-12-11T01:14:47.368550+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-10T23:14:47.368550+00:00",
+      "status": "found",
+      "new_count": 8,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "d1590b847f2e755281515f3965bed75a",
+          "title": "More Tests, Less Confidence: Unit Testing in the AI Age",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "1cddd86603fdfb97f05835c9a5177265",
+          "title": "You don't have to want to be a developer to build something anymore 🛠️",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "736a9ae5052f04eba2d7bb41a1c0c338",
+          "title": "The 36 Stratagems: Beyond the Final Page",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 7.6
+        },
+        {
+          "id": "0b1e28652a8a6e0768937b5f72505d8f",
+          "title": "Congrats to the Presage SmartSpectra SDK Challenge Winners!",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "84d600f7637d7887d99ad18d3d7ce423",
+          "title": "Which Three Cypress Tests Would You Keep for Checkout?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "94609c70ab9a465f9c65eef5a6133140",
+          "title": "React 19 use(): Why 103 Fetch Requests Never Left Suspense",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "48e1ba90a88858a1e296f3c72e2b60d7",
+          "title": "Parallel Job Control with Bash",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "5f34bc10c4feef9e44753de0862474c8",
+          "title": "ToDarija: Building an AI-Powered Chrome Extension for Moroccan Darija Translation 🇲🇦",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        }
+      ]
+    },
     {
       "run_at": "2026-12-10T05:51:14.749226+00:00",
       "status": "found",
