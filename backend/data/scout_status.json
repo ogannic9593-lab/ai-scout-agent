@@ -1,8 +1,48 @@
 {
-  "last_run_at": "2026-12-10T23:14:47.368550+00:00",
-  "next_run_at": "2026-12-11T01:14:47.368550+00:00",
+  "last_run_at": "2026-12-11T12:10:08.581287+00:00",
+  "next_run_at": "2026-12-11T14:10:08.581287+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-11T12:10:08.581287+00:00",
+      "status": "found",
+      "new_count": 4,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "27faca87398a4f3381b370b899b62194",
+          "title": "blender-cameras",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "dff8e6b1806010a174f2e04df7b31bd8",
+          "title": "Losing a Hackathon Is Cheap: Study the Winners",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "fa632e91fa8b605c4403f34cd08f6240",
+          "title": "TypeScript Is Not Your Friend: The Illusion of Safety",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "78470258c26adb3743614804db1d5468",
+          "title": "Show DEV: Building RepoChronology — Watch Any GitHub Repo Morph Its Architecture From Commit #1 (PART: 1)",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-10T23:14:47.368550+00:00",
       "status": "found",
