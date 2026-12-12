@@ -1,8 +1,104 @@
 {
-  "last_run_at": "2026-12-11T12:10:08.581287+00:00",
-  "next_run_at": "2026-12-11T14:10:08.581287+00:00",
+  "last_run_at": "2026-12-12T05:59:36.267090+00:00",
+  "next_run_at": "2026-12-12T07:59:36.267090+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-12T05:59:36.267090+00:00",
+      "status": "found",
+      "new_count": 11,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "9e86130849dace88c1a30a2fd36d0e27",
+          "title": "The Main Challenges in Evaluating AI Agent Performance",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "b28cf41bfb998d738a6b4a1f53c81467",
+          "title": "The Café's Happy Hour Happened Twice. Then It Didn't Happen at All",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 7.6
+        },
+        {
+          "id": "3dea3c8440e7aef7420e5318e7bfd19d",
+          "title": "Safe file attachments in Next.js: check every S3 key a form submits",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "d8d573bbff9301b9d2d73cec130ac268",
+          "title": "Which Parts of a WebMCP Tool Schema Reach Gemini?",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "0c924344627bd72a0dadd044c770db18",
+          "title": "A ZIP file is not a photo album: saving every photo of a post from a web page to the phone's gallery",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "e905c4f3ee4480b1bee425f337235229",
+          "title": "Spider Diorama: let's face our inner fears!",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "2249b08db2ad946c3f34752e197f3961",
+          "title": "2026 Modded Minecraft Server RAM Audit (ATM10, Cobblemon & RLCraft): Why 8 GB Crashes & How to Lock 20 TPS",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "e7f3b9d76f0e774d8c7c6ca602307233",
+          "title": "Godot 4 on itch.io: fix an index.pck 404",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "a51c519dd3dbc854da8c6e6026e22c11",
+          "title": "A sprite sheet is nine decisions, not one export button",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "faf3aced0aa33ec1a377b544a63edb8e",
+          "title": "Designing a Text Life Simulator: One Choice a Year, Stats That Remember, and Endings That Read Like a Story",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "f65e94ed3e409e14808be8d0c92e2d86",
+          "title": "Building the FFmpeg for AI-generated media",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "Web / HN",
+          "score": 7.0
+        }
+      ]
+    },
     {
       "run_at": "2026-12-11T12:10:08.581287+00:00",
       "status": "found",
