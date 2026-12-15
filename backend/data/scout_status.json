@@ -1,8 +1,112 @@
 {
-  "last_run_at": "2026-12-14T17:45:10.480292+00:00",
-  "next_run_at": "2026-12-14T19:45:10.480292+00:00",
+  "last_run_at": "2026-12-15T14:15:09.815416+00:00",
+  "next_run_at": "2026-12-15T16:15:09.815416+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-15T14:15:09.815416+00:00",
+      "status": "found",
+      "new_count": 12,
+      "checked_count": 313,
+      "new_skills": [
+        {
+          "id": "5e91a804d5c6fcb4c548a78ec0e0b854",
+          "title": "ai-avatar-video",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "f590df53cf47dbd367f5164d116ca700",
+          "title": "ai-video-generation",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "6a1cf0dbba4656ac6f40fb182b4ee43c",
+          "title": "ai-video-generation",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "39ed74590902003f313999ffdbb33974",
+          "title": "ai-avatar-video",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.3
+        },
+        {
+          "id": "da6c70fc7916bad1294e0d8af247fa95",
+          "title": "Understand-Anything",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "GitHub",
+          "score": 8.7
+        },
+        {
+          "id": "c662a27792f59cf4c92ea347d1394f72",
+          "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "028e1fcb5406eb1bb05b9bab0413296f",
+          "title": "I Investigated My Rising LLM Costs and Found That My AI Judge's Pass Rate Had Halved",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "312000fddf722bfb3a8a2f6f30029538",
+          "title": "3Draft: 110kb 3D model without texture to save our resources",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "df77c56704251d949536f79a8041640a",
+          "title": "The Third Cup: My AI Fixed the Test by Skipping It",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.2
+        },
+        {
+          "id": "c4fb3017f297ba4f38741c599ad17a03",
+          "title": "Nobody Talks About the Boring Parts of Being a Developer",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "e3f16b071d2e6a1dcf68ba0502e03597",
+          "title": "Your Product Catalog Is a User Interface. Start Designing It Like One.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "0030bc338134d9f81571095bde824991",
+          "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / HN",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-14T17:45:10.480292+00:00",
       "status": "found",
