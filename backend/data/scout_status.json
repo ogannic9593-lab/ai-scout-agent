@@ -1,8 +1,104 @@
 {
-  "last_run_at": "2026-12-16T07:04:34.978482+00:00",
-  "next_run_at": "2026-12-16T09:04:34.978482+00:00",
+  "last_run_at": "2026-12-16T18:10:12.143265+00:00",
+  "next_run_at": "2026-12-16T20:10:12.143265+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-16T18:10:12.143265+00:00",
+      "status": "found",
+      "new_count": 11,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "ab26c8a1486ea37dce3eb5664e254067",
+          "title": "ai-video-generation",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "07a37fe4609e3eef7124bf863726b120",
+          "title": "blender-core",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "3357534385e361f0d065336526d1d8a9",
+          "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "a2a09301ade03881d1658105767eec09",
+          "title": "I ask this question 1 year ago and still no one is able to answer it: \"We Automated Writing Code. But WHO Is Going to Understand the System?\"",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "c95d776c9e8507fa5cd7b31794c60256",
+          "title": "Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.0
+        },
+        {
+          "id": "36837344fe23de50eb6b3c648311618b",
+          "title": "I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "6c603fd966a813a314a35c5366b0cb21",
+          "title": "is-kit Joins Standard Schema!!! 🎉🐈🚪",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "962d246c98f26c291217425938273e98",
+          "title": "From Python GIFs to a browser game: fly a drone through a 3D fractal by touch typing",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.4
+        },
+        {
+          "id": "fc323afdc1adf57503732bd3e56b0b16",
+          "title": "One bad call froze our physics world for good: fuzzing Rapier panics in a browser ragdoll game",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "3f79b9ba02dc1f18281ae8793fcfe024",
+          "title": "How We Sandboxed 550+ Open-Source Browser Games Without allow-same-origin",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "64b75ff7a69c1d0681e7b8810244d3fd",
+          "title": "How a 6-Neuron Brain Learns to Hunt and Dodge: Zero-Dependency Artificial Life in JS",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        }
+      ]
+    },
     {
       "run_at": "2026-12-16T07:04:34.978482+00:00",
       "status": "found",
@@ -2637,134 +2733,6 @@
           "category_label": "แนวคิด/วางแผน",
           "platform": "skills.sh",
           "score": 9.6
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-01T06:00:00.000Z",
-      "status": "found",
-      "new_count": 32,
-      "checked_count": 45,
-      "new_skills": [
-        {
-          "id": "6d0c4298aef9a26438efb1f9060364a2",
-          "title": "Show HN: AJX – Find out where AI agents get stuck using your product",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "Web / HN",
-          "score": 8
-        },
-        {
-          "id": "0738ab9234a0f83c7983eb93908c49ff",
-          "title": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / HN",
-          "score": 7.5
-        },
-        {
-          "id": "315c2f9399b5a986b30c731f2fccc2e2",
-          "title": "Show HN: Klad, a paint app your coding agent can drive (source-available)",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / HN",
-          "score": 7.5
-        },
-        {
-          "id": "b866b1a1179ef269fe491678f345fba7",
-          "title": "Show HN: Skillset: Easily curate and install agent skills collection",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "Web / HN",
-          "score": 8
-        },
-        {
-          "id": "e60fa0da67f8bc8c156cd51c3d75566e",
-          "title": "Show HN: Crosshead - Working memory and persistent identity for agents",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / HN",
-          "score": 8
-        },
-        {
-          "id": "cf6f013926829f25ea095cfcb1e6dc83",
-          "title": "Show HN: Appstore for your AI (that also checks for malware)",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "Web / HN",
-          "score": 8.5
-        },
-        {
-          "id": "65782c74d055a7b4ed92bcdee2b8cf20",
-          "title": "I measured whether AI agents can find my 16 Apify Actors. The answer was 0 of 16.",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "e8d16716aca23fbb05f92553b41e01f0",
-          "title": "How I'd Hire in the Age of AI | Coffee with Debbie #2",
-          "category": "other",
-          "category_label": "อื่นๆ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "6c148edf9b054625707c561b2be4f7e7",
-          "title": "Beyond the IDE: Installing & Running Google Cloud Data Agent Kit in the Antigravity App",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "993444833640d507f5d32d0666b87cec",
-          "title": "Should you split your agent's brain from its hands?",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "cd0f161f89b2c161b810df6fe863021f",
-          "title": "LiteLLM Rust vs Bifrost: Which AI Gateway Can Handle Production Traffic?",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "5f69f990ceb09ed19b03468dd50fbb91",
-          "title": "I let AI agents run my production site for 6 months. Here's everything they broke.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "f07b71b69b0ae92a41f29f5bb8303fae",
-          "title": "What to do when users create multiple accounts to abuse your AI",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "c8404eb8eb5e1c079ee7ee4661b71fed",
-          "title": "cq-dong/prompt-craft-skill",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "GitHub",
-          "score": 8.5
-        },
-        {
-          "id": "8d9201ffa12762219aec364c4979b2e3",
-          "title": "runeditrun/agent-harness",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "GitHub",
-          "score": 7.5
         }
       ]
     }
