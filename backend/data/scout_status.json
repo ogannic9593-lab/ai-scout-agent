@@ -1,8 +1,96 @@
 {
-  "last_run_at": "2026-12-15T14:15:09.815416+00:00",
-  "next_run_at": "2026-12-15T16:15:09.815416+00:00",
+  "last_run_at": "2026-12-16T07:04:34.978482+00:00",
+  "next_run_at": "2026-12-16T09:04:34.978482+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-16T07:04:34.978482+00:00",
+      "status": "found",
+      "new_count": 10,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "8f664d34520d5524caf620a0022f36e5",
+          "title": "ai-avatar-video",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "c23d62d7de1b5c6101c0b2ea90c37738",
+          "title": "crontap-supabase-edge-function-cron",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "262cdaf13e028580706a4cec12f678da",
+          "title": "Our AI Classifier Caught Every Malicious Operator. It Also Caught Every Honest One",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "5cbcc721946047073ca35bff60ffc064",
+          "title": "Why my documenter agent starts from the diff, then checks its own draft",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "c41856b0f65fc5382942c0ca758cc900",
+          "title": "How Do You Diagnose a Headless Cypress Session That Never Reaches a Test?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "691bea9c48ef6c24160509e5d7188d1b",
+          "title": "Your React Compiler Is Opting Out and Not Telling You",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "b25209bb35c7b53f24641ff8bb4e105c",
+          "title": "How frame generation works, from building one for my Steam Deck",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "6ff2ebf4136a3547f236ec6b59375cd1",
+          "title": "I split 16,000 Steam reviews by playtime. Players under 2 hours are far harsher.",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "9fc76aaf9e45a772be0d45775e4068bd",
+          "title": "How I stopped a Unity WebGL game crashing on iOS Safari",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "f163415d7ddb5b5c4c3de1c0e0d31729",
+          "title": "File Integrity vs. File Authenticity: What a Checksum Can Actually Prove",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 8.0
+        }
+      ]
+    },
     {
       "run_at": "2026-12-15T14:15:09.815416+00:00",
       "status": "found",
