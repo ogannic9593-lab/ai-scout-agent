@@ -1,8 +1,15 @@
 {
-  "last_run_at": "2026-12-17T15:15:12.513194+00:00",
-  "next_run_at": "2026-12-17T17:15:12.513194+00:00",
+  "last_run_at": "2026-12-17T19:50:18.235739+00:00",
+  "next_run_at": "2026-12-17T21:50:18.235739+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-17T19:50:18.235739+00:00",
+      "status": "no_new",
+      "new_count": 0,
+      "checked_count": 317,
+      "new_skills": []
+    },
     {
       "run_at": "2026-12-17T15:15:12.513194+00:00",
       "status": "found",
@@ -2471,78 +2478,6 @@
       "new_count": 0,
       "checked_count": 168,
       "new_skills": []
-    },
-    {
-      "run_at": "2026-12-02T22:00:00.000Z",
-      "status": "found",
-      "new_count": 8,
-      "checked_count": 45,
-      "new_skills": [
-        {
-          "id": "bffae59e4300488536aba68ae9128ad5",
-          "title": "remotion-studio",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "152eb5c3a4734d0b16db186ac56724da",
-          "title": "What Breaks After You Ship With AI?",
-          "category": "other",
-          "category_label": "อื่นๆ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "336b4a2b97c7868ae2ff5df759f4f041",
-          "title": "Gemma 4 as an Agent on an 8 GB GPU: E2B, E4B or 12B?",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "361514c2e1cc1e96a589ed8d4afe3069",
-          "title": "Claude Code Sabotage: My engine ran 300x slower, every motion ballooned to 2,000 lines, and the logic completely broke",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "7c3c9f31bba035d2058e49dd17cfc8ac",
-          "title": "Declarative WebMCP in React: Read the Form Before Updating State",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "e2c07a6f3c04fb5715ced92e1d26a28f",
-          "title": "Two machines, one AI conversation, bit for bit: lockstep LLM NPCs on a laptop GPU and an H100",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "26c6ca931dc1c897921888dbd1bc2617",
-          "title": "My game's playtester is a Kiro Crew app, and it beat my own level",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "94f1776e2d3f051e51a1f341271bf700",
-          "title": "How to Move a Character in Godot 4 with GDScript",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7
-        }
-      ]
     }
   ]
 }
