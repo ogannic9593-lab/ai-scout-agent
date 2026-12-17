@@ -1,8 +1,40 @@
 {
-  "last_run_at": "2026-12-17T07:28:11.322479+00:00",
-  "next_run_at": "2026-12-17T09:28:11.322479+00:00",
+  "last_run_at": "2026-12-17T15:15:12.513194+00:00",
+  "next_run_at": "2026-12-17T17:15:12.513194+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-17T15:15:12.513194+00:00",
+      "status": "found",
+      "new_count": 3,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "73d9e4aebe5c5f509365c38636189f4b",
+          "title": "Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "a9e9f6c193297312fc1e3070b12aff3c",
+          "title": "Does a Second Gemini Agent Improve Travel Disruption Triage?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "7a7fa2511968a64f6655fe5cff7c4239",
+          "title": "React 19 ViewTransition Not Animating? I Counted the Calls",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        }
+      ]
+    },
     {
       "run_at": "2026-12-17T07:28:11.322479+00:00",
       "status": "found",
@@ -2507,78 +2539,6 @@
           "title": "How to Move a Character in Godot 4 with GDScript",
           "category": "game",
           "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-02T00:00:00.000Z",
-      "status": "found",
-      "new_count": 8,
-      "checked_count": 45,
-      "new_skills": [
-        {
-          "id": "18b674b6dba3c1a39de23fbf609e9efb",
-          "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "667199cd58a6d96435301d634d6c4db8",
-          "title": "A Practical Guide to Engineering with AI Agents",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "35dd3cbdc290f833264bdacbcd2c14f5",
-          "title": "🧑‍💻 Portfolio Revamp: Powered by Agents, Steered by Me 🤖",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "0cada0b687f9a76bdb1f4434dd0c8b6e",
-          "title": "Retry all: emailing invoices to a former employee",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "e56b58e77ddd0827e5f243fb268d29f4",
-          "title": "My body is the controller: I built a webcam workout for GTA 6's gym",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "071ead27782dca905aba6f15c4d817ac",
-          "title": "A Prompt Is Not a Lock: Building Warden with Kiro for Kiroween 2026",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "759aa656858a71bc8b69ef63e038e42d",
-          "title": "Unbeatable on 3x3, just tough on 5x5: how the Twig Tac Toe frog picks its moves",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "f3661e0875d09a0d52bc224701605092",
-          "title": "Handling Interrupted Sessions on Android: Saving State When Calls, Low Battery and App Switching Hit Your Players",
-          "category": "web",
-          "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7
         }
