@@ -1,8 +1,56 @@
 {
-  "last_run_at": "2026-12-17T00:25:10.022244+00:00",
-  "next_run_at": "2026-12-17T02:25:10.022244+00:00",
+  "last_run_at": "2026-12-17T07:28:11.322479+00:00",
+  "next_run_at": "2026-12-17T09:28:11.322479+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-17T07:28:11.322479+00:00",
+      "status": "found",
+      "new_count": 5,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "01893c128627995d5206e71e64d13317",
+          "title": "lark-slides",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "34060fea2c8b503b83a49087f6b23b26",
+          "title": "The Third Cup: Less Is More",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "cba358a48fbcb19c663d6a03e4fa42b7",
+          "title": "I Trapped an AI Agent in a Dungeon. Every Decision Costs Tokens. 🏰",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "24c9aa5f5a0bfd3fdb78856020bf0ca7",
+          "title": "How to Make ANY Free Chatbot Work With Your Multi-File Codebase",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "10350ea8840573d3b609b096900341cc",
+          "title": "What did you delete that made your project better?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-17T00:25:10.022244+00:00",
       "status": "found",
@@ -2533,134 +2581,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-01T16:00:00.000Z",
-      "status": "found",
-      "new_count": 60,
-      "checked_count": 60,
-      "new_skills": [
-        {
-          "id": "fb9dac6334de3165d955fa2f9d8165b2",
-          "title": "I didn't know what a \"git forge\" was until last month",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "903225ae8f60e064ae7c6e82467f3c7a",
-          "title": "Classifying chess moves from Stockfish evals: the rules behind \"blunder\", \"mistake\" and \"inaccuracy\"",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7
-        },
-        {
-          "id": "e81d883645549ffa5a45a886d7762ca5",
-          "title": "teach",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "757e343ca57bc12dc016f62e8c274e45",
-          "title": "hyperframes-animation",
-          "category": "media",
-          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "53745c4814a03bdee6addefbee8a3465",
-          "title": "diagnosing-bugs",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "75822f9107d2d093cec462a5b8343c59",
-          "title": "ai-image-generation",
-          "category": "media",
-          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "1e5c8703a1422302ce86592c8273abbb",
-          "title": "twitter-automation",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "7b40311f0a386b21ea7119f8aaeca331",
-          "title": "code-review",
-          "category": "concept",
-          "category_label": "แนวคิด / วางแผน",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "c70885fb9fc42e46e822fa536e102d77",
-          "title": "lark-doc",
-          "category": "concept",
-          "category_label": "แนวคิด / วางแผน",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "422417c491ef00c5537f0426a34e3d0f",
-          "title": "video-edit",
-          "category": "media",
-          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "1e634bdfab1249c1006de13b17251ac8",
-          "title": "image-to-video",
-          "category": "media",
-          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "24e990e37594014c1752bfa59ab4938e",
-          "title": "lark-slides",
-          "category": "media",
-          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "072dacfe9bf1e15fcd60f2d7291173db",
-          "title": "brainstorming",
-          "category": "concept",
-          "category_label": "แนวคิด / วางแผน",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "f4cb0a9279383fdad5f09197c0757088",
-          "title": "pr-to-video",
-          "category": "media",
-          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "7b79e3a16eb7a70da4f8d2f0335661e8",
-          "title": "remotion-upgrade",
-          "category": "media",
-          "category_label": "ตัดต่อ / โสตฯ / สื่อ",
-          "platform": "skills.sh",
-          "score": 9.2
         }
       ]
     }
