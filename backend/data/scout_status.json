@@ -1,8 +1,64 @@
 {
-  "last_run_at": "2026-12-16T18:10:12.143265+00:00",
-  "next_run_at": "2026-12-16T20:10:12.143265+00:00",
+  "last_run_at": "2026-12-17T00:25:10.022244+00:00",
+  "next_run_at": "2026-12-17T02:25:10.022244+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-17T00:25:10.022244+00:00",
+      "status": "found",
+      "new_count": 6,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "b3deaf080a2e05829468b25a5fc43ef3",
+          "title": "No Flights Found, or Did One Search Source Never Answer?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "bdea9a518eafcbd03e446ac8fcce4f3e",
+          "title": "Cutting Polygons in Half with Vanilla JS (No Pixel Counting, No Triangulation)",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "ea1d9d2837c76cc4cadfb3391c86a897",
+          "title": "Half a second to dodge: the timing math behind a tiny reflex game, tested with a bot",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "b5214a96bed37676a338fa6d6399dba8",
+          "title": "How to export every Steam review of a game to CSV (free API, plus a no-code option)",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "699baa7d61b28717615dc3acb2b5f720",
+          "title": "How to make a VR game on your phone without a PC (what actually works)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "8bff0de9a7d55b58578360b69373eff4",
+          "title": "Rules instead of data: the science behind procedural buildings",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-16T18:10:12.143265+00:00",
       "status": "found",
@@ -2605,134 +2661,6 @@
           "category_label": "ตัดต่อ / โสตฯ / สื่อ",
           "platform": "skills.sh",
           "score": 9.2
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-01T14:00:00.000Z",
-      "status": "found",
-      "new_count": 60,
-      "checked_count": 60,
-      "new_skills": [
-        {
-          "id": "30561505081d54bb79dd060e9ea304f0",
-          "title": "find-skills",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "e8818f5214db4ae00026baa41c500991",
-          "title": "agent-browser",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "a6a50b52ce1c5df3345cfe2056682ca1",
-          "title": "hyperframes-cli",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "2b92fa454784890acd2093afbf2c5670",
-          "title": "hyperframes",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "9a87dd852af40d04e75b0cbf009f40e1",
-          "title": "design-mobile-apps",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "57dc155cdfbd7f8b34b2221f315479cd",
-          "title": "media-use",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "0fd8e7a5ad803601a931730d7df9a370",
-          "title": "grill-me",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "9e09a45effc0b432cc85684a3b108a4b",
-          "title": "reddit-automation",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "8e48a2e5f958a823fe22da6fea6438df",
-          "title": "hyperframes-registry",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "1c7dba19abe97e4ffe71064162706d07",
-          "title": "grill-with-docs",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "3e7b3aac911b62e8c14969ce74f116ae",
-          "title": "improve-codebase-architecture",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "9c7a3148aa4008b165c3e999cd537164",
-          "title": "tdd",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "9bff85c014a2f3476b90f0cb1de1755c",
-          "title": "setup-matt-pocock-skills",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "8e59db51605b92dcdb3fd42194ec709e",
-          "title": "grilling",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.6
-        },
-        {
-          "id": "f93c79750be6f134b6aa1598b53a3e7d",
-          "title": "handoff",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.6
         }
       ]
     }
