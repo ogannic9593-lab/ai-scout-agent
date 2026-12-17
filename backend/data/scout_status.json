@@ -1,8 +1,32 @@
 {
-  "last_run_at": "2026-12-17T19:50:18.235739+00:00",
-  "next_run_at": "2026-12-17T21:50:18.235739+00:00",
+  "last_run_at": "2026-12-17T23:43:01.647165+00:00",
+  "next_run_at": "2026-12-18T01:43:01.647165+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-17T23:43:01.647165+00:00",
+      "status": "found",
+      "new_count": 2,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "39e44326c60df7cbc16fff3bab69797b",
+          "title": "Your Type Is Not Your Contract",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "85a49b33ba00da6ee792a906bed6cde0",
+          "title": "How SynthID hides a watermark in AI text (and why it skips code)",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-17T19:50:18.235739+00:00",
       "status": "no_new",
@@ -2471,13 +2495,6 @@
           "score": 7
         }
       ]
-    },
-    {
-      "run_at": "2026-12-03T06:00:00.000Z",
-      "status": "no_new",
-      "new_count": 0,
-      "checked_count": 168,
-      "new_skills": []
     }
   ]
 }
