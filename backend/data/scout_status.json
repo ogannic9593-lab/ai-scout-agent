@@ -1,8 +1,72 @@
 {
-  "last_run_at": "2026-12-18T13:07:24.537307+00:00",
-  "next_run_at": "2026-12-18T15:07:24.537307+00:00",
+  "last_run_at": "2026-12-18T18:14:33.864654+00:00",
+  "next_run_at": "2026-12-18T20:14:33.864654+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-18T18:14:33.864654+00:00",
+      "status": "found",
+      "new_count": 7,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "ae2edd65e07f79363f0d73de30f2c42f",
+          "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "4c54f03ab92fa80a5b02a594a046ba1c",
+          "title": "Same AES, Different Universe: Browser Crypto vs Application Crypto 🔐",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "e5235875b9a2cb9d29d3b6d1591737c5",
+          "title": "TIDETHIEF: Steal Back the Sunrise With Your Breath",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "8379f3ac8deb5aba30da610608ff22b4",
+          "title": "I Wrote Two Game AIs in About 40 Lines of JavaScript Each – Can You Beat Them?",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "748566b695c8b3d4782075ed7fae5996",
+          "title": "Le mur des 12 testeurs de Google est le boss final du dev Android indé — et personne ne vous prévient",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "eaf01e7fd4f649767d0919e09f817bdf",
+          "title": "Building 15-Bone Rigged & Animated Low-Poly RPG Characters for Godot 4 & Unity 6 URP (Free MIT Starter Included)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "b272ea2da3d059d7cbdf99b0bee59029",
+          "title": "Every coin is a soldier: the CoinGecko data layer behind my Solana game",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-18T13:07:24.537307+00:00",
       "status": "found",
@@ -2374,126 +2438,6 @@
           "category_label": "อื่นๆ",
           "platform": "skills.sh",
           "score": 9.6
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-03T08:06:32.921Z",
-      "status": "found",
-      "new_count": 14,
-      "checked_count": 186,
-      "new_skills": [
-        {
-          "id": "97c7574276adc0e689df5a83609d1738",
-          "title": "ui-ux-pro-max",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 9.7
-        },
-        {
-          "id": "09a6cf515439c6a28dec387ff306690c",
-          "title": "banner-design",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 9
-        },
-        {
-          "id": "abb834c7ca856bc573caa87f48835921",
-          "title": "systematic-debugging",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.5
-        },
-        {
-          "id": "5f6d229816bb0bea96cf064760f7bc63",
-          "title": "writing-plans",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.4
-        },
-        {
-          "id": "0009aa4fa923ab6596d944c32f32484c",
-          "title": "test-driven-development",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.3
-        },
-        {
-          "id": "7a4596da75578dd79798b831c92a0e3d",
-          "title": "using-superpowers",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.3
-        },
-        {
-          "id": "8747b98d914cfb6c3530ab5288f1c81f",
-          "title": "executing-plans",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "bccfff42ab8f9a1075f8e2de24aae449",
-          "title": "subagent-driven-development",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "988d861aa0a5d7ef12c5fb5eac173c72",
-          "title": "requesting-code-review",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.1
-        },
-        {
-          "id": "969f824a6215be419ec939ac7e361ea1",
-          "title": "verification-before-completion",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9.3
-        },
-        {
-          "id": "8ecc7c14a54e9b86a2e8eb664e7c2081",
-          "title": "flutter-apply-architecture-best-practices",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 9.1
-        },
-        {
-          "id": "18bd7ba967433494e98e6cb725a6ddd0",
-          "title": "flutter-build-responsive-layout",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 9
-        },
-        {
-          "id": "d37c15cd56b152b03beb98a393ee6261",
-          "title": "llm-council",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 9
-        },
-        {
-          "id": "07b27e91606f37c39936135ad283ad76",
-          "title": "supabase",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 9.2
         }
       ]
     }
