@@ -1,8 +1,40 @@
 {
-  "last_run_at": "2026-12-18T05:41:08.410179+00:00",
-  "next_run_at": "2026-12-18T07:41:08.410179+00:00",
+  "last_run_at": "2026-12-18T13:07:24.537307+00:00",
+  "next_run_at": "2026-12-18T15:07:24.537307+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-18T13:07:24.537307+00:00",
+      "status": "found",
+      "new_count": 3,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "a3942d1fb4558c15c1c8ef986979f0c7",
+          "title": "ui-styling",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 7.5
+        },
+        {
+          "id": "93896fbd276a6993099b713c23f1f03a",
+          "title": "My AI assistant can't spoil the surprise party, because nobody tells it there is one",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "2d6139a6a9f476309439f47cfd7f56d3",
+          "title": "A semantic cache hit is not a permission check",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        }
+      ]
+    },
     {
       "run_at": "2026-12-18T05:41:08.410179+00:00",
       "status": "found",
@@ -2464,13 +2496,6 @@
           "score": 9.2
         }
       ]
-    },
-    {
-      "run_at": "2026-12-03T07:02:10.691946+00:00",
-      "status": "no_new",
-      "new_count": 0,
-      "checked_count": 123,
-      "new_skills": []
     }
   ]
 }
