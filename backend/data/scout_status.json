@@ -1,8 +1,24 @@
 {
-  "last_run_at": "2026-12-18T22:14:48.790206+00:00",
-  "next_run_at": "2026-12-19T00:14:48.790206+00:00",
+  "last_run_at": "2026-12-19T01:27:56.656807+00:00",
+  "next_run_at": "2026-12-19T03:27:56.656807+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-19T01:27:56.656807+00:00",
+      "status": "found",
+      "new_count": 1,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "5cf2ce02ee329b6cb334cf990e121548",
+          "title": "My Typecheck Got 10x Faster. My Typed Lint Stopped Working.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-18T22:14:48.790206+00:00",
       "status": "found",
@@ -2318,22 +2334,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7.0
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-03T13:10:19.785018+00:00",
-      "status": "found",
-      "new_count": 1,
-      "checked_count": 315,
-      "new_skills": [
-        {
-          "id": "b823931c244c05877b6b74dad6430108",
-          "title": "awesome-claude-video-skills",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "GitHub",
-          "score": 8.5
         }
       ]
     }
