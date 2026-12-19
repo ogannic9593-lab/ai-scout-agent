@@ -1,8 +1,104 @@
 {
-  "last_run_at": "2026-12-19T08:13:51.816990+00:00",
-  "next_run_at": "2026-12-19T10:13:51.816990+00:00",
+  "last_run_at": "2026-12-19T14:25:32.569236+00:00",
+  "next_run_at": "2026-12-19T16:25:32.569236+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-19T14:25:32.569236+00:00",
+      "status": "found",
+      "new_count": 11,
+      "checked_count": 312,
+      "new_skills": [
+        {
+          "id": "f97392ef4896c3d1c5694fc2fcd8a81b",
+          "title": "remotion-interactivity",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "f176a6528b03d7d672635bcdbd42a5f5",
+          "title": "remotion-docs",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "0ae7d8472a0f89efbe8c56e33eba1255",
+          "title": "remotion-saas",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "38d445f982a5fd27a7ef5f6d2f2e59fa",
+          "title": "glassmorphism-tailwind",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "524fb18b28cde72a36c77a116995e5a7",
+          "title": "drizzle-supabase-postgres",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "17ea5b9bf9669fd2acee90c19ffef40e",
+          "title": "mongodb",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "cb3eddfe11b539d180163d1339e27de6",
+          "title": "last30days-skill",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "GitHub",
+          "score": 8.7
+        },
+        {
+          "id": "922dfa54f0f0c24b7effe3bb7a02f07d",
+          "title": "When You Forget What You Coded Yesterday (A Small Chat Between Me and Claude)",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "17b0fa9da622c01958b925ddee678511",
+          "title": "Prompt injection: I hid a command in a web page. My coding agent read it.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "495e93111c340b423ffa20d02e38f81e",
+          "title": "1,000 Identical Records and My HashSet Kept Every One",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "1663ba7bf148ac09e899fb595a760b7e",
+          "title": "I rolled my search test harness back to November. 82 of 83 assertions stayed green.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        }
+      ]
+    },
     {
       "run_at": "2026-12-19T08:13:51.816990+00:00",
       "status": "found",
@@ -2278,46 +2374,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7.0
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-04T02:10:07.895795+00:00",
-      "status": "found",
-      "new_count": 4,
-      "checked_count": 316,
-      "new_skills": [
-        {
-          "id": "89ef619050e07baacf8d046bd9c5c721",
-          "title": "Netcode for a browser Worms-like: seed, inputs and one player pacing the turn",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "da8cc69537c3c6c4b3951799c426b45f",
-          "title": "How the bot in my browser Worms-like picks a shot: fork the match, score, repeat",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
-        },
-        {
-          "id": "3fec03081de2e25e4a81681f6080f603",
-          "title": "How I Built a Tank Bot for battle.training: Fixed-Point Math, BFS Flow Fields, and 100 Ranked Sets",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
-        },
-        {
-          "id": "6777e2a2844366e8531af4bce31ed081",
-          "title": "Modeling Unfolded Cube Nets and Standard Die Adjacency in Pure JavaScript",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
         }
       ]
     }
