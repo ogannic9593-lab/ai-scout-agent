@@ -1,8 +1,136 @@
 {
-  "last_run_at": "2026-12-19T19:11:44.058233+00:00",
-  "next_run_at": "2026-12-19T21:11:44.058233+00:00",
+  "last_run_at": "2026-12-19T22:24:10.712235+00:00",
+  "next_run_at": "2026-12-20T00:24:10.712235+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-19T22:24:10.712235+00:00",
+      "status": "found",
+      "new_count": 25,
+      "checked_count": 312,
+      "new_skills": [
+        {
+          "id": "d0c37aed0333c84cd9abaf51669002fa",
+          "title": "ui-ux-pro-max",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "55ab57d4752a90deda5e0c3d9078bf09",
+          "title": "tailwind-css",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "109ef3202bc8b52cda8cc23191a0733a",
+          "title": "tailwind-v4-theme",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "c5bc03b6555c58e5ef6fa0cc77b04f2b",
+          "title": "tailwind-shadcn-design-system",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "d36aecc580826787c6cb8dd36ac8eb1c",
+          "title": "tailwind-responsive-grid",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "27c5aa27205111e1434c2ecf662018cc",
+          "title": "tailwind-flexbox-patterns",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "9ca6fad8c3dec8911e0bb54a0e76897b",
+          "title": "supabase-rls",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "ef9873b5adf80f4efae19db71d6f7cd9",
+          "title": "supabase-rls-rbac-roles",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "e3abacd95aba55741caf53243774f624",
+          "title": "supabase-rls-performance",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "bcf67a09e31ca2ae6931b4196ceafb3c",
+          "title": "supabase-rls-multi-tenant",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "5d63dd50e97cca5a4babda83684302c8",
+          "title": "supabase-edge-functions",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "f3a234d39d24e761edd17582d358a51c",
+          "title": "supabase-auth-nextjs",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "3b72ac2ba93436284785a151d2fd4d2c",
+          "title": "threejs-blender-export",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "2d8a74b2724353b9aecbe7362617e804",
+          "title": "threejs",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "2e8c258b452598ba465542e776b7603a",
+          "title": "threejs-instanced-mesh",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "skills.sh",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-19T19:11:44.058233+00:00",
       "status": "found",
@@ -2481,13 +2609,6 @@
           "score": 8.5
         }
       ]
-    },
-    {
-      "run_at": "2026-12-04T04:13:44.796782+00:00",
-      "status": "no_new",
-      "new_count": 0,
-      "checked_count": 316,
-      "new_skills": []
     }
   ]
 }
