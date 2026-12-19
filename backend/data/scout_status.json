@@ -1,8 +1,136 @@
 {
-  "last_run_at": "2026-12-19T14:25:32.569236+00:00",
-  "next_run_at": "2026-12-19T16:25:32.569236+00:00",
+  "last_run_at": "2026-12-19T19:11:44.058233+00:00",
+  "next_run_at": "2026-12-19T21:11:44.058233+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-19T19:11:44.058233+00:00",
+      "status": "found",
+      "new_count": 18,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "064c658a2ef80e43377f7bfdaa5d5f25",
+          "title": "ui-taste",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "48559e52d5b57b1be4bdf32143270371",
+          "title": "ai-video-generation",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "4b58c49e78c782f052dede6ea75078fc",
+          "title": "ai-image-generation",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "892659264c8f80a0733a1d821f7d2ec1",
+          "title": "ai-avatar-video",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "d2f6b3518654be21e41608e945466572",
+          "title": "remotion-render",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 9.0
+        },
+        {
+          "id": "c194aee754d43bf5e829a55a2d78fff5",
+          "title": "remotion-create",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "a4ed5083558ee0aaab59d16c70cc3271",
+          "title": "remotion-captions",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "1117be8dbfdd2698f90ba8fe7e50cf3b",
+          "title": "remotion-markup",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "bfb99dadf2a5e971e04d9427905a7a5e",
+          "title": "clsx-tailwind-merge",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "dc10896b72c2406c542c46011db491e4",
+          "title": "bento-grid-tailwind",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "e8024379dd5152898d1fe70785e26577",
+          "title": "cursor-tailwind-rules",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "465002a69048a8f5a3df99489b13fcd8",
+          "title": "cursor-supabase-rules",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "34d422682403b883493d294f0364c3c2",
+          "title": "blender-core",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "b9013f1f7a4cc7fb2554b03e581e6fa3",
+          "title": "Why your coding agent rebuilt your Button",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "8f499f67b4070b3c6d3de14798d24a3f",
+          "title": "Red light, green light but it's a statue heist :)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-19T14:25:32.569236+00:00",
       "status": "found",
@@ -2360,22 +2488,6 @@
       "new_count": 0,
       "checked_count": 316,
       "new_skills": []
-    },
-    {
-      "run_at": "2026-12-04T03:41:36.708494+00:00",
-      "status": "found",
-      "new_count": 1,
-      "checked_count": 316,
-      "new_skills": [
-        {
-          "id": "af288853911b5c95b96436650491a75a",
-          "title": "I Shipped a Production E-commerce Store Between Two Coffees — Here's the Whole Stack",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
-        }
-      ]
     }
   ]
 }
