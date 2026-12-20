@@ -1,8 +1,96 @@
 {
-  "last_run_at": "2026-12-19T22:24:10.712235+00:00",
-  "next_run_at": "2026-12-20T00:24:10.712235+00:00",
+  "last_run_at": "2026-12-20T02:03:18.497650+00:00",
+  "next_run_at": "2026-12-20T04:03:18.497650+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-20T02:03:18.497650+00:00",
+      "status": "found",
+      "new_count": 10,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "3f7f72818f7525f15adba7f9893163e8",
+          "title": "ai-image-generation",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "45260a06f981024f0f7c032a9d1fb9bb",
+          "title": "twitter-automation",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 7.5
+        },
+        {
+          "id": "3faa10a5d19ca91ab6068bd948ce2b89",
+          "title": "ask-sonner",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "a373c6160a5ef09cb0e4bdf93c181066",
+          "title": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "3e0bf8fbff04a519fedf00c4602e674b",
+          "title": "To Ship or Not to Ship... Not Quite",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "68602ea9a9563b81ccc1c29807de5bb4",
+          "title": "Typing Errors Are a Data Problem: What Building a Nepali Typing Tutor Taught Me",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "f49299b36daeeaf5f26caf9dd7a76bcd",
+          "title": "Which Solana DEX Pool Actually Moves the Price?",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "3bf25689cc8dabdbd8e3e2d324c90707",
+          "title": "I open-sourced Project I.G.I. Reversed: recovering a 2000 PC game into readable C11",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "c1bb645dc4f93836c6440a4aa915e069",
+          "title": "How we made story characters remember what you did (and the 300-character bug that broke it)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "5eb342c8bec17823d51312aa749c2075",
+          "title": "Breath Dragon: I turned every Presage signal into a game control (blink = fireball, breath = flight, face = form)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-19T22:24:10.712235+00:00",
       "status": "found",
@@ -2575,38 +2663,6 @@
           "category_label": "ทำเกม",
           "platform": "Web / Dev.to",
           "score": 8.7
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-04T09:39:24.410196+00:00",
-      "status": "found",
-      "new_count": 3,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "e87cb4ba78a71c2a75747714ef9e0708",
-          "title": "Make Claude Code Lean: Spend Less, Move Faster, Get More Done",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "b8b9614902ad2f7d311a94db7b7a45b1",
-          "title": "Try baymutt! An agent-native, zero-knowledge secret store.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "827f69c2a2163c805a48c1db697b180a",
-          "title": "I built a Windows app that audits any website with 100+ checks (and scored my own site 84/100)",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
         }
       ]
     }
