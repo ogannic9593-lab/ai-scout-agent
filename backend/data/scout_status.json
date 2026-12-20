@@ -1,8 +1,40 @@
 {
-  "last_run_at": "2026-12-20T19:27:34.970396+00:00",
-  "next_run_at": "2026-12-20T21:27:34.970396+00:00",
+  "last_run_at": "2026-12-20T23:44:16.086960+00:00",
+  "next_run_at": "2026-12-21T01:44:16.086960+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-20T23:44:16.086960+00:00",
+      "status": "found",
+      "new_count": 3,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "e5bea27fb679f374d7e88723e33b2a56",
+          "title": "Pretext.js on 10 to 10,000 paragraphs: where it beats DOM, and where Canvas still wins",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "05239cf8f66aef852682fab4c5dbe9ba",
+          "title": "Unlocking a paid page after Stripe checkout with no database, no webhooks and no accounts",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "303bf83122d5d397770c2f63e13c660c",
+          "title": "4 Client-Side Image & WebGL Bugs Converting Photos into OpenGL/DirectX Normal Maps",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        }
+      ]
+    },
     {
       "run_at": "2026-12-20T19:27:34.970396+00:00",
       "status": "found",
@@ -2655,38 +2687,6 @@
           "category_label": "AI & Automation",
           "platform": "Web / Dev.to",
           "score": 8.7
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-05T13:33:37.919460+00:00",
-      "status": "found",
-      "new_count": 3,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "b34609cb000c1b0312d26da27232d2f7",
-          "title": "I let my coding agents decide without me, and judged them afterwards",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "96650856c17f88c21e32e72ad6939193",
-          "title": "Gemini 3.8 vs. Gemini 4 Hydrogen in Antigravity 2.0: Was the Replacement Worth It?",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "3bed73857de55e2ec940f2a901412b18",
-          "title": "Tailwind CSS 4 theme tokens in Next.js 16: oklch, @theme inline, and 4 traps that build without errors",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
         }
       ]
     }
