@@ -1,8 +1,112 @@
 {
-  "last_run_at": "2026-12-20T23:44:16.086960+00:00",
-  "next_run_at": "2026-12-21T01:44:16.086960+00:00",
+  "last_run_at": "2026-12-21T05:58:05.557338+00:00",
+  "next_run_at": "2026-12-21T07:58:05.557338+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-21T05:58:05.557338+00:00",
+      "status": "found",
+      "new_count": 12,
+      "checked_count": 318,
+      "new_skills": [
+        {
+          "id": "daf5c4d9fc0ef2cc374f79a949e94467",
+          "title": "tailwind-typography-prose",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "708081039465db0ab115b7deea721e4f",
+          "title": "threejs-orbit-controls",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "75c1748758a13119315e93085079b961",
+          "title": "threejs-camera-animations",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "80c1e027b0fea4a8c1b51ceb1073c9ec",
+          "title": "A fake December inbox hid $1,116.98 in money-back deadlines. A plain AI agent missed $349 of it, 10 times out of 10.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "995e59cfd0468b0fcbce822e1ef86d64",
+          "title": "A fake coding test got into 1Password. Here's how I open a stranger's repo now.",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "e261473a3d0a094451ac310d1e1ff79d",
+          "title": "AI Avatar v32 (Anki Flashcards, Voxel Avatar, Image Generation, Avatar Run)🤩",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "971b8d80b64defa969464e54d71ba352",
+          "title": "Five security bugs my self-review found that your app probably has too",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "4806319700e9a5ac5a0de64113d03715",
+          "title": "This reduce() Took 7 Seconds: The JavaScript Spread Operator Trap",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "685a48fc2f593a4575ff5fa75f2a83b8",
+          "title": "Your Browser Gamepad Polling Test Is Probably Measuring Your Monitor",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "4cc9cf546ae12c2084d6b3307024f984",
+          "title": "Graphic Raycaster and Raycast Target in Unity uGUI: Hidden CPU Overhead and Clean Hit-Testing Architecture",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "52f0cfc4928be649412de48684b8270e",
+          "title": "How we made a 3D multiplayer browser game run on low-end phones",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "c63b7356a5f6b1d32bef7b9abcd52d2b",
+          "title": "Seven prompts, twenty seconds: how a daily game gets everyone onto the same board without a backend",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        }
+      ]
+    },
     {
       "run_at": "2026-12-20T23:44:16.086960+00:00",
       "status": "found",
@@ -2631,62 +2735,6 @@
           "category_label": "AI & Automation",
           "platform": "Web / Dev.to",
           "score": 8.5
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-05T21:57:39.396416+00:00",
-      "status": "found",
-      "new_count": 6,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "e534ca13e5c4d2854ecce3372dea2967",
-          "title": "I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "884fb492061d86124b9e6a7a3445f97b",
-          "title": "Keep Concurrent AI Requests Separate in NestJS with AsyncLocalStorage",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "a72706e06ec14c9e75cf0258fe89b2fc",
-          "title": "Monuments of India, Part 5: 24 Courts and Colleges, an Anatomy View and Camera Angles for Every Monument",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "1fa000c77ebc21732a309560c8d9e013",
-          "title": "Frontend observability for an SDK that runs on other people's pages",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.2
-        },
-        {
-          "id": "e111644066c20c8baa91680228df55f2",
-          "title": "Designing an embeddable SDK when every customer runs a different version mix",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "9ca62c4a8ff5e475dbd6d8ece8596999",
-          "title": "Running only the Jest specs a commit can affect",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
         }
       ]
     }
