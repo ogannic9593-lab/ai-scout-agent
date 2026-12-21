@@ -1,8 +1,128 @@
 {
-  "last_run_at": "2026-12-21T15:53:43.911672+00:00",
-  "next_run_at": "2026-12-21T17:53:43.911672+00:00",
+  "last_run_at": "2026-12-21T23:10:17.617020+00:00",
+  "next_run_at": "2026-12-22T01:10:17.617020+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-21T23:10:17.617020+00:00",
+      "status": "found",
+      "new_count": 14,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "a26ac604002cdb939ef06e2dcf2c13e4",
+          "title": "ui-ux-pro-max",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "4d0671de0ec0ec11b63a0fa60dd6be65",
+          "title": "shadcn-ui",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "1b4a0f93d25df068ed36603e91ed0b3c",
+          "title": "unocss",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "cb8eb6d54779277c46d9ddeb698544cd",
+          "title": "expo-examples",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "ff11174e94a246b393a3ab3c19bc7017",
+          "title": "context7-mcp",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 9.5
+        },
+        {
+          "id": "082e3f8bf47bbe97f0ab75b0a15d12a5",
+          "title": "postgres-patterns",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "fbeb275ed5a5090f2dacd776c897d0c4",
+          "title": "data-scraper-agent",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "944e13cb7d9257f114859877509f0573",
+          "title": "My phone felt the microwave running. My agent read the numbers and said it didn't know.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "e5e29c01326804ea2e3541f59acda6b9",
+          "title": "The Third Cup: My Build Passed, My First Video Didn't",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "51a03be6b04d54c9c3babf2325b86291",
+          "title": "Giving a WKWebView no route to the internet in a sandboxed Mac app",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "b459eee66e4008db44f6f365b6662751",
+          "title": "How to Add a Background Worker to an Existing Go net/http API",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "0dafa3543002b47877cce6d0364be674",
+          "title": "Hu-Tu-Tu: kabaddi on one real breath, and my webcam is the umpire",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "05f1eae0bfa251e83c4fbc00a0222bcb",
+          "title": "Why I’d Race a Falling Token: Building Gecko Dash with CoinGecko and Solana",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "955bb868cfc1ed31a601fea2c04b604f",
+          "title": "Par by breadth-first search: why a daily pouring puzzle throws away 13 deals for every one it keeps",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        }
+      ]
+    },
     {
       "run_at": "2026-12-21T15:53:43.911672+00:00",
       "status": "found",
@@ -2767,46 +2887,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7.0
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-06T12:22:29.877181+00:00",
-      "status": "found",
-      "new_count": 4,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "b92190bc686e88862c7afe43371b4824",
-          "title": "How I keep AI coding agents reviewable on an open-source library",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "da322e9b99e2adc152067320c7a3f4f5",
-          "title": "How to Pet Cats? Building Sub-2ms Optimistic Petting & a Zero-DB Leaderboard in React",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "dd5c58aa86d36a82d5b49d452757c8a8",
-          "title": "Next.js 16 `unstable_rootParams` in 2026: Accessing Layout Params Deep in the Tree Without Prop Drilling",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 9.0
-        },
-        {
-          "id": "e684c2621c18d7b6a3bfcceec059a4e6",
-          "title": "Measuring Real Audio Output Latency in the Browser with Web Audio getOutputTimestamp() and Loopback Correlation",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
         }
       ]
     }
