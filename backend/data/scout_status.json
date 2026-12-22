@@ -1,8 +1,96 @@
 {
-  "last_run_at": "2026-12-22T03:59:53.707749+00:00",
-  "next_run_at": "2026-12-22T05:59:53.707749+00:00",
+  "last_run_at": "2026-12-22T11:53:01.691752+00:00",
+  "next_run_at": "2026-12-22T13:53:01.691752+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-22T11:53:01.691752+00:00",
+      "status": "found",
+      "new_count": 10,
+      "checked_count": 311,
+      "new_skills": [
+        {
+          "id": "c390df30b88492e75e473a24b3779f4e",
+          "title": "ui-ux-pro-max",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "4c2aad74d83c036f88f318ff9171c2b0",
+          "title": "ui",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "061bac79efe3c374445c86fac6b05973",
+          "title": "drizzle-supabase-postgres",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "1277d1d2397b613ea7984f5776e31bfe",
+          "title": "cursor-supabase-rules",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "d68d0d0a4f5bfe0eb1b939b6d38e0585",
+          "title": "ai-video-performance",
+          "category": "media",
+          "category_label": "ตัดต่อ/สื่อ",
+          "platform": "skills.sh",
+          "score": 7.8
+        },
+        {
+          "id": "ec2b4ae509bc2fbce2ba13b3faead5af",
+          "title": "blender",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "3e0972137200d4049d21d1cb739357bd",
+          "title": "How Much AI Does a Toaster Actually Need?",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 6.5
+        },
+        {
+          "id": "306eed3a69721ee6525b471a576a50aa",
+          "title": "Does Software Architecture Still Matter When AI Writes All the Code",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "b23a6f40d0d6be991014025501f28d7e",
+          "title": "From a Figma URL to a custom WordPress theme with Claude Code or Codex\"",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "ad565e357833511f6ba6caaf335a4874",
+          "title": "AI Coding Tip 046 - Translate the AI's Alien Language",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        }
+      ]
+    },
     {
       "run_at": "2026-12-22T03:59:53.707749+00:00",
       "status": "found",
@@ -2831,54 +2919,6 @@
           "category_label": "ทำเกม",
           "platform": "Web / Dev.to",
           "score": 8.5
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-07T02:43:48.942945+00:00",
-      "status": "found",
-      "new_count": 5,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "5015eb6586cc0142dac670e55d20c9f2",
-          "title": "Steer Your Coding Agents, Don't Babysit Them",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "fefd9a0b00516c5ef0ba6e483359e8e4",
-          "title": "Assume the Injection Succeeds: Two Doors Out of Your Agent",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "db9bbdbc1f9f3761e43ed58150920e24",
-          "title": "How I made saved YouTube videos searchable by what was said",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "a4019403ed66a304b78155966909acc5",
-          "title": "How Static Astro + llms.txt + IndexNow Drove 21% of Our Week-1 Human Traffic from ChatGPT Search",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "0b3a9f6fc42fa8a6886e99b25fc4cd57",
-          "title": "I Picked Firestore for One SaaS and Supabase for the Other. I Use Neither as a BaaS.",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.8
         }
       ]
     }
