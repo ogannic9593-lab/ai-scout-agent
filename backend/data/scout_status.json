@@ -1,8 +1,88 @@
 {
-  "last_run_at": "2026-12-21T23:10:17.617020+00:00",
-  "next_run_at": "2026-12-22T01:10:17.617020+00:00",
+  "last_run_at": "2026-12-22T03:59:53.707749+00:00",
+  "next_run_at": "2026-12-22T05:59:53.707749+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-22T03:59:53.707749+00:00",
+      "status": "found",
+      "new_count": 9,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "a08262722002f5fd3450f2dbfa6fb103",
+          "title": "supabase-refactoring",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 7.8
+        },
+        {
+          "id": "74bd87de67cce7b0e03f84f97b79cf92",
+          "title": "My Agent Ran for 3 Hours, Opened 12 Loops, and the Summary Forgot the Commit Hash",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "c70163e61eeb54e9d75f039c4bb5adb6",
+          "title": "6 HTTP Security Headers Your Production Site Is Probably Missing (And How to Audit Them Locally)",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "724cbd0bab77c09080aef385078733e5",
+          "title": "My Own App Got My IP Blocked by My Own Firewall",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "9465a99488fe9564a858e7b78a64de67",
+          "title": "Email Verification APIs Compared (2026): Why '99% Accuracy' Claims Mislead — and How to Benchmark Catch-All, Unknown Billing & Latency Yourself",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "beb41bd425eb604852089045e1693ad6",
+          "title": "LLMs Are the Ultimate Abstraction—and the Leakiest",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "32d562290bb8a805c2fc0020eadf97a0",
+          "title": "Building a Zero-Flash Daily Browser Game with FNV-1a + Mulberry32 UTC Seeding and Pre-Hydration SSG",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "83717d114d67ceb6ff1a6f952b84e357",
+          "title": "An idle RPG fight that runs itself, except for one moment",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "53fafcd52085007cf205019c76c6ceff",
+          "title": "I Built a Single-File HTML5 2D Sprite Juice Animator + Auto Normal-Map Lighting Studio (Zero CDNs, Scratch GIF89a Encoder)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-21T23:10:17.617020+00:00",
       "status": "found",
@@ -2799,94 +2879,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7.8
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-06T20:49:58.835791+00:00",
-      "status": "found",
-      "new_count": 10,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "526294e1ef37dcea41197a9e2592a9dd",
-          "title": "Should AI Argue Small Claims Cases? 16 AI Agents Wanted Receipts.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "ae76388aad560b58f879edc160cee960",
-          "title": "Post-quantum cryptography: what Anthropic and OpenAI said",
-          "category": "other",
-          "category_label": "อื่นๆ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "706592b67a2e86ea9b7440fd8ab2df68",
-          "title": "Stop Chasing Better AI Models. Start Engineering Better AI Workflows.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "87aae6b906fb7196e430ec326844b291",
-          "title": "browser() — A React API for Browser-Only UI 🎉",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "1522a580b33195490a6f8c147bcf6b39",
-          "title": "The 429 that waiting doesn't fix",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "eaaa794f992628615b133abdc69df8f6",
-          "title": "useRouteContext — A New Option in TanStack Router 🎉",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "6538bc9d9aefa4b6771fdf062bbf9ca4",
-          "title": "I built a 40-second Reddit drifting game where the comments section sabotages today’s road 🏁",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "ccc6631a03ec3516e473e1a4979cb954",
-          "title": "I built a game engine inside Unity that is 4x faster than a hand-written job + mesh",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "88c04cbea6d1202e96079985cb55a86e",
-          "title": "Building 4 Zero-Dependency JavaScript Puzzle Engines (Sudoku, 2048, Daily Word & Spades)",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "c7da5a0c602b63c4ff2afae44d0b0032",
-          "title": "Cultivation game devlog: saying what comes next",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
         }
       ]
     }
