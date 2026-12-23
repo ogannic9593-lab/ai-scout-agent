@@ -1,8 +1,80 @@
 {
-  "last_run_at": "2026-12-23T15:53:56.351071+00:00",
-  "next_run_at": "2026-12-23T17:53:56.351071+00:00",
+  "last_run_at": "2026-12-23T21:25:32.668544+00:00",
+  "next_run_at": "2026-12-23T23:25:32.668544+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-23T21:25:32.668544+00:00",
+      "status": "found",
+      "new_count": 8,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "acb1381e39be015316f23451b6e7a40a",
+          "title": "supabase",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "1706ad6e7489612c358371f2be600547",
+          "title": "I Asked My C# Agent How Many Customers Live in Dubai. It Tried to Send 67,000 Tokens.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "faaf2ea27c7452a830f123e7f6fd2edf",
+          "title": "is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One Month?!",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "7079cd118fa71bb7454bf32f0c6efafd",
+          "title": "Show DEV: Forxé Cozy Cabin (PART 5) — Full-Page `/gift` Snowglobe & Christmas Card Studio 🎄🎁",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "4d68b2aeab6c619392f29b2d5c798f56",
+          "title": "Why Rolling Summaries Kill AI Stories — And How a Deterministic Canon Graph Fixes Memory Compression",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "9a4306529388ae0bceee68c3c010ca1f",
+          "title": "Building a Sub-2ms Unique-Solution Number Sums Generator & Solver in Pure TypeScript (Zero Backend)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "a31813509ec22660a3be1e6ab6294759",
+          "title": "Why Wet Cloth Stops Drying at 45/255 in a 90 Hz WebGL2 Simulation",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "29ef41abe5e7072d02f2ae294499a85e",
+          "title": "Why Standard Anagram Solver Algorithms Fail in Real Projects",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-23T15:53:56.351071+00:00",
       "status": "found",
@@ -2823,94 +2895,6 @@
           "category_label": "ทำเกม",
           "platform": "Web / Dev.to",
           "score": 8.2
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-09T15:10:02.727449+00:00",
-      "status": "found",
-      "new_count": 10,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "80d0acbb383b0af8a854a2ff8e52146d",
-          "title": "What's the One Thing You Never Let AI Touch in Your Codebase?",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "0f16519f2ddd2d43c30a88a462f23d52",
-          "title": "Join the Presage SmartSpectra SDK Challenge: Round Two! $3,000 in Prizes Across 10 Winners",
-          "category": "other",
-          "category_label": "อื่นๆ",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "5d72045a11f334964311df0e58159623",
-          "title": "What Actually Determines AI Agent Runtime",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.3
-        },
-        {
-          "id": "afd31df4ccd8ac3f50d47880fda4657c",
-          "title": "Write Human Feedback to an MLflow Trace from TypeScript and Read It Back",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "a976c32ef3935c2738d10f8c94a05bd4",
-          "title": "What do you do when you open code you wrote six months ago and don't recognize it?",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "33791820e1a280e22594d28c6f0fdce2",
-          "title": "I blamed my ISP for a slow site. 40% of my Cloudflare cache misses were stalling.",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "0a656dbbe21d31a3d7d74801c2a58aa0",
-          "title": "Godot 4 spell effects tutorial: a 2D fireball projectile, hit effects that play once, and a pool for AnimatedSprite2D",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "4a813f0e9a8314ca50d58054c4d7be5f",
-          "title": "Godot 4 audio bus tutorial: a hull loop under the floor and a sonar ping that stays on top",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "9fe243a4eb1a002ef7a97273b2f4dcec",
-          "title": "Your Brain Runs Netcode: Prediction, Interpolation and the 100 ms You Never Notice",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "01640c9baedbc1a220c88fdb20f93600",
-          "title": "Twelve testers, fourteen days, and a six-day silence",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
         }
       ]
     }
