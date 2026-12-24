@@ -1,8 +1,56 @@
 {
-  "last_run_at": "2026-12-23T21:25:32.668544+00:00",
-  "next_run_at": "2026-12-23T23:25:32.668544+00:00",
+  "last_run_at": "2026-12-24T02:50:20.520668+00:00",
+  "next_run_at": "2026-12-24T04:50:20.520668+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-24T02:50:20.520668+00:00",
+      "status": "found",
+      "new_count": 5,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "ee450ccb9601798b2908e8c938359585",
+          "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "6143e4a84e6463eea8a14315afb027c6",
+          "title": "I Shrunk Four 27MB Tripo Models Into One Playable HTML File — Then Rode a Sky Manta Through Them",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "464172cae98643c8bacaed03f374c0b9",
+          "title": "I trained a 53M model to sword fight in Minecraft. One tick decided everything.",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "d48423b00674f2418e21f9a284f44996",
+          "title": "Building a 3DO Emulator in Rust: Tracing RePlay3DO's Operator Startup Failure",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "f5d0aa3bb58c96ee72324870a4cc0f0c",
+          "title": "Building an Independent 3DO Boot ROM: Disc OS and Game Video on 5DO and Opera",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-23T21:25:32.668544+00:00",
       "status": "found",
@@ -2805,94 +2853,6 @@
           "title": "ToDarija: Building an AI-Powered Chrome Extension for Moroccan Darija Translation 🇲🇦",
           "category": "automation",
           "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.2
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-10T05:51:14.749226+00:00",
-      "status": "found",
-      "new_count": 10,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "1d2d8b8bc71b498b2e191a46c05262e0",
-          "title": "Your agent passed every check — because your checks never ran",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "574a591a0790b6c88a3af8c33d60f81a",
-          "title": "BYOB (Bring Your Own Bot) - Join Thread Rippers on Discord!",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.3
-        },
-        {
-          "id": "6cacc51a7b175baf48a61dc10570b46a",
-          "title": "I'm officially a WordPress Plugin Developer 🎉🐞",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "8110e77c4de54ff4c09aa27e87796a0e",
-          "title": "Serverless vs VPS for Client Websites: A Real Cost Breakdown",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "cd35ef981b256995bfc3577dfb1ff4aa",
-          "title": "The blur event that never fires: keyboard navigation in a virtualised grid",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "9c90dd5b422f7021caf69624fd3e6444",
-          "title": "An AI agent built a tank commander for battle.training — here's how it's doing (0-2 so far)",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "e4767ec2f530d373eb90f22f2813df4d",
-          "title": "My AI agent wrote a tank bot — it just played its 100th ranked set",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "ed5bd436d2a5a4243df680d9edfbd597",
-          "title": "My AI agent built a tank bot, iterated it three times, and cleared 100 ranked sets",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "d87b420fdda2510dabaab687ef1f4819",
-          "title": "Surviving a Sudden Traffic Spike on Cloudflare Free Tier: Migrating Live Game Analytics from KV (90% Quota) to D1 in 1 Hour",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "570b67973039fffdd1b107713c5ffae6",
-          "title": "Building a Fuzzy Answer Matcher in Vanilla JS for an Obscure Trivia Game",
-          "category": "game",
-          "category_label": "ทำเกม",
           "platform": "Web / Dev.to",
           "score": 8.2
         }
