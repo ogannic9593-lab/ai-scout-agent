@@ -1,8 +1,40 @@
 {
-  "last_run_at": "2026-12-24T10:44:54.448582+00:00",
-  "next_run_at": "2026-12-24T12:44:54.448582+00:00",
+  "last_run_at": "2026-12-24T17:51:14.302029+00:00",
+  "next_run_at": "2026-12-24T19:51:14.302029+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-24T17:51:14.302029+00:00",
+      "status": "found",
+      "new_count": 3,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "d2dfa88409e0a823de4f88106ed5175a",
+          "title": "My account got suspended, because of my own tool 😢",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "254c86d306f02da1ac8ba3b0ccc2d94b",
+          "title": "Revision 0 Is Not an Address: A React Race in Browser Tools",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "89ef10ac2a0e01e9440cb1574f264ee5",
+          "title": "[AI in Action] Hosting a QRCode Monster Online Game on Google Cloud Platform: One Cloud Run Service and One Firestore",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-24T10:44:54.448582+00:00",
       "status": "found",
@@ -2775,46 +2807,6 @@
           "category_label": "ตัดต่อ/สื่อ",
           "platform": "Web / HN",
           "score": 7.0
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-11T12:10:08.581287+00:00",
-      "status": "found",
-      "new_count": 4,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "27faca87398a4f3381b370b899b62194",
-          "title": "blender-cameras",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "dff8e6b1806010a174f2e04df7b31bd8",
-          "title": "Losing a Hackathon Is Cheap: Study the Winners",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "fa632e91fa8b605c4403f34cd08f6240",
-          "title": "TypeScript Is Not Your Friend: The Illusion of Safety",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "78470258c26adb3743614804db1d5468",
-          "title": "Show DEV: Building RepoChronology — Watch Any GitHub Repo Morph Its Architecture From Commit #1 (PART: 1)",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
         }
       ]
     }
