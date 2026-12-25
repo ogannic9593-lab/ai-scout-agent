@@ -1,8 +1,96 @@
 {
-  "last_run_at": "2026-12-25T03:15:39.318369+00:00",
-  "next_run_at": "2026-12-25T05:15:39.318369+00:00",
+  "last_run_at": "2026-12-25T10:53:28.371949+00:00",
+  "next_run_at": "2026-12-25T12:53:28.371949+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-25T10:53:28.371949+00:00",
+      "status": "found",
+      "new_count": 10,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "289d3332fbee0fb6e4e65389a8e5aa89",
+          "title": "On-Device Semantic Retrieval with MediaPipe UniversalEmbedder and Gemma 4",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "5d7ed1a51f96b8b0ad30d5bb46d780fb",
+          "title": "We're Using StoreString on the Wire Here",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "8ebb3710b8bc5398b260ef5523ecbc07",
+          "title": "The Payment Webhook Arrived Twice. Did You Credit the User Twice?",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "eadcab60a8012dc2c78ac2fa02692aa9",
+          "title": "One Long String Can Pin Your CPU. Your Regex Wrote the Invitation 🪤",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "b6d369e924d575bcd8fca253bf400b6c",
+          "title": "Catching canonical, og:, and llms.txt Regressions in CI Without Puppeteer or Chrome",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "8f62e0ac7ac2c095ad679f37d1167078",
+          "title": "Exactly One Solution: Generating Queens-Style Logic Puzzles in the Browser",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "43bd232b7ecab2f5f55646d2f99458cd",
+          "title": "You can freeze your body. You can't freeze your heart.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "288de2cca54af05eb2d778fe29a21855",
+          "title": "My sprite checker's first catch was a bug I had already shipped",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "b2e63412eff84b4f1b8eb9a70d4adb35",
+          "title": "Why We Pruned Our Sitemap from 621 to 234 Pages to Protect an Open-Source Browser Game Directory",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "fd6c0c5e333aff42679b45a5af98d461",
+          "title": "How We Safely Self-Host 260+ Open-Source Twine, Ink, and Visual Novels in Browser Sandboxes",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-25T03:15:39.318369+00:00",
       "status": "found",
@@ -2559,118 +2647,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7.0
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-13T10:06:31.956620+00:00",
-      "status": "found",
-      "new_count": 13,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "ab8dbc7aa63c9f7f34e2701397deb831",
-          "title": "lark-markdown",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "f08fb39e0a471c276e28f567beb90246",
-          "title": "tailwind-design-system",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "1e291589fc4f1abee6dc9751951b95a6",
-          "title": "supabase-postgres-best-practices",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "1affd1e076ea94cacae9bc786b6b8623",
-          "title": "The Keynote Had Me at Hello",
-          "category": "other",
-          "category_label": "อื่นๆ",
-          "platform": "Web / Dev.to",
-          "score": 7.2
-        },
-        {
-          "id": "d6d3d247e6ca922d9f6f2f34e19c13a5",
-          "title": "I built a tool that reads Arabic freelance contracts, and the hard part was not the model",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "77601269429d3c0929009a3fcccaa6b1",
-          "title": "NeurIPS 2026: 10 Papers Worth Your Time (and What the Conference Was Really About)",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "370125f1f9f18b72aadbc0df4fc5a16f",
-          "title": "19 AI Agent Work Items Were Waiting for Me. Only 3 Needed Me.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "89d6bd6234ad3f031cdec90fbe335b48",
-          "title": "Accessibility engine benchmark: 7 engines against 209 W3C cases published",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "c7a1050595fce497ed48bd80856ccf52",
-          "title": "The Model Only Writes the Spec. A Title Field Still Tried to Run Code.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "3191faadb63edc8610f174f1eef7ec0c",
-          "title": "All my tests passed. Then QA found 51 problems.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "178b6b6daae71b3324b44ce899e1b92d",
-          "title": "Heartbeat Stealth: the guards don't hear your footsteps, they hear your heart",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "a06c27b50d31c78f8adaee41414b0c45",
-          "title": "How We Built a 60+ FPS 100% Local GPU 3D Face Filter & Virtual Camera for OBS (DirectML + D3D12)",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "8da39da10d71f9f833b58225c6347220",
-          "title": "How I Built a Multi-Format 3D VFX Workspace & Local AI Pipeline with Three.js and ComfyUI",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "Web / Dev.to",
-          "score": 8.7
         }
       ]
     }
