@@ -1,8 +1,32 @@
 {
-  "last_run_at": "2026-12-24T23:08:08.123360+00:00",
-  "next_run_at": "2026-12-25T01:08:08.123360+00:00",
+  "last_run_at": "2026-12-25T03:15:39.318369+00:00",
+  "next_run_at": "2026-12-25T05:15:39.318369+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-25T03:15:39.318369+00:00",
+      "status": "found",
+      "new_count": 2,
+      "checked_count": 302,
+      "new_skills": [
+        {
+          "id": "6d7eb678d887b96a034bad9a70f95a27",
+          "title": "I sent anonymous requests to seven guarded Django views. Six of them wrote to the database",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "4732814ec15694c5eaaa5931bd24c6ea",
+          "title": "Turning My Nieces' Favorite Magnetic Blocks into an iPad-Friendly 3D Web Game (Plain HTML, CSS & JS)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-24T23:08:08.123360+00:00",
       "status": "found",
@@ -2647,102 +2671,6 @@
           "category_label": "3D & Blender",
           "platform": "Web / Dev.to",
           "score": 8.7
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-12T22:32:40.651071+00:00",
-      "status": "found",
-      "new_count": 11,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "e0cccb1f848dd5c1a49b88af91a4f060",
-          "title": "My Guard Flagged 52 of 72 Honest Requests. It Didn't Know Who Was Asking",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "0a13b4623333bbb45d17b4a00da7febc",
-          "title": "Day 2 of sharing projects I've made: I put an interview guide teleprompter in my MacBook's notch, say hello to \"Peeka\" 🦋",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "Web / Dev.to",
-          "score": 8.2
-        },
-        {
-          "id": "6ec2714060f28c86b2d5fbd65b090f4e",
-          "title": "Apple's free on-device model as a Strands agent backend: CLI, Python and Rust",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.3
-        },
-        {
-          "id": "2400184ffa3f338990066455b5cc274b",
-          "title": "Your email validation is quietly letting fake signups through",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "3e3d9eb8286517552725cc6562e53a3f",
-          "title": "My Hindi search makes 4 TMDB calls to fix unreadable titles — then caches a half-failed result as complete",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.4
-        },
-        {
-          "id": "f4be1c0c68755531c4922c2a34470be3",
-          "title": "Paid means final: building a stablecoin checkout that waits for the chain",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "5162aca4e54f4ddc7ee01657c1abe939",
-          "title": "From 79,013 dictionary entries to 400 word wheels: building a daily nine-letter puzzle with no server",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.2
-        },
-        {
-          "id": "202511455c8c1a585e2460600e2695b1",
-          "title": "I trained a Splendor-style board game AI with PPO self-play. It learned to ignore nobles.",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "c1d25627423ce1522262b46f2063e640",
-          "title": "Zero-Halo Isometric Sprites & Y-Sorted Building Placement in Godot 4 (Python + GDScript)",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "042195b5a5b62dfb9e79d76a2459727d",
-          "title": "How I made 700+ connect-the-dots puzzles where every solution fills the whole board",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "ae0240d5466629261bb5aaaaaa8df700",
-          "title": "Generating Zero-Seam Procedural 2K PBR Game Materials in Python (BaseColor, Normal_GL/DX, Roughness & AO)",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
         }
       ]
     }
