@@ -1,8 +1,56 @@
 {
-  "last_run_at": "2026-12-25T10:53:28.371949+00:00",
-  "next_run_at": "2026-12-25T12:53:28.371949+00:00",
+  "last_run_at": "2026-12-25T17:53:28.668829+00:00",
+  "next_run_at": "2026-12-25T19:53:28.668829+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-25T17:53:28.668829+00:00",
+      "status": "found",
+      "new_count": 5,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "7b76974fa52b1cd998dd4962d6c8aae1",
+          "title": "It Looks Like a Game, But It's an Experiment: Interviewing My Playing Cards",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "943db199cc103e1ef8202e29ea1949c5",
+          "title": "How to Prevent Infinite Loops and Runaway Execution in Autonomous AI Agents",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "e7c9cc38837e7ea7bb9c7ec8ac2b2bda",
+          "title": "Your WebMCP Tool List Is Empty. Is It Too Early to Look?",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "1918853b3d5b3be32965878a0172b3d6",
+          "title": "What's Inside the Admin Panel of Crowdwide?",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "065aa555c6399765724a9bb1356eefae",
+          "title": "Why Cursor and Claude Code Keep Hallucinating Your UI (And How Oklab Clustering + DESIGN.md Fixes It)",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2026-12-25T10:53:28.371949+00:00",
       "status": "found",
@@ -2519,134 +2567,6 @@
           "category_label": "AI & Automation",
           "platform": "Web / HN",
           "score": 9.3
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-14T02:03:02.567115+00:00",
-      "status": "found",
-      "new_count": 19,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "317c98dd8ed59195c9e6c3a055655980",
-          "title": "ai-video-generation",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "58b2c6aad548703e77f3d0611c81ccff",
-          "title": "image-to-video",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "9836e22171e5b9b92e7c25396e5ba7dd",
-          "title": "ai-video-generation",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "6933c56dd916199168c9b5426f7354a7",
-          "title": "ai-avatar-video",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "c779d28e715004118328fa2e47f4c210",
-          "title": "ai-avatar-video",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "a26da1d21a7cca5dd0bef13f08027724",
-          "title": "ai-video-generation",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "69b74c0b2f9d247489ae073f5bb13319",
-          "title": "reverse-any-video",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "8ecc7c14a54e9b86a2e8eb664e7c2081",
-          "title": "flutter-apply-architecture-best-practices",
-          "category": "other",
-          "category_label": "อื่นๆ",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "18bd7ba967433494e98e6cb725a6ddd0",
-          "title": "flutter-build-responsive-layout",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "d37c15cd56b152b03beb98a393ee6261",
-          "title": "llm-council",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "07b27e91606f37c39936135ad283ad76",
-          "title": "supabase",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "d024cdc7d4b02341ec94ce6a7a47d6dd",
-          "title": "threejs-animation",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "c4ad781fe071ba8ce57b6baa0bbbcf01",
-          "title": "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "94994dbbb3110575a0f8c307a05bfd16",
-          "title": "OSS Potluck Party Winner Is... 🏆🐈",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "f9ebd3c85bbf81557671bc986ebdeae2",
-          "title": "693 MB to Match a Dozen Feature Flags",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
         }
       ]
     }
