@@ -1,8 +1,56 @@
 {
-  "last_run_at": "2026-12-26T16:55:20.711466+00:00",
-  "next_run_at": "2026-12-26T18:55:20.711466+00:00",
+  "last_run_at": "2026-12-26T20:59:58.669672+00:00",
+  "next_run_at": "2026-12-26T22:59:58.669672+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-26T20:59:58.669672+00:00",
+      "status": "found",
+      "new_count": 5,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "29b2d9440d74ec40181329a261fdf994",
+          "title": "When Do Multi-Agent Systems Suffer From Communication Overhead and Coordination Failure?",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "7a5f379dc8df47da497bba4912d47133",
+          "title": "GitHub deletes your traffic after 14 days, so I built an app that keeps it",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "904ea4543d070e06700cd4fd551c4b92",
+          "title": "A Retry Without Jitter Is a DDoS You Scheduled Yourself 🔁",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "ae81878b6d862a045d2a6bb3fe213ca7",
+          "title": "I built a railway that folds when you hold still",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "ab2acb5e277564f58973bf11478fea0b",
+          "title": "Why Multi-Variant Draughts Move Generation Is Trickier Than Chess: Maximum-Capture DFS, Mid-Jump Crowning & Orthogonal Turkish Dama",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        }
+      ]
+    },
     {
       "run_at": "2026-12-26T16:55:20.711466+00:00",
       "status": "found",
@@ -2373,62 +2421,6 @@
           "title": "What did you delete that made your project better?",
           "category": "automation",
           "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-17T00:25:10.022244+00:00",
-      "status": "found",
-      "new_count": 6,
-      "checked_count": 316,
-      "new_skills": [
-        {
-          "id": "b3deaf080a2e05829468b25a5fc43ef3",
-          "title": "No Flights Found, or Did One Search Source Never Answer?",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "bdea9a518eafcbd03e446ac8fcce4f3e",
-          "title": "Cutting Polygons in Half with Vanilla JS (No Pixel Counting, No Triangulation)",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "ea1d9d2837c76cc4cadfb3391c86a897",
-          "title": "Half a second to dodge: the timing math behind a tiny reflex game, tested with a bot",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "b5214a96bed37676a338fa6d6399dba8",
-          "title": "How to export every Steam review of a game to CSV (free API, plus a no-code option)",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "699baa7d61b28717615dc3acb2b5f720",
-          "title": "How to make a VR game on your phone without a PC (what actually works)",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.3
-        },
-        {
-          "id": "8bff0de9a7d55b58578360b69373eff4",
-          "title": "Rules instead of data: the science behind procedural buildings",
-          "category": "3d",
-          "category_label": "3D & Blender",
           "platform": "Web / Dev.to",
           "score": 8.5
         }
