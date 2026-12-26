@@ -1,8 +1,80 @@
 {
-  "last_run_at": "2026-12-26T10:25:07.534930+00:00",
-  "next_run_at": "2026-12-26T12:25:07.534930+00:00",
+  "last_run_at": "2026-12-26T16:55:20.711466+00:00",
+  "next_run_at": "2026-12-26T18:55:20.711466+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-26T16:55:20.711466+00:00",
+      "status": "found",
+      "new_count": 8,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "086a6faf00e587df07eed593a0ff9b17",
+          "title": "Did Google Delete a Post Because Of My Comment? That's Kinda Lame, Tho!",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "dfc367b5e6198c6c062f71ef22f2126f",
+          "title": "My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "7306805a9acf0b06d4fd2971b1790498",
+          "title": "LLM as a Judge: I Made the Wrong Answer Longer, and Right Verdicts Fell From 144 to 116 of 160",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "c5c6814fc522202e18869ffe969dda56",
+          "title": "I Built a Government Department for Doing Absolutely Nothing. Yes, Seriously.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "a8a05bb41223a0dc7a58656c1d9e9bf5",
+          "title": "Free SEO, AEO & GEO Tools for 2027: 32 Tools & Protocols, Verified Limits and the Future of AI Search",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "64ba201db51b9691b4108b982b534a49",
+          "title": "I built the same error framework twice",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "4befdc281b6e126351456dc8af71e984",
+          "title": "I counted every loading screen in a 2009 PS2 game: 124 loads in under 5 hours",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "c98bc8704b75428869407b9f77a05c0c",
+          "title": "1.65 billion tokens for $29: Swarming a game with DeepSeek vs. Claude",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-26T10:25:07.534930+00:00",
       "status": "found",
@@ -2359,102 +2431,6 @@
           "category_label": "3D & Blender",
           "platform": "Web / Dev.to",
           "score": 8.5
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-16T18:10:12.143265+00:00",
-      "status": "found",
-      "new_count": 11,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "ab26c8a1486ea37dce3eb5664e254067",
-          "title": "ai-video-generation",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "07a37fe4609e3eef7124bf863726b120",
-          "title": "blender-core",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "3357534385e361f0d065336526d1d8a9",
-          "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "a2a09301ade03881d1658105767eec09",
-          "title": "I ask this question 1 year ago and still no one is able to answer it: \"We Automated Writing Code. But WHO Is Going to Understand the System?\"",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "c95d776c9e8507fa5cd7b31794c60256",
-          "title": "Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.0
-        },
-        {
-          "id": "36837344fe23de50eb6b3c648311618b",
-          "title": "I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "6c603fd966a813a314a35c5366b0cb21",
-          "title": "is-kit Joins Standard Schema!!! 🎉🐈🚪",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "962d246c98f26c291217425938273e98",
-          "title": "From Python GIFs to a browser game: fly a drone through a 3D fractal by touch typing",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.4
-        },
-        {
-          "id": "fc323afdc1adf57503732bd3e56b0b16",
-          "title": "One bad call froze our physics world for good: fuzzing Rapier panics in a browser ragdoll game",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "3f79b9ba02dc1f18281ae8793fcfe024",
-          "title": "How We Sandboxed 550+ Open-Source Browser Games Without allow-same-origin",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "64b75ff7a69c1d0681e7b8810244d3fd",
-          "title": "How a 6-Neuron Brain Learns to Hunt and Dodge: Zero-Dependency Artificial Life in JS",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "Web / Dev.to",
-          "score": 7.8
         }
       ]
     }
