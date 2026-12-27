@@ -1,8 +1,64 @@
 {
-  "last_run_at": "2026-12-26T20:59:58.669672+00:00",
-  "next_run_at": "2026-12-26T22:59:58.669672+00:00",
+  "last_run_at": "2026-12-27T00:58:04.313478+00:00",
+  "next_run_at": "2026-12-27T02:58:04.313478+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-27T00:58:04.313478+00:00",
+      "status": "found",
+      "new_count": 6,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "c1df9f889220ace34b094fc7ca9e3202",
+          "title": "One Sentry, Four Architectures: What Traces Revealed About Agents, Extensions, and Hidden Failures",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "814205606d9f8e6cdfd1cc87130ed326",
+          "title": "GitHub deletes your traffic after 14 days, so I built an app that keeps it",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "1eca19eeb565669633a1bc55e28de207",
+          "title": "My Daily Digest Sorts by Best Match. After the Database Already Picked the Twenty.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "0ab1f68d22198fe9918b2b56d4c71cea",
+          "title": "Night Desk: a horror game that knows when you blink",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "07db43b2df1de64862438e68b70be61f",
+          "title": "Solvable by construction, easy by accident: measuring a solitaire deal generator with a 0.01 ms solver",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "5c70d9673c9951343f5097d748d1a5b8",
+          "title": "Ask HN: What skills do you want to develop or improve in 2027?",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / HN",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-26T20:59:58.669672+00:00",
       "status": "found",
@@ -2375,54 +2431,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7.0
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-17T07:28:11.322479+00:00",
-      "status": "found",
-      "new_count": 5,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "01893c128627995d5206e71e64d13317",
-          "title": "lark-slides",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "34060fea2c8b503b83a49087f6b23b26",
-          "title": "The Third Cup: Less Is More",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "cba358a48fbcb19c663d6a03e4fa42b7",
-          "title": "I Trapped an AI Agent in a Dungeon. Every Decision Costs Tokens. 🏰",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "24c9aa5f5a0bfd3fdb78856020bf0ca7",
-          "title": "How to Make ANY Free Chatbot Work With Your Multi-File Codebase",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "10350ea8840573d3b609b096900341cc",
-          "title": "What did you delete that made your project better?",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
         }
       ]
     }
