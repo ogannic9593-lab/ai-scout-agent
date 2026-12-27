@@ -1,8 +1,96 @@
 {
-  "last_run_at": "2026-12-27T00:58:04.313478+00:00",
-  "next_run_at": "2026-12-27T02:58:04.313478+00:00",
+  "last_run_at": "2026-12-27T07:27:45.613282+00:00",
+  "next_run_at": "2026-12-27T09:27:45.613282+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-27T07:27:45.613282+00:00",
+      "status": "found",
+      "new_count": 10,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "160379512105d36c60993f74347cb1e6",
+          "title": "My claims agent would have paid LKR 3 million on claims it should have refused",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "92394c3f0505240429c82ccb2369a441",
+          "title": "Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "c1f88e9cc24c96500474971b6771a8c5",
+          "title": "Next.js Draft Mode: Previewing Unpublished CMS Content on Static Routes",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "2eff9cefff40055805f3ea378997ac32",
+          "title": "Getting a 400 MB terrain file into a browser tab without doubling it in memory",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "b29ff55a80809a9df4080c6f19e88369",
+          "title": "My Cloudflare Worker Passed 146 Tests and Still Spammed My Telegram",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "44e21f44253e68186cfbf0ed58fd9a97",
+          "title": "Saju apps disagree on the same birthday. I solved the 24 solar terms with VSOP87 and matched KASI 24/24.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.0
+        },
+        {
+          "id": "1797c2ce38d98607ef76f2216e247fa0",
+          "title": "I Changed One League of Legends Pick. Here’s What Broke in Game 4.",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 6.8
+        },
+        {
+          "id": "a2137895c544ac55a357c9fa45c322a4",
+          "title": "Draw a line, ski it in 3D: how SlopeDrawn turns one stroke into a Three.js mountain",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "e27050a1a4de949ad47b45a922f7e607",
+          "title": "How Futtobe runs a 3D arena brawler in the browser",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "76094376ca8d1728f7ad7e276a36d41e",
+          "title": "When He Sounds Far, a ghost game you get through by holding your breath",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-27T00:58:04.313478+00:00",
       "status": "found",
@@ -2401,38 +2489,6 @@
       "new_count": 0,
       "checked_count": 317,
       "new_skills": []
-    },
-    {
-      "run_at": "2026-12-17T15:15:12.513194+00:00",
-      "status": "found",
-      "new_count": 3,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "73d9e4aebe5c5f509365c38636189f4b",
-          "title": "Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "a9e9f6c193297312fc1e3070b12aff3c",
-          "title": "Does a Second Gemini Agent Improve Travel Disruption Triage?",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "7a7fa2511968a64f6655fe5cff7c4239",
-          "title": "React 19 ViewTransition Not Animating? I Counted the Calls",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
-        }
-      ]
     }
   ]
 }
