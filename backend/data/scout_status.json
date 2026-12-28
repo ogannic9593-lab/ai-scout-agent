@@ -1,8 +1,80 @@
 {
-  "last_run_at": "2026-12-28T10:01:32.658794+00:00",
-  "next_run_at": "2026-12-28T12:01:32.658794+00:00",
+  "last_run_at": "2026-12-28T20:57:04.599666+00:00",
+  "next_run_at": "2026-12-28T22:57:04.599666+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-28T20:57:04.599666+00:00",
+      "status": "found",
+      "new_count": 8,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "52a26932bfb2b9e995301c1efc9f0a54",
+          "title": "⚔️ Arjuna vs Karna: Claude Fable 5.2 meets GPT-6.3 Astra",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "3e28ff64fe9ac59e3d6461f1d344f640",
+          "title": "Trying to Get Hired While AI Writes the Code?",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "60dfcac136a8bb31f423606375eb7302",
+          "title": "AI made Internet more accessible",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "be1a7f9924bb5880c2cce1a3ed3afcc6",
+          "title": "“Downloadable” Is Not “Ready”: A Better Translate Button for Chrome",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "3bbe751e4438de3bc348c5099f2835f1",
+          "title": "How the longevity system in my life simulator works: building a \"how to live to 100 life simulator\"",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "4eebd6da9cefe8819b110ed1342fcd1b",
+          "title": "Rewrite Python in Rust? Profile it first",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "b9029b0cb21b71565033c6b998c1f8dd",
+          "title": "How I built deterministic ghost racing in the browser with WebAssembly and Cloudflare",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "38298576d75a8393b6e963e8fa693b09",
+          "title": "Idle rpg updates: the opening rebuilt and a politer market",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        }
+      ]
+    },
     {
       "run_at": "2026-12-28T10:01:32.658794+00:00",
       "status": "found",
@@ -2560,70 +2632,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 8.3
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-18T18:14:33.864654+00:00",
-      "status": "found",
-      "new_count": 7,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "ae2edd65e07f79363f0d73de30f2c42f",
-          "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "4c54f03ab92fa80a5b02a594a046ba1c",
-          "title": "Same AES, Different Universe: Browser Crypto vs Application Crypto 🔐",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "e5235875b9a2cb9d29d3b6d1591737c5",
-          "title": "TIDETHIEF: Steal Back the Sunrise With Your Breath",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "8379f3ac8deb5aba30da610608ff22b4",
-          "title": "I Wrote Two Game AIs in About 40 Lines of JavaScript Each – Can You Beat Them?",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "748566b695c8b3d4782075ed7fae5996",
-          "title": "Le mur des 12 testeurs de Google est le boss final du dev Android indé — et personne ne vous prévient",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "eaf01e7fd4f649767d0919e09f817bdf",
-          "title": "Building 15-Bone Rigged & Animated Low-Poly RPG Characters for Godot 4 & Unity 6 URP (Free MIT Starter Included)",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "b272ea2da3d059d7cbdf99b0bee59029",
-          "title": "Every coin is a soldier: the CoinGecko data layer behind my Solana game",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
         }
       ]
     }
