@@ -1,8 +1,88 @@
 {
-  "last_run_at": "2026-12-28T01:25:48.275602+00:00",
-  "next_run_at": "2026-12-28T03:25:48.275602+00:00",
+  "last_run_at": "2026-12-28T10:01:32.658794+00:00",
+  "next_run_at": "2026-12-28T12:01:32.658794+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-28T10:01:32.658794+00:00",
+      "status": "found",
+      "new_count": 9,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "f971f28a2976c883bbbfaaa352026006",
+          "title": "blender-character-rigging",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "145a7c556a8ab93d55f7d07fc2a3dd24",
+          "title": "Over 400 comments fixed my AI audit record",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "669062a6e1e2e9ba26835c716b512361",
+          "title": "My agent scored all 10 jobs, then submitted an empty list. The status said success.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "1e2d5705203eff3d6c8d8e367a517f35",
+          "title": "My agent made a query 141x faster. Then it described a query plan that never existed.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "74a09bf86763f56fc6b6aa7dfc068f19",
+          "title": "I gave my AI agent $1 to fix 232 accessibility issues. A second agent rejected most of its work.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "7a310038323d55fd812b61713d57ecd0",
+          "title": "Billy Debug needs testers: will you play it with me?",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 6.7
+        },
+        {
+          "id": "810f16d7c1a2975302a856aad443e1d5",
+          "title": "HookTale: physics",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "eed97fe0bbf4f9d90b953009912b69ae",
+          "title": "I built an offline game solo with Flutter + Flame: deterministic physics made multiplayer easy",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "31bbc2db9cc4e5989ad898c07496f955",
+          "title": "Poker Face: a Teen Patti table where the aunties read your pulse",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-28T01:25:48.275602+00:00",
       "status": "found",
@@ -2544,38 +2624,6 @@
           "category_label": "ทำเกม",
           "platform": "Web / Dev.to",
           "score": 8.7
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-18T13:07:24.537307+00:00",
-      "status": "found",
-      "new_count": 3,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "a3942d1fb4558c15c1c8ef986979f0c7",
-          "title": "ui-styling",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 7.5
-        },
-        {
-          "id": "93896fbd276a6993099b713c23f1f03a",
-          "title": "My AI assistant can't spoil the surprise party, because nobody tells it there is one",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "2d6139a6a9f476309439f47cfd7f56d3",
-          "title": "A semantic cache hit is not a permission check",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.2
         }
       ]
     }
