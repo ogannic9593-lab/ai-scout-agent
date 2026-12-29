@@ -1,8 +1,72 @@
 {
-  "last_run_at": "2026-12-28T20:57:04.599666+00:00",
-  "next_run_at": "2026-12-28T22:57:04.599666+00:00",
+  "last_run_at": "2026-12-29T03:49:00.477048+00:00",
+  "next_run_at": "2026-12-29T05:49:00.477048+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-29T03:49:00.477048+00:00",
+      "status": "found",
+      "new_count": 7,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "0d58e797d4cf7b0e00603ea1236cace9",
+          "title": "Next.js `notFound()` vs Returning a 404 Page in App Router: When Each One Actually Triggers and What the Difference Costs You",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "f0bb906a914294b92ebd44af6ea49f1c",
+          "title": "Beyond Simple Tutorials: Applying React to Real Engineering Problems - EV Charging Dashboard (Intro)",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "db61e71fb78f60258a4ba76176be0927",
+          "title": "Zero-GC gameplay loops in Unity 6 URP — how we measured 0 B over 1,302 cozy shop simulation steps",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "b509190e3646ea11dd99252cf76ec983",
+          "title": "I built a tiny open-world game where a black cat collects fallen stars",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "45c22bf67f830e582079db3db43ffe97",
+          "title": "Should Claude edit your game files directly or propose changes through osFoundry?",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "344a71b47a94ce5af8215d9a0a50b350",
+          "title": "Engineering 240 watertight tabletop STLs in Blender — manifold checks, support-free limits and a 28 mm print test",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "839f4a73e1f9e13b43c955ef5f809689",
+          "title": "We stopped opening ads on a timer. The player's tap starts the break now",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        }
+      ]
+    },
     {
       "run_at": "2026-12-28T20:57:04.599666+00:00",
       "status": "found",
@@ -2608,30 +2672,6 @@
           "category_label": "AI & Automation",
           "platform": "Web / Dev.to",
           "score": 8.5
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-18T22:14:48.790206+00:00",
-      "status": "found",
-      "new_count": 2,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "4e570234547f2ba85fd210dabcb413d3",
-          "title": "Execution Is Cheap Now. Attention Isn't.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "a91edacfa487df4e6a7e2c32ebaf50a2",
-          "title": "The Page Had Instructions I Couldn't See. Would Your Agent Read Them?",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.3
         }
       ]
     }
