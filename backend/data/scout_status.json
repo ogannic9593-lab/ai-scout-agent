@@ -1,8 +1,72 @@
 {
-  "last_run_at": "2026-12-29T03:49:00.477048+00:00",
-  "next_run_at": "2026-12-29T05:49:00.477048+00:00",
+  "last_run_at": "2026-12-29T12:53:29.238914+00:00",
+  "next_run_at": "2026-12-29T14:53:29.238914+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-29T12:53:29.238914+00:00",
+      "status": "found",
+      "new_count": 7,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "a9eee578919e3202c0c2972775e13fe1",
+          "title": "blender-asset-qa",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "skills.sh",
+          "score": 8.5
+        },
+        {
+          "id": "ac7de73e568cb0c21a86a959b5202bb6",
+          "title": "Pip and the Two Truths: What an AI Agent Should Do When Its Memories Disagree",
+          "category": "concept",
+          "category_label": "แนวคิด/วางแผน",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "6195b454b7077a1a70d6fad13870d026",
+          "title": "DEV Gave Me a One Year Badge. I Made Some for You.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "cd7b9c5270534053ac03df31e49f510b",
+          "title": "Ultimate: the best web framework for AI coding agents",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "35f743763bdf7f46df4111f2053b4c5d",
+          "title": "Your JWT verifier should reject this token. Test it in 20 lines.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "85ea17955715234cab126e6782e87405",
+          "title": "I Ran 15 Small Experiments on AI. Here's What Each One Showed Me",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "24916635d8c46d7e9210af40b54aa1a8",
+          "title": "Fable 5.2 vs GPT-6.3 Astra: which one builds less AI slop",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        }
+      ]
+    },
     {
       "run_at": "2026-12-29T03:49:00.477048+00:00",
       "status": "found",
@@ -2654,22 +2718,6 @@
           "title": "React `Children` API Is Deprecated in 2026: What Replaces `React.Children.map` and Why Composition Wins",
           "category": "web",
           "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-19T01:27:56.656807+00:00",
-      "status": "found",
-      "new_count": 1,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "5cf2ce02ee329b6cb334cf990e121548",
-          "title": "My Typecheck Got 10x Faster. My Typed Lint Stopped Working.",
-          "category": "automation",
-          "category_label": "AI & Automation",
           "platform": "Web / Dev.to",
           "score": 8.5
         }
