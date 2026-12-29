@@ -1,8 +1,56 @@
 {
-  "last_run_at": "2026-12-29T12:53:29.238914+00:00",
-  "next_run_at": "2026-12-29T14:53:29.238914+00:00",
+  "last_run_at": "2026-12-29T20:53:33.401624+00:00",
+  "next_run_at": "2026-12-29T22:53:33.401624+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-29T20:53:33.401624+00:00",
+      "status": "found",
+      "new_count": 5,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "3355fc4cfc47f35decb1ff658e5e80e5",
+          "title": "My AI agent said it cleared two queues. It never made the call.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "93bfd980ae23c7eccb0a7c5d96fc0708",
+          "title": "I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "8f9dfa485af15d57f4ec751243f2793c",
+          "title": "try/catch Not Catching Async Errors? You Hung Up Too Soon",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "c55f89135e9abddb2b7a5abcc8d822c3",
+          "title": "Anthropic Put a Trojan Horse Inside Claude Desktop.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "98c6dbde28a0be564a6b250cacb2804e",
+          "title": "Why Does MLflow Return Empty Spans? A TypeScript Reproduction",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-29T12:53:29.238914+00:00",
       "status": "found",
@@ -2648,78 +2696,6 @@
           "category_label": "AI & Automation",
           "platform": "Web / Dev.to",
           "score": 7.8
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-19T08:13:51.816990+00:00",
-      "status": "found",
-      "new_count": 8,
-      "checked_count": 312,
-      "new_skills": [
-        {
-          "id": "3152d9b034eb39d3d7eb56ceb8dd4b68",
-          "title": "uizze-ui",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "338a7712e0743ca224f4527a2f4227c0",
-          "title": "remotion-tailwind-styling",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 8.2
-        },
-        {
-          "id": "5eed5ae21ff5b86d3cddb2e9efd7cb8f",
-          "title": "supabase",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "282e8e834054b1e7fc62925f55f1696c",
-          "title": "postgres-zero-downtime-indexing",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "340dc267427d25097a36f8d3170b186b",
-          "title": "explainer-video",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "GitHub",
-          "score": 9.2
-        },
-        {
-          "id": "43e4aef61143cb60a9355b00ce7202a4",
-          "title": "1 in 5 MCP Registry entries installs an older version than the newest release",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "bbcbed5c7d6bb004cc5a2772e864d7fe",
-          "title": "Billy Debug: a game born from a typo",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "18f75339b7b7290a9e4fcfa3f5382e05",
-          "title": "React `Children` API Is Deprecated in 2026: What Replaces `React.Children.map` and Why Composition Wins",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
         }
       ]
     }
