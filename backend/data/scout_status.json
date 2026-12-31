@@ -1,8 +1,88 @@
 {
-  "last_run_at": "2026-12-31T06:58:02.470788+00:00",
-  "next_run_at": "2026-12-31T08:58:02.470788+00:00",
+  "last_run_at": "2026-12-31T15:32:15.597386+00:00",
+  "next_run_at": "2026-12-31T17:32:15.597386+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-31T15:32:15.597386+00:00",
+      "status": "found",
+      "new_count": 9,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "13c5ed26710095fd398dff3d204d6470",
+          "title": "I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "19d36c35a2b5329f048f1a3b8f18fb5d",
+          "title": "I wanted to add borders to my GitHub README images automatically. Here is a small website I built. 😊",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "d80599140c6ff145fb016feaeb7ca642",
+          "title": "Navigating the Mess: Code Is Not Text",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "85f60081b83c337f928fa3d18f4412a8",
+          "title": "The sitemap in your robots.txt can be a 404 for weeks",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "cbc429f11de275a37dffd18001061ace",
+          "title": "How we rebuilt Last Signal, one press of E at a time",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "f9788ac77635b2bcb1fa99e6610fd36c",
+          "title": "Shaping Shaders and Shadows: Studying 3D in GameMaker with AI",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        },
+        {
+          "id": "d9f910caa71cced327a21f03f365688b",
+          "title": "A tank bot, four drafts and 500 simulated fights: what battle.training actually measures",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "4a280333d5a74971ad0f2ec17a6a0c2b",
+          "title": "Building Velmora, a painted open-world adventure that runs in a browser tab",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "064dbf7cd17a9ade975068502067318a",
+          "title": "I balanced my party game with thousands of simulated games. Then five people played it",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2026-12-31T06:58:02.470788+00:00",
       "status": "found",
@@ -2341,62 +2421,6 @@
           "title": "Building a Daily 5x5 Cat-Packing Puzzle With an MRV Bitmask Solver and Cut-Edge Dividers",
           "category": "game",
           "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-20T15:21:50.065896+00:00",
-      "status": "found",
-      "new_count": 6,
-      "checked_count": 313,
-      "new_skills": [
-        {
-          "id": "635710e847f27e4f7e0e4a9f19699f6f",
-          "title": "tailwind-animations",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 8.2
-        },
-        {
-          "id": "5713ba1463dd71e2395b8df4dc051912",
-          "title": "threejs-hdri-environment",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "50a4627e4c38d6172a77c8590d12e2a6",
-          "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
-        },
-        {
-          "id": "4f8a4f032666cc4b4ca250741ea03e82",
-          "title": "Prompt Injection Evals — Six Models, One Boundary, Nothing Left the Company",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.2
-        },
-        {
-          "id": "0fc891d182be0e0e35104fe7f52e64bc",
-          "title": "Can Modern Web Guidance Improve a Booking Dialog?",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "1848f80c32d41b7e1bd0c05cec532eff",
-          "title": "JavaScript `Object.groupBy()` in Production in 2026: Replacing Lodash `groupBy` and What the Edge Cases Actually Look Like",
-          "category": "web",
-          "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 8.7
         }
