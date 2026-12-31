@@ -1,8 +1,80 @@
 {
-  "last_run_at": "2026-12-31T15:32:15.597386+00:00",
-  "next_run_at": "2026-12-31T17:32:15.597386+00:00",
+  "last_run_at": "2026-12-31T22:00:06.858181+00:00",
+  "next_run_at": "2027-01-01T00:00:06.858181+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-31T22:00:06.858181+00:00",
+      "status": "found",
+      "new_count": 8,
+      "checked_count": 311,
+      "new_skills": [
+        {
+          "id": "f683dadf3d155389a3e19135f7784584",
+          "title": "My agent retrained itself on its own mistakes. Its gate rejected the new model.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "f98d6555a1f0300e5c79e894ecae9eb4",
+          "title": "The newest Claude is on AWS. If your data stays in the UK, you want the older one",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "139cff7b198b0a6aa8a17b6207038f00",
+          "title": "I turned my 2026 into a crime scene",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "8413341f5d0a85f86a097b5773d944d2",
+          "title": "Reimagining the Desktop in the Age of AI",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "c477762d2baf1ad4df76b8ff9492ff35",
+          "title": "How We Built 5 Procedural Stylized Building & Foliage Generators in Blender 4.5 Geometry Nodes (With 1-Click Godot 4.7 & FBX Export)",
+          "category": "3d",
+          "category_label": "3D & Blender",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "7f49a70d71e257cb8f9ef3a3885ec5b5",
+          "title": "Sharing a whole game level in a link, with no server (Flutter + GitHub Pages)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "eeaea9391e30c5b3ecce220a09093c87",
+          "title": "I made a tiny browser game for my novel. No build step, no audio files",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "8a3e93c4d2aa061781ce33b4b38ea38d",
+          "title": "Designing a daily map-guessing game: the clue system behind Hunnydle",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        }
+      ]
+    },
     {
       "run_at": "2026-12-31T15:32:15.597386+00:00",
       "status": "found",
@@ -2359,70 +2431,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7.8
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-20T19:27:34.970396+00:00",
-      "status": "found",
-      "new_count": 7,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "4a87cacc23e86fc1f9afb21e0c6fdf18",
-          "title": "rupirate: rupirate-browsershot: headless-Chrome screenshots and PDFs from Rust, no Node",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "b16da1c32f37c028c47de54d26dd9dc7",
-          "title": "One .ics file, three servers, three meeting times: 6 calendar-parsing traps, measured",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "fce2345482d16ef08ef492b0ccd73021",
-          "title": "It wasn't a memory leak. It was a peak.",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "84f3ac8e11b5ec3460977e5a466c1d84",
-          "title": "I built audio stories you play with your body. Turn toward a sound, hold your breath, close your eyes and listen",
-          "category": "media",
-          "category_label": "ตัดต่อ/สื่อ",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "c3a87acca117e1b3140d417d5e1c7cab",
-          "title": "Godot 4 Crafting and Smelting System: Recipe Resources, Fuel-Driven Furnace Queues, Anvil Forging, and JSON Save/Load",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "a1866523b9d1a4d7c77b0c7e95f03037",
-          "title": "I Gave My To-Do List an HP Bar: 7 Rules That Kept It Fair",
-          "category": "concept",
-          "category_label": "แนวคิด/วางแผน",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "db5ad19cc6c6f3e4425394eb2a21d102",
-          "title": "Building a Daily 5x5 Cat-Packing Puzzle With an MRV Bitmask Solver and Cut-Edge Dividers",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
         }
       ]
     }
