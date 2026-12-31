@@ -1,8 +1,64 @@
 {
-  "last_run_at": "2026-12-30T23:50:52.313048+00:00",
-  "next_run_at": "2026-12-31T01:50:52.313048+00:00",
+  "last_run_at": "2026-12-31T06:58:02.470788+00:00",
+  "next_run_at": "2026-12-31T08:58:02.470788+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2026-12-31T06:58:02.470788+00:00",
+      "status": "found",
+      "new_count": 6,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "09b0ae7c94f7ae46a570da2882310554",
+          "title": "Node.js diagnostics_channel: Instrumenting Libraries Without Monkey Patching",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "8229c246ca9a86456a21967d303c290f",
+          "title": "I tracked down what happened to the studio behind Sony's 2009 Indian PS2 game",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "ad8c21e7d6b4719366e02df2870aebce",
+          "title": "How to Fit 100 Million Blocks into a Mobile Browser",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "d207c6eec2bdbc361239909dd7bb23e0",
+          "title": "Building a 60ms Client-Side Monte Carlo Simulator for Balatro (and Why I Scrapped My ML Model)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "ac5ae724467e5eea6e6f69e0cd0eeace",
+          "title": "Why I Chose GDevelop Over Construct 3 (After Actually Using Both)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "aed8b7ad7bc72e113d1c384a89f7e80a",
+          "title": "Instrument a tiny browser game without an analytics SDK",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.2
+        }
+      ]
+    },
     {
       "run_at": "2026-12-30T23:50:52.313048+00:00",
       "status": "no_new",
@@ -2343,30 +2399,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 8.7
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-20T08:29:37.980790+00:00",
-      "status": "found",
-      "new_count": 2,
-      "checked_count": 312,
-      "new_skills": [
-        {
-          "id": "cd1e6eafe6905fd198bf73e8bda2a843",
-          "title": "I built a Windows app that grabs every SVG from a web page (even the ones JavaScript adds)",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "4c77cb825a77c3356583ab62c1d514b3",
-          "title": "Where devpack’s first 45 backlinks came from, and how many of them count",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.2
         }
       ]
     }
