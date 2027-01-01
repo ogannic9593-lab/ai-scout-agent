@@ -1,8 +1,104 @@
 {
-  "last_run_at": "2027-01-01T02:57:40.591249+00:00",
-  "next_run_at": "2027-01-01T04:57:40.591249+00:00",
+  "last_run_at": "2027-01-01T11:33:13.454048+00:00",
+  "next_run_at": "2027-01-01T13:33:13.454048+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2027-01-01T11:33:13.454048+00:00",
+      "status": "found",
+      "new_count": 11,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "2fad8b0a76abbd15dafc531e81173232",
+          "title": "supabase-kit",
+          "category": "other",
+          "category_label": "อื่นๆ",
+          "platform": "skills.sh",
+          "score": 9.2
+        },
+        {
+          "id": "cc0807602f16ab4dfb9444451c7ba139",
+          "title": "supabase-kit",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "2a0c63ccd37fea0b3998f28b3c7bc519",
+          "title": "supabase-kit",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "skills.sh",
+          "score": 8.7
+        },
+        {
+          "id": "10455051b0c775e29a3ea3ecc2f4c5df",
+          "title": "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "a099f562a019ad39df7478ec9cca78f1",
+          "title": "My AI Agent Follows Instructions. Even the Malware's.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "0692499fd739094715d152afcf6043cd",
+          "title": "Happy New Year. Your Code Thinks It's Still 2026 📅",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "3f996196a8d403d1cf0a9a37dad44fc1",
+          "title": "I added a \"Pause Log\" button to my debug overlay, because I couldn't read my own logs",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "07077f3718ed092cde959e0cf571c9c8",
+          "title": "INSERT COIN: my 2026 on DEV as an arcade game, judged by Gemini and Gemma",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "04e207ee9ff29d4a06d111117348298f",
+          "title": "I turned Reed–Solomon error correction into a multiplayer QR game",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "b7651dac4c0a7c8d842d3bdc213cae5e",
+          "title": "41 of 48 rings got stuck for four seconds — a small physics postmortem of Bubble Water Ring Toss 1.0.14",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        },
+        {
+          "id": "3c85f5e340048047ca871bf4d7bda0cd",
+          "title": "Show HN: AgentHire – 119 skills your AI agent can buy per call with USDC (x402)",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / HN",
+          "score": 8.5
+        }
+      ]
+    },
     {
       "run_at": "2027-01-01T02:57:40.591249+00:00",
       "status": "found",
@@ -2359,110 +2455,6 @@
           "category_label": "3D & Blender",
           "platform": "Web / Dev.to",
           "score": 8.2
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-21T05:58:05.557338+00:00",
-      "status": "found",
-      "new_count": 12,
-      "checked_count": 318,
-      "new_skills": [
-        {
-          "id": "daf5c4d9fc0ef2cc374f79a949e94467",
-          "title": "tailwind-typography-prose",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "708081039465db0ab115b7deea721e4f",
-          "title": "threejs-orbit-controls",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "75c1748758a13119315e93085079b961",
-          "title": "threejs-camera-animations",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "80c1e027b0fea4a8c1b51ceb1073c9ec",
-          "title": "A fake December inbox hid $1,116.98 in money-back deadlines. A plain AI agent missed $349 of it, 10 times out of 10.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "995e59cfd0468b0fcbce822e1ef86d64",
-          "title": "A fake coding test got into 1Password. Here's how I open a stranger's repo now.",
-          "category": "other",
-          "category_label": "อื่นๆ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "e261473a3d0a094451ac310d1e1ff79d",
-          "title": "AI Avatar v32 (Anki Flashcards, Voxel Avatar, Image Generation, Avatar Run)🤩",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "971b8d80b64defa969464e54d71ba352",
-          "title": "Five security bugs my self-review found that your app probably has too",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "4806319700e9a5ac5a0de64113d03715",
-          "title": "This reduce() Took 7 Seconds: The JavaScript Spread Operator Trap",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "685a48fc2f593a4575ff5fa75f2a83b8",
-          "title": "Your Browser Gamepad Polling Test Is Probably Measuring Your Monitor",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "4cc9cf546ae12c2084d6b3307024f984",
-          "title": "Graphic Raycaster and Raycast Target in Unity uGUI: Hidden CPU Overhead and Clean Hit-Testing Architecture",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
-        },
-        {
-          "id": "52f0cfc4928be649412de48684b8270e",
-          "title": "How we made a 3D multiplayer browser game run on low-end phones",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "c63b7356a5f6b1d32bef7b9abcd52d2b",
-          "title": "Seven prompts, twenty seconds: how a daily game gets everyone onto the same board without a backend",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
         }
       ]
     }
