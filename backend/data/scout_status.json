@@ -1,8 +1,64 @@
 {
-  "last_run_at": "2027-01-01T11:33:13.454048+00:00",
-  "next_run_at": "2027-01-01T13:33:13.454048+00:00",
+  "last_run_at": "2027-01-01T20:11:45.071076+00:00",
+  "next_run_at": "2027-01-01T22:11:45.071076+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2027-01-01T20:11:45.071076+00:00",
+      "status": "found",
+      "new_count": 6,
+      "checked_count": 316,
+      "new_skills": [
+        {
+          "id": "1a89803d7b1589e9d1cecd6b699d1bde",
+          "title": "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "de9df7a392e9d2ea210ffe029ba5e86d",
+          "title": "How I Stopped My Coding Agent From Leaving Broken Files on Main When Quota Runs Out",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "9ecddf858fdada32dcd6df00b2eefa3a",
+          "title": "“Wait… Did I Really Wish Happy New Year in 7 Ways?”",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "f33e802a361fe70b1129c948f26b547b",
+          "title": "A Supabase RLS review report: what it should prove, and what it should refuse to claim",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "20c7e02553463d542211d99a07d04ac6",
+          "title": "Why Your Browser Sprite-Sheet Tool Silently Corrupts Colors (And How We Built Bit-Exact Client-Side Tools Without Canvas)",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "03868855f3061a26992132484c8a172f",
+          "title": "\"Xianxia game development: the arithmetic of an honest offer\"",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        }
+      ]
+    },
     {
       "run_at": "2027-01-01T11:33:13.454048+00:00",
       "status": "found",
@@ -2367,94 +2423,6 @@
           "category_label": "ทำเกม",
           "platform": "Web / Dev.to",
           "score": 7.8
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-21T15:53:43.911672+00:00",
-      "status": "found",
-      "new_count": 10,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "b3d78c5d5583e98d634b19909736d551",
-          "title": "blender",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 8.3
-        },
-        {
-          "id": "8b3f25e362d455b86371c94bd7106bd2",
-          "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "9a8d4132b955bbd2ee81f9a3ef285512",
-          "title": "Can an AI Agent Beat You at a Semantic Word Game?",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "36eee2af811d93cd30d53b7d3a127789",
-          "title": "How ChatGPT built Intelligent UI",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "b854310c21c7bd3eaea3b4b35a4e5a88",
-          "title": "Claude Code `.claude` Directory in 2026: What Every File and Folder Actually Controls in Your Project",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "6b2e70f93c7a036552648f9135279941",
-          "title": "EarthBound's trippiest trick is one sine wave and a number that overflows",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "b76a439993f339cb138dba0a8ffcdcc3",
-          "title": "Ren'Py Affection and Relationship System: Stat Tracking, Route Thresholds, Relationship HUD, and Branching Endings",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "85128cba5e0aa9b2dd48d226252772ab",
-          "title": "Why Shipping a File Format Alone Failed: SpriteStudio's 7–16x Smaller .ssab",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.2
-        },
-        {
-          "id": "477623b69e51d897ea4a527ca2303647",
-          "title": "C4530 in an Unreal Plugin: Why try/catch Had to Go (SubtitleForge v1.0.1)",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7.5
-        },
-        {
-          "id": "65dcba1b00d4206a770d42fc0a89d740",
-          "title": "Modeling Radar vs Photometric Launch Monitor Depth in a 3D Room Solver (TypeScript)",
-          "category": "3d",
-          "category_label": "3D & Blender",
-          "platform": "Web / Dev.to",
-          "score": 8.2
         }
       ]
     }
