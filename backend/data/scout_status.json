@@ -1,8 +1,72 @@
 {
-  "last_run_at": "2026-12-31T22:00:06.858181+00:00",
-  "next_run_at": "2027-01-01T00:00:06.858181+00:00",
+  "last_run_at": "2027-01-01T02:57:40.591249+00:00",
+  "next_run_at": "2027-01-01T04:57:40.591249+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2027-01-01T02:57:40.591249+00:00",
+      "status": "found",
+      "new_count": 7,
+      "checked_count": 317,
+      "new_skills": [
+        {
+          "id": "afb1388b61ad09fab093662b46c1cc48",
+          "title": "My AI Agent Didn't Fall for the Prompt Injection. My Approval Screen Did.",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "478834edf6cc7cf92bc2821fedbb31ec",
+          "title": "I lit 72 fireworks in 2026. Most were out in 2 days.",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "8c7c7c485f3ba0fe54e4546ec12b5d10",
+          "title": "I made a kabaddi game. It was too easy, then nauseating, then it froze for everyone",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.5
+        },
+        {
+          "id": "e9ef094039902488e538cd12a47b01f1",
+          "title": "Shipping a Browser Game for the $100K Asmongold AI Game Jam (#asmongamejam): Exact ZIP Limits, Trailer Traps & Free Offline MCP Tools",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "2b4fe9f03aa34089ca9d38691f400c80",
+          "title": "Proving a puzzle solvable before anyone plays it: five verifiers for five new games",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "63d090565be5bc62063b2a00c7b06aec",
+          "title": "Building a Zero-Install Multiplayer 3D Grassland in Three.js & WebSockets",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "b267c3324e85e0e0ceb87869f39626bb",
+          "title": "Nine directories, one browser game, and what MobyGames actually asks for",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 7.8
+        }
+      ]
+    },
     {
       "run_at": "2026-12-31T22:00:06.858181+00:00",
       "status": "found",
@@ -2399,38 +2463,6 @@
           "category_label": "ทำเว็บ",
           "platform": "Web / Dev.to",
           "score": 7.0
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-20T23:44:16.086960+00:00",
-      "status": "found",
-      "new_count": 3,
-      "checked_count": 317,
-      "new_skills": [
-        {
-          "id": "e5bea27fb679f374d7e88723e33b2a56",
-          "title": "Pretext.js on 10 to 10,000 paragraphs: where it beats DOM, and where Canvas still wins",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "05239cf8f66aef852682fab4c5dbe9ba",
-          "title": "Unlocking a paid page after Stripe checkout with no database, no webhooks and no accounts",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "303bf83122d5d397770c2f63e13c660c",
-          "title": "4 Client-Side Image & WebGL Bugs Converting Photos into OpenGL/DirectX Normal Maps",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.8
         }
       ]
     }
