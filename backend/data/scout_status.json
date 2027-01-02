@@ -1,8 +1,56 @@
 {
-  "last_run_at": "2027-01-01T20:11:45.071076+00:00",
-  "next_run_at": "2027-01-01T22:11:45.071076+00:00",
+  "last_run_at": "2027-01-02T01:23:30.895610+00:00",
+  "next_run_at": "2027-01-02T03:23:30.895610+00:00",
   "cycle_seconds": 7200,
   "cycles": [
+    {
+      "run_at": "2027-01-02T01:23:30.895610+00:00",
+      "status": "found",
+      "new_count": 5,
+      "checked_count": 315,
+      "new_skills": [
+        {
+          "id": "0589904de2e7fe6c497193a3ea72897a",
+          "title": "2026: what building Clienzo taught me",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 7.0
+        },
+        {
+          "id": "2d8b1b1773a7da217229be4d4c32f556",
+          "title": "How to Spot Altered Bank Receipts, AI Photos, Hidden PDF Prompts, and Invisible Text Traps Locally in Your Browser",
+          "category": "automation",
+          "category_label": "AI & Automation",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        },
+        {
+          "id": "b7340a1ab7507b0c44016b095c2bd584",
+          "title": "My Three.js game fits in one HTML file. Two thirds of it is music.",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.5
+        },
+        {
+          "id": "d12c0a228fdd56c06c91943a16ef9804",
+          "title": "I built a manga speech-bubble & halftone generator in one 119 KB HTML file — here is the geometry inside",
+          "category": "web",
+          "category_label": "ทำเว็บ",
+          "platform": "Web / Dev.to",
+          "score": 8.3
+        },
+        {
+          "id": "69e3532065a57a9c36ff08923628c8b3",
+          "title": "185 KB, 60 fps, no internet: building a 3D flight game for cheap phones",
+          "category": "game",
+          "category_label": "ทำเกม",
+          "platform": "Web / Dev.to",
+          "score": 8.7
+        }
+      ]
+    },
     {
       "run_at": "2027-01-01T20:11:45.071076+00:00",
       "status": "found",
@@ -2303,126 +2351,6 @@
           "category_label": "ทำเกม",
           "platform": "Web / Dev.to",
           "score": 8.5
-        }
-      ]
-    },
-    {
-      "run_at": "2026-12-21T23:10:17.617020+00:00",
-      "status": "found",
-      "new_count": 14,
-      "checked_count": 316,
-      "new_skills": [
-        {
-          "id": "a26ac604002cdb939ef06e2dcf2c13e4",
-          "title": "ui-ux-pro-max",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "4d0671de0ec0ec11b63a0fa60dd6be65",
-          "title": "shadcn-ui",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "1b4a0f93d25df068ed36603e91ed0b3c",
-          "title": "unocss",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "skills.sh",
-          "score": 8.5
-        },
-        {
-          "id": "cb8eb6d54779277c46d9ddeb698544cd",
-          "title": "expo-examples",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.2
-        },
-        {
-          "id": "ff11174e94a246b393a3ab3c19bc7017",
-          "title": "context7-mcp",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 9.5
-        },
-        {
-          "id": "082e3f8bf47bbe97f0ab75b0a15d12a5",
-          "title": "postgres-patterns",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "fbeb275ed5a5090f2dacd776c897d0c4",
-          "title": "data-scraper-agent",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "skills.sh",
-          "score": 8.7
-        },
-        {
-          "id": "944e13cb7d9257f114859877509f0573",
-          "title": "My phone felt the microwave running. My agent read the numbers and said it didn't know.",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.7
-        },
-        {
-          "id": "e5e29c01326804ea2e3541f59acda6b9",
-          "title": "The Third Cup: My Build Passed, My First Video Didn't",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 7.8
-        },
-        {
-          "id": "51a03be6b04d54c9c3babf2325b86291",
-          "title": "Giving a WKWebView no route to the internet in a sandboxed Mac app",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "b459eee66e4008db44f6f365b6662751",
-          "title": "How to Add a Background Worker to an Existing Go net/http API",
-          "category": "automation",
-          "category_label": "AI & Automation",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "0dafa3543002b47877cce6d0364be674",
-          "title": "Hu-Tu-Tu: kabaddi on one real breath, and my webcam is the umpire",
-          "category": "web",
-          "category_label": "ทำเว็บ",
-          "platform": "Web / Dev.to",
-          "score": 7.0
-        },
-        {
-          "id": "05f1eae0bfa251e83c4fbc00a0222bcb",
-          "title": "Why I’d Race a Falling Token: Building Gecko Dash with CoinGecko and Solana",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 8.5
-        },
-        {
-          "id": "955bb868cfc1ed31a601fea2c04b604f",
-          "title": "Par by breadth-first search: why a daily pouring puzzle throws away 13 deals for every one it keeps",
-          "category": "game",
-          "category_label": "ทำเกม",
-          "platform": "Web / Dev.to",
-          "score": 7.8
         }
       ]
     }
